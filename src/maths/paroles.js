@@ -19,6 +19,42 @@ const COMMUN = {
 };
 
 export const PAROLES = {
+  intervalles: {
+    'Lis les deux bornes': ['Entre quels nombres se trouve x ? Je cherche les deux bornes.', [], (c) => (/∞/.test(c.l.join()) ? c.p : null)],
+    'Regarde si chaque borne est prise': ['Pour chaque borne, je me demande : est-ce qu\'on la prend ?', [], (c) => (/∞/.test(c.l.join()) ? 'L\'infini n\'est pas un nombre. On ne le prend jamais. Regarde la droite.' : 'Avec « inférieur ou égal », on prend la borne. Sinon, elle est exclue. Rond plein : pris. Rond vide : exclu.')],
+    'Écris l\'intervalle': ['J\'écris l\'intervalle, avec la plus petite borne à gauche.', [], (c) => (/∩/.test(c.l[0]) ? 'Chaque borne garde le crochet qu\'elle avait.' : 'Si la borne est prise, le crochet se ferme sur elle. Sinon, il lui tourne le dos.')],
+    'Lis les deux crochets': ['Je regarde les crochets, un par un.', [], 'Le crochet se ferme sur le nombre : il est pris. Le crochet lui tourne le dos : il est exclu.'],
+    'Choisis les deux signes': ['Maintenant, je choisis le bon signe pour chaque borne.', [(x) => (/≤/.test(x) ? `${x.split(' : ')[0]}, c'est inférieur ou égal.` : `${x.split(' : ')[0]}, c'est plus petit, sans égal.`), (x) => (/≤/.test(x) ? `${x.split(' : ')[0]}, c'est inférieur ou égal.` : `${x.split(' : ')[0]}, c'est plus petit, sans égal.`)], null],
+    'Écris l\'encadrement': ['J\'écris x au milieu, entre les deux bornes.', [], 'Vérifie toujours : le plus petit nombre est à gauche.'],
+    'Laisse les x au milieu': [(c) => `Au milieu, on veut seulement les x. Alors ${petit(c.p)}`, [], 'On fait la même chose à gauche, au milieu et à droite.'],
+    'Divise par le nombre devant x': ['Je divise les deux bornes par le nombre devant x.', [], (c) => (/négatif/.test(c.p) ? `C'est le piège ! ${nb(c.p)[0]} est négatif. Donc l'ordre s'inverse.` : c.p)],
+    'Range du plus petit au plus grand': ['Je range : la plus petite borne à gauche, la plus grande à droite.', [], (c) => (/change/.test(c.p) ? 'Regarde : chaque borne a changé de place, et elle a gardé son signe.' : c.p)],
+    'Écris l\'ensemble des solutions': ['Je termine avec l\'intervalle.', [], siDessin('Sur la droite, c\'est toute la partie verte.')],
+    'Dessine les deux intervalles': ['Je dessine I, et juste en dessous, je dessine J.', [], siDessin('La partie verte est dans les deux intervalles à la fois. C\'est elle qu\'on cherche.')],
+    'Trouve où la partie commune commence': ['Pour être dans les deux, il faut avoir dépassé les deux débuts.'],
+    'Trouve où elle finit': ['Et on s\'arrête à la première fin.'],
+  },
+  encadrements: {
+    'Écris les deux encadrements': ['J\'écris les deux encadrements, l\'un sous l\'autre.', [], 'Comme ça, les bornes sont bien alignées.'],
+    'Encadre −y': ['On cherche x moins y. C\'est x, plus l\'opposé de y. Alors j\'encadre d\'abord l\'opposé de y.', [], 'C\'est le piège ! Avec le signe moins, les bornes changent de place.'],
+    'Additionne à gauche': ['J\'additionne les deux bornes de gauche.', [], null],
+    'Additionne à droite': ['Je fais pareil avec les deux bornes de droite.', [], null],
+    'Vérifie que tout est positif': ['On veut multiplier. Je regarde d\'abord si toutes les bornes sont positives.', [], (c) => (/longueurs/.test(c.p) ? 'Des longueurs, c\'est toujours positif. Et l\'aire, c\'est la longueur fois la largeur.' : 'Elles sont toutes positives. Donc on a le droit de multiplier.')],
+    'Multiplie à gauche': ['Je multiplie les deux bornes de gauche. Ce sont les plus petites.', [], null],
+    'Multiplie à droite': ['Je multiplie les deux bornes de droite. Ce sont les plus grandes.', [], null],
+    'Écris la réponse': ['Et voici l\'encadrement.', [], 'Vérifie toujours : le plus petit nombre est à gauche.'],
+  },
+  'sans-barres': {
+    'Écris la distance avec des barres': ['La distance de deux nombres, c\'est la valeur absolue de leur différence.', [], siDessin('Sur la droite, c\'est la longueur de la partie verte.')],
+    'Calcule entre les barres': ['Je calcule d\'abord ce qu\'il y a entre les barres.'],
+    'Enlève les barres': ['Je peux enlever les barres.', [], (c) => (/déjà/.test(c.p) ? 'C\'était déjà positif. Donc on ne change rien.' : 'Une distance n\'est jamais négative. Alors on enlève le signe moins.')],
+    'Cherche où l\'intérieur vaut #': ['Entre les barres, le signe va changer quelque part. Où ? Là où ça vaut 0.', [], null],
+    'Trouve le signe de chaque côté': ['Je regarde le signe à droite, puis à gauche de ce nombre.', [], (c) => (/qui est positif/.test(c.p) ? `${c.p} Donc le côté droit est positif.` : `Attention ! ${c.p} Donc c'est le côté gauche qui est positif.`)],
+    'Côté positif : enlève les barres': ['Du côté positif, c\'est facile. J\'enlève les barres, et je ne change rien.', [], null],
+    'Côté négatif : change tous les signes': ['Du côté négatif, j\'enlève les barres, et je change tous les signes.', [], 'Tous les signes, pas seulement le premier !'],
+    'Ajoute le reste de l\'expression': ['N\'oublie pas ce qui était après les barres. Je l\'ajoute de chaque côté.'],
+    'Écris la réponse': ['Et voilà la réponse.', [], 'Il y a une écriture pour chaque côté.'],
+  },
   denominateur: {
     'Choisis par quoi multiplier': ['En bas, on ne veut pas de racine. Comment l\'enlever ?', [], 'Pourquoi ? Parce qu\'une racine fois elle-même donne un nombre sans racine.'],
     'Calcule en haut': ['Je commence par le haut.'],
@@ -229,6 +265,9 @@ export const PAROLES = {
 
 // La dernière phrase de la leçon : ce qu'il faut garder en tête. La première règle dont une étape de l'exercice porte le titre gagne.
 const RETIENS = {
+  intervalles: [[/crochets|bornes/, 'borne prise, le crochet se ferme sur elle'], [/Divise/, 'diviser par un nombre négatif change l\'ordre'], [/commune/, 'la partie commune, c\'est là où les deux sont ensemble']],
+  encadrements: [[/^Encadre −y/, 'pour une différence, on encadre d\'abord l\'opposé'], [/^Additionne/, 'gauche avec gauche, droite avec droite'], [/^Multiplie/, 'on multiplie seulement quand tout est positif']],
+  'sans-barres': [[/distance/, 'une distance n\'est jamais négative'], [/intérieur/, 'du côté négatif, on change tous les signes']],
   denominateur: [[/conjuguée|Choisis/, 'pas de racine en bas dans une réponse'], [/trois parties/, 'multiplier par un nombre négatif change l\'ordre']],
   absolue: [[/./, 'une valeur absolue, c\'est une distance. Elle n\'est jamais négative']],
   equations: [[/^Range/, 'qui change de côté change de signe'], [/parenthèse/, 'un produit est nul quand un de ses facteurs est nul']],

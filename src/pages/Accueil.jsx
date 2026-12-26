@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { MATIERES } from '../matieres/liste.js';
+import { libre, MATIERES, unite } from '../matieres/liste.js';
 import { BENEFICIAIRE, francs, MOYENS, PRIX, WHATSAPP } from '../lib/paiement.js';
 import { calme, useApparitions, useNombre } from '../lib/mouvement.js';
 import './accueil.css';
@@ -34,7 +34,7 @@ export default function Accueil() {
       <section className="v-fin">
         <div className="v-cadre" data-anime="monte">
           <h2>Ouvre ton premier cahier.</h2>
-          <p>Le premier chapitre de chaque matière est gratuit, sans compte.</p>
+          <p>Un chapitre de chaque matière est gratuit, sans compte.</p>
           <Link className="bouton v-jaune" to="/matieres">Commencer gratuitement</Link>
         </div>
       </section>
@@ -100,23 +100,23 @@ function Cahiers() {
   return (
     <section className="v-cadre v-section" id="cahiers">
       <h2 data-anime="monte">Choisis un cahier et essaie.</h2>
-      <p className="v-chapeau">{total} chapitres dans {MATIERES.length} matières. L'exercice ci-dessous est un vrai : réponds, ou demande une étape.</p>
+      <p className="v-chapeau">{total} leçons dans {MATIERES.length} matières. L'exercice ci-dessous est un vrai : réponds, ou demande une étape.</p>
       <div className="v-pile" data-anime="distribue">
         {MATIERES.map((x, i) => (
           <button key={x.id} className="v-cahier" style={{ '--c': x.couleur, '--i': i }} aria-pressed={x.id === m.id} onClick={() => ouvrir(x)}>
-            <span className="v-etiquette"><strong>{x.nom}</strong><small>{x.chapitres.length} chapitres</small></span>
+            <span className="v-etiquette"><strong>{x.nom}</strong><small>{x.chapitres.length} {unite(x)}s</small></span>
           </button>
         ))}
       </div>
       <div className={`v-ouvert ${tourne ? 'v-tourne' : ''}`} key={m.id} ref={page} style={{ '--c': m.couleur }}>
         <div className="v-sommaire">
           <h3>{m.nom}</h3>
-          <ol>{m.chapitres.map((c, i) => <li key={c.id}>{c.t}{i === 0 && <b>Gratuit</b>}</li>)}</ol>
+          <ol>{m.chapitres.map((c) => <li key={c.id}>{c.t}{c.id === libre(m).id && <b>Gratuit</b>}</li>)}</ol>
           <Link className="bouton" to={`/matiere/${m.id}`}>Ouvrir la matière</Link>
         </div>
         <div className="v-exercice">
-          <h3>{m.chapitres[0].t}</h3>
-          <Suspense fallback={<p>L'exercice arrive…</p>}><Exercice key={m.id} id={m.chapitres[0].id} /></Suspense>
+          <h3>{libre(m).t}</h3>
+          <Suspense fallback={<p>L'exercice arrive…</p>}><Exercice key={m.id} id={libre(m).id} /></Suspense>
         </div>
       </div>
     </section>
@@ -226,7 +226,7 @@ function Questions() {
         <details><summary>Faut-il une connexion ?</summary><p>Il en faut une pour créer ton compte, payer et envoyer tes résultats. Le reste marche sans connexion, une fois l'appli ouverte une première fois sur ton téléphone.</p></details>
         <details><summary>Faut-il une adresse e-mail ?</summary><p>Non. Un numéro de téléphone et un code secret à 6 chiffres suffisent.</p></details>
         <details><summary>Et si je change de téléphone ?</summary><p>Connecte-toi avec le même numéro. Tes matières et tes résultats envoyés sont dans ton compte.</p></details>
-        <details><summary>Puis-je essayer avant de payer ?</summary><p>Oui. Le premier chapitre de chaque matière est gratuit : le cours et tous ses exercices.</p></details>
+        <details><summary>Puis-je essayer avant de payer ?</summary><p>Oui. Un chapitre de chaque matière est gratuit : le cours et tous ses exercices.</p></details>
       </div>
     </section>
   );

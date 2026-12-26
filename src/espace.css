@@ -53,6 +53,13 @@ main button,main .bouton{transition:transform .15s,background-color .15s}:is(mai
 .s-mince{padding-block:22px 24px;gap:2px}.s-mince h1{font-size:clamp(28px,4.4vw,46px)}
 .s-sommaire{list-style:none;margin:22px 0 0;padding:0}
 .s-sommaire a{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 14px;align-items:center;min-height:70px;padding:12px 10px 12px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:background-color .2s,padding .2s}
+/* Le programme de maths : trimestres, chapitres, leçons */
+.s-chapitre{margin-top:26px}.s-chapitre h3{display:flex;gap:14px;align-items:baseline;margin:0;font-size:23px;line-height:1.25}
+.s-chapitre h3 span{flex:none;min-width:44px;text-align:center;font:38px/1 "Patrick Hand",Andika,cursive;color:var(--red)}
+.s-chapitre .s-sommaire{margin:4px 0 0 44px}.s-chapitre .s-sommaire a{grid-template-columns:30px minmax(0,1fr) auto;min-height:58px;padding-block:8px}
+.s-chapitre .s-rang{font-size:25px;color:inherit}.s-chapitre .s-rang:empty::before{content:"•"}
+.s-chapitre .s-sommaire strong{font-size:18.5px;font-weight:400}.s-bientot{margin:8px 0 0 58px;font-size:16px}
+.s-suivante{margin-top:30px}
 @media(hover:hover){.s-sommaire a:hover{background:var(--soft);padding-left:10px}}
 .s-sommaire strong{font-size:20px;line-height:1.25}
 .s-rang{font:34px/1 "Patrick Hand",Andika,cursive;color:var(--red);text-align:center}
@@ -128,6 +135,7 @@ main button,main .bouton{transition:transform .15s,background-color .15s}:is(mai
   .s-programme a{gap:12px}.s-programme strong{font-size:18px}.s-fait{font-size:21px}
   .s-etagere{grid-template-columns:repeat(2,minmax(0,1fr))}
   .s-sommaire a{grid-template-columns:36px minmax(0,1fr)}.s-sommaire a>:last-child{grid-column:2}
+  .s-chapitre .s-sommaire{margin-left:0}.s-chapitre .s-sommaire a{grid-template-columns:44px minmax(0,1fr)}.s-chapitre .s-bientot{margin-left:58px}
   .s-exemple div{padding-left:44px;background:linear-gradient(90deg,transparent 28px,var(--red) 28px 30px,transparent 30px),repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px),var(--paper)}
   .s-verrou{grid-template-columns:minmax(0,1fr)}.s-ferme{width:130px}
   .s-resultat{grid-template-columns:minmax(0,1fr);justify-items:start}

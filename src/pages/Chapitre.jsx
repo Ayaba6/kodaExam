@@ -1,7 +1,7 @@
 import { Fragment, useMemo, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { cours, creer } from '../matieres/contenu.js';
-import { matiereDe, NOMS } from '../matieres/liste.js';
+import { matiereDe, NOMS, place } from '../matieres/liste.js';
 import { Etapes, Html } from '../composants/Maths.jsx';
 import Exercice from '../composants/Exercice.jsx';
 import { AppelerProf } from '../composants/Prof.jsx';
@@ -15,15 +15,15 @@ export default function Chapitre() {
   const { ajouter, chapitreOuvert } = useDonnees();
   const [onglet, setOnglet] = useState(useLocation().state?.exos ? 'exos' : 'plan');
   if (!m) return <><h1>Chapitre introuvable</h1><Link className="bouton" to="/matieres">Voir les matières</Link></>;
-  const n = m.chapitres.findIndex((c) => c.id === id);
+  const n = m.chapitres.findIndex((c) => c.id === id), p = place(m, id), suivante = p?.lecons[p.rang];
   return (
     <>
       <p className="retour"><Link to={`/matiere/${m.id}`}>{m.nom}</Link></p>
       <div className="s-couverture s-mince" style={{ '--c': m.couleur }}>
-        <p>Chapitre {n + 1} sur {m.chapitres.length}</p>
+        <p>{p ? `Chapitre ${p.n} : ${p.t}${p.lecons.length > 1 ? `, leçon ${p.rang} sur ${p.lecons.length}` : ''}` : `Chapitre ${n + 1} sur ${m.chapitres.length}`}</p>
         <h1>{NOMS[id]}</h1>
       </div>
-      {!chapitreOuvert(id) ? <Verrou m={m} quoi="Ce chapitre" /> : <>
+      {!chapitreOuvert(id) ? <Verrou m={m} quoi={p ? 'Cette leçon' : 'Ce chapitre'} /> : <>
         <div className="s-onglets" data-second={onglet === 'exos' || undefined}>
           <button aria-pressed={onglet === 'plan'} onClick={() => setOnglet('plan')}>Cours</button>
           <button aria-pressed={onglet === 'exos'} onClick={() => setOnglet('exos')}>Exercices</button>
@@ -31,6 +31,7 @@ export default function Chapitre() {
         {onglet === 'plan'
           ? <Plan key={id} id={id} p={cours(id)} continuer={() => { setOnglet('exos'); scrollTo(0, 0); }} />
           : <div className="s-monte"><Exercice key={id} id={id} noter={(reussi, aides, graine) => ajouter([{ chapitre: id, reussi, aides, graine }])} /></div>}
+        {suivante && <p className="s-suivante"><Link to={`/chapitre/${suivante.id}`}>Leçon suivante : {suivante.t}</Link></p>}
       </>}
     </>
   );

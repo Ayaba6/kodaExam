@@ -7,6 +7,7 @@ export function dire(html) {
   const r = (a, b) => { t = t.replace(a, b); };
   r(/[«»]/g, '');
   // Un encadrement se dit « … est entre … et … ».
+  r(/(donne |que | et )(−?[\d,]+) [<≤] ([^<≤:.]{1,12}?) [<≤] (−?[\d,]+)(?=[ .]|$)/g, '$1$3 est entre $2 et $4');
   r(/(^|: |donne )((?:(?!, )[^<≤:.])+) [<≤] ((?:(?!, )[^<≤:.])+) [<≤] ((?:(?!, )[^<≤:.])+)/g, '$1$3 est entre $2 et $4');
   r(/√⟦([^⟧]*)⟧(?= [+−])/g, ' racine de $1, '); r(/√⟦([^⟧]*)⟧/g, ' racine de $1 ');
   r(/(\p{L})_(\p{L})/gu, '$1 de $2 ');
@@ -14,6 +15,7 @@ export function dire(html) {
   r(/(\d) km\b/g, '$1 kilomètres'); r(/cm³/g, 'centimètres cubes'); r(/cm²/g, 'centimètres carrés'); r(/(\d) cm\b/g, '$1 centimètres'); r(/(\d) m³/g, '$1 mètres cubes'); r(/(\d) m²/g, '$1 mètres carrés'); r(/(\d) m(?![\p{L}])/gu, '$1 mètres'); r(/(\d) F\b/g, '$1 francs');
   r(/\bcm\b/g, 'centimètres'); r(/ ?%/g, ' pour cent'); r(/°/g, ' degrés');
   // Droites, segments, points et intervalles.
+  r(/ ∈ /g, ' appartient à '); r(/\bI ∩ J/g, 'I inter J');
   r(/([lL]a droite|[lL]es droites) \(([A-Z]{1,2})\)/g, (_, a, b) => `${a} ${epeler(b)}`);
   r(/(^|[ (])\(([A-Z]{2}|[DL])\)/g, (_, a, b) => `${a}la droite ${epeler(b)}`);
   r(/([lL]e segment|[lL]e diamètre|[dD]iamètre) \[([A-Z]{2})\]/g, (_, a, b) => `${a} ${epeler(b)}`);

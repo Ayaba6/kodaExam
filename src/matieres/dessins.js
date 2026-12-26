@@ -39,6 +39,16 @@ export function axe(points, zone, legende = '') {
     + (legende ? texte(160, 16, legende, { c: RED, s: 15 }) : '')
     + points.map(([x, t]) => (t === 'interdit' ? trait(X(x) - 8, y - 8, X(x) + 8, y + 8, RED, 4) + trait(X(x) - 8, y + 8, X(x) + 8, y - 8, RED, 4) : t === 'centre' ? rond(X(x), y, 4) : rond(X(x), y, 7, OK, t === 'vide' ? 'var(--paper)' : OK)) + texte(X(x), y + 28, n(x), { c: t === 'interdit' ? RED : INK })).join(''));
 }
+// Deux intervalles l'un au-dessus de l'autre, et leur partie commune. Une ligne : [nom, [début, 'plein' | 'vide'], [fin, …]].
+export function commun(I, J, [c, d]) {
+  const xs = [I, J].flatMap((l) => [l[1][0], l[2][0]]), a = Math.min(...xs), e = Math.max(...xs) - a, X = (x) => 44 + 250 * (x - a) / e;
+  return svg(320, 134, `${[I, J].map((l) => `${l[0]} de ${n(l[1][0])} à ${n(l[2][0])}`).join(', ')}, partie commune de ${n(c)} à ${n(d)}`, `<rect x="${k(X(c))}" y="10" width="${k(X(d) - X(c))}" height="94" fill="${OK}" opacity=".22"/>`
+    + [I, J].map(([nom, u, v], i) => { const y = 32 + i * 34; return texte(16, y + 6, nom, { c: RED }) + trait(X(u[0]), y, X(v[0]), y, INK, 5) + [u, v].map(([x, t]) => rond(X(x), y, 7, INK, t === 'vide' ? 'var(--paper)' : INK)).join(''); }).join('')
+    + fleche(8, 104, 314, 104, INK, 2) + [...new Set(xs)].map((x) => trait(X(x), 99, X(x), 109, INK, 2) + texte(X(x), 128, n(x), { c: x === c || x === d ? OK : INK, s: 15 })).join(''));
+}
+// Le signe de ax + b de chaque côté de la valeur r où il vaut 0.
+export const signes = (r, plusADroite) => svg(320, 82, `${plusADroite ? 'Négatif' : 'Positif'} avant ${n(r)}, ${plusADroite ? 'positif' : 'négatif'} après`, [[74, !plusADroite], [246, plusADroite]].map(([x, p]) => texte(x, 24, p ? 'positif +' : 'négatif −', { c: p ? OK : RED, gras: true })).join('') + fleche(8, 46, 314, 46, INK, 2) + trait(160, 8, 160, 54, INK, 2.5) + rond(160, 46, 5) + texte(160, 76, n(r)));
+
 // Deux points à la même distance d'un centre.
 export function distances(centre, d) {
   const X = [40, 160, 280];

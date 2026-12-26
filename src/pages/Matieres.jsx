@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { matiere, matiereDe, MATIERES, NOMS } from '../matieres/liste.js';
+import { matiere, matiereDe, MATIERES, NOMS, unite } from '../matieres/liste.js';
 import { francs, PRIX } from '../lib/paiement.js';
 import { ecrire, lire } from '../lib/journal.js';
 import { useOuvrir } from '../lib/ouverture.js';
@@ -14,7 +14,7 @@ const s = (n) => (n > 1 ? 's' : '');
 const TEXTES = {
   erreurs: (t, but) => [`Refais ${but} erreur${s(but)}`, 'Les questions que tu avais ratées', '/erreurs'],
   revoir: (t) => [`Revois ${NOMS[t.chapitre]}`, `${t.bons} juste${s(t.bons)} sur tes ${t.sur} derniers essais`, `/chapitre/${t.chapitre}`],
-  commencer: (t) => [`Commence ${NOMS[t.chapitre]}`, `${matiereDe(t.chapitre).nom}, nouveau chapitre`, `/chapitre/${t.chapitre}`],
+  commencer: (t) => [`Commence ${NOMS[t.chapitre]}`, `${matiereDe(t.chapitre).nom}, ${unite(matiereDe(t.chapitre)) === 'leçon' ? 'nouvelle leçon' : 'nouveau chapitre'}`, `/chapitre/${t.chapitre}`],
   entretenir: (t) => [`Refais ${NOMS[t.chapitre]}`, `Pas travaillé depuis ${t.jours} jour${s(t.jours)}`, `/chapitre/${t.chapitre}`],
   examen: (t) => ['Passe un examen blanc', `${matiere(t.matiere).nom}, avec la correction`, `/matiere/${t.matiere}/examen`],
 };
@@ -37,7 +37,7 @@ export default function Matieres() {
         </div>
       </div>
       <h2 className="s-titre">Tes cahiers</h2>
-      {!MATIERES.every((m) => etatMatiere(m.id) === 'ouverte') && <p className="intro">Le premier chapitre de chaque matière est gratuit. Le reste s'ouvre à {francs(PRIX)} par matière.</p>}
+      {!MATIERES.every((m) => etatMatiere(m.id) === 'ouverte') && <p className="intro">Un chapitre de chaque matière est gratuit. Le reste s'ouvre à {francs(PRIX)} par matière.</p>}
       <Etagere eleve={eleve} journal={journal} etatMatiere={etatMatiere} entree={!retour} />
     </div>
   );
@@ -132,7 +132,7 @@ function Etagere({ eleve, journal, etatMatiere, entree }) {
               <span className="s-etiquette"><strong>{m.nom}</strong><b>{eleve?.prenom ?? '3e'}</b></span>
               <span className="s-bas">
                 <span>{ETATS[etatMatiere(m.id)]}</span>
-                <span>{n ? `${n} sur ${m.chapitres.length} commencés` : `${m.chapitres.length} chapitres`}</span>
+                <span>{n ? `${n} ${unite(m)}${n > 1 ? 's' : ''} sur ${m.chapitres.length}` : `${m.chapitres.length} ${unite(m)}s`}</span>
                 <i className="s-jauge"><b style={{ width: `${(100 * n) / m.chapitres.length}%` }} /></i>
               </span>
             </Link>

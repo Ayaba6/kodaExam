@@ -21,6 +21,22 @@ export const METHODES = {
     M('Il y a une racine et un nombre en bas', 'Trouve l\'expression conjuguée', 'Multiplie en haut et en bas', 'Calcule en bas', 'Simplifie avec le nombre du bas', 'Développe et réponds'),
     M('Encadrer une expression', 'Multiplie les trois parties', 'Calcule les bornes', 'Ajoute le même nombre partout', 'Écris la réponse'),
   ],
+  intervalles: [
+    M('Une inégalité devient un intervalle', 'Lis les deux bornes', 'Regarde si chaque borne est prise', 'Écris l\'intervalle'),
+    M('Un intervalle devient une inégalité', 'Lis les deux crochets', 'Choisis les deux signes', 'Écris l\'encadrement'),
+    M('Il y a une expression au milieu', 'Laisse les x au milieu', 'Divise par le nombre devant x', 'Range du plus petit au plus grand', 'Écris l\'ensemble des solutions'),
+    M('Trouver la partie commune', 'Dessine les deux intervalles', 'Trouve où la partie commune commence', 'Trouve où elle finit', 'Écris l\'intervalle'),
+  ],
+  encadrements: [
+    M('Encadrer une somme', 'Écris les deux encadrements', 'Additionne à gauche', 'Additionne à droite', 'Écris la réponse'),
+    M('Encadrer une différence', 'Encadre −y', 'Additionne à gauche', 'Additionne à droite', 'Écris la réponse'),
+    M('Encadrer un produit', 'Vérifie que tout est positif', 'Multiplie à gauche', 'Multiplie à droite', 'Écris la réponse'),
+  ],
+  'sans-barres': [
+    M('Calculer une distance', 'Écris la distance avec des barres', 'Calcule entre les barres', 'Enlève les barres'),
+    M('Il y a seulement des barres', 'Cherche où l\'intérieur vaut 0', 'Trouve le signe de chaque côté', 'Côté positif : enlève les barres', 'Côté négatif : change tous les signes', 'Écris la réponse'),
+    M('Il y a autre chose après les barres', 'Cherche où l\'intérieur vaut 0', 'Trouve le signe de chaque côté', 'Côté positif : enlève les barres', 'Côté négatif : change tous les signes', 'Ajoute le reste de l\'expression', 'Écris la réponse'),
+  ],
   absolue: [
     M('Écrire un nombre sans les barres', 'Compare les deux nombres', 'Trouve le signe entre les barres', 'Enlève les barres'),
     M('Résoudre avec le signe =', 'Enlève les barres : deux cas', 'Résous le premier cas', 'Résous le deuxième cas', 'Écris les solutions'),

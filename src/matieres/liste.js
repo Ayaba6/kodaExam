@@ -9,8 +9,10 @@ export const MATIERES = [
     ['thales', 'Théorème de Thalès'], ['angles', 'Angles inscrits et angles au centre'], ['solides', 'Pyramide et cône'], ['repere', 'Vecteurs et distances'], ['droites', 'Équations de droites'],
     ['cercle', 'Nature d\'un triangle et cercle circonscrit'], ['stats', 'Statistiques'], ['classes', 'Classes et histogramme']) },
   { id: 'pc', nom: 'Physique-chimie', couleur: '#9c2f1b', duree: 45, consigne: 'Calculatrice autorisée.', chapitres: ch(
-    ['pc-poids', 'Poids et masse'], ['pc-travail', 'Travail et puissance'], ['pc-ohm', 'Loi d\'Ohm'], ['pc-associations', 'Association de résistances'],
-    ['pc-energie', 'Énergie électrique'], ['pc-lentilles', 'Lentilles'], ['pc-chimie', 'Équations chimiques']) },
+    ['pc-poids', 'Poids et masse'], ['pc-poulies', 'Poulies et treuil'], ['pc-travail', 'Travail et puissance'], ['pc-mecanique', 'Énergie cinétique et potentielle'], ['pc-rendement', 'Rendement'],
+    ['pc-moteur', 'Moteur à quatre temps'], ['pc-circuits', 'Intensité et tension'], ['pc-ohm', 'Loi d\'Ohm'], ['pc-associations', 'Association de résistances'], ['pc-energie', 'Énergie électrique'],
+    ['pc-chaleur', 'Chauffer de l\'eau'], ['pc-lentilles', 'Lentilles'], ['pc-lumiere', 'Lumière, couleurs et miroir'], ['pc-air', 'L\'air et les gaz'], ['pc-chimie', 'Équations chimiques'],
+    ['pc-ions', 'Les ions'], ['pc-electrolyse', 'Électrolyse et dépôt de métal'], ['pc-eau', 'Électrolyse et synthèse de l\'eau'], ['pc-alcanes', 'Alcanes et combustion'], ['pc-oxydation', 'Oxydation et réduction']) },
   { id: 'svt', nom: 'SVT', couleur: '#1b6840', duree: 30, consigne: '', chapitres: ch(
     ['svt-digestion', 'Aliments et digestion'], ['svt-respiration', 'Respiration'], ['svt-sang', 'Sang et circulation'],
     ['svt-nerveux', 'Système nerveux'], ['svt-immunite', 'Microbes et immunité'], ['svt-reproduction', 'Reproduction humaine']) },

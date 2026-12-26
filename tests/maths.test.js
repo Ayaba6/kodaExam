@@ -38,7 +38,7 @@ test('verifier accepte la bonne réponse et refuse les autres', () => {
 });
 
 test('chaque chapitre a un plan complet', () => {
-  CHAPITRES.forEach((c) => ['idee', 'regles', 'methode', 'exemple', 'pieges'].forEach((k) => assert.ok(COURS[c.id]?.[k]?.length, `${c.id} ${k}`)));
+  CHAPITRES.forEach((c) => ['idee', 'regles', 'exemple', 'pieges'].forEach((k) => assert.ok(COURS[c.id]?.[k]?.length, `${c.id} ${k}`)));
 });
 
 test('bilan et fusion', () => {

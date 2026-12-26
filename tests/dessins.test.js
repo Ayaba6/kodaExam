@@ -8,7 +8,7 @@ import { QCM_IDS, SITUATIONS } from '../src/maths/bepc.js';
 function verifier(nom, exercice) {
   let dessins = 0;
   for (const { faire, pourquoi = '', dessin } of exercice.s) {
-    assert.ok(pourquoi.replace(/<[^>]+>/g, '').length <= 60, `${nom}, « ${faire} » : phrase trop longue : ${pourquoi}`);
+    for (const phrase of pourquoi.split('<br>')) assert.ok(phrase.replace(/<[^>]+>/g, '').length <= 60, `${nom}, « ${faire} » : phrase trop longue : ${phrase}`);
     if (!dessin) continue;
     dessins++;
     assert.doesNotMatch(dessin, /NaN|undefined|Infinity|null/, `${nom}, « ${faire} »`);

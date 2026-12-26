@@ -1,16 +1,15 @@
 // SVT 3e. Contenu à faire relire par un professeur.
-import { Q, banque } from './outils.js';
+import { E, Q, banque } from './outils.js';
 
 export default {
   'svt-digestion': {
     cours: {
       idee: 'La digestion transforme les aliments en petites molécules, les nutriments, capables de passer dans le sang.',
       regles: ['Trajet des aliments : bouche, œsophage, estomac, intestin grêle, gros intestin, anus.', 'Les enzymes digestives découpent les grosses molécules.', 'Amidon → glucose ; protides → acides aminés ; lipides → acides gras et glycérol.', 'L\'absorption des nutriments se fait surtout dans l\'intestin grêle, à travers les villosités.', 'Protides : aliments bâtisseurs. Glucides et lipides : aliments énergétiques. Vitamines et sels minéraux : aliments protecteurs.'],
-      methode: ['Repère l\'aliment dont on parle et sa famille.', 'Cherche l\'organe et l\'enzyme qui agissent.', 'Donne le nutriment obtenu.', 'Dis où il est absorbé et à quoi il sert.'],
       exemple: ['Que devient l\'amidon du tô ?', 'Dans la bouche, l\'amylase salivaire commence à le transformer en maltose.', 'Dans l\'intestin grêle, le maltose devient du glucose.', 'Le glucose passe dans le sang et fournit de l\'énergie.'],
       pieges: ['Confondre digestion (transformer) et absorption (passer dans le sang).', 'Le foie et le pancréas aident la digestion, mais les aliments ne les traversent pas.'],
     },
-    g: banque([
+    g: banque('svt-digestion', [
       Q('En quoi l\'amidon est-il finalement transformé par la digestion ?', ['En glucose', 'En acides aminés', 'En acides gras', 'En vitamines'], ['L\'amidon est un glucide complexe, formé d\'un grand nombre de molécules de glucose.', 'L\'amylase le découpe en maltose, puis la maltase découpe le maltose.', 'On obtient du glucose, assez petit pour passer dans le sang.']),
       Q('Dans quel organe se fait l\'essentiel de l\'absorption des nutriments ?', ['L\'intestin grêle', 'L\'estomac', 'L\'œsophage', 'Le foie'], ['Absorber, c\'est faire passer les nutriments dans le sang et la lymphe.', 'Il faut une grande surface, mince et riche en vaisseaux sanguins.', 'Les villosités de l\'intestin grêle remplissent ces conditions.']),
       Q('Quel est le rôle d\'une enzyme digestive ?', ['Accélérer la transformation d\'un aliment en molécules plus simples', 'Transporter les nutriments dans le sang', 'Tuer tous les microbes', 'Fabriquer de l\'eau'], ['Une enzyme est une substance produite par l\'organisme, présente dans les sucs digestifs.', 'Elle agit sur un type d\'aliment précis : l\'amylase agit sur l\'amidon.', 'Elle accélère la simplification de l\'aliment, sans être elle-même consommée.']),
@@ -18,17 +17,16 @@ export default {
       Q('Un enfant mange presque uniquement du tô, sans viande, œufs, poisson ni haricot. De quoi risque-t-il surtout de manquer ?', ['De protides', 'De glucides', 'D\'amidon', 'De fibres'], ['Le tô est fait de farine de céréales : il apporte surtout de l\'amidon, un glucide.', 'La viande, le poisson, les œufs et le haricot sont riches en protides.', 'L\'enfant risque une carence en protides, le kwashiorkor, qui freine la croissance.']),
       Q('Quel est le rôle de la bile dans la digestion ?', ['Elle disperse les graisses en fines gouttelettes', 'Elle transforme l\'amidon en maltose', 'Elle absorbe les nutriments', 'Elle découpe les protides'], ['La bile est fabriquée par le foie et stockée dans la vésicule biliaire.', 'Elle ne contient pas d\'enzyme digestive.', 'Elle émulsionne les graisses, ce qui facilite l\'action de la lipase.']),
       Q('On place de l\'empois d\'amidon avec de la salive à 37 °C. Après 30 minutes, l\'eau iodée reste jaune. Que peut-on conclure ?', ['L\'amidon a été transformé', 'L\'amidon est toujours présent', 'La salive contient de l\'amidon', 'La salive a été détruite'], ['L\'eau iodée devient bleu-violet en présence d\'amidon.', 'Ici elle reste jaune : il n\'y a plus d\'amidon dans le tube.', 'L\'amylase de la salive a donc transformé l\'amidon.']),
-    ]),
+    ], ['amidon', 'absorption des nutriments', 'rôle, enzyme', 'protides', 'sans viande, œufs, poisson ni haricot', 'rôle, bile', 'salive, l\'eau iodée reste jaune']),
   },
   'svt-respiration': {
     cours: {
       idee: 'La respiration apporte du dioxygène à l\'organisme et rejette du dioxyde de carbone. Les cellules utilisent ce dioxygène pour produire de l\'énergie.',
       regles: ['Trajet de l\'air : nez, pharynx, larynx, trachée, bronches, bronchioles, alvéoles pulmonaires.', 'Les échanges de gaz se font entre les alvéoles et le sang.', 'Le dioxygène passe de l\'air au sang ; le dioxyde de carbone passe du sang à l\'air.', 'Respiration des cellules : glucose + dioxygène → dioxyde de carbone + eau + énergie.', 'À l\'inspiration, le diaphragme se contracte et s\'abaisse.'],
-      methode: ['Compare l\'air inspiré et l\'air expiré, gaz par gaz.', 'Dis quel gaz a diminué et quel gaz a augmenté.', 'Explique par les échanges dans les alvéoles.', 'Relie aux besoins des organes.'],
       exemple: ['L\'air inspiré contient 21 % de dioxygène, l\'air expiré 16 %.', 'La différence est 21 − 16 = 5 %.', 'Ce dioxygène est passé dans le sang, au niveau des alvéoles.'],
       pieges: ['L\'air expiré contient encore du dioxygène.', 'Ne pas confondre les mouvements respiratoires et la respiration des cellules.'],
     },
-    g: banque([
+    g: banque('svt-respiration', [
       Q('Où se font les échanges gazeux entre l\'air et le sang ?', ['Dans les alvéoles pulmonaires', 'Dans la trachée', 'Dans les bronches', 'Dans le nez'], ['La trachée et les bronches ne font que conduire l\'air.', 'Les alvéoles ont une paroi très mince, entourée de capillaires sanguins.', 'C\'est donc à leur niveau que les gaz passent entre l\'air et le sang.']),
       Q('Que devient le dioxygène au niveau des alvéoles ?', ['Il passe de l\'air au sang', 'Il passe du sang à l\'air', 'Il est transformé en azote', 'Il est rejeté entièrement'], ['L\'air inspiré est riche en dioxygène ; le sang qui arrive aux poumons en est pauvre.', 'Le gaz passe du milieu où il est abondant vers celui où il l\'est moins.', 'Le dioxygène passe donc de l\'air au sang.']),
       Q('Quel gaz est plus abondant dans l\'air expiré que dans l\'air inspiré ?', ['Le dioxyde de carbone', 'Le dioxygène', 'Le diazote', 'Le dihydrogène'], ['Les cellules consomment du dioxygène et produisent du dioxyde de carbone.', 'Ce déchet est transporté par le sang jusqu\'aux poumons.', 'Il est rejeté : l\'air expiré en contient environ 4 à 5 %, contre 0,04 % dans l\'air inspiré.']),
@@ -36,17 +34,16 @@ export default {
       Q('On souffle avec une paille dans de l\'eau de chaux. Elle se trouble. Que montre cette expérience ?', ['L\'air expiré contient du dioxyde de carbone', 'L\'air expiré contient de la vapeur d\'eau', 'L\'air expiré ne contient plus de dioxygène', 'L\'eau de chaux contient des microbes'], ['L\'eau de chaux est le réactif du dioxyde de carbone.', 'Elle se trouble en présence de ce gaz.', 'L\'air expiré contient donc du dioxyde de carbone.']),
       Q('Pourquoi la respiration s\'accélère-t-elle pendant une course ?', ['Les muscles ont besoin de plus de dioxygène', 'Les muscles n\'ont plus besoin d\'énergie', 'Le sang ne circule plus', 'L\'air contient moins de dioxygène'], ['Pendant l\'effort, les muscles dépensent plus d\'énergie.', 'Cette énergie vient du glucose, utilisé avec du dioxygène.', 'La respiration et le cœur s\'accélèrent pour apporter plus de dioxygène.']),
       Q('Quelle maladie des poumons, due à une bactérie, se transmet par les gouttelettes de toux ?', ['La tuberculose', 'Le paludisme', 'La drépanocytose', 'Le tétanos'], ['Le paludisme est transmis par un moustique et la drépanocytose est héréditaire.', 'Le tétanos pénètre par une plaie.', 'La tuberculose est due au bacille de Koch, transmis par la toux et les crachats.']),
-    ]),
+    ], ['échanges gazeux entre l\'air et le sang', 'dioxygène, alvéoles', 'plus abondant dans l\'air expiré', 'inspiration', 'eau de chaux, se trouble', 'course', 'bactérie, toux']),
   },
   'svt-sang': {
     cours: {
       idee: 'Le sang transporte le dioxygène, les nutriments et les déchets. Le cœur le fait circuler dans des vaisseaux.',
       regles: ['Le sang contient du plasma, des globules rouges, des globules blancs et des plaquettes.', 'Globules rouges : transport du dioxygène, grâce à l\'hémoglobine.', 'Globules blancs : défense. Plaquettes : coagulation.', 'Les artères partent du cœur ; les veines y reviennent.', 'Groupes sanguins : O donne à tous, AB reçoit de tous (système ABO).'],
-      methode: ['Repère l\'élément du sang ou le vaisseau dont on parle.', 'Rappelle son rôle.', 'Pour une transfusion, cherche les antigènes du donneur et les anticorps du receveur.', 'La transfusion est impossible si les anticorps du receveur attaquent les globules rouges du donneur.'],
       exemple: ['Peut-on donner du sang A à une personne du groupe B ?', 'Les globules rouges du donneur portent l\'antigène A.', 'Le receveur B possède des anticorps anti-A.', 'Il y aurait agglutination : la transfusion est impossible.'],
       pieges: ['Une artère n\'est pas définie par son sang, mais par son sens : elle part du cœur.', 'L\'artère pulmonaire transporte du sang pauvre en dioxygène.'],
     },
-    g: banque([
+    g: banque('svt-sang', [
       Q('Quel élément du sang transporte le dioxygène ?', ['Les globules rouges', 'Les globules blancs', 'Les plaquettes', 'Les anticorps'], ['Les globules rouges contiennent un pigment, l\'hémoglobine.', 'L\'hémoglobine fixe le dioxygène dans les poumons et le libère dans les organes.', 'Ce sont donc les globules rouges qui transportent le dioxygène.']),
       Q('Quel est le rôle des plaquettes sanguines ?', ['Elles participent à la coagulation du sang', 'Elles transportent le dioxygène', 'Elles produisent des anticorps', 'Elles digèrent les aliments'], ['Quand on se blesse, un vaisseau est ouvert et le sang coule.', 'Les plaquettes s\'agglutinent et aident à former un caillot.', 'Le caillot ferme la plaie : c\'est la coagulation.']),
       Q('Une personne du groupe O a besoin de sang. De quel groupe peut-elle en recevoir (système ABO) ?', ['O seulement', 'A et O', 'AB seulement', 'Tous les groupes'], ['Une personne du groupe O possède des anticorps anti-A et anti-B.', 'Ces anticorps attaquent les globules rouges A, B et AB.', 'Elle ne peut recevoir que du sang O, qui n\'a ni antigène A ni antigène B.']),
@@ -54,17 +51,16 @@ export default {
       Q('Quel vaisseau conduit le sang du cœur vers les organes ?', ['Une artère', 'Une veine', 'Un vaisseau lymphatique', 'Un nerf'], ['Les vaisseaux sont nommés selon le sens de circulation du sang.', 'Les veines ramènent le sang au cœur.', 'Les artères conduisent le sang du cœur vers les organes.']),
       Q('Quelle partie du cœur envoie le sang dans l\'aorte ?', ['Le ventricule gauche', 'Le ventricule droit', 'L\'oreillette gauche', 'L\'oreillette droite'], ['Les oreillettes reçoivent le sang ; les ventricules l\'envoient.', 'Le ventricule droit l\'envoie vers les poumons.', 'Le ventricule gauche, plus musclé, l\'envoie dans l\'aorte vers tout le corps.']),
       Q('Un cœur bat 72 fois par minute et envoie 70 mL de sang à chaque battement dans l\'aorte. Quel volume envoie-t-il en une minute ?', ['5 040 mL, soit environ 5 L', '142 mL', '504 mL', '50 400 mL, soit environ 50 L'], ['Le débit est le volume d\'un battement multiplié par le nombre de battements.', '70 × 72 = 5 040', 'Le cœur envoie donc 5 040 mL par minute, soit environ 5 L.']),
-    ]),
+    ], ['transporte le dioxygène', 'rôle, plaquettes', 'groupe O, recevoir', 'groupe O, donneur universel', 'du cœur vers les organes', 'envoie le sang dans l\'aorte', '72 fois par minute, 70 mL à chaque battement']),
   },
   'svt-nerveux': {
     cours: {
       idee: 'Le système nerveux reçoit les informations des organes des sens, les traite et commande les muscles.',
       regles: ['Centres nerveux : l\'encéphale et la moelle épinière.', 'Les nerfs sensitifs conduisent le message vers les centres ; les nerfs moteurs le conduisent vers les muscles.', 'Un réflexe est une réaction rapide, automatique et involontaire.', 'Un mouvement volontaire est commandé par le cerveau.', 'Arc réflexe : récepteur → nerf sensitif → moelle épinière → nerf moteur → muscle.'],
-      methode: ['Cherche le stimulus et l\'organe récepteur.', 'Suis le message jusqu\'au centre nerveux.', 'Suis la commande jusqu\'à l\'organe effecteur.', 'Décide : réflexe ou volontaire ?'],
       exemple: ['On retire vite la main d\'une marmite brûlante.', 'Récepteur : la peau. Conducteur : le nerf sensitif.', 'Centre : la moelle épinière. Conducteur : le nerf moteur.', 'Effecteur : les muscles du bras, qui se contractent.'],
       pieges: ['Dans un réflexe de retrait, le centre est la moelle épinière, pas le cerveau.', 'La peau reçoit, le muscle exécute : ne les inverse pas.'],
     },
-    g: banque([
+    g: banque('svt-nerveux', [
       Q('Quel est le centre nerveux du réflexe de retrait de la main ?', ['La moelle épinière', 'Le cerveau', 'Le muscle', 'La peau'], ['Le retrait est immédiat et involontaire : c\'est un réflexe.', 'Le message n\'a pas besoin d\'arriver au cerveau pour que la main se retire.', 'Le centre nerveux est la moelle épinière.']),
       Q('Quel nerf conduit le message de la peau vers la moelle épinière ?', ['Un nerf sensitif', 'Un nerf moteur', 'Un tendon', 'Une artère'], ['Le message va d\'un récepteur vers un centre nerveux.', 'Les nerfs moteurs font le trajet inverse, vers les muscles.', 'Le message est donc conduit par un nerf sensitif.']),
       Q('Laquelle de ces actions est un mouvement volontaire ?', ['Lever la main pour répondre en classe', 'Cligner des yeux devant une poussière', 'Retirer la main d\'une braise', 'Éternuer'], ['Un mouvement volontaire est décidé : on peut choisir de ne pas le faire.', 'Cligner, retirer la main ou éternuer se fait automatiquement.', 'Lever la main pour répondre est décidé par le cerveau.']),
@@ -72,17 +68,16 @@ export default {
       Q('Après un accident, une personne sent qu\'on touche sa jambe mais ne peut plus la bouger. Le muscle est intact. Que faut-il soupçonner ?', ['Une atteinte de la voie motrice', 'Une atteinte de la peau', 'Une atteinte du nerf sensitif seulement', 'Une atteinte de l\'œil'], ['La personne sent : la voie sensitive fonctionne.', 'Le muscle est intact, mais il ne reçoit pas de commande.', 'C\'est donc la voie motrice qui est atteinte.']),
       Q('Pourquoi ne faut-il pas conduire après avoir bu de l\'alcool ?', ['L\'alcool ralentit les réactions du système nerveux', 'L\'alcool améliore les réflexes', 'L\'alcool renforce la vue', 'L\'alcool n\'agit que sur l\'estomac'], ['L\'alcool passe dans le sang et atteint le cerveau.', 'Il ralentit le traitement des informations et trouble la vue et l\'équilibre.', 'Le temps de réaction augmente, donc le risque d\'accident aussi.']),
       Q('Où se trouve la zone du cerveau qui reçoit les messages venant des yeux ?', ['À l\'arrière du cerveau', 'À l\'avant du cerveau', 'Dans la moelle épinière', 'Dans l\'œil'], ['L\'œil capte la lumière, mais c\'est le cerveau qui construit l\'image.', 'Le nerf optique conduit le message jusqu\'au cortex.', 'L\'aire visuelle se trouve à l\'arrière, dans le lobe occipital.']),
-    ]),
+    ], ['centre nerveux, réflexe de retrait', 'de la peau vers la moelle épinière', 'mouvement volontaire', 'ordre, arc réflexe', 'sent, mais ne peut plus bouger', 'conduire, alcool', 'cerveau, messages venant des yeux']),
   },
   'svt-immunite': {
     cours: {
       idee: 'L\'immunité est la capacité du corps à se défendre contre les microbes. Certains globules blancs mangent les microbes, d\'autres fabriquent des anticorps.',
       regles: ['Microbes : bactéries, virus, champignons microscopiques, protozoaires.', 'Première défense : la peau et les muqueuses, puis la phagocytose.', 'Les lymphocytes B sont à l\'origine des anticorps, qui neutralisent un antigène précis. Des lymphocytes T détruisent les cellules infectées.', 'Vaccin : préventif, action lente et durable. Sérum : curatif, action rapide et courte.', 'Le VIH attaque les lymphocytes T4 et affaiblit les défenses.'],
-      methode: ['Identifie le microbe : bactérie, virus ou autre ?', 'Cherche comment il entre dans le corps.', 'Dis quelle défense intervient.', 'Propose un moyen de prévention ou un traitement.'],
       exemple: ['Pourquoi vacciner un bébé contre la rougeole ?', 'Le vaccin contient un microbe affaibli, sans danger pour un enfant en bonne santé.', 'Le corps fabrique des anticorps et garde une mémoire.', 'Si le vrai virus arrive, la défense est rapide et forte.'],
       pieges: ['Les antibiotiques agissent sur les bactéries, pas sur les virus.', 'Être séropositif au VIH ne veut pas dire avoir déjà le SIDA.'],
     },
-    g: banque([
+    g: banque('svt-immunite', [
       Q('Quelle est la différence entre un vaccin et un sérum ?', ['Le vaccin prévient une maladie, le sérum aide à la soigner', 'Le vaccin soigne une maladie, le sérum la prévient', 'Le vaccin contient des anticorps, le sérum des microbes', 'Il n\'y a pas de différence'], ['Le vaccin contient un antigène rendu inoffensif : le corps fabrique lui-même ses anticorps.', 'Cela prend du temps, mais protège longtemps : c\'est préventif.', 'Le sérum apporte des anticorps tout prêts : il agit vite, mais peu de temps. Il est curatif.']),
       Q('Quelles cellules le VIH attaque-t-il principalement ?', ['Les lymphocytes T4', 'Les globules rouges', 'Les plaquettes', 'Les cellules de la peau'], ['Le VIH est le virus de l\'immunodéficience humaine.', 'Il se multiplie dans des globules blancs qui organisent la défense.', 'Ce sont les lymphocytes T4. Quand ils deviennent trop peu nombreux, d\'autres maladies s\'installent.']),
       Q('Comment le VIH ne se transmet-il pas ?', ['En partageant un repas', 'Par des rapports sexuels non protégés', 'Par une lame souillée de sang', 'De la mère à l\'enfant'], ['Le VIH se trouve dans le sang, les sécrétions sexuelles et le lait maternel.', 'Il se transmet par la voie sexuelle, par le sang et de la mère à l\'enfant.', 'Manger ensemble, se serrer la main ou s\'embrasser sur la joue ne le transmet pas.']),
@@ -90,28 +85,27 @@ export default {
       Q('Quel être vivant transmet le paludisme à l\'homme ?', ['Le moustique anophèle femelle', 'La mouche tsé-tsé', 'Le pou', 'La mouche domestique'], ['Le paludisme est dû à un parasite, le plasmodium.', 'La mouche tsé-tsé transmet la maladie du sommeil.', 'Le plasmodium est transmis par la piqûre de l\'anophèle femelle, d\'où l\'utilité de la moustiquaire.']),
       Q('Pourquoi un antibiotique est-il inutile contre la grippe ?', ['La grippe est due à un virus', 'La grippe est due à une bactérie', 'La grippe n\'est pas une maladie', 'Les antibiotiques sont des vaccins'], ['Les antibiotiques agissent sur les bactéries.', 'La grippe est causée par un virus.', 'L\'antibiotique n\'a donc pas d\'effet sur elle. Mal utilisé, il favorise des bactéries résistantes.']),
       Q('Un anticorps contre le tétanos protège-t-il contre la rougeole ?', ['Non, un anticorps est spécifique d\'un antigène', 'Oui, tous les anticorps se ressemblent', 'Oui, mais seulement chez l\'enfant', 'Non, car les anticorps n\'existent pas contre la rougeole'], ['Un anticorps se fixe sur un antigène comme une clé dans une serrure.', 'L\'antigène du tétanos et celui de la rougeole sont différents.', 'L\'anticorps est spécifique : il faut un vaccin pour chaque maladie.']),
-    ]),
+    ], ['différence, vaccin, sérum', 'cellules, VIH', 'VIH, ne se transmet pas', 'phagocytose', 'transmet le paludisme', 'antibiotique, grippe', 'anticorps, tétanos, rougeole']),
   },
   'svt-reproduction': {
     cours: {
       idee: 'La reproduction humaine commence par la rencontre d\'un spermatozoïde et d\'un ovule. L\'œuf obtenu se développe dans l\'utérus.',
       regles: ['Testicules : production des spermatozoïdes. Ovaires : production des ovules.', 'Fécondation : union d\'un spermatozoïde et d\'un ovule, dans la trompe.', 'Nidation : fixation de l\'embryon dans la paroi de l\'utérus.', 'L\'ovulation a lieu environ 14 jours avant les règles suivantes.', 'Le placenta permet les échanges entre la mère et le fœtus.'],
-      methode: ['Repère les dates des règles données.', 'Calcule la durée du cycle.', 'Pour situer l\'ovulation, retire 14 jours à la durée du cycle.', 'La période féconde comprend les jours qui précèdent et qui suivent l\'ovulation.'],
       exemple: ['Un cycle dure 28 jours.', '28 − 14 = 14', 'L\'ovulation a lieu vers le 14e jour du cycle.'],
       pieges: ['La fécondation a lieu dans la trompe, pas dans l\'utérus.', 'Le cycle peut varier : compter les jours n\'est pas une méthode de contraception sûre.'],
     },
     g(R) {
-      if (R(0, 3) === 0) { const c = R(24, 35); return { q: `Chez une femme aux cycles réguliers de ${c} jours, vers quel jour du cycle l'ovulation a-t-elle lieu ?`, a: 'Le {0}e jour', v: [c - 14], s: ['L\'ovulation a lieu environ 14 jours avant les règles suivantes.', `On retire 14 à la durée du cycle : ${c} − 14 = ${c - 14}`, `L'ovulation a lieu vers le ${c - 14}e jour. C'est une moyenne : la date peut varier.`] }; }
+      if (R(0, 3) === 0) { const c = R(24, 35); return { q: `Chez une femme aux cycles réguliers de ${c} jours, vers quel jour du cycle l'ovulation a-t-elle lieu ?`, a: 'Le {0}e jour', v: [c - 14], s: [E('Note la durée du cycle', `${c} jours`), E('Retire 14 jours', `${c} − 14 = ${c - 14}`, 'L\'ovulation a lieu 14 jours avant les règles suivantes.'), E('Écris la réponse', `Le ${c - 14}e jour`, 'C\'est une moyenne : la date peut varier.')] }; }
       return questionsReproduction(R);
     },
   },
 };
 
-const questionsReproduction = banque([
+const questionsReproduction = banque('svt-reproduction', [
   Q('Où se produit normalement la fécondation ?', ['Dans la trompe', 'Dans l\'utérus', 'Dans l\'ovaire', 'Dans le vagin'], ['L\'ovule est libéré par l\'ovaire et recueilli par la trompe.', 'Les spermatozoïdes remontent le vagin et l\'utérus jusqu\'à elle.', 'La rencontre a lieu dans la trompe. L\'embryon va ensuite vers l\'utérus.']),
   Q('Qu\'est-ce que la nidation ?', ['La fixation de l\'embryon dans la paroi de l\'utérus', 'La libération de l\'ovule', 'L\'union des deux cellules reproductrices', 'La naissance du bébé'], ['Après la fécondation, l\'œuf se divise en descendant vers l\'utérus.', 'Il y arrive au bout de quelques jours, sous forme d\'embryon.', 'Il s\'enfonce alors dans la paroi : c\'est la nidation.']),
   Q('Quel organe produit les spermatozoïdes ?', ['Les testicules', 'La prostate', 'La vessie', 'Les vésicules séminales'], ['La prostate et les vésicules séminales produisent le liquide du sperme.', 'La vessie contient l\'urine.', 'Les spermatozoïdes sont produits dans les testicules, à partir de la puberté.']),
   Q('Quel est le rôle du placenta ?', ['Permettre les échanges entre la mère et le fœtus', 'Produire les ovules', 'Mélanger le sang de la mère et du fœtus', 'Protéger l\'enfant après la naissance'], ['Le fœtus ne mange pas et ne respire pas seul.', 'Au niveau du placenta, les deux sangs sont proches mais ne se mélangent pas.', 'Il reçoit dioxygène et nutriments, et rejette ses déchets.']),
   Q('Que signifie l\'arrêt des règles chez une femme qui avait des cycles réguliers ?', ['Une grossesse est possible : il faut faire un test', 'Une grossesse est certaine', 'Une grossesse est impossible', 'La femme est guérie'], ['Pendant la grossesse, la paroi de l\'utérus est conservée : il n\'y a pas de règles.', 'Mais une maladie, la fatigue ou le stress peuvent aussi les retarder.', 'Une grossesse est donc possible. Un test au centre de santé permet de le savoir.']),
   Q('Quelle méthode protège à la fois d\'une grossesse et du VIH ?', ['Le préservatif', 'La pilule', 'L\'implant', 'Le calcul des jours'], ['La pilule et l\'implant empêchent la grossesse, mais n\'arrêtent pas les microbes.', 'Le calcul des jours est peu sûr et ne protège d\'aucune infection.', 'Le préservatif, bien utilisé, retient le sperme et protège du VIH.']),
-]);
+], ['où, fécondation', 'nidation', 'produit les spermatozoïdes', 'rôle, placenta', 'arrêt des règles', 'grossesse et VIH, à la fois']);

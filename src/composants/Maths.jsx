@@ -1,8 +1,8 @@
 import { Fragment, useEffect, useId, useRef } from 'react';
 
 // Le HTML vient uniquement de nos fichiers src/maths et src/matieres, jamais d'une saisie.
-// Un « : » ou un « ? » ne passe jamais seul à la ligne, et ℝ prend une police qui sait le dessiner.
-const soigner = (t) => t.replace(/ (?=[:;?!»%])/g, '\u00a0').replace(/« /g, '«\u00a0').replace(/ℝ/g, '<span class="ensemble">ℝ</span>');
+// Un « : » ou un « ? » ne passe jamais seul à la ligne, « 2 Al » ne se coupe pas, et ℝ prend une police qui sait le dessiner.
+const soigner = (t) => t.replace(/ (?=[:;?!»%])/g, '\u00a0').replace(/« /g, '«\u00a0').replace(/(^|[+→(] )(\d+) (?=[A-Z])/g, '$1$2\u00a0').replace(/ℝ/g, '<span class="ensemble">ℝ</span>');
 export const Html = ({ de: Balise = 'span', texte, ...p }) => <Balise {...p} dangerouslySetInnerHTML={{ __html: soigner(texte) }} />;
 
 export function Etapes({ etapes, complet }) {
@@ -30,7 +30,7 @@ export function Champs({ ex, valeurs, changer, bloque }) {
       <legend className="cache">Choisis une réponse</legend>
       {ex.sel[0].map((o) => (
         <label key={o} className={bloque && o === ex.v[0] ? 'bon' : ''}>
-          <input type="radio" name={groupe} checked={valeurs[0] === o} onChange={() => changer([o])} /><span>{o}</span>
+          <input type="radio" name={groupe} checked={valeurs[0] === o} onChange={() => changer([o])} /><Html texte={o} />
         </label>
       ))}
     </fieldset>

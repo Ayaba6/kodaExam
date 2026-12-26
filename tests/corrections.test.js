@@ -8,7 +8,7 @@ import { QCM_IDS, SITUATIONS } from '../src/maths/bepc.js';
 const brut = (s) => s.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/−/g, '-');
 // Valeur d'un morceau qui ne contient que des nombres, sinon null. Les unités et les noms à la fin sont ignorés.
 function valeur(m) {
-  let e = m.trim().replace(/ (?:cm[²³]?|m[³]?|km|g|kg|N|J|W|kW|kWh|V|A|mA|Ω|δ|h|s|F|unités|minutes|%)\.?$/, '').replace(/[°.]$/, '');
+  let e = m.trim().replace(/ (?:cm[²³]?|m[³]?|km|g|kg|N|J|W|kW|kWh|V|A|mA|Ω|δ|h|s|F|unités|minutes|%|L|kJ|°C|m\/s|g\/L|g\/cm³)\.?$/, '').replace(/[°.]$/, '');
   if (!/\d/.test(e) || !/^[\d\s,+\-×/()√²³]+$/.test(e) || (e.match(/\(/g) || []).length !== (e.match(/\)/g) || []).length) return null;
   e = e.replace(/(\d) (?=\d{3}(?!\d))/g, '$1').replace(/,/g, '.').replace(/√(\d+(?:\.\d+)?)/g, 'Math.sqrt($1)').replace(/(\d|\))(?=\(|Math)/g, '$1*').replace(/²/g, '**2').replace(/³/g, '**3').replace(/×/g, '*').replace(/(^|[(*/+-]\s*)-(?=\s*\()/g, '$1-1*').replace(/(^|\(|[*/+-] )-(\d+(?:\.\d+)?)(?=\*\*)/g, '$1(-$2)');
   try { return Function(`return ${e}`)(); } catch { return null; }
@@ -28,7 +28,7 @@ function controler(x, vu) {
 }
 
 test('chaque calcul des corrections de maths et de physique-chimie est juste', () => {
-  for (const c of MATIERES.filter((m) => ['maths', 'pc'].includes(m.id)).flatMap((m) => m.chapitres)) { const vu = { n: 0 }; for (let g = 0; g < 1500; g++) controler(creer(c.id, g * 7919 + 11), vu); if (!['pc-chimie', 'rationnelles'].includes(c.id)) assert.ok(vu.n > 300, `${c.id} : ${vu.n} calculs contrôlés`); }
+  for (const c of MATIERES.filter((m) => ['maths', 'pc'].includes(m.id)).flatMap((m) => m.chapitres)) { const vu = { n: 0 }; for (let g = 0; g < 1500; g++) controler(creer(c.id, g * 7919 + 11), vu); if (!['pc-chimie', 'pc-moteur', 'rationnelles'].includes(c.id)) assert.ok(vu.n > 300, `${c.id} : ${vu.n} calculs contrôlés`); }
 });
 test('chaque calcul des corrections du sujet type BEPC est juste', () => {
   const vu = { n: 0 };

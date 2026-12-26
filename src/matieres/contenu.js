@@ -3,18 +3,21 @@ import { CHAPITRES as MATHS, tirage } from '../maths/generateurs.js';
 import { COURS as COURS_MATHS } from '../maths/cours.js';
 import { COURS_SUITE, SUITE } from '../maths/suite.js';
 import { composerBepc, relireBepc } from '../maths/bepc.js';
+import { METHODES } from './methodes.js';
 import physique from './physique.js';
+import chimie from './chimie.js';
+import mecanique from './mecanique.js';
 import svt from './svt.js';
 import francais from './francais.js';
 import histoire from './histoire.js';
 import anglais from './anglais.js';
 
 const maths = Object.fromEntries([...MATHS, ...SUITE].map((c) => [c.id, { cours: COURS_MATHS[c.id] ?? COURS_SUITE[c.id], g: (R, P) => c.g(R, P) }]));
-export const CONTENU = { ...maths, ...physique, ...svt, ...francais, ...histoire, ...anglais };
+export const CONTENU = { ...maths, ...physique, ...chimie, ...mecanique, ...svt, ...francais, ...histoire, ...anglais };
 
 // Une même graine redonne toujours le même exercice. Une graine écrite vient d'un sujet type BEPC.
 export const creer = (id, graine) => (typeof graine === 'string' ? relireBepc(graine) : CONTENU[id].g(...tirage(graine)));
-export const cours = (id) => CONTENU[id].cours;
+export const cours = (id) => ({ ...CONTENU[id].cours, methodes: METHODES[id] });
 
 const hasard = () => Math.floor(Math.random() * 2 ** 31);
 // Évite de reposer un énoncé déjà vu tant qu'il en reste d'autres. « vus » est complété au passage.

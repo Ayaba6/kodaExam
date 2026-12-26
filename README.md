@@ -1,0 +1,78 @@
+# Kodaexam
+
+Appli de préparation au BEPC, 6 matières de 3e : cours, exercices corrigés étape par étape, examens blancs expliqués et bilan pour les parents. Le premier chapitre de chaque matière est gratuit, le reste coûte 2000 F par matière. Elle s'installe sur le téléphone et marche sans connexion.
+
+React, Vite, Supabase.
+
+## Lancer sur le PC
+
+Il faut Node.js 22.12 ou plus récent.
+
+```
+npm install
+npm run dev
+```
+
+Ouvrir http://localhost:5180. Sans Supabase, l'appli marche en mode invité : pas de compte, les résultats restent sur l'appareil.
+
+## Brancher Supabase
+
+1. Créer un projet sur supabase.com.
+2. SQL Editor : coller tout le fichier `supabase/migrations/0001_initial.sql`, puis Run. Faire pareil avec `0002_matieres_paiements.sql`. Chaque fichier ne se lance qu'une fois.
+3. Authentication > Sign In / Providers > Email : **désactiver « Confirm email »**. Les élèves n'ont pas besoin d'adresse e-mail.
+4. Copier `.env.example` sous le nom `.env` et le remplir. Utiliser la clé publique (anon ou publishable), jamais la clé `service_role` ou secrète.
+5. Relancer `npm run dev`.
+
+`VITE_DOMAINE_COMPTES` doit être un domaine qui vous appartient et ne plus changer ensuite.
+
+## Recevoir les paiements
+
+Dans `.env`, remplir `VITE_PAIEMENT_ORANGE` ou `VITE_PAIEMENT_MOOV` (ou les deux), `VITE_PAIEMENT_NOM` et `VITE_WHATSAPP`. Sans numéro, l'appli affiche que le paiement n'est pas encore ouvert.
+
+1. L'élève envoie l'argent, puis tape dans l'appli la référence reçue par SMS.
+2. Une personne avec le rôle `admin` ouvre le menu **Paiements**, retrouve la référence et le montant dans l'historique Mobile Money, puis valide ou refuse.
+3. La matière s'ouvre chez l'élève.
+
+Pour changer le prix : `src/lib/paiement.js` (affichage) **et** la table `matieres` (montant enregistré) :
+
+```sql
+update public.matieres set prix = 2500;
+```
+
+Limite à connaître : pour marcher sans connexion, les cours sont dans l'appli elle-même. Le verrou suffit pour un usage normal, mais une personne qui sait lire le code du site peut retrouver le contenu sans payer.
+
+## Donner un rôle
+
+Après la création du compte de la personne, dans SQL Editor (exemple avec le 70 00 00 00) :
+
+```sql
+update public.profils set role = 'professeur'
+where id = (select id from auth.users where email like '22670000000@%');
+```
+
+Rôles : `eleve`, `professeur` (lit tout et écrit des remarques sur les corrigés), `admin` (voit tout et valide les paiements). Les remarques se lisent dans la table `remarques`.
+
+## Code secret oublié
+
+Il n'y a pas de SMS pour l'instant. Après avoir vérifié que la personne est bien l'élève, dans SQL Editor :
+
+```sql
+update auth.users set encrypted_password = extensions.crypt('NOUVEAU_CODE', extensions.gen_salt('bf'))
+where email like '22670000000@%';
+```
+
+## Mettre en ligne
+
+Envoyer le dossier sur GitHub, l'importer dans Vercel et y ajouter toutes les variables du fichier `.env`.
+
+## Où modifier quoi
+
+- `src/matieres/liste.js` : matières et chapitres
+- `src/matieres/physique.js`, `svt.js`, `francais.js`, `histoire.js`, `anglais.js` : cours et exercices
+- `src/maths/cours.js` et `generateurs.js` : cours et exercices de maths
+- `src/maths/suite.js` : cours et exercices des 9 chapitres ajoutés d'après les vrais sujets
+- `src/maths/bepc.js` : sujet type BEPC de 2 heures (questions à choix et exercices de 4 points)
+- `src/pages/Accueil.jsx` : page d'accueil
+- `src/pages` : écrans
+- Sur ton ordinateur (`npm run dev`), toutes les matières sont ouvertes pour relire. Ajoute `VITE_ESSAI=non` dans `.env` pour voir comme un élève. Le site publié reste fermé.
+- `npm test` : contrôle les réponses de tous les types d'exercices

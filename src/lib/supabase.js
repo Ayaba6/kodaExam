@@ -1,0 +1,43 @@
+const url = import.meta.env.VITE_SUPABASE_URL;
+const cle = import.meta.env.VITE_SUPABASE_ANON_KEY;
+const domaine = import.meta.env.VITE_DOMAINE_COMPTES;
+
+// Sans configuration, l'appli marche en mode invité : tout reste sur le téléphone.
+export const comptesActifs = Boolean(url && cle && domaine);
+
+// Le module Supabase est lourd : il n'est téléchargé que si un compte en a besoin.
+let promesse = null;
+export const client = () => (promesse ??= import('@supabase/supabase-js').then((m) => m.createClient(url, cle)).catch((e) => { promesse = null; throw e; }));
+// Renvoie toujours { data, error }, même sans réseau.
+export async function demander(f) { try { return await f(await client()); } catch (error) { return { data: null, error }; } }
+
+// 8 chiffres, avec ou sans +226. Renvoie null si le numéro n'est pas valable.
+export function numeroLocal(saisie) {
+  const c = String(saisie).replace(/\D/g, '').replace(/^(00)?226(?=\d{8}$)/, '');
+  return /^\d{8}$/.test(c) ? c : null;
+}
+
+// L'élève tape son numéro ; Supabase reçoit une adresse technique où aucun message n'est envoyé.
+export const identifiant = (numero) => `226${numero}@${domaine}`;
+
+const ERREURS_PAIEMENT = {
+  reference_deja_utilisee: 'Cette référence a déjà été envoyée. Vérifie le SMS de ton paiement.',
+  reference_invalide: 'La référence n\'est pas valable. Recopie-la depuis le SMS.',
+  deja_demandee: 'Une de ces matières est déjà débloquée ou en vérification.',
+  trop_de_demandes: 'Trop de demandes aujourd\'hui. Réessaie demain.',
+  deja_traite: 'Ce paiement a déjà été traité.',
+  interdit: 'Tu n\'as pas le droit de faire cela.',
+};
+
+export function erreurLisible(e) {
+  const code = e?.code || '';
+  if (ERREURS_PAIEMENT[e?.message]) return ERREURS_PAIEMENT[e.message];
+  if (code === 'PGRST202' || code === 'PGRST205') return 'Ce service n\'est pas encore activé. Préviens le responsable de l\'appli.';
+  if (code === 'invalid_credentials') return 'Numéro ou code incorrect.';
+  if (code === 'user_already_exists' || code === 'email_exists') return 'Ce numéro a déjà un compte. Connecte-toi.';
+  if (code === 'weak_password') return 'Ce code est trop simple. Choisis-en un autre.';
+  if (code.startsWith('over_')) return 'Trop d\'essais. Attends quelques minutes.';
+  if (code === 'email_not_confirmed') return 'Compte non activé. Préviens le responsable de l\'appli.';
+  if (e?.name === 'AuthRetryableFetchError' || /fetch|network/i.test(e?.message || '')) return 'Pas de connexion. Réessaie quand tu as du réseau.';
+  return 'Une erreur est survenue. Réessaie.';
+}

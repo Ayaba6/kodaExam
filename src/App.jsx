@@ -1,0 +1,70 @@
+import { lazy, Suspense, useLayoutEffect, useState } from 'react';
+import { Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom';
+import Accueil from './pages/Accueil.jsx';
+import Matieres from './pages/Matieres.jsx';
+import Matiere from './pages/Matiere.jsx';
+import Bilan from './pages/Bilan.jsx';
+import Compte from './pages/Compte.jsx';
+import Parent from './pages/Parent.jsx';
+import Debloquer from './pages/Debloquer.jsx';
+import { ESSAI, useDonnees } from './lib/Donnees.jsx';
+import { pageAffichee } from './lib/ouverture.js';
+import { comptesActifs } from './lib/supabase.js';
+import './espace.css';
+
+// Ces écrans chargent le contenu des cours, ou ne servent qu'à l'équipe.
+const Chapitre = lazy(() => import('./pages/Chapitre.jsx'));
+const Examen = lazy(() => import('./pages/Examen.jsx'));
+const Erreurs = lazy(() => import('./pages/Erreurs.jsx'));
+const Professeur = lazy(() => import('./pages/Professeur.jsx'));
+const Admin = lazy(() => import('./pages/Admin.jsx'));
+
+export default function App() {
+  const { pathname } = useLocation();
+  const { eleve } = useDonnees();
+  useLayoutEffect(() => { scrollTo(0, 0); pageAffichee(); }, [pathname]);
+  // Pendant l'entrée, l'écran reste en place le temps de l'animation.
+  const [retenu, setRetenu] = useState(false);
+  const vitrine = pathname === '/' && !eleve;
+  const entree = pathname === '/compte' && comptesActifs && (!eleve || retenu);
+  const dansMatieres = /^\/(matiere|chapitre|debloquer|erreurs)/.test(pathname);
+  return (
+    <>
+      <header className={vitrine || entree ? 'vitrine' : ''}>
+        <NavLink to="/" className="marque">Kodaexam</NavLink>
+        {vitrine ? <nav className="v-liens" aria-label="Menu">
+          <a className="v-ancre" href="#cahiers">Matières</a>
+          <a className="v-ancre" href="#methode">Méthode</a>
+          <a className="v-ancre" href="#parents">Parents</a>
+          <a className="v-ancre" href="#tarif">Tarif</a>
+          <NavLink to="/compte?mode=connexion&suite=/matieres">Se connecter</NavLink>
+        </nav> : entree ? <nav className="v-liens" aria-label="Menu"><NavLink to="/matieres">Voir les matières</NavLink></nav> : pathname !== '/parent' && <nav aria-label="Menu">
+          <NavLink to="/matieres" className={dansMatieres ? 'active' : ''}>Matières</NavLink>
+          <NavLink to="/bilan">Bilan</NavLink>
+          <NavLink to="/compte">Compte</NavLink>
+          {eleve?.role === 'admin' && <NavLink to="/admin">Paiements</NavLink>}
+        </nav>}
+      </header>
+      <main className={vitrine || entree ? 'pleine' : ''}>
+        {ESSAI && dansMatieres && <p className="s-essai">Mode essai : tout est ouvert, sur cet ordinateur seulement. Les élèves doivent débloquer.</p>}
+        <Suspense fallback={<p>Chargement…</p>}>
+          <Routes>
+            <Route path="/" element={eleve ? <Navigate to="/matieres" replace /> : <Accueil />} />
+            <Route path="/matieres" element={<Matieres />} />
+            <Route path="/matiere/:id" element={<Matiere />} />
+            <Route path="/matiere/:id/examen" element={<Examen />} />
+            <Route path="/chapitre/:id" element={<Chapitre />} />
+            <Route path="/erreurs" element={<Erreurs />} />
+            <Route path="/debloquer/:id" element={<Debloquer />} />
+            <Route path="/bilan" element={<Bilan />} />
+            <Route path="/compte" element={<Compte retenu={retenu} retenir={setRetenu} />} />
+            <Route path="/parent" element={<Parent />} />
+            <Route path="/professeur" element={<Professeur />} />
+            <Route path="/admin" element={<Admin />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Suspense>
+      </main>
+    </>
+  );
+}

@@ -1,0 +1,172 @@
+/* Espace élève : matières, chapitres, exercices, examens. */
+main:has(.s-large){max-width:1120px}
+.s-jaune{background:#ffd95a;border-color:#ffd95a;color:#14205c;font-weight:700}.s-jaune:hover{background:#ffe58f}
+.s-jauge{display:block;height:8px;border-radius:4px;background:#ffffff3d;overflow:hidden}.s-jauge b{display:block;height:100%;background:#ffd95a}
+main button,main .bouton{transition:transform .15s,background-color .15s}:is(main button,main .bouton):active:not(:disabled){transform:translateY(2px)}
+
+/* Les cahiers */
+.s-accueil{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;align-items:center;margin-bottom:22px}
+.s-accueil h1{font-size:clamp(34px,5vw,56px);letter-spacing:-.025em;margin:0;overflow-wrap:anywhere}
+.s-poser{border-style:dashed}
+.s-jours{border:0;padding:0;gap:14px;text-align:left}.s-jours strong{font:64px/1 "Patrick Hand",Andika,cursive;color:var(--red)}
+.s-jours span{font-weight:700;line-height:1.3}.s-jours small{display:block;font-weight:400;font-size:15px;text-decoration:underline}
+.s-rebours{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.s-rebours label{display:grid;gap:2px}
+.s-rebours input{min-height:46px;border:2px solid var(--ink);border-radius:8px;background:var(--paper);padding:0 12px}
+
+/* Le programme du jour, écrit comme sur une page de cahier */
+.s-bureau{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,3.4vw,44px);align-items:start}
+.s-programme{padding:26px clamp(16px,2.6vw,32px) 14px 76px;border-radius:3px;background:linear-gradient(90deg,transparent 54px,var(--red) 54px 56px,transparent 56px),repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px),var(--paper);box-shadow:0 0 0 1px var(--line),0 22px 40px -24px #0a144080}
+.s-date{width:fit-content;margin:0 0 10px;font:27px/1.2 "Patrick Hand",Andika,cursive;border-bottom:2.5px solid var(--red)}.s-date::first-letter{text-transform:uppercase}
+.s-programme h2{font-size:clamp(25px,3vw,34px);letter-spacing:-.02em;margin:0 0 6px}
+.s-programme ul{list-style:none;margin:0;padding:0}
+.s-programme a{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:14px;align-items:center;min-height:76px;padding:12px 0;text-decoration:none}
+.s-programme li+li a{border-top:1.5px solid var(--line)}
+.s-programme strong{display:block;font-size:20px;line-height:1.25}.s-programme small{font-size:16px}
+.s-case{position:relative;width:30px;height:30px;border:2.5px solid var(--ink);border-radius:5px;background:var(--paper)}
+.fini .s-case::after{content:"";position:absolute;left:9px;top:-11px;width:12px;height:27px;border:solid var(--red);border-width:0 4px 4px 0;rotate:40deg}
+.s-programme .fini strong{font-weight:400}
+.s-fait{font:24px/1 "Patrick Hand",Andika,cursive;white-space:nowrap}.fini .s-fait{color:var(--ok)}
+.s-cote{display:grid;gap:26px}.s-cote h2{margin:0 0 10px}.s-cote p{margin:8px 0 0}
+.s-semaine{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:380px}
+.s-semaine li{display:grid;justify-items:center;gap:4px;font-size:15px}
+.s-semaine i{position:relative;width:100%;max-width:44px;aspect-ratio:1;border-radius:6px;background:var(--soft)}
+.s-semaine .jour i{box-shadow:0 0 0 2px var(--ink)}.s-semaine .jour span{font-weight:700}
+.s-semaine .fait i::after{content:"";position:absolute;left:37%;top:14%;width:26%;height:52%;border:solid var(--red);border-width:0 3.5px 3.5px 0;rotate:40deg}
+.s-erreurs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 12px}.s-erreurs div{display:grid}.s-erreurs dt{font-size:16px}
+.s-erreurs dd{order:-1;margin:0;font:46px/1 "Patrick Hand",Andika,cursive}.s-erreurs .rouge{color:var(--red)}.s-erreurs .vert{color:var(--ok)}
+.s-titre{font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;margin:46px 0 6px}
+.s-rappel{margin:16px 0}.s-fini .s-marques i{scale:1.6;margin-right:9px}.s-fini h1{font-size:clamp(32px,5vw,52px)}
+
+.s-etagere{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,1.3vw,16px)}
+.s-etagere>li{display:grid}
+.s-cahier{display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:252px;padding:22px 10px 14px 24px;border-radius:4px 14px 14px 4px;color:#fff;text-decoration:none;background:linear-gradient(90deg,#0004 0 12px,transparent 12px),repeating-linear-gradient(transparent 0 11px,#ffffff0d 11px 12px),var(--c);transition:translate .25s cubic-bezier(.2,.8,.3,1),rotate .25s}
+@media(hover:hover){.s-cahier:hover{translate:0 -8px;rotate:-1deg}}
+.s-etiquette{display:grid;padding:14px 8px 12px;border-radius:3px;background:#fffefa;color:#14205c;outline:1.5px solid #14205c55;outline-offset:-6px;text-align:center;line-height:1.2}
+.s-etiquette strong{font-size:14.5px}
+.s-etiquette b{font:21px/1.3 "Patrick Hand",Andika,cursive;color:#1d3fb0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.s-bas{display:grid;gap:2px;font-size:15px;line-height:1.35}.s-bas>:first-child{font-weight:700}.s-bas .s-jauge{margin-top:8px}
+
+/* Une matière */
+.s-couverture{position:relative;display:grid;justify-items:start;gap:10px;padding:clamp(26px,5vw,52px) clamp(20px,5vw,52px) clamp(24px,4vw,40px) calc(clamp(20px,5vw,52px) + 20px);border-radius:4px 16px 16px 4px;color:#fff;background:linear-gradient(90deg,#0004 0 20px,transparent 20px),repeating-linear-gradient(transparent 0 11px,#ffffff0d 11px 12px),var(--c)}
+.s-couverture h1{font-size:clamp(34px,6vw,64px);letter-spacing:-.03em;margin:0;overflow-wrap:anywhere;text-wrap:balance}.s-couverture p{margin:0}
+.s-couverture .s-jauge{width:min(100%,320px);margin-bottom:12px}.s-couverture .bouton{min-height:52px;padding-inline:24px}
+.s-mince{padding-block:22px 24px;gap:2px}.s-mince h1{font-size:clamp(28px,4.4vw,46px)}
+.s-sommaire{list-style:none;margin:22px 0 0;padding:0}
+.s-sommaire a{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 14px;align-items:center;min-height:70px;padding:12px 10px 12px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:background-color .2s,padding .2s}
+@media(hover:hover){.s-sommaire a:hover{background:var(--soft);padding-left:10px}}
+.s-sommaire strong{font-size:20px;line-height:1.25}
+.s-rang{font:34px/1 "Patrick Hand",Andika,cursive;color:var(--red);text-align:center}
+.s-sommaire .ferme .s-rang{color:inherit}.s-sommaire .ferme strong{font-weight:400}
+.s-etat{font-size:16px}.s-etat mark{background:#ffd95a;color:#14205c;font-weight:700;padding:3px 12px;border-radius:4px}
+.s-marques{display:inline-flex;gap:7px;align-items:center;vertical-align:middle}
+.s-marques i{position:relative;width:14px;height:18px;flex:none}
+.s-marques .oui::before{content:"";position:absolute;left:3px;top:0;width:7px;height:13px;border:solid var(--ok);border-width:0 2.5px 2.5px 0;rotate:40deg}
+.s-marques .non::before,.s-marques .non::after{content:"";position:absolute;left:0;top:8px;width:14px;height:2.5px;border-radius:2px;background:var(--red);rotate:45deg}.s-marques .non::after{rotate:-45deg}
+
+/* Matière fermée */
+.s-verrou{display:grid;grid-template-columns:150px minmax(0,1fr);gap:clamp(22px,4vw,44px);align-items:center;margin-top:30px}.s-verrou h2{margin-top:0}
+.s-ferme{position:relative;aspect-ratio:3/4;padding:24px 34px 0 26px;border-radius:3px 12px 12px 3px;background:linear-gradient(90deg,#0004 0 12px,transparent 12px),var(--c);rotate:-3deg}
+.s-ferme span{display:block;padding:10px 4px;background:#fffefa;color:#14205c;font-weight:700;font-size:13px;line-height:1.2;text-align:center;border-radius:2px;overflow-wrap:anywhere}
+.s-ferme::after{content:"";position:absolute;right:14px;top:-3px;bottom:-3px;width:9px;border-radius:3px;background:#ffd95a}
+
+/* Le cours */
+.s-onglets{position:relative;display:grid;grid-template-columns:1fr 1fr;max-width:380px;padding:4px;margin:20px 0 28px;border-radius:10px;background:var(--soft)}
+.s-onglets::before{content:"";position:absolute;inset:4px 50% 4px 4px;border-radius:7px;background:var(--btn);transition:translate .35s cubic-bezier(.3,1.2,.4,1)}.s-onglets[data-second]::before{translate:100% 0}
+.s-onglets button{position:relative;border:0;transition:color .25s}.s-onglets [aria-pressed=true]{color:var(--btnt);font-weight:700}
+.s-cours{display:grid;gap:36px;justify-items:start}.s-cours section{width:100%}
+.s-cours h2{font-size:clamp(24px,3vw,30px);letter-spacing:-.015em;margin:0 0 12px}.s-cours :is(ul,ol){margin:0;padding:0;list-style:none}
+.s-idee p{font-size:clamp(20px,2.3vw,24px);line-height:1.5;max-width:42ch;margin:0}
+.s-regles{padding:24px clamp(18px,3vw,32px);border-left:6px solid var(--red);border-radius:4px;background:var(--soft)}
+.s-regles li{font-size:19px;padding:10px 0;border-top:1px solid light-dark(#14205c26,#ffffff26)}.s-regles li:first-child{border:0;padding-top:0}.s-regles li:last-child{padding-bottom:0}
+.s-methode ol{counter-reset:n;display:grid;gap:16px}.s-methode li{counter-increment:n;position:relative;padding-left:52px;min-height:38px;max-width:62ch}
+.s-methode li::before{content:counter(n);position:absolute;left:0;top:-5px;width:36px;text-align:center;font:38px/1 "Patrick Hand",Andika,cursive;color:var(--red)}
+.s-exemple div{padding:32px 20px 32px 64px;border-radius:3px;font:25px/32px "Patrick Hand",Andika,cursive;background:linear-gradient(90deg,transparent 44px,var(--red) 44px 46px,transparent 46px),repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px),var(--paper);box-shadow:0 0 0 1px var(--line),0 18px 34px -20px #0a144080}
+.s-exemple p{margin:0}.s-exemple p:last-child{color:var(--ok)}
+.s-pieges h2{color:var(--red)}.s-pieges li{position:relative;padding-left:34px;margin-bottom:12px;max-width:62ch}
+.s-pieges li::before,.s-pieges li::after{content:"";position:absolute;left:2px;top:12px;width:17px;height:3px;border-radius:2px;background:var(--red);rotate:45deg}.s-pieges li::after{rotate:-45deg}
+
+/* Exercices */
+.s-serie{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin:0 0 14px;font-size:16px;min-height:18px}
+.message span{display:inline-block}
+.choix label:not(.champ){transition:border-color .15s,background-color .15s}.choix label:hover:not(:has(:disabled)){border-color:var(--ink)}
+
+/* Examen */
+.s-sujet{max-width:640px;margin-inline:auto;padding:clamp(24px,5vw,48px);border:2px solid var(--ink);border-radius:4px;outline:1px solid var(--ink);outline-offset:-9px}
+.s-sujet h1{text-align:center;font-size:clamp(32px,5vw,48px);letter-spacing:-.02em}
+.s-sujet dl{margin:22px 0}.s-sujet dl div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1.5px dotted}.s-sujet dd{margin:0;font-weight:700}
+.s-sujet button{width:100%;min-height:54px;margin-top:8px}
+.s-suivi{position:sticky;top:0;z-index:2;background:var(--paper);padding:10px 0;margin-bottom:22px;border-bottom:2px solid var(--ink)}
+.s-suivi p{display:flex;justify-content:space-between;margin:0 0 6px}.s-suivi strong{font-variant-numeric:tabular-nums}
+.s-temps{display:block;height:6px;border-radius:3px;background:var(--soft);overflow:hidden;margin-bottom:10px}.s-temps b{display:block;height:100%;background:var(--ink);transform-origin:left;transition:scale 1s linear}
+.s-presse strong{color:var(--red)}.s-presse .s-temps b{background:var(--red)}
+.s-numeros{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(3px,1vw,8px)}
+.s-numeros button{min-height:44px;padding:0;border-width:2px;transition:background-color .25s,color .25s}
+.s-numeros .plein{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
+.s-numeros .oui{border-color:var(--ok);color:var(--ok);font-weight:700}.s-numeros .non{border-color:var(--red);color:var(--red);font-weight:700;text-decoration:line-through 2px}
+.s-examen .feuille{scroll-margin-top:130px}.s-examen .feuille:focus{outline:none}
+.s-epreuve{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;margin:22px 0 30px;padding:20px 22px;border:2px solid var(--ink);border-radius:4px;outline:1px solid var(--ink);outline-offset:-7px}
+.s-epreuve>div{flex:1 1 280px}.s-epreuve h2{margin:0}.s-epreuve p{margin:4px 0 0}
+.s-essai{margin:0 0 14px;padding:8px 12px;border:1.5px dashed var(--ink);font-size:15px}
+.s-ensemble{padding:18px 18px 22px;border:2px solid var(--ink);border-radius:8px}.s-ensemble h2{margin-top:0}.s-ensemble button{margin-top:6px}.s-cours .s-ensemble .etapes{list-style:decimal;padding-left:1.5em}.s-cours .s-ensemble .etapes li{display:list-item}
+.e-dessin{max-width:300px!important;margin:10px 0 4px!important}
+.etapes .e-pas{margin-bottom:18px;padding-left:4px;font:18px/1.55 Andika,sans-serif}.e-pas strong{display:block}.e-pas.fin{color:inherit}.e-pas.fin strong,.e-pas.fin .e-calcul{color:var(--ok)}
+.e-calcul{margin-top:4px;font:23px/1.4 "Patrick Hand",Andika,cursive;overflow-wrap:anywhere}.e-pourquoi{margin:4px 0 0;font-size:16px;line-height:1.5}
+.s-partie{margin:38px 0 18px}.s-partie h2{margin:0;font-size:clamp(24px,3.4vw,32px)}.s-partie>p{margin:4px 0 0}.s-partie .enonce{margin-top:14px;padding:16px 18px;border:2px solid var(--ink);border-radius:4px}
+.s-bepc .feuille h3{margin:0 0 6px}.s-bepc .feuille{scroll-margin-top:180px}
+.s-resultat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px clamp(28px,6vw,72px);align-items:center;margin:18px 0 28px}
+.s-note{position:relative;margin:0;padding:26px 44px 30px;font:96px/1 "Patrick Hand",Andika,cursive;color:var(--red);white-space:nowrap}.s-note small{font-size:42px}
+.s-note svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.s-note path{fill:none;stroke:var(--red);stroke-width:4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.s-mot{font-size:22px;margin:0}.s-resultat h2{margin-top:16px}
+
+@media(max-width:1000px){.s-etagere{grid-template-columns:repeat(3,minmax(0,1fr))}.s-cahier{min-height:216px}}
+@media(max-width:700px){
+  .s-bureau{grid-template-columns:minmax(0,1fr)}
+  .s-programme{padding:20px 14px 8px 40px;background:linear-gradient(90deg,transparent 24px,var(--red) 24px 26px,transparent 26px),repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px),var(--paper)}
+  .s-programme a{gap:12px}.s-programme strong{font-size:18px}.s-fait{font-size:21px}
+  .s-etagere{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .s-sommaire a{grid-template-columns:36px minmax(0,1fr)}.s-sommaire a>:last-child{grid-column:2}
+  .s-exemple div{padding-left:44px;background:linear-gradient(90deg,transparent 28px,var(--red) 28px 30px,transparent 30px),repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px),var(--paper)}
+  .s-verrou{grid-template-columns:minmax(0,1fr)}.s-ferme{width:130px}
+  .s-resultat{grid-template-columns:minmax(0,1fr);justify-items:start}
+}
+@media(max-width:350px){.s-cahier{padding-right:6px;padding-left:18px}.s-etiquette{padding-inline:4px}.s-etiquette strong{font-size:13px}}
+
+@media(prefers-reduced-motion:no-preference){
+  .s-entree>li{animation:s-donne .6s calc(var(--i)*70ms) backwards cubic-bezier(.2,.9,.3,1)}
+  .s-accueil>*{animation:s-monte .5s backwards ease-out}
+  .s-programme{animation:s-monte .5s .08s backwards ease-out}.s-cote>*{animation:s-monte .5s .2s backwards ease-out}
+  .s-date{animation:s-ecrit .6s .35s backwards linear}
+  .s-programme li{animation:s-monte .4s calc(.3s + var(--i)*90ms) backwards ease-out}
+  .fini .s-case::after{animation:s-coche .35s .8s backwards cubic-bezier(.3,1.8,.5,1)}
+  .s-semaine .fait i::after{animation:s-coche .3s calc(.5s + var(--i)*70ms) backwards cubic-bezier(.3,1.8,.5,1)}
+  .s-jauge b{animation:s-remplit .8s .35s backwards cubic-bezier(.2,.8,.3,1);transform-origin:left}
+  .s-sommaire li{animation:s-monte .45s calc(.12s + var(--i)*50ms) backwards ease-out}
+  .s-marques i{animation:s-coche .28s calc(.3s + var(--i)*50ms) backwards cubic-bezier(.3,1.8,.5,1)}.s-serie .s-marques i{animation-delay:0s}
+  .s-mince h1{animation:s-monte .5s backwards ease-out}
+  .s-monte,.s-sujet{animation:s-monte .5s backwards ease-out}
+  .s-ferme{animation:s-pose .7s backwards cubic-bezier(.2,.9,.3,1)}.s-ferme::after{animation:s-tend .35s .55s backwards ease-out;transform-origin:top}
+  [data-mouvement] [data-anime=ecrit]:not([data-vu]) p{opacity:0}
+  [data-vu][data-anime=ecrit] p{animation:s-ecrit .6s calc(.1s + var(--i)*.45s) backwards linear}
+  .s-page{animation:s-page .45s backwards cubic-bezier(.2,.8,.3,1);transform-origin:top}
+  .etapes li{animation:s-ecrit .55s calc(var(--i)*.4s) backwards linear}.s-examen .etapes li{animation:none}
+  .message.oui span{animation:s-bond .45s cubic-bezier(.3,1.7,.5,1)}.message.non span{animation:s-secoue .4s ease-in-out}.s-examen .feuille .message span{animation:none}
+  .choix label.bon{animation:s-bond .45s cubic-bezier(.3,1.7,.5,1)}.s-examen .choix label.bon{animation:none}
+  .s-note path{animation:s-trace .8s 1s backwards ease-in-out}
+  .s-numeros :is(.oui,.non){animation:s-coche .3s calc(1.2s + var(--i)*60ms) backwards cubic-bezier(.3,1.6,.5,1)}
+  .s-presse strong{animation:s-bat 1s infinite ease-in-out}
+}
+::view-transition-group(cahier){animation-duration:.5s;animation-timing-function:cubic-bezier(.3,.8,.2,1)}
+::view-transition-old(cahier),::view-transition-new(cahier){width:100%;height:100%;object-fit:cover;object-position:left top}
+::view-transition-old(cahier){animation-duration:.2s}
+@keyframes s-monte{from{opacity:0;transform:translateY(20px)}}
+@keyframes s-donne{from{opacity:0;transform:translateY(80px) rotate(7deg)}}
+@keyframes s-pose{from{opacity:0;translate:-30px 50px;rotate:-14deg}}
+@keyframes s-tend{from{scale:1 0}}
+@keyframes s-remplit{from{scale:0 1}}
+@keyframes s-coche{from{opacity:0;scale:.2}}
+@keyframes s-bond{from{transform:scale(.9)}}
+@keyframes s-secoue{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes s-page{from{opacity:0;transform:perspective(1000px) rotateX(-22deg)}}
+@keyframes s-ecrit{from{clip-path:inset(-20% 100% -20% -2em)}to{clip-path:inset(-20% -5% -20% -2em)}}
+@keyframes s-trace{from{stroke-dashoffset:1}}
+@keyframes s-bat{50%{opacity:.55}}

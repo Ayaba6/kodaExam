@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react';
 import { creer, nouvelleGraine } from '../matieres/contenu.js';
 import { verifier } from '../maths/verifier.js';
 import { Champs, Etapes, Html } from './Maths.jsx';
+import { AppelerProf } from './Prof.jsx';
 import Marques from './Marques.jsx';
 
 // Un exercice avec ses étapes. noter(reussi, aides, graine) est appelé une fois, à la fin.
@@ -51,6 +52,7 @@ export default function Exercice({ id, noter = () => {}, graine, suite }) {
         {suite && e.fini && <button type="button" className="principal" onClick={suite.action}>{suite.texte}</button>}
       </div>
       <p className={`message ${e.ton}`} role="status">{e.message && <span key={`${e.graine}-${e.essai}-${e.fini}`}>{e.message}</span>}</p>
+      {e.fini && <AppelerProf key={`p${e.graine}`} id={id} ex={ex} />}
       <Etapes key={`e${e.graine}`} etapes={ex.s.slice(0, e.vues)} complet={e.vues === ex.s.length} />
     </form>
   );

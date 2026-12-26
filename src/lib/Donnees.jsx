@@ -10,9 +10,9 @@ const CLE = 'kodaexam-eleve';
 const cleErreurs = (id) => `kodaexam-erreurs-${id || 'invite'}`;
 const lireErreurs = (id) => { const c = lire(cleErreurs(id), null); return Array.isArray(c?.liste) ? c : CAHIER_VIDE; };
 const MINUTE = 60000;
-// Sur l'ordinateur de développement seulement (npm run dev) : tout est ouvert, pour relire. Jamais dans le site publié.
-// VITE_ESSAI=non dans .env rend les matières fermées, comme pour un élève.
-export const ESSAI = import.meta.env.DEV && import.meta.env.VITE_ESSAI !== 'non';
+// Pour l'instant, tout est ouvert partout, même dans le site publié.
+// VITE_ESSAI=non dans .env referme les matières : l'élève doit alors les débloquer.
+export const ESSAI = import.meta.env.VITE_ESSAI !== 'non';
 const aUneSession = () => { try { return Object.keys(localStorage).some((k) => /^sb-.*-auth-token/.test(k)); } catch { return false; } };
 
 export function Donnees({ children }) {

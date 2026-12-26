@@ -4,6 +4,7 @@ import { composerExamen, composerSujetBepc, CONTENU, creer } from '../matieres/c
 import { matiere } from '../matieres/liste.js';
 import { verifier } from '../maths/verifier.js';
 import { Champs, Etapes, Html } from '../composants/Maths.jsx';
+import { AppelerProf } from '../composants/Prof.jsx';
 import Verrou from '../composants/Verrou.jsx';
 import { ecrire, lire } from '../lib/journal.js';
 import { calme, useMontee } from '../lib/mouvement.js';
@@ -116,7 +117,7 @@ function Examen({ m, cle }) {
           {x.bepc ? <h3>Question {i + 1}</h3> : <h2>Question {i + 1}</h2>}
           <Html de="div" className="enonce" texte={q.ex.question ?? q.ex.q} />
           <Champs ex={q.ex} valeurs={x.reponses[i]} bloque={x.fini} changer={(v) => { setAvis(''); maj({ ...x, reponses: x.reponses.map((r, k) => (k === i ? v : r)) }); }} />
-          {x.fini && <><p className={`message ${justes[i] ? 'oui' : 'non'}`}><span>{justes[i] ? `Juste, ${points} point${points > 1 ? 's' : ''}` : 'Faux, 0 point'}</span></p><Etapes etapes={q.ex.s} complet /></>}
+          {x.fini && <><p className={`message ${justes[i] ? 'oui' : 'non'}`}><span>{justes[i] ? `Juste, ${points} point${points > 1 ? 's' : ''}` : 'Faux, 0 point'}</span></p><AppelerProf id={q.id} ex={q.ex} /><Etapes etapes={q.ex.s} complet /></>}
         </section>
         </Fragment>
       ))}

@@ -46,7 +46,7 @@ export default function App() {
         </nav>}
       </header>
       <main className={vitrine || entree ? 'pleine' : ''}>
-        {ESSAI && dansMatieres && <p className="s-essai">Mode essai : tout est ouvert, sur cet ordinateur seulement. Les élèves doivent débloquer.</p>}
+        {ESSAI && dansMatieres && <p className="s-essai">Période d'essai : toutes les matières sont ouvertes.</p>}
         <Suspense fallback={<p>Chargement…</p>}>
           <Routes>
             <Route path="/" element={eleve ? <Navigate to="/matieres" replace /> : <Accueil />} />

@@ -1,7 +1,12 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Html } from './Maths.jsx';
+import { leconDe } from '../maths/prof.js';
+import { matiereDe } from '../matieres/liste.js';
 import { calme as sansMouvement } from '../lib/mouvement.js';
 
-const VITESSE = 135; // longueur de trait écrite en une seconde
+const VITESSE = 135; // longueur de trait écrite en une seconde, quand rien ne presse
+const HATE = 3.2; // la main ne va jamais plus de 3,2 fois plus vite pour suivre la voix
+const lectureDe = (texte) => 0.8 + texte.length * 0.068; // secondes pour dire ou lire une phrase
 const voix = globalThis.speechSynthesis;
 const voixFrancaise = () => {
   const l = voix?.getVoices().filter((v) => /^fr/i.test(v.lang)) || [];
@@ -25,46 +30,84 @@ function Main({ ref }) {
   );
 }
 
+// Un geste : un trait de stylo, ou un morceau de dessin. « montrer(part) » le trace de 0 à 1, « lire(part) » dit où est le stylo.
+function gestes(el, tr) {
+  if (!tr.dessin) {
+    const long = el.getTotalLength();
+    return [{ d: Math.max(0.12, (long * tr.e) / VITESSE), ...tracer(el, long), lire: (part) => { const q = el.getPointAtLength(long * part); return [tr.x + q.x * tr.e, tr.y + q.y * tr.e]; } }];
+  }
+  const vers = el.parentNode.getScreenCTM().inverse();
+  return [...el.querySelectorAll('path,circle,rect,ellipse,line,polygon,polyline,text')].map((f) => {
+    const m = vers.multiply(f.getScreenCTM()), point = (x, y) => { const q = new DOMPoint(x, y).matrixTransform(m); return [q.x, q.y]; };
+    if (f.tagName === 'text') {
+      const b = f.getBBox();
+      return { d: 0.3, montrer: (part) => { f.style.opacity = part; }, lire: (part) => point(b.x + b.width * part, b.y + b.height * 0.8) };
+    }
+    const long = f.getTotalLength();
+    return { d: Math.min(0.9, Math.max(0.15, (long * tr.e) / 260)), ...tracer(f, long, true), lire: (part) => { const q = f.getPointAtLength(long * part); return point(q.x, q.y); } };
+  });
+}
+// Les pointillés et la couleur de fond d'un dessin ne viennent qu'une fois le trait fini.
+const tracer = (el, long, fond) => ({ montrer: (part) => {
+  el.style.visibility = part ? 'visible' : 'hidden';
+  el.style.strokeDasharray = part < 1 ? `${long * part} ${long + 9}` : '';
+  if (fond) el.style.fillOpacity = part < 1 ? 0 : '';
+} });
+
+// Un morceau de la page : React ne le redessine jamais, sinon il effacerait ce que la main a déjà tracé.
+const Morceau = memo(({ t }) => {
+  const place = `translate(${t.x} ${t.y}) scale(${t.e})`;
+  return t.dessin ? <g className="p-figure" transform={place} dangerouslySetInnerHTML={{ __html: t.dessin }} />
+    : <path d={t.d} style={{ stroke: `var(--${t.couleur || 'ink'})`, strokeWidth: Math.max(1.9, 2 * t.e) / t.e }} transform={place} />;
+});
+
 // Le prof corrige : une main écrit pendant que la voix du téléphone explique. Le texte dit reste toujours lisible dessous.
-export default function Prof({ lecon, fermer }) {
+function Prof({ lecon, fermer }) {
   const [n, setN] = useState(0), [joue, setJoue] = useState(true), [fini, setFini] = useState(false);
   const [lent, setLent] = useState(false), [son, setSon] = useState(true), [tour, setTour] = useState(0), [muette, setMuette] = useState(!voix);
-  const p = lecon[n], pages = lecon.at(-1).page;
+  const p = lecon[n], pages = lecon.at(-1).page, pas = p.pas || 44;
   const traits = useMemo(() => lecon.flatMap((x, i) => (x.page === p.page ? x.traits.map((t) => ({ ...t, i })) : [])), [lecon, p.page]);
-  const feuille = useRef(null), main = useRef(null), debut = useRef(0), panne = useRef(!voix);
+  const feuille = useRef(null), main = useRef(null), debut = useRef(0), panne = useRef(!voix), dessiner = useRef(null);
 
-  // Montre la page au temps t (en secondes) du passage n, et donne la durée de l'écriture.
-  const dessiner = useRef(null);
-  dessiner.current = (t) => {
-    let quand = 0.45, stylo = null, avant = null;
-    const els = feuille.current.children;
+  // Prépare les gestes du passage n : ce qui est avant est déjà écrit, ce qui est après est caché.
+  const preparer = () => {
+    const els = feuille.current.children, file = [];
+    let avant = null, quand = 0.45;
     traits.forEach((tr, k) => {
-      const el = els[k], long = el.getTotalLength(), d = Math.max(0.12, (long * tr.e) / VITESSE);
-      const lire = (part) => { const q = el.getPointAtLength(long * part); return [tr.x + q.x * tr.e, tr.y + q.y * tr.e]; };
-      let part = tr.i < n ? 1 : 0;
-      if (tr.i === n) {
-        const depart = lire(0), saut = avant ? Math.min(0.35, 0.07 + Math.hypot(depart[0] - avant[0], depart[1] - avant[1]) / 700) : 0;
-        if (avant && t > quand && t < quand + saut) { const r = (t - quand) / saut; stylo = [avant[0] + (depart[0] - avant[0]) * r, avant[1] + (depart[1] - avant[1]) * r - 5 * Math.sin(Math.PI * r)]; }
-        quand += saut;
-        part = Math.min(1, Math.max(0, (t - quand) / d));
-        if (part > 0 || !avant) stylo = lire(part);
-        quand += d;
-        avant = lire(1);
-      } else if (part) stylo = lire(1);
-      el.style.visibility = part ? 'visible' : 'hidden';
-      el.style.strokeDasharray = part < 1 ? `${long * part} ${long + 9}` : 'none';
+      const l = gestes(els[k], tr);
+      if (tr.i !== n) { l.forEach((g) => g.montrer(tr.i < n ? 1 : 0)); if (tr.i < n && l.length) avant = l.at(-1).lire(1); } else file.push(...l);
     });
-    // Quand elle n'écrit pas, la main se recule un peu pour laisser voir.
-    const repos = t > quand || !p.traits.length, [x, y] = stylo || [150, 60];
-    main.current.style.transform = `translate(${x + (repos ? 12 : 0)}px, ${y + (repos ? 14 : 0)}px)`;
-    main.current.classList.toggle('repos', repos);
-    return quand;
+    // La main écrit plus vite quand la phrase est courte, pour finir à peu près avec la voix.
+    const total = file.reduce((s, g) => s + g.d + 0.09, 0), k = 1 / Math.min(HATE, Math.max(1, total / Math.max(1.2, lectureDe(p.dit) - 0.8)));
+    const depart = avant;
+    avant = null;
+    for (const g of file) {
+      g.de = avant; g.a = g.lire(0); g.quand = quand;
+      g.saut = avant ? Math.min(0.35, 0.07 + Math.hypot(g.a[0] - avant[0], g.a[1] - avant[1]) / 700) * k : 0;
+      g.d *= k; quand += g.saut + g.d; avant = g.lire(1); g.part = -1;
+    }
+    // Montre la page au temps t (en secondes), et rend le moment où l'écriture finit.
+    dessiner.current = (t) => {
+      let stylo = file.length ? file[0].a : depart;
+      for (const g of file) {
+        const part = Math.min(1, Math.max(0, (t - g.quand - g.saut) / g.d));
+        if (part !== g.part) { g.montrer(part); g.part = part; }
+        if (part > 0) stylo = g.lire(part);
+        else if (g.de && t > g.quand) { const r = (t - g.quand) / g.saut; stylo = [g.de[0] + (g.a[0] - g.de[0]) * r, g.de[1] + (g.a[1] - g.de[1]) * r - 5 * Math.sin(Math.PI * r)]; }
+      }
+      // Quand elle n'écrit pas, la main se recule un peu pour laisser voir.
+      const repos = !file.length || t > quand, [x, y] = stylo || [150, 60];
+      main.current.style.transform = `translate(${x + (repos ? 12 : 0)}px, ${y + (repos ? 14 : 0)}px)`;
+      main.current.classList.toggle('repos', repos);
+      return quand;
+    };
   };
-  useLayoutEffect(() => { dessiner.current(fini ? 999 : 0); }, [n, tour, fini]);
+  useLayoutEffect(() => { preparer(); dessiner.current(fini ? 999 : 0); }, [n, tour, fini, lecon]);
 
   useEffect(() => {
     if (!joue || fini) return;
-    const calme = sansMouvement(), allure = lent ? 0.7 : 1, lecture = (0.8 + p.dit.length * 0.068) / allure;
+    dispatchEvent(new CustomEvent('prof-parle', { detail: feuille }));
+    const calme = sansMouvement(), allure = lent ? 0.7 : 1, lecture = lectureDe(p.dit) / allure;
     const parler = son && voix, etat = { dit: false, commence: false };
     let image, attente, parole, t0 = performance.now();
     debut.current = t0;
@@ -88,8 +131,8 @@ export default function Prof({ lecon, fermer }) {
     }
     const avancer = () => {
       const s = (performance.now() - t0) / 1000;
-      // La main attend que la voix commence. Au bout de 5 secondes, elle écrit quand même.
-      if (parler && !etat.commence && !panne.current) { if (s > 5) sansVoix(); image = requestAnimationFrame(avancer); return; }
+      // La main attend que la voix commence. Au bout de 7 secondes, elle écrit quand même.
+      if (parler && !etat.commence && !panne.current) { if (s > 7) sansVoix(); image = requestAnimationFrame(avancer); return; }
       const ecrit = dessiner.current(calme ? 999 : s * allure);
       if ((etat.dit || s > (etat.commence ? lecture * 2.5 + 3 : lecture)) && (calme || s * allure > ecrit + 0.5)) { if (n + 1 < lecon.length) setN(n + 1); else { setFini(true); setJoue(false); } return; }
       image = requestAnimationFrame(avancer);
@@ -100,8 +143,10 @@ export default function Prof({ lecon, fermer }) {
 
   useEffect(() => {
     const cacher = () => { if (document.hidden) setJoue(false); };
-    document.addEventListener('visibilitychange', cacher);
-    return () => document.removeEventListener('visibilitychange', cacher);
+    // Dans un examen corrigé, un seul prof parle à la fois.
+    const ceder = (e) => { if (e.detail !== feuille) setJoue(false); };
+    document.addEventListener('visibilitychange', cacher); addEventListener('prof-parle', ceder);
+    return () => { document.removeEventListener('visibilitychange', cacher); removeEventListener('prof-parle', ceder); };
   }, []);
 
   const aller = (i) => { setFini(false); setN(i); setTour(tour + 1); setJoue(true); };
@@ -109,24 +154,34 @@ export default function Prof({ lecon, fermer }) {
   const reculer = () => aller(!fini && performance.now() - debut.current < 1500 ? Math.max(0, n - 1) : n);
   return (
     <div className="prof">
+      <Html de="p" className="p-titre" texte={p.titre} />
       <div className="p-cahier">
         <svg viewBox="0 0 320 334" role="img" aria-label={`Le prof écrit la correction, page ${p.page} sur ${pages}`}>
-          {[1, 2, 3, 4, 5, 6, 7].map((i) => <path key={i} className="p-ligne" d={`M0 ${i * 44}H320`} />)}
+          {Array.from({ length: Math.floor(333 / pas) }, (_, i) => <path key={i} className="p-ligne" d={`M0 ${(i + 1) * pas}H320`} />)}
           <path className="p-marge" d="M30 0V334" />
-          <g ref={feuille} key={p.page} className="p-encre">{traits.map((t, k) => <path key={k} d={t.d} style={{ stroke: `var(--${t.couleur || 'ink'})`, strokeWidth: 2.7 / t.e }} transform={`translate(${t.x} ${t.y}) scale(${t.e})`} />)}</g>
+          <g ref={feuille} key={p.page} className="p-encre">{traits.map((t, k) => <Morceau key={k} t={t} />)}</g>
           <Main ref={main} />
         </svg>
         <i className="p-temps"><b style={{ width: `${(100 * (n + (fini ? 1 : 0))) / lecon.length}%` }} /></i>
       </div>
-      <p className="p-dit">{p.dit}</p>
+      <Html de="p" className="p-dit" texte={p.ecrit ?? p.dit} />
       {muette && son && <p className="p-muette">La voix française ne marche pas sur cet appareil. Lis les phrases sous la page.</p>}
       <div className="rang">
-        <button className="principal" onClick={() => (fini ? aller(0) : setJoue(!joue))}>{fini ? 'Revoir depuis le début' : joue ? 'Pause' : 'Continuer'}</button>
-        <button onClick={reculer}>Répéter</button>
-        <button aria-pressed={lent} onClick={() => setLent(!lent)}>Plus lent</button>
-        <button onClick={() => setSon(!son)}>{son ? 'Couper le son' : 'Remettre le son'}</button>
-        <button onClick={fermer}>Lire la correction</button>
+        <button type="button" className="principal" onClick={() => (fini ? aller(0) : setJoue(!joue))}>{fini ? 'Revoir depuis le début' : joue ? 'Pause' : 'Continuer'}</button>
+        <button type="button" onClick={reculer}>Répéter</button>
+        {!fini && n + 1 < lecon.length && <button type="button" onClick={() => aller(n + 1)}>Passer</button>}
+        <button type="button" aria-pressed={lent} onClick={() => setLent(!lent)}>Plus lent</button>
+        <button type="button" onClick={() => setSon(!son)}>{son ? 'Couper le son' : 'Remettre le son'}</button>
+        <button type="button" onClick={fermer}>Fermer</button>
       </div>
     </div>
   );
+}
+
+// Le bouton qui appelle le prof, sous une correction. Pour l'instant : les maths seulement.
+export function AppelerProf({ id, ex, lire, children }) {
+  const lecon = useMemo(() => (matiereDe(id)?.id === 'maths' ? leconDe(id, ex, lire) : null), [id, ex, lire]);
+  const [ouvert, setOuvert] = useState(false);
+  if (ouvert) return <Prof lecon={lecon} fermer={() => setOuvert(false)} />;
+  return <>{lecon && <button type="button" className="principal p-ouvrir" onClick={() => setOuvert(true)}>Regarder le prof corriger</button>}{children}</>;
 }

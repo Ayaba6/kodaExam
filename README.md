@@ -71,11 +71,12 @@ Envoyer le dossier sur GitHub, l'importer dans Vercel et y ajouter toutes les va
 - `src/matieres/physique.js`, `mecanique.js`, `chimie.js`, `svt.js`, `francais.js`, `histoire.js`, `anglais.js` : cours et exercices
 - `src/maths/cours.js` et `generateurs.js` : cours et exercices de maths
 - `src/maths/suite.js` : cours et exercices des 9 chapitres ajoutés d'après les vrais sujets
-- `src/maths/prof.js`, `src/composants/Prof.jsx` : essai du prof qui corrige (une main écrit, la voix du téléphone explique), seulement dans « Racines carrées »
+- `src/maths/prof.js` : la leçon du prof, tirée de chaque correction de maths ; `ecriture.js` : les traits de la main ; `paroles.js` : les phrases du prof, étape par étape ; `voix.js` : la lecture des signes de maths
+- `src/composants/Prof.jsx` : le lecteur (main, voix, pause), dans le cours, les exercices et les examens de maths
 - `src/maths/bepc.js` : sujet type BEPC de 2 heures (questions à choix et exercices de 4 points)
 - `src/matieres/dessins.js` : petits dessins des corrections, donnés en 4e argument de `E(faire, calcul, pourquoi, dessin)`
 - `src/matieres/methodes.js` : la méthode de chaque type d'exercice (étapes fixes), affichée dans le cours et suivie par chaque correction ; `tests/methodes.test.js` refuse tout écart
 - `src/pages/Accueil.jsx` : page d'accueil
 - `src/pages` : écrans
-- Sur ton ordinateur (`npm run dev`), toutes les matières sont ouvertes pour relire. Ajoute `VITE_ESSAI=non` dans `.env` pour voir comme un élève. Le site publié reste fermé.
+- Pour l'instant, toutes les matières sont ouvertes, même dans le site publié. Ajoute `VITE_ESSAI=non` dans `.env` pour les refermer.
 - `npm test` : contrôle les réponses de tous les types d'exercices

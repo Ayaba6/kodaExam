@@ -3,6 +3,11 @@ import { CHAPITRES as MATHS, tirage } from '../maths/generateurs.js';
 import { COURS as COURS_MATHS } from '../maths/cours.js';
 import { COURS_SUITE, SUITE } from '../maths/suite.js';
 import { COURS_REELS, REELS } from '../maths/reels.js';
+import { COURS_RADICAUX, RADICAUX } from '../maths/radicaux.js';
+import { PROGRAMME_1 } from '../maths/trimestre1.js';
+import { PROGRAMME_2 } from '../maths/trimestre2.js';
+import { PROGRAMME_3 } from '../maths/trimestre3.js';
+import { TEXTES } from '../maths/textes.js';
 import { composerBepc, relireBepc } from '../maths/bepc.js';
 import { METHODES } from './methodes.js';
 import physique from './physique.js';
@@ -13,7 +18,7 @@ import francais from './francais.js';
 import histoire from './histoire.js';
 import anglais from './anglais.js';
 
-const maths = Object.fromEntries([...MATHS, ...SUITE, ...REELS].map((c) => [c.id, { cours: COURS_MATHS[c.id] ?? COURS_SUITE[c.id] ?? COURS_REELS[c.id], g: (R, P) => c.g(R, P) }]));
+const maths = Object.fromEntries([...MATHS, ...SUITE, ...REELS, ...RADICAUX, ...PROGRAMME_1, ...PROGRAMME_2, ...PROGRAMME_3].map((c) => [c.id, { cours: COURS_MATHS[c.id] ?? COURS_SUITE[c.id] ?? COURS_REELS[c.id] ?? COURS_RADICAUX[c.id] ?? TEXTES[c.id].cours, g: (R, P) => c.g(R, P) }]));
 export const CONTENU = { ...maths, ...physique, ...chimie, ...mecanique, ...svt, ...francais, ...histoire, ...anglais };
 
 // Une même graine redonne toujours le même exercice. Une graine écrite vient d'un sujet type BEPC.

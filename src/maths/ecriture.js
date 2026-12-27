@@ -34,6 +34,7 @@ const SIGNES = {
   '(': [6, 'M5 -2C0 4 0 16 5 22'], ')': [6, 'M0 -2C5 4 5 16 0 22'], '[': [5, 'M5 -2L0 -2L0 22L5 22'], ']': [5, 'M0 -2L5 -2L5 22L0 22'], '|': [1.5, 'M0.7 -2L0.7 22'],
   '{': [7, 'M7 -2C3 -2 4 2 4 5C4 9 2 10 0 10C2 10 4 11 4 15C4 18 3 22 7 22'], '}': [7, 'M0 -2C4 -2 3 2 3 5C3 9 5 10 7 10C5 10 3 11 3 15C3 18 4 22 0 22'],
   '∈': [11, 'M10.5 3C-3 1 -3 19 10.5 17', 'M0.5 10L9 10'], '∩': [12, 'M0 20L0 9C0 -1 12 -1 12 9L12 20'],
+  '∅': [13, 'M6.5 3C-1 3 -1 18 6.5 18C14 18 14 3 6.5 3', 'M12 0L1 21'],
   '∞': [17, 'M8.5 11C4 4 0 7 0 11C0 15 4 18 8.5 11C13 4 17 7 17 11C17 15 13 18 8.5 11'], '%': [14, 'M12 0L2 20', 'M3 1C-1 1 -1 8 3 8C7 8 7 1 3 1', 'M11 12C7 12 7 19 11 19C15 19 15 12 11 12'],
   ',': [2, 'M1.5 18.5L0 23.5'], '.': [1.5, 'M0.7 19.4L0.7 20'], ':': [1.5, 'M0.7 9L0.7 9.6', 'M0.7 18L0.7 18.6'], ';': [2, 'M1.5 9L1.5 9.6', 'M1.5 18L0 23'], '\'': [1.5, 'M1.2 0L0.4 5'],
   '?': [9, 'M0 4C1 -1 9 -1 9 4.5C9 9 4.500 9 4.5 14', 'M4.5 19.4L4.5 20'], '!': [1.5, 'M0.7 0L0.7 14', 'M0.7 19.4L0.7 20'], '°': [6, 'M3 0C-1 0 -1 6 3 6C7 6 7 0 3 0'],
@@ -44,14 +45,14 @@ const PETITS = { '²': '2', '³': '3', '¹': '1' };
 const ECART = 3.5, ESPACE = 5.5;
 export const TAILLE = 1.35; // la plus grande écriture
 
-const MOTIF = /⦃([^¦]*)¦([^⦄]*)⦄|√⟦([^⟧]*)⟧|√(\d+)|_(.)|\P{M}\p{M}*/gsu;
+const MOTIF = /⦃([^¦]*)¦([^⦄]*)⦄|√⟦([^⟧]*)⟧|√(\d+)|_(.)|⟪([^⟫]*)⟫|\P{M}\p{M}*/gsu;
 // Un caractère inconnu lève une erreur : les tests le voient avant l'élève.
 const signe = (c) => { if (!SIGNES[c]) throw new Error(`Signe non dessiné : ${c}`); return SIGNES[c]; };
 
 // Pose un mot à partir de x. Sans « traits », on mesure seulement. Rend la position suivante.
 function mot(t, x, y, e, couleur, traits) {
   const haut = y - 20 * e, poser = (d, px = x, py = haut, pe = e) => traits?.push({ d, x: px, y: py, e: pe, couleur });
-  for (const [c, num, den, r1, r2, bas] of t.normalize('NFC').matchAll(MOTIF)) {
+  for (const [c, num, den, r1, r2, bas, vec] of t.normalize('NFC').matchAll(MOTIF)) {
     const sous = r1 ?? r2;
     if (num !== undefined) {
       // Une fraction : le haut, la barre, puis le bas, centrés sur le milieu des autres signes.
@@ -64,6 +65,10 @@ function mot(t, x, y, e, couleur, traits) {
       const l = mot(sous, 0, 0, 1);
       poser(`M0 12L3 10L7 21L11 -5L${12 + l} -5`);
       mot(sous, x + 14 * e, y, e, couleur, traits); x += (17 + l) * e;
+    } else if (vec !== undefined) {
+      const l = mot(vec, 0, 0, 1) - ECART;
+      poser(`M0 -5L${l} -5M${l - 4} -8L${l} -5L${l - 4} -2`);
+      x = mot(vec, x, y, e, couleur, traits);
     } else if (bas) { signe(bas).slice(1).forEach((d) => poser(d, x, y - 7 * e, e * 0.55)); x += (signe(bas)[0] * 0.55 + ECART) * e;
     } else if (PETITS[c]) { signe(PETITS[c]).slice(1).forEach((d) => poser(d, x - e, haut - 5 * e, e * 0.55)); x += 8.5 * e;
     } else if (c === '\u00a0' || c === ' ') x += ESPACE * e;
@@ -88,10 +93,10 @@ export function ecrire(texte, x, y, couleur = 'ink', taille = TAILLE) {
 
 // Le HTML des corrections devient un texte simple : √⟦96⟧ pour une racine, x_B pour un indice.
 export const simple = (html) => html.replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<span class="rac">√<span class="r">(.*?)<\/span><\/span>/g, (_, r) => `√⟦${r.replace(/ /g, '\u00a0')}⟧`)
-  .replace(/<sub>(.)<\/sub>/g, '_$1').replace(/<br>/g, ' ').replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, '\u00a0').replace(/&amp;/g, '&').replace(/ {2,}/g, ' ').trim();
+  .replace(/<span class="vec">(.*?)<\/span>/g, '⟪$1⟫').replace(/<sub>(.)<\/sub>/g, '_$1').replace(/<br>/g, ' ').replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, '\u00a0').replace(/&amp;/g, '&').replace(/ {2,}/g, ' ').trim();
 
 // Le chemin inverse, pour afficher une phrase.
-export const enHtml = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/√⟦([^⟧]*)⟧/g, '<span class="rac">√<span class="r">$1</span></span>').replace(/_([A-Z])/g, '<sub>$1</sub>');
+export const enHtml = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/√⟦([^⟧]*)⟧/g, '<span class="rac">√<span class="r">$1</span></span>').replace(/⟪([^⟫]*)⟫/g, '<span class="vec">$1</span>').replace(/_([A-Z])/g, '<sub>$1</sub>');
 
 // « 48 / 6 » devient une vraie fraction. Le haut va jusqu'au signe précédent : 4 × 20 / 10, c'est (4 × 20) sur 10.
 const seul = (m) => { let p = 0; return /^[([]/.test(m) && [...m].every((c, i) => { p += '(['.includes(c) - ')]'.includes(c); return p > 0 || i === m.length - 1; }) ? m.slice(1, -1) : m; };

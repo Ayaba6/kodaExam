@@ -4,6 +4,14 @@ import { nombre } from './generateurs.js';
 export const normaliser = (s) => String(s).normalize('NFC').toLowerCase().replace(/[’‘`´]/g, "'").replace(/[«»"]/g, '').replace(/\s+/g, ' ').replace(/[\s.!]+$/, '').trim();
 const sansAccent = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
+// Une réponse comme elle s'écrit : 0,75 ou −2/3 quand le nombre à virgule ne s'arrête pas.
+export function ecrite(v) {
+  if (typeof v !== 'number') return v;
+  if (Math.abs(v * 100 - Math.round(v * 100)) < 1e-9) return Math.round(v * 100) / 100;
+  for (let q = 2; q < 1000; q++) if (Math.abs(v * q - Math.round(v * q)) < 1e-9) return `${Math.round(v * q)}/${q}`;
+  return v;
+}
+
 // Compare les réponses tapées aux réponses attendues.
 export function verifier(ex, saisies) {
   const vals = ex.v.map((_, i) => String(saisies[i] ?? '').trim());

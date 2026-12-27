@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { cours, creer, nouvelleGraine } from '../matieres/contenu.js';
 import { matiere, MATIERES } from '../matieres/liste.js';
 import { Champs, Etapes, Html } from '../composants/Maths.jsx';
+import { ecrite } from '../maths/verifier.js';
 import { comptesActifs, demander, erreurLisible } from '../lib/supabase.js';
 import { useDonnees } from '../lib/Donnees.jsx';
 
@@ -29,7 +30,7 @@ export default function Professeur() {
             <h2>{c.t}</h2>
             <details><summary>Relire le cours</summary><Html de="p" texte={p.idee} />{['regles', 'exemple', 'pieges'].map((k) => <ul key={k}>{p[k].map((t, j) => <Html de="li" key={j} texte={t} />)}</ul>)}{p.methodes.map((m) => <Fragment key={m.quand}><strong>{m.quand}</strong><ol>{m.etapes.map((t) => <li key={t}>{t}</li>)}</ol></Fragment>)}</details>
             <Html de="div" className="enonce" texte={ex.q} />
-            <Champs ex={ex} valeurs={ex.v} bloque changer={() => {}} />
+            <Champs ex={ex} valeurs={ex.v.map(ecrite)} bloque changer={() => {}} />
             <Etapes etapes={ex.s} />
             {comptesActifs && <Remarque key={graines[i]} chapitre={c.id} graine={graines[i]} />}
           </section>

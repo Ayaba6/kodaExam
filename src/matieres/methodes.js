@@ -1,5 +1,7 @@
 // La méthode de chaque type d'exercice : toujours les mêmes étapes, dans le même ordre.
 // Le cours affiche ces étapes et chaque correction les suit. tests/methodes.test.js refuse tout écart.
+import { TEXTES } from '../maths/textes.js';
+
 const M = (quand, ...etapes) => ({ quand, etapes });
 
 // Méthodes communes à plusieurs chapitres.
@@ -11,6 +13,8 @@ const PAROLES = ['Regarde le verbe du début', 'Choisis le mot de liaison', 'Cha
 const lecon = [M('Répondre à une question de cours', ...LECON)], indice = [M('Compléter ou choisir', ...INDICE)];
 
 export const METHODES = {
+  // Les leçons de trimestre1.js, trimestre2.js et trimestre3.js écrivent leurs étapes avec leur cours, dans textes.js.
+  ...Object.fromEntries(Object.entries(TEXTES).map(([id, t]) => [id, t.methodes.map((m) => M(...m))])),
   // Mathématiques
   racines: [
     M('Simplifier une racine', 'Divise par 4, 9, 25 ou 49', 'Fais sortir chaque carré', 'Laisse le reste sous la racine', 'Multiplie ce qui est sorti'),
@@ -20,6 +24,26 @@ export const METHODES = {
     M('Il y a une racine seule en bas', 'Choisis par quoi multiplier', 'Calcule en haut', 'Calcule en bas', 'Simplifie et réponds'),
     M('Il y a une racine et un nombre en bas', 'Trouve l\'expression conjuguée', 'Multiplie en haut et en bas', 'Calcule en bas', 'Simplifie avec le nombre du bas', 'Développe et réponds'),
     M('Encadrer une expression', 'Multiplie les trois parties', 'Calcule les bornes', 'Ajoute le même nombre partout', 'Écris la réponse'),
+  ],
+  'sommes-racines': [
+    M('Additionner trois racines', 'Simplifie chaque racine', 'Multiplie par le nombre de devant', 'Additionne les racines identiques', 'Écris la réponse'),
+  ],
+  'developper-racines': [
+    M('Multiplier deux racines', 'Multiplie les nombres de devant', 'Multiplie sous les racines', 'Simplifie la racine', 'Écris la réponse'),
+    M('Développer un carré', 'Choisis la bonne identité', 'Calcule A²', 'Calcule 2AB', 'Calcule B²', 'Écris la réponse'),
+    M('Mêmes nombres, signes différents', 'Reconnais la forme', 'Calcule A²', 'Calcule B²', 'Écris la réponse'),
+    M('Deux parenthèses différentes', 'Fais les quatre produits', 'Réunis les nombres', 'Réunis les racines', 'Écris la réponse'),
+  ],
+  'comparer-racines': [
+    M('Comparer deux nombres positifs', 'Calcule les deux carrés', 'Compare les deux carrés', 'Reviens aux nombres de départ'),
+    M('Comparer deux nombres négatifs', 'Calcule les deux carrés', 'Compare les deux carrés', 'Reviens aux nombres de départ', 'Mets le signe − des deux côtés'),
+    M('Encadrer une racine entre deux entiers', 'Cherche les carrés juste autour', 'Encadre le nombre sous la racine', 'Prends les trois racines'),
+    M('La racine d\'un carré', 'Écris une valeur absolue', 'Compare les deux nombres', 'Trouve le signe entre les barres', 'Enlève les barres'),
+  ],
+  'carre-egal': [
+    M('Le nombre est un carré parfait', 'Laisse x² tout seul', 'Regarde le signe du nombre', 'Prends la racine carrée', 'Écris les solutions'),
+    M('Le nombre n\'est pas un carré parfait', 'Laisse x² tout seul', 'Regarde le signe du nombre', 'Simplifie la racine', 'Écris les solutions'),
+    M('Compter les solutions', 'Laisse x² tout seul', 'Regarde le signe du nombre', 'Compte les solutions'),
   ],
   intervalles: [
     M('Une inégalité devient un intervalle', 'Lis les deux bornes', 'Regarde si chaque borne est prise', 'Écris l\'intervalle'),

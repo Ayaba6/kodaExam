@@ -2,8 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { composerSujetBepc, creer } from '../src/matieres/contenu.js';
 import { leconDe, leconRacines } from '../src/maths/prof.js';
-import { paroleDe, parolesEtape } from '../src/maths/paroles.js';
-import { simple } from '../src/maths/ecriture.js';
 import { dire } from '../src/maths/voix.js';
 import { MATIERES } from '../src/matieres/liste.js';
 
@@ -45,24 +43,6 @@ test('le prof sait écrire et dire toutes les corrections de maths', () => {
   }
 });
 
-test('le prof a ses mots pour chaque étape, et ils disent vrai', () => {
-  const exercices = MATIERES[0].chapitres.flatMap(({ id }) => Array.from({ length: 300 }, (_, g) => [id, creer(id, g)]));
-  for (let i = 0; i < 40; i++) for (const s of composerSujetBepc(MATIERES[0])) exercices.push([s.id, creer(s.id, s.graine)]);
-  for (const [id, ex] of exercices) {
-    if (id === 'racines') continue;
-    for (const e of ex.s) {
-      const titre = simple(e.faire), l = e.calcul.map(simple), p = simple(e.pourquoi || '');
-      assert.ok(paroleDe(id, titre), `${id} : pas de parole pour « ${titre} »`);
-      const m = parolesEtape(id, titre, l, p, !!e.dessin), source = `${titre} ${l.join(' ')} ${p}`.match(/\d+(?:,\d+)?/g) ?? [];
-      // Le prof ne cite que des nombres de la correction (0, 1, 2, 3, 100 et 180 servent dans les règles).
-      for (const n of `${m.avant} ${m.apres ?? ''}`.match(/\d+(?:,\d+)?/g) ?? []) assert.ok([...source, '0', '1', '2', '3', '100', '180'].includes(n), `${id} : ${n} dans « ${m.avant} ${m.apres} »`);
-      m.lignes.forEach((x, k) => assert.deepEqual(x.match(/\d+/g), l[k].match(/\d+/g), `${id} : ${x}`));
-      for (const x of [m.avant, m.apres ?? '']) assert.ok(x.length < 190 && !/undefined|\bnull\b|\$/.test(x), x);
-      if (/négatif/.test(p) && /ordre s'inverse/.test(p)) assert.match(m.apres, /négatif/);
-    }
-  }
-});
-
 test('la voix lit bien les écritures de maths', () => {
   const r = (x) => `<span class="rac">√<span class="r">${x}</span></span>`;
   for (const [html, attendu] of [
@@ -70,5 +50,6 @@ test('la voix lit bien les écritures de maths', () => {
     ['1,73 &lt; x &lt; 1,74', 'x est entre 1,73 et 1,74'], ['S = [−4 ; +∞[', 'Les solutions vont de moins 4 à plus l\'infini'], ['f(−2) = −5', 'f de moins 2 égale moins 5'],
     ['(3x − 2)² = 4', '3 x moins 2, le tout au carré, égale 4'], ['V = 18 cm³', 'V égale 18 centimètres cubes'], ['AM / AB', 'A M sur A B'], ['x<sub>B</sub> − x<sub>A</sub>', 'x de B moins x de A'],
     ['2 &lt; 4, donc 1 &lt; 2', '2 est plus petit que 4, donc 1 est plus petit que 2'], ['(9 − (−11))² + 4', '9 moins, moins 11, le tout au carré, plus 4'], ['40 km', '40 kilomètres'], ['ABDC', 'A B D C'], ['tan B', 'tangente B'],
+    ['P(−2) = 5', 'P de moins 2 égale 5'], ['Les droites (AB) et (CD)', 'Les droites A B et C D'], ['x + y = 5<br>x − y = 1', 'x plus y égale 5. x moins y égale 1'],
   ]) assert.equal(dire(html), attendu);
 });

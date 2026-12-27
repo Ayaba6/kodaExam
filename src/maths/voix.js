@@ -3,30 +3,34 @@ import { simple } from './ecriture.js';
 // Ce que la voix doit dire pour un calcul écrit : « √96 = 4√6 » devient « racine de 96 égale 4 racine de 6 ».
 const epeler = (m) => [...m].join(' ');
 export function dire(html) {
-  let t = simple(html).replace(/\u00a0/g, ' ');
+  let t = simple(html.replace(/([^\s.,:;?!])<br>/g, '$1. ')).replace(/\u00a0/g, ' ');
   const r = (a, b) => { t = t.replace(a, b); };
   r(/[«»]/g, '');
+  r(/⟫ ?\((−?[\d,]+) ; (−?[\d,]+)\)/g, '⟫, de coordonnées $1 et $2'); r(/([vV]ecteurs? )⟪([^⟫]*)⟫/g, '$1$2'); r(/⟪([^⟫]*)⟫/g, ' vecteur $1 ');
   // Un encadrement se dit « … est entre … et … ».
   r(/(donne |que | et )(−?[\d,]+) [<≤] ([^<≤:.]{1,12}?) [<≤] (−?[\d,]+)(?=[ .]|$)/g, '$1$3 est entre $2 et $4');
   r(/(^|: |donne )((?:(?!, )[^<≤:.])+) [<≤] ((?:(?!, )[^<≤:.])+) [<≤] ((?:(?!, )[^<≤:.])+)/g, '$1$3 est entre $2 et $4');
   r(/√⟦([^⟧]*)⟧(?= [+−])/g, ' racine de $1, '); r(/√⟦([^⟧]*)⟧/g, ' racine de $1 ');
+  r(/√(\d+)(?= [+−])/g, ' racine de $1, '); r(/√(\d+)/g, ' racine de $1 ');
   r(/(\p{L})_(\p{L})/gu, '$1 de $2 ');
   // Unités et symboles collés aux nombres.
   r(/(\d) km\b/g, '$1 kilomètres'); r(/cm³/g, 'centimètres cubes'); r(/cm²/g, 'centimètres carrés'); r(/(\d) cm\b/g, '$1 centimètres'); r(/(\d) m³/g, '$1 mètres cubes'); r(/(\d) m²/g, '$1 mètres carrés'); r(/(\d) m(?![\p{L}])/gu, '$1 mètres'); r(/(\d) F\b/g, '$1 francs');
   r(/\bcm\b/g, 'centimètres'); r(/ ?%/g, ' pour cent'); r(/°/g, ' degrés');
   // Droites, segments, points et intervalles.
   r(/ ∈ /g, ' appartient à '); r(/\bI ∩ J/g, 'I inter J');
+  r(/([lL]es droites) \(([A-Z]{1,2})\) et \(([A-Z]{1,2})\)/g, (_, a, b, c) => `${a} ${epeler(b)} et ${epeler(c)}`);
   r(/([lL]a droite|[lL]es droites) \(([A-Z]{1,2})\)/g, (_, a, b) => `${a} ${epeler(b)}`);
   r(/(^|[ (])\(([A-Z]{2}|[DL])\)/g, (_, a, b) => `${a}la droite ${epeler(b)}`);
   r(/([lL]e segment|[lL]e diamètre|[dD]iamètre) \[([A-Z]{2})\]/g, (_, a, b) => `${a} ${epeler(b)}`);
   r(/\[([A-Z]{2})\]/g, (_, b) => `le segment ${epeler(b)}`);
   r(/\bde le segment/g, 'du segment'); r(/\bà le segment/g, 'au segment');
+  r(/S = ∅/g, 'L\'ensemble des solutions est vide'); r(/S = \{(−?\d+)\}/g, 'La seule solution est $1');
   r(/S = \{([^}]*)\}/g, (_, x) => `Les solutions sont ${x.replace(/ ; /g, ' et ')}`);
   r(/S = [[\]]([^;[\]]+) ; ([^;[\]]+)[[\]]/g, 'Les solutions vont de $1 à $2');
   r(/[[\]](−?[\d,∞−+]+) ; (−?[\d,∞−+]+)[[\]]/g, 'l\'intervalle de $1 à $2');
   r(/\b([A-Z])\((−?[\d,]+) ; (−?[\d,]+)\)/g, '$1, de coordonnées $2 et $3,');
   r(/\((−?[\d,]+) ; (−?[\d,]+)\)/g, '$1 et $2');
-  r(/\b([fg])\(([^()]*)\)/g, '$1 de $2');
+  r(/\b([fgP])\(([^()]*)\)/g, '$1 de $2');
   r(/\|([^|]+)\|/g, 'la valeur absolue de $1, ');
   // Parenthèses et puissances.
   r(/\((−?[\d,]+ [+−]) \((−[\d,]+)\)\)²/g, '$1 $2, le tout au carré, ');

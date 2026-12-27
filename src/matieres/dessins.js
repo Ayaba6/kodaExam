@@ -31,13 +31,15 @@ export function escalier(N, carres) {
 export const tri = (xs, nombres) => svg(320, 84, `Les x : ${xs.join(' ')}. Les nombres : ${nombres.join(' ')}.`, [[xs, 4, 'Les x'], [nombres, 172, 'Les nombres']].map(([l, x, nom]) => texte(x + 72, 16, nom, { c: RED }) + `<rect x="${x}" y="26" width="144" height="52" rx="8" fill="none" stroke="${INK}" stroke-width="2.5"/>` + l.map((t, i) => boite(x + 8 + i * 66, 34, 62, 36, t)).join('')).join('') + texte(160, 58, '='));
 
 // Une droite graduée. zone = partie coloriée [a, b] (Infinity possible) ; points = [x, 'plein' | 'vide' (nombre exclu) | 'interdit' | 'centre'].
+// −1/3 s'écrit en fraction, 0,25 reste à virgule.
+const marque = (x) => { for (let q = 1; q < 10; q++) if (Math.abs(x * 100 - Math.round(x * 100)) > 1e-6 && Math.abs(x * q - Math.round(x * q)) < 1e-9) return `${n(Math.round(x * q))}/${q}`; return n(x); };
 export function axe(points, zone, legende = '') {
   const xs = [...points.map((p) => p[0]), ...(zone ?? []).filter(Number.isFinite)], e = Math.max(...xs) - Math.min(...xs) || 4, a = Math.min(...xs) - e * 0.3, b = Math.max(...xs) + e * 0.3, X = (x) => 16 + 288 * (x - a) / (b - a);
   const y = legende ? 52 : 26;
-  return svg(320, y + 34, `Droite graduée : ${points.map((p) => `${n(p[0])} ${p[1] === 'interdit' ? 'interdit' : ''}`).join(', ')} ${legende}`, fleche(8, y, 314, y, INK, 2)
+  return svg(320, y + 34, `Droite graduée : ${points.map((p) => `${marque(p[0])} ${p[1] === 'interdit' ? 'interdit' : ''}`).join(', ')} ${legende}`, fleche(8, y, 314, y, INK, 2)
     + (zone ? trait(X(Math.max(a, zone[0])), y, zone[1] === Infinity ? 300 : X(zone[1]), y, OK, 8, 'opacity=".55"') : '')
     + (legende ? texte(160, 16, legende, { c: RED, s: 15 }) : '')
-    + points.map(([x, t]) => (t === 'interdit' ? trait(X(x) - 8, y - 8, X(x) + 8, y + 8, RED, 4) + trait(X(x) - 8, y + 8, X(x) + 8, y - 8, RED, 4) : t === 'centre' ? rond(X(x), y, 4) : rond(X(x), y, 7, OK, t === 'vide' ? 'var(--paper)' : OK)) + texte(X(x), y + 28, n(x), { c: t === 'interdit' ? RED : INK })).join(''));
+    + points.map(([x, t]) => (t === 'interdit' ? trait(X(x) - 8, y - 8, X(x) + 8, y + 8, RED, 4) + trait(X(x) - 8, y + 8, X(x) + 8, y - 8, RED, 4) : t === 'centre' ? rond(X(x), y, 4) : rond(X(x), y, 7, OK, t === 'vide' ? 'var(--paper)' : OK)) + texte(X(x), y + 28, marque(x), { c: t === 'interdit' ? RED : INK })).join(''));
 }
 // Deux intervalles l'un au-dessus de l'autre, et leur partie commune. Une ligne : [nom, [début, 'plein' | 'vide'], [fin, …]].
 export function commun(I, J, [c, d]) {
@@ -114,7 +116,7 @@ export function repere(points, segments = [], droites = [], { marches } = {}) {
   // Une droite est coupée aux bords du dessin.
   for (const [a, b, c = RED] of droites) { const bouts = [[x0, a * x0 + b], [x1, a * x1 + b], ...(a ? [[(y0 - b) / a, y0], [(y1 - b) / a, y1]] : [])].filter(([x, y]) => x >= x0 - 1e-9 && x <= x1 + 1e-9 && y >= y0 - 1e-9 && y <= y1 + 1e-9).sort((s, t) => s[0] - t[0]); if (bouts.length > 1) g += trait(X(bouts[0][0]), Y(bouts[0][1]), X(bouts.at(-1)[0]), Y(bouts.at(-1)[1]), c, 3); }
   if (marches) { const [p, q] = marches.map((s) => points[s]); g += trait(X(p[0]), Y(p[1]), X(q[0]), Y(p[1]), OK, 3, 'stroke-dasharray="5 4"') + trait(X(q[0]), Y(p[1]), X(q[0]), Y(q[1]), OK, 3, 'stroke-dasharray="5 4"'); }
-  for (const [p, q, c = INK] of segments) g += trait(X(points[p][0]), Y(points[p][1]), X(points[q][0]), Y(points[q][1]), c, 3);
+  for (const [p, q, c = INK, pointe] of segments) g += (pointe ? fleche : trait)(X(points[p][0]), Y(points[p][1]), X(points[q][0]), Y(points[q][1]), c, 3);
   for (const [nom, [x, y]] of Object.entries(points)) {
     // La lettre se met loin des traits : hors de la figure, ou à côté de la droite.
     const plat = P.length < 3 || Math.abs((P[1][0] - P[0][0]) * (P[2][1] - P[0][1]) - (P[1][1] - P[0][1]) * (P[2][0] - P[0][0])) < 1e-9;
@@ -225,3 +227,77 @@ export const transfert = (oxydant, reducteur) => svg(320, 100, `L'oxygène passe
 export const tableau = (noms, a, b) => { const l = 304 / noms.length; return svg(320, 100, `Tableau : ${noms.map((x, i) => `${x} ${a[i]} puis ${b[i]}`).join(', ')}`, noms.map((x, i) => { const g = 8 + i * l; return `<rect x="${k(g)}" y="28" width="${k(l)}" height="33" fill="${SOFT}" stroke="${INK}" stroke-width="2"/><rect x="${k(g)}" y="61" width="${k(l)}" height="33" fill="none" stroke="${INK}" stroke-width="2"/>` + texte(g + l / 2, 18, x, { s: 15 }) + texte(g + l / 2, 51, a[i]) + texte(g + l / 2, 84, b[i], { c: b[i] === '?' ? RED : INK, gras: b[i] === '?' }); }).join('')); };
 // L'air : une part de dioxygène pour quatre parts de diazote.
 export const air = (part, tout) => svg(320, 90, `L'air partagé en cinq parts de ${part} : une de dioxygène, quatre de diazote`, Array.from({ length: 5 }, (_, i) => boite(12 + i * 60, 24, 56, 38, i ? 'N₂' : 'O₂', i ? INK : RED)).join('') + texte(40, 16, part, { c: RED, s: 15 }) + texte(160, 84, `air : ${tout}`, { s: 15 }));
+
+/* Maths : vecteurs, triangles, cercles, régions du plan (programme de 3e) */
+const chemin = (d, c = INK, e = 3, fond = 'none', plus = '') => `<path d="${d}" fill="${fond}" stroke="${c}" stroke-width="${e}" stroke-linejoin="round" ${plus}/>`;
+// Des vecteurs mis bout à bout. noms = points dans l'ordre. En vert : du premier au dernier.
+export function chaine(noms) {
+  const P = [[30, 104], [120, 30], [220, 84], [294, 24]].slice(0, noms.length), fin = P.at(-1), ferme = noms.length > 2 && noms[0] === noms.at(-1);
+  if (ferme) P[P.length - 1] = P[0];
+  return svg(320, 134, `Chemin ${noms.join(', puis ')}`, P.slice(1).map((p, i) => fleche(...P[i], ...p, INK)).join('') + (ferme ? '' : fleche(...P[0], ...fin, OK, 4)) + noms.slice(0, ferme ? -1 : undefined).map((x, i) => texte(P[i][0] + (i ? 0 : -14), P[i][1] + (P[i][1] > 80 ? 24 : -9), x, { gras: true })).join(''));
+}
+// Parallélogramme. fleches = [['A', 'B', couleur]].
+export function parallelogramme(noms, fleches = []) {
+  const P = Object.fromEntries(noms.map((x, i) => [x, [[50, 118], [210, 118], [270, 34], [110, 34]][i]])), C = { rouge: RED, vert: OK, encre: INK };
+  return svg(320, 152, `Parallélogramme ${noms.join('')}`, chemin(`M${noms.map((x) => P[x].join(' ')).join('L')}Z`, INK, 2, SOFT) + fleches.map(([a, b, c]) => fleche(...P[a], ...P[b], C[c], 5)).join('') + noms.map((x, i) => texte(P[x][0] + [-16, 16, 16, -16][i], P[x][1] + (i < 2 ? 20 : -8), x, { gras: true })).join(''));
+}
+// Triangle ABC rectangle en A, avec la hauteur [AH]. cotes = { AB, AC, BC, AH, BH, CH } ; vif = segments en rouge.
+export function hauteurTriangle(cotes = {}, vif = []) {
+  const A = [115.2, 24], B = [30, 137.6], C = [266, 137.6], H = [115.2, 137.6], c = (x) => (vif.includes(x) ? RED : INK), t = (x, ...p) => (cotes[x] ? texte(...p, cotes[x], { c: c(x), s: 15 }) : ''), l = (x, p, q) => trait(...p, ...q, c(x), vif.includes(x) ? 5 : 3);
+  return svg(320, 186, `Triangle ABC rectangle en A, H est le pied de la hauteur issue de A. ${Object.entries(cotes).map(([a, b]) => `${a} : ${b}`).join(', ')}`, chemin(`M${A}L${B}L${C}Z`, INK, 3, SOFT) + l('AB', A, B) + l('AC', A, C) + l('BC', B, C) + l('BH', B, H) + l('CH', H, C) + l('AH', A, H) + chemin('M115 124h13v13', INK, 2) + chemin('M107 35l10 8 9-11', INK, 2)
+    + texte(115, 16, 'A') + texte(14, 146, 'B') + texte(284, 146, 'C') + texte(115, 156, 'H') + t('AB', 48, 78) + t('AC', 222, 74) + t('BC', 150, 180) + t('AH', 146, 104) + t('BH', 70, 156) + t('CH', 190, 156));
+}
+// Projection orthogonale de [AB] sur la droite (D) : H et K sont les projetés.
+export const projection = (AB, HK) => svg(320, 160, `Le segment AB se projette sur la droite D en HK. AB : ${AB}, HK : ${HK}`, trait(10, 130, 300, 130, INK, 2.5) + trait(60, 96, 240, 24, INK, 4) + trait(60, 96, 60, 130, INK, 2, 'stroke-dasharray="5 4"') + trait(240, 24, 240, 130, INK, 2, 'stroke-dasharray="5 4"') + trait(60, 130, 240, 130, RED, 6) + chemin('M60 120h10v10M240 120h-10v10', INK, 2) + texte(46, 92, 'A') + texte(254, 24, 'B') + texte(60, 152, 'H') + texte(240, 152, 'K') + texte(296, 122, '(D)', { s: 14 }) + texte(136, 48, AB, { s: 15 }) + texte(150, 152, HK, { c: RED, s: 15 }));
+// Distance de M à une droite : MH est perpendiculaire à (D).
+export const distanceDroite = (MA, AH, MH) => svg(320, 160, `MH est la distance de M à la droite D. MA : ${MA}, AH : ${AH}, MH : ${MH}`, trait(10, 130, 306, 130, INK, 2.5) + trait(110, 24, 110, 130, RED, 5) + trait(110, 24, 240, 130, INK, 3) + chemin('M110 118h12v12', INK, 2) + texte(110, 16, 'M') + texte(110, 152, 'H') + texte(240, 152, 'A') + texte(298, 122, '(D)', { s: 14 }) + texte(100, 82, MH, { c: RED, a: 'end', s: 15 }) + texte(188, 70, MA, { a: 'start', s: 15 }) + texte(174, 152, AH, { s: 15 }));
+// Thalès en papillon : (BM) et (CN) se coupent en A.
+export const papillon = (L = {}) => svg(320, 200, 'Les droites BM et CN se coupent en A. MN et BC sont parallèles.', chemin('M160 84L112 28H208Z', RED, 4, SOFT) + chemin('M160 84L250 176H70Z', INK, 3) + texte(178, 90, 'A') + texte(100, 24, 'N', { c: RED }) + texte(220, 24, 'M', { c: RED }) + texte(56, 184, 'B') + texte(264, 184, 'C') + texte(160, 20, L.MN ?? '', { c: RED, s: 15 }) + texte(160, 194, L.BC ?? '', { s: 15 }) + texte(194, 62, L.AM ?? '', { c: RED, a: 'start', s: 15 }) + texte(104, 128, L.AB ?? '', { a: 'end', s: 15 }) + texte(126, 62, L.AN ?? '', { c: RED, a: 'end', s: 15 }) + texte(216, 128, L.AC ?? '', { a: 'start', s: 15 }));
+// Partager [AB] en q parts égales, M au bout de p parts.
+export function partage(q, p) {
+  const X = (i) => 30 + 260 * i / q, bas = 40, D = (i) => [30 + 190 * i / q, bas + 100 * i / q];
+  return svg(320, 162, `Segment AB partagé en ${q} parts égales, M au bout de ${p}`, trait(30, bas, 290, bas, INK, 3) + trait(30, bas, X(p), bas, RED, 6) + trait(30, bas, 238, bas + 110, INK, 2) + Array.from({ length: q }, (_, i) => trait(...D(i + 1), X(i + 1), bas, i + 1 === q ? INK : LINE, 2, i + 1 === q ? '' : 'stroke-dasharray="5 4"') + rond(...D(i + 1), 3)).join('') + texte(20, 32, 'A') + texte(300, 32, 'B') + rond(X(p), bas, 4, RED) + texte(X(p), 28, 'M', { c: RED }));
+}
+// Quadrilatère inscrit : les angles B et D sont opposés.
+export const inscrit4 = (b, d) => svg(320, 196, `Quadrilatère ABCD sur un cercle. Angle B : ${b}, angle D : ${d}`, rond(160, 98, 80, INK, SOFT) + chemin('M86 128L128 25L236 74L190 172Z', INK, 3) + texte(70, 136, 'A') + texte(122, 18, 'B', { c: RED }) + texte(252, 74, 'C') + texte(196, 192, 'D', { c: RED }) + texte(136, 56, b, { c: RED, s: 15 }) + texte(184, 152, d, { c: RED, s: 15 }));
+// Triangle isocèle fait de deux rayons.
+export const deuxRayons = (o, a) => svg(320, 190, `Triangle OAB, OA et OB sont deux rayons. Angle O : ${o}, angles A et B : ${a}`, rond(160, 92, 78, INK, SOFT) + chemin('M160 92L100 142H220Z', RED, 3.5) + rond(160, 92, 3) + texte(160, 82, 'O') + texte(84, 156, 'A') + texte(236, 156, 'B') + texte(160, 118, o, { s: 14 }) + texte(130, 137, a, { c: RED, s: 13 }) + texte(190, 137, a, { c: RED, s: 13 }));
+// Une droite et un cercle : d = distance du centre à la droite, r = rayon.
+export function droiteCercle(d, r, L = {}) {
+  const e = 100 / Math.max(d, r * 1.1), R = r * e, y = 14 + R + d * e, cy = 14 + R, m = d < r ? Math.sqrt(R * R - (d * e) ** 2) : 0, h = Math.max(y, cy + R) + 26;
+  return svg(320, k(h), `Cercle de rayon ${n(r)}, droite à la distance ${n(d)} du centre`, rond(150, cy, k(R), INK, SOFT) + trait(10, y, 310, y, RED, 4) + (L.corde ? trait(150, cy, 150 + m, y, INK, 3) + texte(150 - m, y + 20, 'A') + texte(150 + m, y + 20, 'B') : '') + trait(150, cy, 150, y, OK, 3, 'stroke-dasharray="5 4"') + rond(150, cy, 3) + texte(138, cy - 2, 'O') + texte(150, y + 20, 'H') + texte(144, (cy + y) / 2 + 8, `d = ${n(d)}`, { c: OK, s: 14, a: 'end' }).replace('style="', 'stroke="var(--paper)" stroke-width="4" paint-order="stroke" style="') + (d < r && !L.corde ? rond(150 - m, y, 4, RED) + rond(150 + m, y, 4, RED) : ''));
+}
+// Tangente en T, issue de P.
+export const tangente = (OT, PT, OP) => svg(320, 176, `La droite PT est tangente au cercle de centre O. OT : ${OT}, PT : ${PT}, OP : ${OP}`, rond(90, 82, 66, INK, SOFT) + chemin('M90 82L118 142L288 62.7Z', INK, 3) + trait(118, 142, 288, 62.7, RED, 5) + chemin('M112 129l13-6 6 13', INK, 2) + rond(90, 82, 3) + texte(76, 78, 'O') + texte(116, 164, 'T') + texte(302, 62, 'P') + texte(94, 124, OT, { a: 'end', s: 15 }) + texte(214, 126, PT, { c: RED, s: 15 }) + texte(196, 62, OP, { s: 15 }));
+// Diagramme circulaire : une part en rouge.
+export function camembert(degres, t) {
+  const a = degres * Math.PI / 180, p = [160 + 70 * Math.sin(a), 80 - 70 * Math.cos(a)], m = [160 + 40 * Math.sin(a / 2), 86 - 40 * Math.cos(a / 2)];
+  return svg(320, 160, `Diagramme circulaire, une part de ${n(degres)} degrés`, rond(160, 80, 70, INK, SOFT) + `<path d="M160 80L160 10A70 70 0 ${degres > 180 ? 1 : 0} 1 ${k(p[0])} ${k(p[1])}Z" fill="${RED}" fill-opacity=".25" stroke="${RED}" stroke-width="3"/>` + texte(...m, t, { s: 14, gras: true }));
+}
+// Une région du plan. ineg = [a, b, c, s] pour ax + by + c s 0. En vert : les points qui vont.
+export function region(ineg, points = {}) {
+  const M = 6, X = (x) => 160 + x * 17, Y = (y) => 108 - y * 17, W = 8.8;
+  let poly = [[-W, -M], [W, -M], [W, M], [-W, M]];
+  for (const [a, b, c, s] of ineg) {
+    const v = ([x, y]) => (s === '<' || s === '≤' ? -1 : 1) * (a * x + b * y + c), sortie = [];
+    poly.forEach((p, i) => { const q = poly[(i + 1) % poly.length], u = v(p), w = v(q); if (u >= 0) sortie.push(p); if (u * w < 0) sortie.push([p[0] + (q[0] - p[0]) * u / (u - w), p[1] + (q[1] - p[1]) * u / (u - w)]); });
+    poly = sortie;
+  }
+  let g = '';
+  for (let i = -8; i <= 8; i++) g += trait(X(i), Y(-M), X(i), Y(M), LINE, 1);
+  for (let j = -M; j <= M; j++) g += trait(X(-W), Y(j), X(W), Y(j), LINE, 1);
+  if (poly.length > 2) g += `<path d="M${poly.map(([x, y]) => `${k(X(x))} ${k(Y(y))}`).join('L')}Z" fill="${OK}" opacity=".25"/>`;
+  g += fleche(X(-W), Y(0), X(W), Y(0), INK, 1.5) + fleche(X(0), Y(-M), X(0), Y(M), INK, 1.5);
+  for (const [a, b, c] of ineg) { const b2 = b ? [[-W, (a * W - c) / b], [W, (-a * W - c) / b]] : [], a2 = a ? [[(b * M - c) / a, -M], [(-b * M - c) / a, M]] : [], l = [...b2, ...a2].filter(([x, y]) => Math.abs(x) <= W + 1e-9 && Math.abs(y) <= M + 1e-9).sort((p, q) => p[0] - q[0] || p[1] - q[1]); if (l.length > 1) g += trait(X(l[0][0]), Y(l[0][1]), X(l.at(-1)[0]), Y(l.at(-1)[1]), RED, 3); }
+  for (const [nom, [x, y]] of Object.entries(points)) g += rond(X(x), Y(y), 4) + texte(X(x) + 11, Y(y) - 7, nom, { gras: true });
+  return svg(320, 216, `Région du plan, solutions en vert. ${Object.entries(points).map(([a, [x, y]]) => `${a} (${n(x)} ; ${n(y)})`).join(', ')}`, g);
+}
+// Une fonction en deux morceaux : [x, y] au départ, au changement, à la fin. vif = morceau en rouge (0 ou 1).
+export function morceaux([p, q, r], vif, legende = ['', '']) {
+  const X = (x) => 40 + 250 * (x - p[0]) / (r[0] - p[0]), h = Math.max(p[1], q[1], r[1]), Y = (y) => 124 - 104 * y / h, S = [p, q, r].map(([x, y]) => [X(x), Y(y)]);
+  return svg(320, 158, `Deux segments : de ${n(p[0])} à ${n(q[0])}, puis de ${n(q[0])} à ${n(r[0])}`, fleche(30, 124, 312, 124, INK, 2) + fleche(40, 132, 40, 8, INK, 2) + trait(S[1][0], S[1][1], S[1][0], 124, INK, 2, 'stroke-dasharray="5 4"') + [0, 1].map((i) => trait(...S[i], ...S[i + 1], i === vif ? RED : INK, i === vif ? 6 : 3)).join('') + texte(X(q[0]), 146, n(q[0])) + texte(X(p[0]) + 8, 146, n(p[0])) + texte(306, 146, legende[0], { a: 'end', s: 14 }) + texte(50, 16, legende[1], { a: 'start', s: 14 }));
+}
+// Pavé droit avec la diagonale de la base et celle du solide.
+export const pave = (a, b, c, d) => svg(320, 180, `Pavé droit de longueur ${a}, de largeur ${b}, de hauteur ${c}, diagonale ${d}`, chemin('M60 60H220V150H60ZM60 60L104 24H264L220 60M264 24V114L220 150', INK, 3) + chemin('M104 24V114H264M104 114L60 150', INK, 1.5, 'none', 'stroke-dasharray="5 4"') + trait(60, 150, 264, 114, OK, 3) + trait(60, 150, 264, 24, RED, 4) + texte(140, 170, a) + texte(266, 146, b) + texte(284, 74, c) + texte(142, 88, d, { c: RED, gras: true }));
+// Une figure et son image : mêmes longueurs, mêmes angles.
+export const jumelles = (u, v) => svg(320, 130, `Les triangles ${u.join('')} et ${v.join('')} ont les mêmes mesures`, chemin('M20 104H110L46 30Z', INK, 3, SOFT) + chemin('M200 104H290L226 30Z', RED, 3, SOFT) + fleche(126, 66, 182, 66, OK) + [[u, 0, INK], [v, 180, RED]].map(([s, d, c]) => texte(46 + d, 22, s[0], { c }) + texte(18 + d, 124, s[1], { c }) + texte(112 + d, 124, s[2], { c })).join(''));

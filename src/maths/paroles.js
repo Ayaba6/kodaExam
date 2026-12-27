@@ -2,6 +2,7 @@
 // Clé : le titre de l'étape, avec # à la place des nombres. Valeur : [avant, lignes, après].
 // « lignes » : une phrase par calcul, où $ est le calcul lu. « après » : null pour ne rien dire, rien pour garder la raison de la correction.
 // Une phrase peut être une fonction de c = { l: calculs, p: raison, d: y a-t-il un dessin, t: titre }.
+import { DIRE, TEXTES } from './textes.js';
 const nb = (t) => t.match(/−?\d+(?: \d{3})*(?:,\d+)?/g) ?? [];
 const petit = (t) => t[0].toLowerCase() + t.slice(1);
 const siDessin = (t) => (c) => (c.d ? t : null);
@@ -19,6 +20,47 @@ const COMMUN = {
 };
 
 export const PAROLES = {
+  'sommes-racines': {
+    'Simplifie chaque racine': ['Les racines sont différentes. On ne peut pas encore les additionner. Alors je simplifie chacune.', [], 'Je divise par 4, 9, 25 ou 49, et je fais sortir les carrés.'],
+    'Multiplie par le nombre de devant': ['Je regarde le nombre devant chaque racine.', [], (c) => (/Rien/.test(c.p) ? c.p : 'Je multiplie les nombres. La racine, elle, ne change pas.')],
+    'Additionne les racines identiques': ['Maintenant, je mets ensemble les racines identiques.', [], (c) => (/nombre et/.test(c.p) ? 'C\'est le piège ! Un nombre et une racine, ça ne s\'additionne pas.' : 'Je compte les racines, comme on compte des mangues.')],
+    'Écris la réponse': ['Et voici la réponse.', [], (c) => (/loin/.test(c.p) ? 'Je m\'arrête là. On ne peut pas aller plus loin.' : null)],
+  },
+  'developper-racines': {
+    'Multiplie les nombres de devant': ['Je commence par les nombres qui sont devant les racines.'],
+    'Multiplie sous les racines': ['Maintenant, les racines.', [], 'Une racine fois une racine, c\'est la racine du produit.'],
+    'Simplifie la racine': ['Peut-on simplifier cette racine ? Oui.', [], 'Je divise par 4, 9, 25 ou 49, et je fais sortir les carrés.'],
+    'Choisis la bonne identité': ['C\'est une parenthèse au carré. Je prends la bonne identité.'],
+    'Reconnais la forme': ['Regarde : les mêmes nombres, mais un plus et un moins. C\'est une identité remarquable.'],
+    'Calcule A²': ['Je calcule A au carré.'],
+    'Calcule #AB': ['Maintenant, le double produit. Beaucoup d\'élèves l\'oublient.', [], 'La racine reste.'],
+    'Calcule B²': ['Et B au carré.'],
+    'Fais les quatre produits': ['Chaque terme de la première parenthèse multiplie chaque terme de la deuxième. Ça fait quatre produits.', [], siDessin('Dans le tableau, il y a une case pour chaque produit.')],
+    'Réunis les nombres': ['Je mets les nombres ensemble.', [], null],
+    'Réunis les racines': ['Puis je mets les racines ensemble.', [], null],
+    'Écris la réponse': ['Et voici la réponse.', [], (c) => (/annulent/.test(c.p) ? 'Regarde : la racine a disparu. Les deux cases avec la racine s\'annulent.' : /×/.test(c.p) ? null : 'Les nombres ensemble, la racine à part. On ne peut pas les additionner.')],
+  },
+  'comparer-racines': {
+    'Calcule les deux carrés': ['Lequel est le plus grand ? Avec des racines, ça ne se voit pas. Alors je calcule les carrés.'],
+    'Compare les deux carrés': ['Maintenant, c\'est facile de comparer.', [], null],
+    'Reviens aux nombres de départ': ['Je reviens aux nombres de départ.', [], 'Entre deux nombres positifs, le plus grand est celui qui a le plus grand carré.'],
+    'Mets le signe − des deux côtés': ['Il reste le signe moins.', [], 'C\'est le piège ! Avec le signe moins, l\'ordre s\'inverse.'],
+    'Cherche les carrés juste autour': ['Je cherche deux carrés : un juste avant, un juste après.'],
+    'Encadre le nombre sous la racine': ['Je place le nombre entre les deux carrés.'],
+    'Prends les trois racines': ['Je prends la racine partout.'],
+    'Écris une valeur absolue': ['La racine d\'un carré, ce n\'est pas toujours le nombre. C\'est sa valeur absolue.', [], 'Pourquoi ? Parce qu\'une racine n\'est jamais négative.'],
+    'Compare les deux nombres': ['Entre les barres, quel est le plus grand ? Je compare les carrés.', [], null],
+    'Trouve le signe entre les barres': ['Donc, entre les barres, quel est le signe ?', [], (c) => (/positif/.test(c.l[0]) ? 'Un grand nombre moins un petit, c\'est positif.' : 'Un petit nombre moins un grand, c\'est négatif.')],
+    'Enlève les barres': ['Je peux enlever les barres.', [], (c) => (/Déjà/.test(c.p) ? 'C\'était déjà positif. Donc on ne change rien.' : 'C\'était négatif. Donc on change tous les signes.')],
+  },
+  'carre-egal': {
+    'Laisse x² tout seul': ['On veut d\'abord x au carré tout seul.'],
+    'Regarde le signe du nombre': ['Avant de continuer, je regarde le signe.', [], (c) => (/positif/.test(c.l[0]) ? 'Donc il y a deux solutions : une positive et une négative.' : /négatif/.test(c.l[0]) ? 'C\'est le piège ! Un nombre fois lui-même, ça n\'est jamais négatif.' : 'Un seul nombre a pour carré zéro : c\'est zéro.')],
+    'Prends la racine carrée': ['Quel nombre a ce carré ? Il y en a deux.', [], 'Un nombre et son opposé ont le même carré.'],
+    'Simplifie la racine': ['Ce n\'est pas un carré parfait. Alors on garde une racine, et on la simplifie.', [], 'Je fais sortir les carrés, comme dans la première leçon.'],
+    'Écris les solutions': ['J\'écris les deux solutions.', [], 'N\'oublie jamais la solution négative !'],
+    'Compte les solutions': ['Donc, combien de solutions ?', [], null],
+  },
   intervalles: {
     'Lis les deux bornes': ['Entre quels nombres se trouve x ? Je cherche les deux bornes.', [], (c) => (/∞/.test(c.l.join()) ? c.p : null)],
     'Regarde si chaque borne est prise': ['Pour chaque borne, je me demande : est-ce qu\'on la prend ?', [], (c) => (/∞/.test(c.l.join()) ? 'L\'infini n\'est pas un nombre. On ne le prend jamais. Regarde la droite.' : 'Avec « inférieur ou égal », on prend la borne. Sinon, elle est exclue. Rond plein : pris. Rond vide : exclu.')],
@@ -265,6 +307,10 @@ export const PAROLES = {
 
 // La dernière phrase de la leçon : ce qu'il faut garder en tête. La première règle dont une étape de l'exercice porte le titre gagne.
 const RETIENS = {
+  'sommes-racines': [[/./, 'on additionne seulement les racines identiques']],
+  'developper-racines': [[/sous les racines/, 'les nombres avec les nombres, les racines avec les racines'], [/2AB/, 'n\'oublie pas le double produit'], [/Reconnais/, 'A moins B, fois A plus B, c\'est A au carré moins B au carré'], [/quatre/, 'quatre produits, puis on réunit ce qui se ressemble']],
+  'comparer-racines': [[/Mets le signe/, 'avec le signe moins, l\'ordre s\'inverse'], [/deux carrés/, 'pour comparer des racines, on compare les carrés'], [/trois racines/, 'cherche les deux carrés juste autour'], [/valeur absolue/, 'la racine d\'un carré, c\'est une valeur absolue']],
+  'carre-egal': [[/Compte/, 'un carré n\'est jamais négatif'], [/./, 'il y a deux solutions, un nombre et son opposé']],
   intervalles: [[/crochets|bornes/, 'borne prise, le crochet se ferme sur elle'], [/Divise/, 'diviser par un nombre négatif change l\'ordre'], [/commune/, 'la partie commune, c\'est là où les deux sont ensemble']],
   encadrements: [[/^Encadre −y/, 'pour une différence, on encadre d\'abord l\'opposé'], [/^Additionne/, 'gauche avec gauche, droite avec droite'], [/^Multiplie/, 'on multiplie seulement quand tout est positif']],
   'sans-barres': [[/distance/, 'une distance n\'est jamais négative'], [/intérieur/, 'du côté négatif, on change tous les signes']],
@@ -287,7 +333,7 @@ const RETIENS = {
   classes: [[/centre/, 'on travaille avec le centre de chaque classe'], [/Lis sa classe/, 'la classe modale a le plus grand effectif']],
 };
 export function finDe(id, titres) {
-  const mot = RETIENS[id]?.find(([motif]) => titres.some((t) => motif.test(t)))?.[1];
+  const mot = (RETIENS[id] ?? TEXTES[id]?.retiens)?.find(([motif]) => titres.some((t) => motif.test(t)))?.[1];
   return `C'est fini.${mot ? ` Retiens bien : ${mot}.` : ''} Maintenant, refais-le seul sur ta feuille.`;
 }
 
@@ -299,7 +345,10 @@ export function parler(ligne) {
 }
 
 export const cleDe = (titre) => titre.replace(/point [A-Z]$/, 'point @').replace(/\d+/g, '#');
-export const paroleDe = (id, titre) => PAROLES[id]?.[cleDe(titre)] ?? COMMUN[cleDe(titre)];
+export function paroleDe(id, titre) {
+  const p = PAROLES[id]?.[cleDe(titre)] ?? TEXTES[id]?.paroles?.[cleDe(titre)] ?? COMMUN[cleDe(titre)] ?? DIRE[cleDe(titre)];
+  return typeof p === 'string' ? [p] : p;
+}
 
 // Les phrases d'une étape : { avant, lignes, apres }. Sans parole écrite, on garde les mots de la correction.
 export function parolesEtape(id, titre, l, p, d) {

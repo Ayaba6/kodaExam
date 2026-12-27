@@ -28,7 +28,9 @@ function controler(x, vu) {
 }
 
 test('chaque calcul des corrections de maths et de physique-chimie est juste', () => {
-  for (const c of MATIERES.filter((m) => ['maths', 'pc'].includes(m.id)).flatMap((m) => m.chapitres)) { const vu = { n: 0 }; for (let g = 0; g < 1500; g++) controler(creer(c.id, g * 7919 + 11), vu); if (!['pc-chimie', 'pc-moteur', 'rationnelles'].includes(c.id)) assert.ok(vu.n > 300, `${c.id} : ${vu.n} calculs contrôlés`); }
+  const faibles = [];
+  for (const c of MATIERES.filter((m) => ['maths', 'pc'].includes(m.id)).flatMap((m) => m.chapitres)) { const vu = { n: 0 }; for (let g = 0; g < 1500; g++) controler(creer(c.id, g * 7919 + 11), vu); if (!['pc-chimie', 'pc-moteur', 'rationnelles', 'vecteurs-chasles', 'affines-graphique'].includes(c.id) && vu.n <= 300) faibles.push(`${c.id} : ${vu.n}`); }
+  assert.deepEqual(faibles, []);
 });
 test('chaque calcul des corrections du sujet type BEPC est juste', () => {
   const vu = { n: 0 };

@@ -14,7 +14,7 @@ const T=[[3,4,5],[6,8,10],[5,12,13],[9,12,15],[8,15,17],[12,16,20]];
 const ESSAIE='Essaie 4, puis 9, 25 et 49, tant que ça tombe juste.';
 export const carres=N=>{for(const c of [4,9,25,49])if(N%c===0)return [c,...carres(N/c)];return []};
 const divisions=N=>{let r=N;return carres(N).map(c=>{const l=`${r} / ${c} = ${r/c}`;r/=c;return l})};
-const sortie=N=>{const l=carres(N).map(Math.sqrt),k=l.reduce((a,b)=>a*b,1),m=rt(N/k/k);return `${rt(N)} = ${l.join(' × ')} × ${m}`+` = ${k}${m}`};
+export const sortie=N=>{const l=carres(N).map(Math.sqrt),k=l.reduce((a,b)=>a*b,1),m=rt(N/k/k);return `${rt(N)} = ${l.join(' × ')} × ${m}`+` = ${k}${m}`};
 const enBref=N=>[...divisions(N),sortie(N)];
 export const simplifier=N=>{const l=carres(N),m=N/l.reduce((a,b)=>a*b,1);return [E('Divise par 4, 9, 25 ou 49',divisions(N),ESSAIE,dessin.escalier(N,l)),E('Fais sortir chaque carré',[...new Set(l)].map(c=>`${rt(c)} = ${Math.sqrt(c)}`),'4 sort en 2, 9 en 3, 25 en 5, 49 en 7.'),E('Laisse le reste sous la racine',`Il reste ${rt(m)}`,`${m} ne se divise plus par 4, 9, 25 ou 49.`),E('Multiplie ce qui est sorti',sortie(N))]};
 export const CHAPITRES=[

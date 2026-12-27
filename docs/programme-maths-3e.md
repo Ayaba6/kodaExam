@@ -17,37 +17,37 @@ On reprend l'ordre et les notions. On ne copie ni leurs textes, ni leurs exercic
 
 ### 1er trimestre
 
-| N° | Chapitre | Dans l'appli | À ajouter |
+| N° | Chapitre | Dans l'appli | État |
 |---|---|---|---|
 | 1 | Nombres réels : intervalles, encadrements, valeur absolue | `intervalles`, `encadrements`, `absolue`, `sans-barres` | **complet**, à faire relire par un professeur |
-| 2 | Racine carrée | `racines`, `denominateur` | sommes de trois termes, x² = k, comparer |
-| 3 | Vecteurs et colinéarité | rien | **à créer** : somme, k·u, coordonnées, colinéarité, points alignés |
-| 4 | Équations et inéquations dans ℝ | `equations` | fractions, problèmes d'inéquation |
-| 5 | Triangle rectangle : Pythagore, relations métriques, projection | `pythagore` | hauteur, rapport de projection, diagonale du carré, distance d'un point à une droite |
+| 2 | Racine carrée | `racines`, `sommes-racines`, `developper-racines`, `denominateur`, `comparer-racines`, `carre-egal` | **complet**, à faire relire par un professeur |
+| 3 | Vecteurs et colinéarité | `vecteurs-chasles`, `vecteurs-calcul`, `colineaires` | **complet**, à faire relire par un professeur |
+| 4 | Équations et inéquations dans ℝ | `equations`, `equations-fractions`, `equations-produit`, `problemes` | **complet**, à faire relire par un professeur |
+| 5 | Triangle rectangle : Pythagore, relations métriques, projection | `pythagore`, `pythagore-reciproque`, `relations-metriques`, `projection` | **complet**, à faire relire par un professeur |
 
 ### 2e trimestre
 
-| N° | Chapitre | Dans l'appli | À ajouter |
+| N° | Chapitre | Dans l'appli | État |
 |---|---|---|---|
-| 6 | Polynômes : développer, ordonner, factoriser | `polynomes` | réduire, ordonner, facteur commun |
-| 7 | Thalès et sa réciproque | `thales` | papillon, réciproque, partage d'un segment |
-| 8 | Repère orthonormé : distance, milieu, orthogonalité | `repere`, `cercle` | vecteurs orthogonaux, nature d'un quadrilatère |
-| 9 | Équations de droites | `droites` | vecteur directeur, point sur une droite, tracé |
-| 10 | Angles inscrits | `angles` | figures avec plusieurs angles |
-| 11 | Trigonométrie | `trigo` | tangente, hypoténuse, trouver un angle avec la table, valeurs exactes |
-| 12 | Fonctions rationnelles | `rationnelles` | image, antécédent |
-| 13 | Systèmes de deux équations | `systemes` | systèmes directs, graphique, couple solution |
+| 6 | Polynômes : développer, ordonner, factoriser | `reduire-ordonner`, `polynomes`, `factoriser` | **complet**, à faire relire par un professeur |
+| 7 | Thalès et sa réciproque | `thales`, `thales-papillon`, `thales-reciproque`, `partage-segment` | **complet**, à faire relire par un professeur |
+| 8 | Repère orthonormé : distance, milieu, orthogonalité | `repere`, `orthogonaux`, `quadrilatere`, `cercle` | **complet**, à faire relire par un professeur |
+| 9 | Équations de droites | `droites`, `droites-points`, `droites-tracer` | **complet**, à faire relire par un professeur |
+| 10 | Angles inscrits | `angles`, `angles-figures` | **complet**, à faire relire par un professeur |
+| 11 | Trigonométrie | `trigo`, `trigo-cotes`, `trigo-angle`, `trigo-exactes` | **complet**, à faire relire par un professeur |
+| 12 | Fonctions rationnelles | `rationnelles`, `rationnelles-images` | **complet**, à faire relire par un professeur |
+| 13 | Systèmes de deux équations | `systemes-directs`, `systemes-graphique`, `systemes` | **complet**, à faire relire par un professeur |
 
 ### 3e trimestre
 
-| N° | Chapitre | Dans l'appli | À ajouter |
+| N° | Chapitre | Dans l'appli | État |
 |---|---|---|---|
-| 14 | Applications linéaires et affines | `affines` | reconnaître, représenter, affine par intervalles, lecture graphique |
-| 15 | Statistiques | `stats`, `classes` | effectifs et fréquences cumulés, construire un histogramme, diagramme circulaire |
-| 16 | Inéquations à deux inconnues | rien | **à créer** |
-| 17 | Droite et cercle | rien | **à créer**, avec la tangente |
-| 18 | Isométries du plan | rien | **à créer** |
-| 19 | Solides : sections et longueurs | `solides` | Pythagore dans un cube, une pyramide, un cône |
+| 14 | Applications linéaires et affines | `affines-images`, `affines`, `affines-graphique`, `affines-intervalles` | **complet**, à faire relire par un professeur |
+| 15 | Statistiques | `stats`, `classes`, `cumules`, `diagrammes` | **complet**, à faire relire par un professeur |
+| 16 | Inéquations à deux inconnues | `inequations-couple`, `inequations-systeme` | **complet**, à faire relire par un professeur |
+| 17 | Droite et cercle | `droite-cercle`, `tangente` | **complet**, à faire relire par un professeur |
+| 18 | Isométries du plan | `isometries-images`, `isometries-proprietes` | **complet**, à faire relire par un professeur |
+| 19 | Solides : sections et longueurs | `solides`, `solides-longueurs`, `solides-section` | **complet**, à faire relire par un professeur |
 
 ## Ce qui est solide, ce qui ne l'est pas
 

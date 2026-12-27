@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { MATIERES, gratuit, matiereDe } from '../src/matieres/liste.js';
 import { CONTENU, composerExamen, creer, nouvelleGraine } from '../src/matieres/contenu.js';
 import { CHAPITRES } from '../src/maths/generateurs.js';
-import { normaliser, verifier } from '../src/maths/verifier.js';
+import { ecrite, normaliser, verifier } from '../src/maths/verifier.js';
 
 const ids = MATIERES.flatMap((m) => m.chapitres.map((c) => c.id));
 const net = (s) => s.replace(/<svg.*?<\/svg>/gs, '').replace(/<[^>]+>/g, '').replace(/−/g, '-');
@@ -30,14 +30,14 @@ test('cours et exercices sont complets', () => {
     for (let g = 0; g < 1500; g++) {
       const x = creer(id, g * 7919 + 13);
       enonces.add(x.q);
-      const tout = JSON.stringify([x.q, x.a, x.s, x.v]);
+      const tout = JSON.stringify([x.q, x.a, x.s, x.v.map(ecrite)]);
       assert.ok(!/undefined|NaN|null|\d\.\d{3,}/.test(tout.replace(/<svg.*?<\/svg>/gs, '')), `${id} : ${tout}`);
       assert.ok(x.s.length >= 2, `${id} : ${x.q}`);
       if (x.qcm) { assert.equal(new Set(x.sel[0]).size, x.sel[0].length, x.q); assert.ok(x.sel[0].includes(x.v[0]) && x.sel[0].length >= 3, x.q); }
       else assert.equal((x.a.match(/\{\d\}/g) || []).length, x.v.length, x.q);
       // Une réponse à écrire doit figurer dans l'explication.
       if (x.txt) assert.ok(normaliser(x.s.flatMap((e) => [...e.calcul, e.pourquoi ?? '']).join(' ')).includes(normaliser(x.v[0])), `${x.q} : ${x.v[0]}`);
-      const bon = x.v.map((v) => (typeof v === 'number' ? String(v).replace('.', ',') : v));
+      const bon = x.v.map((v) => (typeof v === 'number' ? String(ecrite(v)).replace('.', ',') : v));
       assert.equal(verifier(x, bon).etat, 'juste', x.q);
       if (x.qcm) x.sel[0].filter((o) => o !== x.v[0]).forEach((o) => assert.equal(verifier(x, [o]).etat, 'faux'));
     }

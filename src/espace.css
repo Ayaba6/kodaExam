@@ -53,6 +53,11 @@ main button,main .bouton{transition:transform .15s,background-color .15s}:is(mai
 .s-mince{padding-block:22px 24px;gap:2px}.s-mince h1{font-size:clamp(28px,4.4vw,46px)}
 .s-sommaire{list-style:none;margin:22px 0 0;padding:0}
 .s-sommaire a{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 14px;align-items:center;min-height:70px;padding:12px 10px 12px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:background-color .2s,padding .2s}
+/* Un vecteur : la flèche au-dessus des lettres */
+.vec{position:relative;white-space:nowrap}
+.vec::before{content:"";position:absolute;left:0;right:1px;top:.1em;border-top:1.6px solid}
+.vec::after{content:"";position:absolute;right:1px;top:calc(.1em - 1.9px);width:5px;height:5px;border:solid;border-width:1.6px 1.6px 0 0;transform:rotate(45deg)}
+
 /* Le programme de maths : trimestres, chapitres, leçons */
 .s-chapitre{margin-top:26px}.s-chapitre h3{display:flex;gap:14px;align-items:baseline;margin:0;font-size:23px;line-height:1.25}
 .s-chapitre h3 span{flex:none;min-width:44px;text-align:center;font:38px/1 "Patrick Hand",Andika,cursive;color:var(--red)}

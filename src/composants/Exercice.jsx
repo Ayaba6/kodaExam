@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from 'react';
 import { creer, nouvelleGraine } from '../matieres/contenu.js';
 import { verifier } from '../maths/verifier.js';
 import { Champs, Etapes, Html } from './Maths.jsx';
-import { AppelerProf } from './Prof.jsx';
+import { AppelerProf, avecProf } from './Prof.jsx';
 import Marques from './Marques.jsx';
 
 // Un exercice avec ses étapes. noter(reussi, aides, graine) est appelé une fois, à la fin.
@@ -38,6 +38,11 @@ export default function Exercice({ id, noter = () => {}, graine, suite }) {
     finir(false, vues);
     setE({ ...e, vues, fini: true, message: suite ? 'Voici la correction complète. Cette question reviendra demain.' : 'Voici la correction complète. Refais-en un semblable.', ton: '' });
   }
+  // L'élève préfère regarder : la correction est donnée, donc l'exercice compte comme non réussi.
+  function regarder() {
+    finir(false, ex.s.length);
+    setE({ ...e, vues: ex.s.length, fini: true, prof: true, message: suite ? 'Regarde bien. Cette question reviendra demain.' : 'Regarde bien. Ensuite, refais-en un semblable.', ton: '' });
+  }
   return (
     <form className="feuille" onSubmit={valider}>
       {!suite && serie.length > 0 && <p className="s-serie">Cette séance <Marques resultats={serie} texte={`${serie.filter(Boolean).length} sur ${serie.length}`} /></p>}
@@ -48,11 +53,12 @@ export default function Exercice({ id, noter = () => {}, graine, suite }) {
       <div className="rang">
         {!e.fini && <button className="principal">Vérifier</button>}
         {!e.fini && <button type="button" onClick={etape}>{e.vues ? `Étape suivante (${e.vues} sur ${ex.s.length})` : 'Aide-moi, étape par étape'}</button>}
+        {!e.fini && avecProf(id) && <button type="button" onClick={regarder}>Regarder le prof corriger</button>}
         {!suite && <button type="button" className={e.fini ? 'principal' : ''} onClick={() => setE(neuf())}>Autre exercice</button>}
         {suite && e.fini && <button type="button" className="principal" onClick={suite.action}>{suite.texte}</button>}
       </div>
       <p className={`message ${e.ton}`} role="status">{e.message && <span key={`${e.graine}-${e.essai}-${e.fini}`}>{e.message}</span>}</p>
-      {e.fini && <AppelerProf key={`p${e.graine}`} id={id} ex={ex} />}
+      {e.fini && <AppelerProf key={`p${e.graine}`} id={id} ex={ex} direct={e.prof} />}
       <Etapes key={`e${e.graine}`} etapes={ex.s.slice(0, e.vues)} complet={e.vues === ex.s.length} />
     </form>
   );

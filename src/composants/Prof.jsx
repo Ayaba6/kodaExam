@@ -149,6 +149,9 @@ function Prof({ lecon, fermer }) {
     return () => { document.removeEventListener('visibilitychange', cacher); removeEventListener('prof-parle', ceder); };
   }, []);
 
+  // Le cahier s'ouvre sous les boutons : on descend jusqu'à lui.
+  useEffect(() => { feuille.current.closest('.prof').scrollIntoView({ block: 'start', behavior: sansMouvement() ? 'auto' : 'smooth' }); }, []);
+
   const aller = (i) => { setFini(false); setN(i); setTour(tour + 1); setJoue(true); };
   // Comme sur un lecteur : un appui reprend la phrase, un deuxième appui remonte à celle d'avant.
   const reculer = () => aller(!fini && performance.now() - debut.current < 1500 ? Math.max(0, n - 1) : n);
@@ -179,9 +182,11 @@ function Prof({ lecon, fermer }) {
 }
 
 // Le bouton qui appelle le prof, sous une correction. Pour l'instant : les maths seulement.
-export function AppelerProf({ id, ex, lire, children }) {
-  const lecon = useMemo(() => (matiereDe(id)?.id === 'maths' ? leconDe(id, ex, lire) : null), [id, ex, lire]);
-  const [ouvert, setOuvert] = useState(false);
+// « direct » : la leçon commence tout de suite, sans deuxième appui.
+export const avecProf = (id) => matiereDe(id)?.id === 'maths';
+export function AppelerProf({ id, ex, lire, direct = false, children }) {
+  const lecon = useMemo(() => (avecProf(id) ? leconDe(id, ex, lire) : null), [id, ex, lire]);
+  const [ouvert, setOuvert] = useState(direct);
   if (ouvert) return <Prof lecon={lecon} fermer={() => setOuvert(false)} />;
   return <>{lecon && <button type="button" className="principal p-ouvrir" onClick={() => setOuvert(true)}>Regarder le prof corriger</button>}{children}</>;
 }

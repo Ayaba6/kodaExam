@@ -1,4 +1,4 @@
-// Les petites icônes de l'appli, au trait. Toujours à côté d'un mot, jamais seules.
+// Les petites icônes de l'appli, au trait. Avec un mot à côté, ou un nom lu par le téléphone (aria-label).
 const TRACES = {
   cahier: 'M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6zM6 3v18M10 8h5M10 12h5',
   copie: 'M6 3h9l4 4v14H6zM15 3v4h4M9 14l2 2 4-5',
@@ -11,6 +11,16 @@ const TRACES = {
   astuce: 'M13 2 5 14h6l-1 8 8-12h-6z',
   piege: 'M12 4 2.500 20h19zM12 10v4M12 17v.5',
   ensemble: 'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3',
+  // Le lecteur du prof. « lent » est une tortue.
+  lecture: 'M8 5v14l11-7z',
+  pause: 'M8 5v14M16 5v14',
+  revoir: 'M4 12a8 8 0 1 0 2.500-5.800M4 4v5h5',
+  repeter: 'M19 6v12l-9-6zM6 6v12',
+  suivant: 'M5 6v12l9-6zM18 6v12',
+  son: 'M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11',
+  muet: 'M4 9v6h4l5 4V5L8 9zM17 9.500l5 5M22 9.500l-5 5',
+  lent: 'M3 16a7 7 0 0 1 14 0zM17 16c3 0 5-1.500 5-4a2 2 0 0 0-4 0M6 16v3M14 16v3M8 16l2-4 2 4',
+  fermer: 'M6 6l12 12M18 6L6 18',
   fin: 'M5 21V4h13l-3 4 3 4H5',
 };
 export default function Icone({ nom }) {

@@ -1,4 +1,5 @@
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import Icone from './Icone.jsx';
 import { Html } from './Maths.jsx';
 import { leconDe } from '../maths/prof.js';
 import { matiereDe } from '../matieres/liste.js';
@@ -157,7 +158,7 @@ function Prof({ lecon, fermer }) {
   const reculer = () => aller(!fini && performance.now() - debut.current < 1500 ? Math.max(0, n - 1) : n);
   return (
     <div className="prof">
-      <Html de="p" className="p-titre" texte={p.titre} />
+      <div className="p-haut"><Html de="p" className="p-titre" texte={p.titre} /><button type="button" className="p-fermer" aria-label="Fermer le prof" onClick={fermer}><Icone nom="fermer" /></button></div>
       <div className="p-cahier">
         <svg viewBox="0 0 320 334" role="img" aria-label={`Le prof écrit la correction, page ${p.page} sur ${pages}`}>
           {Array.from({ length: Math.floor(333 / pas) }, (_, i) => <path key={i} className="p-ligne" d={`M0 ${(i + 1) * pas}H320`} />)}
@@ -169,13 +170,12 @@ function Prof({ lecon, fermer }) {
       </div>
       <Html de="p" className="p-dit" texte={p.ecrit ?? p.dit} />
       {muette && son && <p className="p-muette">La voix française ne marche pas sur cet appareil. Lis les phrases sous la page.</p>}
-      <div className="rang">
-        <button type="button" className="principal" onClick={() => (fini ? aller(0) : setJoue(!joue))}>{fini ? 'Revoir depuis le début' : joue ? 'Pause' : 'Continuer'}</button>
-        <button type="button" onClick={reculer}>Répéter</button>
-        {!fini && n + 1 < lecon.length && <button type="button" onClick={() => aller(n + 1)}>Passer</button>}
-        <button type="button" aria-pressed={lent} onClick={() => setLent(!lent)}>Plus lent</button>
-        <button type="button" onClick={() => setSon(!son)}>{son ? 'Couper le son' : 'Remettre le son'}</button>
-        <button type="button" onClick={fermer}>Fermer</button>
+      <div className="p-lecteur" role="group" aria-label="Lecture du prof">
+        <button type="button" aria-pressed={lent} aria-label="Plus lent" onClick={() => setLent(!lent)}><Icone nom="lent" /><small>Lent</small></button>
+        <button type="button" aria-label="Répéter la phrase" onClick={reculer}><Icone nom="repeter" /><small>Répéter</small></button>
+        <button type="button" className="p-jouer" aria-label={fini ? 'Revoir depuis le début' : joue ? 'Pause' : 'Reprendre'} onClick={() => (fini ? aller(0) : setJoue(!joue))}><Icone nom={fini ? 'revoir' : joue ? 'pause' : 'lecture'} /></button>
+        <button type="button" aria-label="Phrase suivante" disabled={fini || n + 1 >= lecon.length} onClick={() => aller(n + 1)}><Icone nom="suivant" /><small>Suivant</small></button>
+        <button type="button" aria-label={son ? 'Couper le son' : 'Remettre le son'} onClick={() => setSon(!son)}><Icone nom={son ? 'son' : 'muet'} /><small>{son ? 'Son' : 'Muet'}</small></button>
       </div>
     </div>
   );

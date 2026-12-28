@@ -194,7 +194,7 @@ export default {
     const B = [30, 172];
     return {
       depart: { g: 40, h: 5 }, reglages: { g: [15, 75, 5, 'angle B'], h: [4, 10, 1, 'BC'] }, sens: 'libre', toucher: (x, y) => ({ g: degre(x, y, ...B), h: Math.hypot(x - 30, y - 172) / 16 }),
-      dessin: ({ g, h }) => { const C = polaire(...B, 16 * h, g), A = [C[0], 172]; return poly([B, A, C], 'aire') + l(...B, ...A, 'c1 epais') + l(...A, ...C, 'c2 epais') + l(...B, ...C, 'c3 epais') + droit(A, B, C) + arc(...B, 26, 0, g, 'rougetrait') + t(17, 178, 'B') + t(A[0] + 12, 185, 'A') + main(...C) + t(C[0] + 24, C[1] + 5, 'C', 'gras') + t(262, 74, `angle B = ${g}°`) + t(262, 98, `BC = ${h}`) + t(262, 128, `cos ≈ ${nb(cos(g))}`, 'gras t1') + t(262, 152, `sin ≈ ${nb(sin(g))}`, 'gras t2'); },
+      dessin: ({ g, h }) => { const C = polaire(...B, 16 * h, g), A = [C[0], 172]; return poly([B, A, C], 'aire') + l(...B, ...A, 'c1 epais') + l(...A, ...C, 'c2 epais') + l(...B, ...C, 'c3 epais') + droit(A, B, C) + arc(...B, 26, 0, g, 'rougetrait') + t(17, 178, 'B') + t(A[0] + 12, 185, 'A') + main(...C) + t(C[0] + 24, C[1] + 5, 'C', 'gras') + t(262, 74, `angle B = ${g}°`) + t(262, 98, `BC = ${nb(h)}`) + t(262, 128, `cos ≈ ${nb(cos(g))}`, 'gras t1') + t(262, 152, `sin ≈ ${nb(sin(g))}`, 'gras t2'); },
       lire: ({ g, h }) => `cos B = AB / BC ≈ ${nb(h * cos(g))} / ${h} ≈ <b>${nb(cos(g))}</b>`,
       intro: [{ d: 6, dire: 'On agrandit le triangle. L\'angle B ne change pas.', vers: { g: 40, h: 8 } }, { d: 7, dire: 'On ouvre l\'angle : là, le cosinus et le sinus changent.', vers: { g: 70, h: 8 } }],
       missions: [

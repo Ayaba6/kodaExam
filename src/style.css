@@ -2,6 +2,8 @@
   /* Une couleur par type d'information, partout la même : comme des surligneurs. */
   --jaune:light-dark(#fff1b8,#473b0d);--violet:light-dark(#eae2ff,#372a68);--bleu:light-dark(#dce6ff,#20326f);--vert:light-dark(#d3f5e1,#12472f);--rose:light-dark(#ffdfe3,#5a2030);
   --t1:light-dark(#2545e0,#9fb2ff);--t2:light-dark(#7a35c9,#cda6ff);--t3:light-dark(#0b7a60,#6fdcbc)}
+/* Le choix fait dans Compte. Sur papier, toujours clair. */
+@media screen{:root[data-theme=clair]{color-scheme:light}:root[data-theme=sombre]{color-scheme:dark}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--fond);color:var(--ink);font:17px/1.55 Andika,Verdana,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -10,6 +12,8 @@ h1{font-size:clamp(28px,5vw,40px);line-height:1.12;margin:0 0 10px}
 h2{font-size:22px;line-height:1.25;margin:26px 0 8px}
 .intro{margin:0 0 20px;max-width:60ch}
 button,.bouton{min-height:48px;border:2px solid var(--ink);background:none;border-radius:12px;padding:8px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.s-apparence>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;max-width:440px;padding:4px;border-radius:12px;background:var(--soft)}.s-apparence p{margin:8px 0 0}
+.s-apparence button{border:0;flex-direction:column;gap:2px;min-height:64px;padding:6px 2px;font-size:16px;border-radius:9px}.s-apparence [aria-pressed=true]{background:var(--btn);color:var(--btnt);font-weight:700}
 .principal{background:var(--btn);color:var(--btnt);border-color:var(--btn);font-weight:700}
 :disabled{opacity:.75;cursor:default}
 :focus-visible{outline:3px solid #e0a800;outline-offset:2px}

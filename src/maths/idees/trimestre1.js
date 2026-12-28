@@ -203,7 +203,7 @@ export default {
     const B = [30, 165], C = [290, 165], A = (x) => [30 + 26 * x, 165 - 26 * Math.sqrt(x * (10 - x))];
     return {
       depart: { x: 2 }, reglages: { x: [1, 9, 1, 'BH'] }, toucher: (x) => ({ x: (x - 30) / 26 }),
-      dessin: ({ x }) => { const a = A(x), H = [a[0], 165]; return chemin('M30 165A130 130 0 0 1 290 165', 'grille') + poly([a, B, C], 'aire') + l(...B, ...a, 'c1 epais') + l(...a, ...C, 'c2 epais') + l(...a, ...H, 'rougetrait') + droit(a, B, C) + droit(H, C, a, 9) + t(18, 171, 'B') + t(302, 171, 'C') + t(H[0], 183, 'H') + (x > 1 ? t((30 + H[0]) / 2, 182, x, 'gras t1') : '') + (x < 9 ? t((290 + H[0]) / 2, 182, 10 - x, 'gras t2') : '') + main(...a) + t(a[0] + 24, a[1] + 2, 'A', 'gras'); },
+      dessin: ({ x }) => { const a = A(x), H = [a[0], 165]; return chemin('M30 165A130 130 0 0 1 290 165', 'grille') + poly([a, B, C], 'aire') + l(...B, ...a, 'c1 epais') + l(...a, ...C, 'c2 epais') + l(...a, ...H, 'rougetrait') + droit(a, B, C) + droit(H, C, a, 9) + t(18, 171, 'B') + t(302, 171, 'C') + t(H[0], 183, 'H') + (x > 1 ? t((30 + H[0]) / 2, 182, nb(x), 'gras t1') : '') + (x < 9 ? t((290 + H[0]) / 2, 182, nb(10 - x), 'gras t2') : '') + main(...a) + t(a[0] + 24, a[1] + 2, 'A', 'gras'); },
       lire: ({ x }) => `AB² = BH × BC = ${x} × 10 = <b>${10 * x}</b> &#160; AC² = CH × BC = ${10 - x} × 10 = <b>${100 - 10 * x}</b>`,
       intro: [{ d: 6, dire: 'BC mesure 10. La hauteur [AH] coupe BC en deux morceaux.', vers: { x: 7 } }, { d: 7, dire: 'AB² = BH × BC, et AC² = CH × BC.', vers: { x: 3 } }],
       missions: [

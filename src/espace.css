@@ -260,7 +260,10 @@ main button,main .bouton{transition:transform .15s,background-color .15s}:is(mai
 .i-surface .point{fill:var(--ink)}.i-surface .main{fill:var(--red);stroke:var(--paper);stroke-width:2}.i-surface .halo{fill:var(--red);opacity:.2}
 .l-carte .i-lu{min-height:3em;margin:10px 2px;font-size:17px;line-height:1.5}.i-lu.attend{visibility:hidden}
 .i-mission,.i-retiens{padding:12px 14px;border-radius:14px;background:var(--paper)}.i-mission{display:grid;gap:10px;min-height:150px;align-content:space-between}.i-mission strong{font-size:15px;color:var(--t1)}.i-mission.gagne{background:var(--vert)}.i-mission.gagne strong{color:var(--t3)}
-.l-carte :is(.i-mission,.i-retiens) p{font-size:18.5px;line-height:1.45}.i-mission button{justify-self:start;min-height:46px}.i-retiens{margin-top:10px}.i-retiens strong{color:var(--kt)}
+.l-carte :is(.i-mission,.i-retiens) p{font-size:18.5px;line-height:1.45}.i-mission button{justify-self:start;min-height:46px}.i-retiens{margin-top:10px}.i-retiens button{margin-top:10px;min-height:46px}
+.i-film svg,.i-film svg:active{cursor:default;touch-action:auto}.l-carte .i-dit{min-height:4.5em;margin:12px 2px;font-size:18.5px;line-height:1.5}
+.i-idee .p-lecteur{max-width:none;padding-block:4px;background:var(--paper)}.i-idee .p-lecteur .p-jouer{width:56px;height:56px}.i-idee .p-lecteur>span{text-align:center;font-size:15px}
+.i-retiens strong{color:var(--kt)}
 .p-ouvrir{margin:14px 0 6px}
 .p-titre{margin:0 0 10px;font-weight:700;font-size:18px;min-height:2.8em;display:flex;align-items:end;max-width:460px}.p-titre .rac{white-space:nowrap}
 .p-figure text{fill:var(--ink);font:16px Andika,sans-serif}

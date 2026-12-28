@@ -3,6 +3,7 @@ import { WHATSAPP } from '../lib/paiement.js';
 import { calme } from '../lib/mouvement.js';
 import { erreurLisible, numeroLocal } from '../lib/supabase.js';
 import { useDonnees } from '../lib/Donnees.jsx';
+import Apparence from '../composants/Apparence.jsx';
 import './entree.css';
 
 // 70 11 22 33, quel que soit le format collé.
@@ -74,6 +75,7 @@ export default function Entree({ connexion, retenir }) {
           <p className="e-erreur" id="e-erreur" role="alert" key={erreur.n}>{erreur.texte}</p>
           <button className="principal e-envoi" aria-disabled={phase !== 'saisie'} data-phase={phase}>{phase === 'ouvert' ? 'C\'est ouvert' : phase === 'envoi' ? 'Un instant…' : nouveau ? 'Créer mon compte' : 'Me connecter'}</button>
         </form>
+        <Apparence />
       </div>
     </div>
   );

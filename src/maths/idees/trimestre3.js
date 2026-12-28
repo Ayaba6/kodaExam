@@ -204,7 +204,7 @@ export default {
   })(),
   solides: {
     depart: { n: 0 }, reglages: { n: [0, 3, 1, 'nombre de cônes'] }, sens: 'libre', toucher: (x, y) => ({ n: (156 - y) / 40 }),
-    dessin: ({ n }) => { const y = 156 - 40 * n, ov = (cx, cy, c) => `<ellipse cx="${cx}" cy="${cy}" rx="50" ry="12" class="${c}"/>`; return (n ? r(176, y, 100, 40 * n, 'aire') + ov(226, 156, 'aire') + ov(226, y, 'vif') : '') + ov(226, 156, 'trait') + l(176, 36, 176, 156) + l(276, 36, 276, 156) + ov(226, 36, 'trait') + poly([[30, 36], [130, 36], [80, 156]], 'aire') + ov(80, 36, 'case') + t(80, 184, 'cône', '') + t(226, 184, 'cylindre', '') + t(153, 76, `× ${n}`, 'gros') + main(276, y); },
+    dessin: ({ n }) => { const y = Math.round((156 - 40 * n) * 10) / 10, ov = (cx, cy, c) => `<ellipse cx="${cx}" cy="${cy}" rx="50" ry="12" class="${c}"/>`; return (n ? r(176, y, 100, 156 - y, 'aire') + ov(226, 156, 'aire') + ov(226, y, 'vif') : '') + ov(226, 156, 'trait') + l(176, 36, 176, 156) + l(276, 36, 276, 156) + ov(226, 36, 'trait') + poly([[30, 36], [130, 36], [80, 156]], 'aire') + ov(80, 36, 'case') + t(80, 184, 'cône', '') + t(226, 184, 'cylindre', '') + t(153, 76, `× ${Math.floor(n + 1e-6)}`, 'gros') + main(276, y); },
     lire: ({ n }) => `${n} cône${n > 1 ? 's' : ''} versé${n > 1 ? 's' : ''} : le cylindre est ${n === 3 ? '<b>plein</b>' : n ? `rempli aux <b>${n}/3</b>` : 'vide'}.`.replace('aux <b>1/3', 'au <b>1/3'),
     intro: [{ d: 6, dire: 'Même base, même hauteur. On verse l\'eau du cône dans le cylindre.', vers: { n: 1 } }, { d: 5, dire: 'Combien de fois faut-il verser ?', vers: { n: 2 } }],
     missions: [
@@ -213,7 +213,7 @@ export default {
   },
   'solides-longueurs': {
     depart: { r: 5, h: 5 }, reglages: { r: [2, 8, 1, 'rayon'], h: [2, 9, 1, 'hauteur'] }, sens: 'libre', toucher: (x, y, d) => (Math.abs(d[0] - 130) < 24 && d[1] < 140 ? { h: (160 - y) / 16 } : { r: (x - 130) / 14 }),
-    dessin: ({ r: q, h }) => { const S = [130, 160 - 16 * h], A = [130 + 14 * q, 160]; return `<ellipse cx="130" cy="160" rx="${14 * q}" ry="16" class="case"/>` + l(130 - 14 * q, 160, ...S) + poly([[130, 160], A, S], 'aire') + l(130, 160, ...A, 'c1 epais') + l(130, 160, ...S, 'c2 epais') + l(...A, ...S, 'c3 epais') + droit([130, 160], A, S) + t(130 + 7 * q, 187, q, 'gras t1') + t(116, 164 - 8 * h, h, 'gras t2') + main(...A) + main(...S) + t(280, 50, 'g² =', 't3') + t(280, 78, q * q + h * h, 'gros t3'); },
+    dessin: ({ r: q, h }) => { const S = [130, 160 - 16 * h], A = [130 + 14 * q, 160]; return `<ellipse cx="130" cy="160" rx="${14 * q}" ry="16" class="case"/>` + l(130 - 14 * q, 160, ...S) + poly([[130, 160], A, S], 'aire') + l(130, 160, ...A, 'c1 epais') + l(130, 160, ...S, 'c2 epais') + l(...A, ...S, 'c3 epais') + droit([130, 160], A, S) + t(130 + 7 * q, 187, nb(q), 'gras t1') + t(112, 164 - 8 * h, nb(h), 'gras t2 fond') + main(...A) + main(...S) + t(280, 50, 'g² =', 't3') + t(280, 78, nb(q * q + h * h), 'gros t3'); },
     lire: ({ r: q, h }) => { const g = q * q + h * h, e = Math.sqrt(g); return `g² = ${q}² + ${h}² = ${g}, donc g = <b>${eg(e, Math.round(e)) ? e : rt(g)}</b>`; },
     intro: [{ d: 6, dire: 'Dans le cône se cache un triangle rectangle.', vers: { r: 7, h: 5 } }, { d: 7, dire: 'Rayon, hauteur, et la génératrice g en hypoténuse : c\'est Pythagore.', vers: { r: 6, h: 6 } }],
     missions: [
@@ -222,7 +222,7 @@ export default {
   },
   'solides-section': {
     depart: { h: 8 }, reglages: { h: [1, 10, 1, 'petite hauteur'] }, sens: 'libre', toucher: (x, y) => ({ h: (y - 14) / 12.5 }),
-    dessin: ({ h }) => { const S = [116, 14], base = [[30, 154], [146, 154], [202, 124], [86, 124]], p = base.map(([x, y]) => [S[0] + ((x - S[0]) * h) / 10, S[1] + ((y - S[1]) * h) / 10]); return base.map((b, i) => l(...S, ...b, i === 3 ? 'tirets' : 'trait')).join('') + l(...base[0], ...base[1]) + l(...base[1], ...base[2]) + l(...base[2], ...base[3], 'tirets') + l(...base[3], ...base[0], 'tirets') + poly(p, 'vif') + t(88, 174, '10', 'gras') + t(116, 11, 'S', 'petit') + main((p[1][0] + p[2][0]) / 2, (p[1][1] + p[2][1]) / 2) + t(262, 60, `k = ${nb(h / 10)}`, 'gros') + t(262, 92, `côté : ${h}`, 'gras t1') + t(262, 116, `aire : ${h * h}`, 'gras t1') + t(262, 140, 'hauteur : 10', 'petit'); },
+    dessin: ({ h }) => { const S = [116, 14], base = [[30, 154], [146, 154], [202, 124], [86, 124]], p = base.map(([x, y]) => [S[0] + ((x - S[0]) * h) / 10, S[1] + ((y - S[1]) * h) / 10]); return base.map((b, i) => l(...S, ...b, i === 3 ? 'tirets' : 'trait')).join('') + l(...base[0], ...base[1]) + l(...base[1], ...base[2]) + l(...base[2], ...base[3], 'tirets') + l(...base[3], ...base[0], 'tirets') + poly(p, 'vif') + t(88, 174, '10', 'gras') + t(116, 11, 'S', 'petit') + main((p[1][0] + p[2][0]) / 2, (p[1][1] + p[2][1]) / 2) + t(262, 60, `k = ${nb(h / 10)}`, 'gros') + t(262, 92, `côté : ${nb(h)}`, 'gras t1') + t(262, 116, `aire : ${nb(h * h)}`, 'gras t1') + t(262, 140, 'hauteur : 10', 'petit'); },
     lire: ({ h }) => `k = ${h} / 10 = ${nb(h / 10)}. Côté : 10 × k = <b>${h}</b>. Aire : 100 × k² = <b>${h * h}</b>`,
     intro: [{ d: 6, dire: 'On coupe la pyramide parallèlement à sa base, un carré de côté 10.', vers: { h: 4 } }, { d: 7, dire: 'La coupe est aussi un carré, réduit k fois.', vers: { h: 7 } }],
     missions: [

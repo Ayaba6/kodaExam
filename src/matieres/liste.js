@@ -37,9 +37,13 @@ export const MATIERES = [
     ['pc-moteur', 'Moteur à quatre temps'], ['pc-circuits', 'Intensité et tension'], ['pc-ohm', 'Loi d\'Ohm'], ['pc-associations', 'Association de résistances'], ['pc-energie', 'Énergie électrique'],
     ['pc-chaleur', 'Chauffer de l\'eau'], ['pc-lentilles', 'Lentilles'], ['pc-lumiere', 'Lumière, couleurs et miroir'], ['pc-air', 'L\'air et les gaz'], ['pc-chimie', 'Équations chimiques'],
     ['pc-ions', 'Les ions'], ['pc-electrolyse', 'Électrolyse et dépôt de métal'], ['pc-eau', 'Électrolyse et synthèse de l\'eau'], ['pc-alcanes', 'Alcanes et combustion'], ['pc-oxydation', 'Oxydation et réduction']) },
-  { id: 'svt', nom: 'SVT', couleur: '#127a48', duree: 30, consigne: '', chapitres: ch(
-    ['svt-digestion', 'Aliments et digestion'], ['svt-respiration', 'Respiration'], ['svt-sang', 'Sang et circulation'],
-    ['svt-nerveux', 'Système nerveux'], ['svt-immunite', 'Microbes et immunité'], ['svt-reproduction', 'Reproduction humaine']) },
+  // Le plan du programme officiel (docs/programme-svt-3e.md) : le corps, la relation, la nutrition, la reproduction, les microbes, les fléaux sociaux.
+  { id: 'svt', nom: 'SVT', couleur: '#127a48', duree: 30, bepc: 90, sujets: 40, consigne: '', libre: 'svt-digestion', chapitres: ch(
+    ['svt-cellule', 'Cellules, tissus, organes'], ['svt-squelette', 'Squelette et articulations'], ['svt-os', 'Les os : structure et croissance'], ['svt-muscle', 'Les muscles'], ['svt-nerveux', 'Système nerveux'], ['svt-reflexe', 'Sentir, vouloir, réagir'], ['svt-oeil', 'L\'œil et la vue'],
+    ['svt-aliments', 'Les aliments et la ration'], ['svt-digestion', 'La digestion'], ['svt-dents', 'Dents et étapes de la digestion'], ['svt-sang', 'Le sang et les groupes sanguins'], ['svt-anomalies', 'Rhésus et maladies du sang'], ['svt-coeur', 'Le cœur et les vaisseaux'], ['svt-respiration', 'Respiration'], ['svt-poumons', 'Volumes d\'air et asphyxie'], ['svt-urinaire', 'Appareil urinaire et excrétion'],
+    ['svt-puberte', 'Puberté et organes génitaux'], ['svt-reproduction', 'Cycle et fécondation'], ['svt-grossesse', 'Grossesse, naissance, allaitement'], ['svt-contraception', 'Contraception'], ['svt-avortement', 'Avortement'],
+    ['svt-microbes', 'Les microbes'], ['svt-infection', 'De la plaie à l\'infection'], ['svt-immunite', 'Comment le corps se défend'], ['svt-maladies', 'Paludisme, VIH et autres maladies'], ['svt-vaccins', 'Sérum et vaccins'],
+    ['svt-alcool', 'Alcoolisme'], ['svt-tabac', 'Tabagisme'], ['svt-drogues', 'Autres drogues']) },
   { id: 'francais', nom: 'Français', couleur: '#b81f63', duree: 30, consigne: '', chapitres: ch(
     ['fr-participe', 'Accord du participe passé'], ['fr-voix', 'Voix active et voix passive'], ['fr-discours', 'Discours direct et indirect'],
     ['fr-propositions', 'Propositions subordonnées'], ['fr-figures', 'Figures de style'], ['fr-conjugaison', 'Modes et temps']) },

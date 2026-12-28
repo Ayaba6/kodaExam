@@ -1,6 +1,7 @@
 // La méthode de chaque type d'exercice : toujours les mêmes étapes, dans le même ordre.
 // Le cours affiche ces étapes et chaque correction les suit. tests/methodes.test.js refuse tout écart.
 import { TEXTES } from '../maths/textes.js';
+import { MATIERES } from './liste.js';
 
 const M = (quand, ...etapes) => ({ quand, etapes });
 
@@ -143,7 +144,7 @@ export const METHODES = {
   'pc-alcanes': [...lecon, M('Trouver la formule d\'un alcane', 'Écris la formule générale', 'Écris l\'égalité', 'Calcule n', 'Écris la formule et le nom'), M('Trouver le volume d\'air d\'une combustion', 'Équilibre l\'équation', 'Compare les deux gaz', 'Calcule le volume de dioxygène', 'Calcule le volume d\'air')],
   'pc-oxydation': [...lecon, M('Trouver l\'oxydant ou le réducteur', 'Cherche qui perd des atomes O', 'Cherche qui gagne des atomes O', 'Donne la réponse'), M('Calculer des masses', 'Range les masses dans un tableau', 'Calcule la première masse', 'Calcule la deuxième masse')],
   // SVT
-  'svt-digestion': lecon, 'svt-respiration': lecon, 'svt-sang': lecon, 'svt-nerveux': lecon, 'svt-immunite': lecon,
+  ...Object.fromEntries(MATIERES.find((m) => m.id === 'svt').chapitres.map((c) => [c.id, lecon])),
   'svt-reproduction': [...lecon, M('Trouver le jour de l\'ovulation', 'Note la durée du cycle', 'Retire 14 jours', 'Écris la réponse')],
   // Histoire-géographie
   'hg-guerre1': lecon, 'hg-guerre2': lecon, 'hg-hautevolta': lecon, 'hg-burkina': lecon,

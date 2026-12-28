@@ -4,8 +4,8 @@ import assert from 'node:assert/strict';
 import { ASTUCES } from '../src/matieres/astuces.js';
 import { MATIERES } from '../src/matieres/liste.js';
 
-test('chaque leçon de maths et de PC a son astuce, courte et propre', () => {
-  assert.deepEqual(Object.keys(ASTUCES).sort(), [...MATIERES[0].chapitres, ...MATIERES[1].chapitres].map((c) => c.id).sort());
+test('chaque leçon de maths, de PC et de SVT a son astuce, courte et propre', () => {
+  assert.deepEqual(Object.keys(ASTUCES).sort(), MATIERES.slice(0, 3).flatMap((m) => m.chapitres).map((c) => c.id).sort());
   for (const [id, t] of Object.entries(ASTUCES)) {
     const lu = t.replace(/<[^>]+>/g, '');
     assert.ok(lu.length <= 150, `${id} : ${lu.length}`);

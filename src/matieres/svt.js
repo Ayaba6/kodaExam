@@ -5,7 +5,7 @@ export default {
   'svt-digestion': {
     cours: {
       idee: 'La digestion transforme les aliments en petites molécules, les nutriments, capables de passer dans le sang.',
-      regles: ['Trajet des aliments : bouche, œsophage, estomac, intestin grêle, gros intestin, anus.', 'Les enzymes digestives découpent les grosses molécules.', 'Amidon → glucose ; protides → acides aminés ; lipides → acides gras et glycérol.', 'L\'absorption des nutriments se fait surtout dans l\'intestin grêle, à travers les villosités.', 'Protides : aliments bâtisseurs. Glucides et lipides : aliments énergétiques. Vitamines et sels minéraux : aliments protecteurs.'],
+      regles: ['Trajet des aliments : bouche, œsophage, estomac, intestin grêle, gros intestin, anus.', 'Les enzymes digestives découpent les grosses molécules.', 'Amidon → glucose ; protides → acides aminés ; lipides → acides gras et glycérol.', 'L\'absorption des nutriments se fait surtout dans l\'intestin grêle, à travers les villosités.', 'Mécanique : mastication, brassage. Chimique : action des sucs digestifs.', 'Protides : aliments bâtisseurs. Glucides et lipides : aliments énergétiques. Vitamines et sels minéraux : aliments protecteurs.'],
       exemple: ['Que devient l\'amidon du tô ?', 'Dans la bouche, l\'amylase salivaire commence à le transformer en maltose.', 'Dans l\'intestin grêle, le maltose devient du glucose.', 'Le glucose passe dans le sang et fournit de l\'énergie.'],
       pieges: ['Confondre digestion (transformer) et absorption (passer dans le sang).', 'Le foie et le pancréas aident la digestion, mais les aliments ne les traversent pas.'],
     },
@@ -22,7 +22,7 @@ export default {
   'svt-respiration': {
     cours: {
       idee: 'La respiration apporte du dioxygène à l\'organisme et rejette du dioxyde de carbone. Les cellules utilisent ce dioxygène pour produire de l\'énergie.',
-      regles: ['Trajet de l\'air : nez, pharynx, larynx, trachée, bronches, bronchioles, alvéoles pulmonaires.', 'Les échanges de gaz se font entre les alvéoles et le sang.', 'Le dioxygène passe de l\'air au sang ; le dioxyde de carbone passe du sang à l\'air.', 'Respiration des cellules : glucose + dioxygène → dioxyde de carbone + eau + énergie.', 'À l\'inspiration, le diaphragme se contracte et s\'abaisse.'],
+      regles: ['Trajet de l\'air : nez, pharynx, larynx, trachée, bronches, bronchioles, alvéoles pulmonaires.', 'Les échanges de gaz se font entre les alvéoles et le sang.', 'Le dioxygène passe de l\'air au sang ; le dioxyde de carbone passe du sang à l\'air.', 'Respiration des cellules : glucose + dioxygène → dioxyde de carbone + eau + énergie.', 'À l\'inspiration, le diaphragme se contracte et s\'abaisse.', 'Dans le sang, l\'hémoglobine transporte le dioxygène : c\'est l\'oxyhémoglobine.'],
       exemple: ['L\'air inspiré contient 21 % de dioxygène, l\'air expiré 16 %.', 'La différence est 21 − 16 = 5 %.', 'Ce dioxygène est passé dans le sang, au niveau des alvéoles.'],
       pieges: ['L\'air expiré contient encore du dioxygène.', 'Ne pas confondre les mouvements respiratoires et la respiration des cellules.'],
     },

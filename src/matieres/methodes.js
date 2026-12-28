@@ -147,7 +147,7 @@ export const METHODES = {
   ...Object.fromEntries(MATIERES.find((m) => m.id === 'svt').chapitres.map((c) => [c.id, lecon])),
   'svt-reproduction': [...lecon, M('Trouver le jour de l\'ovulation', 'Note la durée du cycle', 'Retire 14 jours', 'Écris la réponse')],
   // Histoire-géographie
-  'hg-guerre1': lecon, 'hg-guerre2': lecon, 'hg-hautevolta': lecon, 'hg-burkina': lecon,
+  ...Object.fromEntries(MATIERES.find((m) => m.id === 'hg').chapitres.map((c) => [c.id, lecon])),
   'hg-population': [M('Calculer une densité ou un taux', ...CALCUL)],
   'hg-echelle': [M('Utiliser l\'échelle d\'une carte', 'Cherche ce que représente 1 cm', 'Fais le calcul', 'Écris la réponse')],
   // Français

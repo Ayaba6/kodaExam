@@ -47,9 +47,15 @@ export const MATIERES = [
   { id: 'francais', nom: 'Français', couleur: '#b81f63', duree: 30, consigne: '', chapitres: ch(
     ['fr-participe', 'Accord du participe passé'], ['fr-voix', 'Voix active et voix passive'], ['fr-discours', 'Discours direct et indirect'],
     ['fr-propositions', 'Propositions subordonnées'], ['fr-figures', 'Figures de style'], ['fr-conjugaison', 'Modes et temps']) },
-  { id: 'hg', nom: 'Histoire-géographie', couleur: '#945600', duree: 30, consigne: '', chapitres: ch(
-    ['hg-guerre1', 'Première Guerre mondiale'], ['hg-guerre2', 'Seconde Guerre mondiale'], ['hg-hautevolta', 'De la Haute-Volta au Burkina Faso'],
-    ['hg-burkina', 'Le Burkina Faso'], ['hg-population', 'Population et densité'], ['hg-echelle', 'Échelle des cartes']) },
+  // Le plan du programme officiel (docs/programme-hg-3e.md) : impérialisme, monde de 1914 à 1945, décolonisation ; Burkina Faso, Afrique occidentale, Afrique.
+  { id: 'hg', nom: 'Histoire-géographie', couleur: '#945600', duree: 30, bepc: 120, sujets: 40, consigne: '', libre: 'hg-guerre1', chapitres: ch(
+    ['hg-imperialisme', 'Pourquoi l\'Europe a conquis l\'Afrique'], ['hg-berlin', 'Explorations et conférence de Berlin'], ['hg-conquetes', 'Conquêtes et résistances en Afrique de l\'Ouest'], ['hg-resistances', 'Conquêtes et résistances au Burkina Faso'], ['hg-partage', 'La carte de l\'Afrique en 1914'],
+    ['hg-guerre1', 'Première Guerre mondiale'], ['hg-russie', 'Révolution russe'], ['hg-crise1929', 'Crise de 1929'], ['hg-fascismes', 'Les fascismes'], ['hg-guerre2', 'Seconde Guerre mondiale'], ['hg-afriqueguerre', 'L\'Afrique dans la Seconde Guerre mondiale'], ['hg-onu', 'L\'ONU'],
+    ['hg-emancipation', 'Les mouvements d\'émancipation'], ['hg-anglophone', 'Indépendances : Afrique anglophone'], ['hg-francophone', 'Indépendances : Afrique francophone'], ['hg-lusophone', 'Indépendances : Afrique lusophone'], ['hg-hautevolta', 'De la Haute-Volta au Burkina Faso'], ['hg-ua', 'De l\'OUA à l\'Union africaine'], ['hg-conflits', 'Crises et conflits en Afrique'], ['hg-aes', 'La Confédération des États du Sahel'],
+    ['hg-burkina', 'Le Burkina Faso'], ['hg-environnement', 'L\'homme et l\'environnement'], ['hg-population', 'Population et densité'], ['hg-demographie', 'Population et développement'], ['hg-amenagement', 'Aménager le territoire'], ['hg-agriculture', 'Agriculture au Burkina Faso'], ['hg-elevage', 'Élevage, chasse et pêche'], ['hg-artisanat', 'Artisanat'], ['hg-industrie', 'Industrie et mines'], ['hg-echanges', 'Transports et commerce'], ['hg-tourisme', 'Tourisme'],
+    ['hg-ao-carte', 'Afrique occidentale : pays et capitales'], ['hg-ao-milieux', 'Afrique occidentale : les milieux'], ['hg-ao-population', 'Afrique occidentale : la population'], ['hg-ao-agriculture', 'Afrique occidentale : l\'agriculture'], ['hg-ao-industrie', 'Afrique occidentale : l\'industrie'], ['hg-ao-echanges', 'Afrique occidentale : les échanges'], ['hg-integration', 'UEMOA et CEDEAO'],
+    ['hg-afrique', 'L\'Afrique : relief, climats, fleuves'], ['hg-afrique-population', 'La population de l\'Afrique'], ['hg-villes', 'Les villes d\'Afrique'], ['hg-afrique-agriculture', 'L\'agriculture en Afrique'], ['hg-afrique-industrie', 'L\'industrie en Afrique'], ['hg-organisations', 'CILSS, UMA, SADC'],
+    ['hg-echelle', 'Échelle des cartes']) },
   { id: 'anglais', nom: 'Anglais', couleur: '#6a3fd0', duree: 30, consigne: '', chapitres: ch(
     ['en-present', 'Present simple and continuous'], ['en-past', 'Past simple and present perfect'], ['en-passive', 'Passive voice'],
     ['en-reported', 'Reported speech'], ['en-conditionals', 'Conditionals'], ['en-comparatives', 'Comparatives and superlatives']) },

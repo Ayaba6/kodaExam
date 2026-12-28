@@ -181,9 +181,9 @@ function Prof({ lecon, fermer }) {
   );
 }
 
-// Le bouton qui appelle le prof, sous une correction. Pour l'instant : les maths et la physique-chimie.
+// Le bouton qui appelle le prof, sous une correction. Pour l'instant : les maths, la physique-chimie et la SVT.
 // « direct » : la leçon commence tout de suite, sans deuxième appui.
-export const avecProf = (id) => ['maths', 'pc'].includes(matiereDe(id)?.id);
+export const avecProf = (id) => ['maths', 'pc', 'svt'].includes(matiereDe(id)?.id);
 export function AppelerProf({ id, ex, lire, direct = false, children }) {
   const lecon = useMemo(() => (avecProf(id) ? leconDe(id, ex, lire) : null), [id, ex, lire]);
   const [ouvert, setOuvert] = useState(direct);

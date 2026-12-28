@@ -4,6 +4,7 @@
 // Une phrase peut être une fonction de c = { l: calculs, p: raison, d: y a-t-il un dessin, t: titre }.
 import { DIRE, TEXTES } from './textes.js';
 import { COMMUN_PC, PAROLES_PC, RETIENS_PC } from '../pc/paroles.js';
+import { COMMUN_SVT, PAROLES_SVT, RETIENS_SVT } from '../svt/paroles.js';
 const nb = (t) => t.match(/−?\d+(?: \d{3})*(?:,\d+)?/g) ?? [];
 const petit = (t) => t[0].toLowerCase() + t.slice(1);
 const siDessin = (t) => (c) => (c.d ? t : null);
@@ -334,7 +335,7 @@ const RETIENS = {
   classes: [[/centre/, 'on travaille avec le centre de chaque classe'], [/Lis sa classe/, 'la classe modale a le plus grand effectif']],
 };
 export function finDe(id, titres, texte = '') {
-  const lu = RETIENS_PC[id]?.find(([motif]) => motif.test(`${titres.join(' ')} ${texte}`))?.[1];
+  const lu = (RETIENS_PC[id] ?? RETIENS_SVT[id])?.find(([motif]) => motif.test(`${titres.join(' ')} ${texte}`))?.[1];
   const libre = titres.includes('Trouve ce qu\'il faut calculer') && 'on cherche d\'abord ce qu\'il faut calculer, et on finit par une phrase';
   const mot = lu || libre || (RETIENS[id] ?? TEXTES[id]?.retiens)?.find(([motif]) => titres.some((t) => motif.test(t)))?.[1];
   return `C'est fini.${mot ? ` Retiens bien : ${mot}.` : ''} Maintenant, refais-le seul sur ta feuille.`;
@@ -350,6 +351,7 @@ export function parler(ligne) {
 export const cleDe = (titre) => titre.replace(/point [A-Z]$/, 'point @').replace(/\d+/g, '#');
 export function paroleDe(id, titre) {
   if (id.startsWith('pc-')) return PAROLES_PC[id]?.[cleDe(titre)] ?? COMMUN_PC[cleDe(titre)];
+  if (id.startsWith('svt-')) return PAROLES_SVT[id]?.[cleDe(titre)] ?? COMMUN_SVT[cleDe(titre)];
   const p = PAROLES[id]?.[cleDe(titre)] ?? TEXTES[id]?.paroles?.[cleDe(titre)] ?? COMMUN[cleDe(titre)] ?? DIRE[cleDe(titre)];
   return typeof p === 'string' ? [p] : p;
 }

@@ -3,17 +3,19 @@ import t2 from './trimestre2.js';
 import t3 from './trimestre3.js';
 
 import pc from '../../pc/idees.js';
+import svt from '../../svt/idees.js';
 import { FILMS as films } from './films.js';
 import { FILMS_PC } from '../../pc/films.js';
+import { FILMS_SVT } from '../../svt/films.js';
 
-export const FILMS = { ...films, ...FILMS_PC };
+export const FILMS = { ...films, ...FILMS_PC, ...FILMS_SVT };
 
-// L'idée de chaque leçon de maths et de physique-chimie, à toucher. Une leçon :
+// L'idée de chaque leçon de maths, de physique-chimie et de SVT, à toucher. Une leçon :
 //   reglages : { nom: [min, max, pas, nom lu à voix haute] }, depart : leurs valeurs au début
 //   toucher(x, y, debut, valeurs) : ce que le doigt change ; « debut » est l'endroit où il s'est posé
 //   dessin(valeurs, mission) : le SVG ; lire(valeurs, mission) : la phrase sous le dessin
 //   intro : la démonstration, puis missions : ce que l'élève doit réussir (« avant » = sa réussite précédente)
-export const IDEES = { ...t1, ...t2, ...t3, ...pc };
+export const IDEES = { ...t1, ...t2, ...t3, ...pc, ...svt };
 
 // Ramène des valeurs dans leurs limites et sur leur pas.
 export const caler = (idee, valeurs) => {

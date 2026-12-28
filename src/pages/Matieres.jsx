@@ -49,6 +49,7 @@ function Programme({ id, journal, cahier, ouvert }) {
   const texte = JSON.stringify(p);
   useEffect(() => { ecrire(cle, JSON.parse(texte)); }, [cle, texte]);
   const taches = p.taches.map((t) => ({ ...t, ...avancement(t, etat) })), finies = taches.filter((t) => t.fait >= t.but).length;
+  const prochaine = taches.findIndex((t) => t.fait < t.but);
   return (
     <section className="s-programme" aria-labelledby="programme">
       <p className="s-date">{new Date(maintenant).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
@@ -58,7 +59,7 @@ function Programme({ id, journal, cahier, ouvert }) {
           const [titre, raison, lien] = TEXTES[t.type](t, t.but), fini = t.fait >= t.but;
           return (
             <li key={t.chapitre ?? t.type + (t.matiere ?? '')} style={{ '--i': i }}>
-              <Link to={fini && t.type === 'erreurs' ? '/matieres' : lien} state={{ exos: t.type !== 'commencer' }} className={fini ? 'fini' : ''}>
+              <Link to={fini && t.type === 'erreurs' ? '/matieres' : lien} state={{ exos: t.type !== 'commencer' }} className={fini ? 'fini' : i === prochaine ? 'ici' : ''}>
                 <span className="s-case" aria-hidden="true" />
                 <span><strong>{titre}</strong><small>{raison}</small></span>
                 <span className="s-fait">{fini ? 'Fait' : t.type === 'examen' ? `${matiere(t.matiere).duree} min` : `${t.fait} sur ${t.but}`}</span>

@@ -5,6 +5,11 @@ import { matiereDe, NOMS, place } from '../matieres/liste.js';
 import { Etapes, Html } from '../composants/Maths.jsx';
 import Exercice from '../composants/Exercice.jsx';
 import { AppelerProf } from '../composants/Prof.jsx';
+import Icone from '../composants/Icone.jsx';
+import Lecon from '../composants/Lecon.jsx';
+import Regles from '../composants/Regles.jsx';
+import { ASTUCES } from '../maths/astuces.js';
+import { ecrire, lire } from '../lib/journal.js';
 import Verrou from '../composants/Verrou.jsx';
 import { useApparitions } from '../lib/mouvement.js';
 import { useDonnees } from '../lib/Donnees.jsx';
@@ -54,17 +59,27 @@ function Ensemble({ ex, id }) {
   );
 }
 
-function Plan({ id, p, continuer }) {
-  const racine = useApparitions();
+// Le cours en cartes, ou tout sur une page pour réviser. Le choix de l'élève est gardé.
+function Plan(props) {
+  const [page, setPage] = useState(() => lire('kodaexam-cours', 'cartes') === 'page');
+  const choisir = (x) => { ecrire('kodaexam-cours', x ? 'page' : 'cartes'); setPage(x); scrollTo(0, 0); };
   // Toujours le même exemple pour un chapitre. Les chapitres sans étapes détaillées gardent leur exemple écrit.
-  const guide = useMemo(() => { const x = creer(id, 1); return typeof x.s[0] === 'string' ? null : x; }, [id]);
+  const guide = useMemo(() => { const x = creer(props.id, 1); return typeof x.s[0] === 'string' ? null : x; }, [props.id]);
+  const exemple = guide ? <Ensemble ex={guide} id={props.id} /> : <section className="s-exemple"><h2>Un exemple</h2><div>{props.p.exemple.map((x, i) => <Html de="p" key={i} texte={x} />)}</div></section>;
+  return page ? <Fiche {...props} exemple={exemple} cartes={() => choisir(false)} /> : <Lecon p={props.p} astuce={ASTUCES[props.id]} ensemble={exemple} continuer={props.continuer} toutVoir={() => choisir(true)} />;
+}
+
+function Fiche({ id, p, continuer, exemple, cartes }) {
+  const racine = useApparitions();
   return (
     <div className="s-cours" ref={racine}>
-      <section className="s-idee s-monte"><h2>L'idée</h2><Html de="p" texte={p.idee} /></section>
-      <section className="s-regles" data-anime="monte"><h2>À savoir par cœur</h2><ul>{p.regles.map((x, i) => <Html de="li" key={i} texte={x} />)}</ul></section>
-      <section className="s-methode" data-anime="monte"><h2>La méthode</h2><p>Fais toujours ces étapes, dans cet ordre.</p>{p.methodes.map((m) => <Fragment key={m.quand}><h3>{m.quand}</h3><ol>{m.etapes.map((x) => <Html de="li" key={x} texte={x} />)}</ol></Fragment>)}</section>
-      {guide ? <Ensemble ex={guide} id={id} /> : <section className="s-exemple" data-anime="ecrit"><h2>Un exemple</h2><div>{p.exemple.map((x, i) => <Html de="p" key={i} style={{ '--i': i }} texte={x} />)}</div></section>}
-      <section className="s-pieges" data-anime="monte"><h2>Les pièges</h2><ul>{p.pieges.map((x, i) => <Html de="li" key={i} texte={x} />)}</ul></section>
+      <button className="l-lien" onClick={cartes}>Voir le cours en cartes</button>
+      <section className="l-carte s-monte" data-type="idee"><h2><Icone nom="idee" />L'idée</h2><Html de="p" texte={p.idee} /></section>
+      <section className="l-carte" data-type="retenir" data-anime="monte"><h2><Icone nom="retenir" />À savoir par cœur</h2><Regles regles={p.regles} /></section>
+      <section className="l-carte s-methode" data-type="methode" data-anime="monte"><h2><Icone nom="methode" />La méthode</h2><p>Fais toujours ces étapes, dans cet ordre.</p>{p.methodes.map((m) => <Fragment key={m.quand}><h3>{m.quand}</h3><ol>{m.etapes.map((x) => <Html de="li" key={x} texte={x} />)}</ol></Fragment>)}</section>
+      {ASTUCES[id] && <section className="l-carte" data-type="astuce" data-anime="monte"><h2><Icone nom="astuce" />L'astuce</h2><Html de="p" texte={ASTUCES[id]} /></section>}
+      {exemple}
+      <section className="l-carte" data-type="piege" data-anime="monte"><h2><Icone nom="piege" />Les pièges</h2><ul className="l-pieges">{p.pieges.map((x, i) => <Html de="li" key={i} texte={x} />)}</ul></section>
       <button className="principal" onClick={continuer}>À toi : passer aux exercices</button>
     </div>
   );

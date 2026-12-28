@@ -1,12 +1,15 @@
-:root{color-scheme:light dark;--cover:light-dark(#1d3fb0,#0e1c52);--paper:light-dark(#fffefa,#18204a);--ink:light-dark(#14205c,#eef1ff);--line:light-dark(#e7e9f9,#222c61);--red:light-dark(#c81e36,#ff8593);--soft:light-dark(#eceffd,#232d61);--ok:light-dark(#12693d,#7fe0a8);--btn:light-dark(#14205c,#ffd95a);--btnt:light-dark(#fff,#14205c)}
+:root{color-scheme:light dark;--cover:light-dark(#2545e0,#101f63);--fond:light-dark(#f4f6ff,#11183c);--paper:light-dark(#fffefa,#18204a);--ink:light-dark(#14205c,#eef1ff);--line:light-dark(#e7e9f9,#222c61);--red:light-dark(#c81e36,#ff8593);--soft:light-dark(#e4eaff,#232d61);--ok:light-dark(#12693d,#7fe0a8);--btn:light-dark(#2545e0,#ffd95a);--btnt:light-dark(#fff,#14205c);
+  /* Une couleur par type d'information, partout la même : comme des surligneurs. */
+  --jaune:light-dark(#fff1b8,#473b0d);--violet:light-dark(#eae2ff,#372a68);--bleu:light-dark(#dce6ff,#20326f);--vert:light-dark(#d3f5e1,#12472f);--rose:light-dark(#ffdfe3,#5a2030);
+  --t1:light-dark(#2545e0,#9fb2ff);--t2:light-dark(#7a35c9,#cda6ff);--t3:light-dark(#0b7a60,#6fdcbc)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Andika,Verdana,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--fond);color:var(--ink);font:17px/1.55 Andika,Verdana,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:inherit}
 h1{font-size:clamp(28px,5vw,40px);line-height:1.12;margin:0 0 10px}
 h2{font-size:22px;line-height:1.25;margin:26px 0 8px}
 .intro{margin:0 0 20px;max-width:60ch}
-button,.bouton{min-height:46px;border:2px solid var(--ink);background:none;border-radius:8px;padding:8px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+button,.bouton{min-height:48px;border:2px solid var(--ink);background:none;border-radius:12px;padding:8px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
 .principal{background:var(--btn);color:var(--btnt);border-color:var(--btn);font-weight:700}
 :disabled{opacity:.75;cursor:default}
 :focus-visible{outline:3px solid #e0a800;outline-offset:2px}
@@ -18,10 +21,12 @@ header{background:var(--cover);color:#fff;padding:12px max(4vw,16px) 0;padding-t
 header.vitrine{position:sticky;top:0;z-index:6;flex-wrap:nowrap;padding:10px max(calc(50% - 600px + max(5vw,18px)),max(5vw,18px));padding-top:max(10px,env(safe-area-inset-top))}
 .vitrine .v-liens{position:static;background:none;padding:0;gap:4px;margin-left:auto}
 .vitrine .v-liens a{border-radius:8px;font-size:17px;min-height:46px;padding:0 14px;flex:none}.vitrine .v-liens a:hover{background:#ffffff1f}
-main.pleine{max-width:none;padding:0}
+main.pleine{max-width:none;padding:0;background:var(--paper)}
 nav{display:flex;gap:4px}
 nav a{color:#fff;text-decoration:none;min-height:46px;display:flex;align-items:center;padding:0 14px;border-radius:8px 8px 0 0}
-nav a.active{background:var(--paper);color:var(--ink);font-weight:700}
+nav a .icone{margin-right:7px}
+.icone{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav a.active{background:var(--fond);color:var(--ink);font-weight:700}
 main{max-width:900px;margin:auto;padding:26px max(4vw,16px) 64px}
 
 .barre i{display:block;height:10px;border-radius:5px;background:var(--line);overflow:hidden;align-self:end;margin-top:6px}
@@ -33,7 +38,7 @@ main{max-width:900px;margin:auto;padding:26px max(4vw,16px) 64px}
 .onglets button{border:0;border-radius:8px 8px 0 0}
 .onglets [aria-pressed=true]{background:var(--ink);color:var(--paper);font-weight:700}
 
-.feuille{border:1px solid var(--line);border-left:0;margin:0 0 22px;padding:20px 20px 24px 60px;background:linear-gradient(90deg,transparent 41px,var(--red) 41px 43px,transparent 43px),repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px)}
+.feuille{border:1px solid var(--line);border-left:0;margin:0 0 22px;padding:20px 20px 24px 60px;background:linear-gradient(90deg,transparent 41px,var(--red) 41px 43px,transparent 43px),repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px),var(--paper);border-radius:3px 14px 14px 3px}
 .feuille h2{margin-top:0}
 .enonce{font-size:20px}.ensemble{font-family:"Cambria Math","STIX Two Math","Noto Sans Math","Segoe UI Symbol",serif}
 .reponse{font-size:21px;margin:18px 0;line-height:2.5}
@@ -66,11 +71,13 @@ summary{min-height:46px;display:flex;align-items:center;cursor:pointer;font-weig
 @media(max-width:640px){
   header:not(.vitrine){padding-bottom:10px;justify-content:center}.marque{padding:0}
   header:not(.vitrine) nav{position:fixed;inset:auto 0 0;background:var(--cover);z-index:5;gap:0;padding-bottom:env(safe-area-inset-bottom)}
-  header:not(.vitrine) nav a{flex:1;justify-content:center;min-height:56px;padding:0 4px;border-radius:0;font-size:16px}
-  header:not(.vitrine) nav a:nth-last-child(5),header:not(.vitrine) nav a:nth-last-child(5) ~ a{flex:auto;font-size:14px;padding:0 2px}
+  header:not(.vitrine) nav a{flex:1;flex-direction:column;justify-content:center;gap:1px;min-height:60px;padding:4px;border-radius:0;font-size:14px;line-height:1.2}
+  header:not(.vitrine) nav a .icone{margin:0}
+  header:not(.vitrine) nav a.active{background:none;color:#ffd95a}
+  header:not(.vitrine) nav a:nth-last-child(5),header:not(.vitrine) nav a:nth-last-child(5) ~ a{flex:auto;font-size:13px;padding:4px 2px}
   main{padding-bottom:110px}
   .reponse input{width:3.7em}
-  .feuille{padding:16px 12px 20px 32px;background:linear-gradient(90deg,transparent 19px,var(--red) 19px 21px,transparent 21px),repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px)}
+  .feuille{padding:16px 12px 20px 32px;background:linear-gradient(90deg,transparent 19px,var(--red) 19px 21px,transparent 21px),repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px),var(--paper)}
 }
 @media(max-width:960px){header.vitrine .v-ancre{display:none}}
 @media(max-width:640px){header.vitrine{padding-block:8px}main.pleine{padding:0}}

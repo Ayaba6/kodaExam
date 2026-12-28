@@ -2,7 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 import { gratuit, matiere, unite } from '../matieres/liste.js';
 import { francs, PRIX } from '../lib/paiement.js';
 import { useOuvrir } from '../lib/ouverture.js';
-import Marques from '../composants/Marques.jsx';
+import Etoiles, { etoiles } from '../composants/Etoiles.jsx';
 import { useDonnees } from '../lib/Donnees.jsx';
 
 export default function Matiere() {
@@ -12,8 +12,10 @@ export default function Matiere() {
   if (!m) return <><h1>Matière introuvable</h1><Link className="bouton" to="/matieres">Voir les matières</Link></>;
   const etat = etatMatiere(m.id), mot = unite(m);
   const commences = m.chapitres.filter((c) => journal.some((r) => r.chapitre === c.id)).length;
+  const der = (id) => journal.filter((r) => r.chapitre === id).slice(0, 5).map((r) => r.reussi), score = (id) => etoiles(der(id));
+  // La leçon conseillée : la première, dans l'ordre de l'année, qui n'a pas encore ses 2 étoiles.
+  const suivante = m.chapitres.find((c) => chapitreOuvert(c.id) && score(c.id) < 2), total = m.chapitres.reduce((t, c) => t + score(c.id), 0);
   const ligne = (c, i, rang) => {
-    const der = journal.filter((r) => r.chapitre === c.id).slice(0, 10).map((r) => r.reussi).reverse(), bons = der.filter(Boolean).length;
     const ouvert = chapitreOuvert(c.id);
     return (
       <li key={c.id} style={{ '--i': i }}>
@@ -21,8 +23,7 @@ export default function Matiere() {
           <span className="s-rang" aria-hidden="true">{rang}</span>
           <strong>{c.t}</strong>
           {!ouvert ? <span className="s-etat">À débloquer</span>
-            : der.length ? <Marques resultats={der} texte={`Derniers résultats : ${bons} sur ${der.length}`} />
-              : <span className="s-etat">{gratuit(c.id) && etat !== 'ouverte' ? <mark>Gratuit</mark> : 'Pas commencé'}</span>}
+            : gratuit(c.id) && etat !== 'ouverte' && !der(c.id).length ? <span className="s-etat"><mark>Gratuit</mark></span> : <Etoiles n={score(c.id)} />}
         </Link>
       </li>
     );
@@ -33,7 +34,9 @@ export default function Matiere() {
       <div className="s-couverture" data-cahier={m.id} style={{ '--c': m.couleur }}>
         <h1>{m.nom}</h1>
         <p>{commences ? `${commences} ${mot}${commences > 1 ? 's' : ''} ${mot === 'leçon' ? 'commencée' : 'commencé'}${commences > 1 ? 's' : ''} sur ${m.chapitres.length}` : `${m.chapitres.length} ${mot}s`}</p>
-        <i className="s-jauge"><b style={{ width: `${(100 * commences) / m.chapitres.length}%` }} /></i>
+        <i className="s-jauge"><b style={{ width: `${(100 * total) / (3 * m.chapitres.length)}%` }} /></i>
+        <p className="s-total">{total} étoile{total > 1 ? 's' : ''} sur {3 * m.chapitres.length}</p>
+        {suivante && etat === 'ouverte' && <Link className="bouton s-jaune" to={`/chapitre/${suivante.id}`}>{commences ? 'Continuer' : 'Commencer'} : {suivante.t}</Link>}
         {etat !== 'ouverte' && <Link className="bouton s-jaune" to={`/debloquer/${m.id}`}>{etat === 'attente' ? 'Suivre mon paiement' : `Tout débloquer pour ${francs(PRIX)}`}</Link>}
       </div>
       <section className="s-epreuve">
@@ -43,24 +46,24 @@ export default function Matiere() {
         </div>
         <Link className={`bouton ${etat === 'ouverte' ? 'principal' : ''}`} to={`/matiere/${m.id}/examen`}>{etat === 'ouverte' ? (m.bepc ? 'Voir les 40 sujets' : 'Faire un examen blanc') : 'Voir l\'examen, à débloquer'}</Link>
       </section>
-      {m.programme ? <Programme m={m} ligne={ligne} /> : <><h2>Chapitres</h2><ol className="s-sommaire">{m.chapitres.map((x, i) => ligne(x, i, i + 1))}</ol></>}
+      {m.programme ? <Programme m={m} ligne={ligne} score={score} ici={suivante?.id} /> : <><h2>Chapitres</h2><ol className="s-sommaire">{m.chapitres.map((x, i) => ligne(x, i, i + 1))}</ol></>}
     </>
   );
 }
 
 // Le programme de l'année : trimestres, chapitres numérotés, puis leçons.
-function Programme({ m, ligne }) {
+function Programme({ m, ligne, score, ici }) {
   const tous = m.programme.flatMap((x) => x.chapitres);
-  return m.programme.map((x) => (
-    <section key={x.t}>
+  return m.programme.map((x, t) => (
+    <section key={x.t} data-trimestre={t + 1}>
       <h2>{x.t}</h2>
       {x.chapitres.map((c) => {
         const n = tous.indexOf(c) + 1;
         return (
-          <div className="s-chapitre" key={c.t}>
-            <h3><span>{n}</span>{c.t}</h3>
-            {c.lecons.length ? <ol className="s-sommaire">{c.lecons.map((l, i) => ligne(l, n + i, c.lecons.length > 1 ? i + 1 : ''))}</ol> : <p className="s-bientot">Leçons en préparation.</p>}
-          </div>
+          <details className="s-chapitre" key={c.t} open={c.lecons.some((l) => l.id === ici)}>
+            <summary><span className="s-num">{n}</span><h3>{c.t}</h3><span className="s-compte">{c.lecons.reduce((k, l) => k + score(l.id), 0)}/{3 * c.lecons.length}<b aria-hidden="true">★</b><span className="cache"> étoiles</span></span></summary>
+            {c.lecons.length ? <ol className="s-sommaire">{c.lecons.map((l, i) => ligne(l, i, c.lecons.length > 1 ? i + 1 : ''))}</ol> : <p className="s-bientot">Leçons en préparation.</p>}
+          </details>
         );
       })}
     </section>

@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { creer, nouvelleGraine } from '../matieres/contenu.js';
 import { verifier } from '../maths/verifier.js';
-import { Champs, Etapes, Html } from './Maths.jsx';
+import { Champs, Etapes, Html, Redaction } from './Maths.jsx';
 import { AppelerProf, avecProf } from './Prof.jsx';
 import Marques from './Marques.jsx';
 
@@ -60,6 +60,7 @@ export default function Exercice({ id, noter = () => {}, graine, suite }) {
       <p className={`message ${e.ton}`} role="status">{e.message && <span key={`${e.graine}-${e.essai}-${e.fini}`}>{e.message}</span>}</p>
       {e.fini && <AppelerProf key={`p${e.graine}`} id={id} ex={ex} direct={e.prof} />}
       <Etapes key={`e${e.graine}`} etapes={ex.s.slice(0, e.vues)} complet={e.vues === ex.s.length} />
+      {e.fini && <Redaction ex={ex} />}
     </form>
   );
 }

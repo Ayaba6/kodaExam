@@ -57,7 +57,7 @@ Plus rares (2 points ou moins) : lecture graphique, tangente à un cercle, réci
 - 2 heures, sans calculatrice.
 - Première partie sur 12 points et deuxième sur 8 dans tous les sujets depuis 2023. Avant, c'était souvent 10 et 10.
 - Coefficient 5 jusqu'en 2025, coefficient 3 sur les deux sujets de 2026.
-- **Nouveau en 2026 : la « situation d'intégration » (4 points).** Une histoire, sans questions intermédiaires. L'élève choisit seul sa méthode et rédige sa réponse. Les situations de l'appli posent encore trois ou quatre questions guidées.
+- **Nouveau en 2026 : la « situation d'intégration » (4 points).** Une histoire, sans questions intermédiaires. L'élève choisit seul sa méthode et rédige sa réponse. L'examen blanc de l'appli en contient une depuis le 27 décembre 2026 (6 histoires dans `src/maths/integration.js`). Le barème de l'appli (3 points pour le calcul, 1 pour la conclusion) est le nôtre : le sujet du 2nd tour 2026 ne donne pas de détail.
 
 ## Sources
 

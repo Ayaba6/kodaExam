@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { creer } from '../src/matieres/contenu.js';
 import { MATIERES } from '../src/matieres/liste.js';
 import { QCM_IDS, SITUATIONS } from '../src/maths/bepc.js';
+import { INTEGRATION_IDS } from '../src/maths/integration.js';
 
 function verifier(nom, exercice) {
   let dessins = 0;
@@ -28,6 +29,7 @@ test('dessins des chapitres de maths et de physique-chimie', () => {
 });
 
 test('dessins du sujet type BEPC', () => {
+  for (const s of INTEGRATION_IDS) for (let g = 0; g < 200; g++) verifier(s, creer('racines', `i:${s}:${g}`));
   for (const q of QCM_IDS) for (let g = 0; g < 60; g++) verifier(q, creer(q, `q:${q}:${g}`));
   for (const s of Object.keys(SITUATIONS)) for (let g = 0; g < 60; g++) for (let rang = 0; rang < 4; rang++) verifier(s, creer('racines', `s:${s}:${g}:${rang}`));
 });

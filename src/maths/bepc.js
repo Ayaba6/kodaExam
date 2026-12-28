@@ -1,7 +1,10 @@
 // Le sujet type BEPC en maths, sur le modèle des vrais sujets de 2022 à 2026 :
-// 12 points de questions courtes (6 à choix, 6 à calculer), puis 2 exercices de 4 points.
+// 12 points de questions courtes (6 à choix, 6 à calculer), un exercice guidé de 4 points,
+// puis une situation d'intégration de 4 points, sans questions guidées, comme en 2026 (integration.js).
 // Énoncés écrits par Kodaexam. À faire relire par le professeur de maths.
 import { simplifier, tirage } from './generateurs.js';
+import { relireSujet } from './sujets.js';
+import { creerIntegration, INTEGRATION_IDS, INTEGRATIONS } from './integration.js';
 import { E, grand } from '../matieres/outils.js';
 import * as dessin from '../matieres/dessins.js';
 import { carre, choix, co, f, ligneCarre, melanger, n, net, nonNul, pa, point, rt, sg, somme, triangleRectangle } from './outils.js';
@@ -89,25 +92,31 @@ export const SITUATIONS = {
 };
 function choixDe(R, chapitre, q, propositions, s) { return { chapitre, ...choix(R, q, propositions, s) }; }
 
-const GEOMETRIE = ['triangle', 'village'], CONCRET = ['location', 'recolte', 'grenier'];
 const TOUJOURS = ['rationnelles']; // présent dans la plupart des vrais sujets
 
 // Le plan du sujet : chapitres des questions courtes et situations. nouvelle() donne une graine.
 export function composerBepc(ids, R, nouvelle) {
   const qcm = melanger(R, QCM_IDS).slice(0, 6), reste = melanger(R, ids.filter((id) => !qcm.includes(id) && !TOUJOURS.includes(id)));
   const courtes = [...TOUJOURS, ...reste].slice(0, 6).sort((a, b) => ids.indexOf(a) - ids.indexOf(b));
-  const exercice = (nom, groupe) => { const g = nouvelle(); return SITUATIONS[nom](...tirage(g)).parties.map((p, k) => ({ id: p.chapitre, graine: `s:${nom}:${g}:${k}`, groupe })); };
+  const g = nouvelle(), seul = INTEGRATION_IDS[R(0, INTEGRATION_IDS.length - 1)], { chapitre } = INTEGRATIONS[seul](...tirage(g));
+  // L'exercice guidé ne reprend pas le chapitre de la situation d'intégration.
+  const guides = Object.keys(SITUATIONS).map((nom) => [nom, SITUATIONS[nom](...tirage(g)).parties]).filter(([, l]) => l.every((p) => p.chapitre !== chapitre));
+  const [nom, parties] = guides[R(0, guides.length - 1)];
   return [
     ...qcm.sort((a, b) => ids.indexOf(a) - ids.indexOf(b)).map((id) => ({ id, graine: `q:${id}:${nouvelle()}`, groupe: 0 })),
     ...courtes.map((id) => ({ id, graine: nouvelle(id), groupe: 1 })),
-    ...exercice(GEOMETRIE[R(0, 1)], 2), ...exercice(CONCRET[R(0, 2)], 3),
+    ...parties.map((p, k) => ({ id: p.chapitre, graine: `s:${nom}:${g}:${k}`, groupe: 2 })),
+    { id: chapitre, graine: `i:${seul}:${g}`, groupe: 4 }, // 3 : l'ancien deuxième exercice guidé, gardé pour les examens déjà enregistrés
   ];
 }
 
-// Une question du sujet type, à partir de sa graine écrite : « q:chapitre:nombre » ou « s:situation:nombre:rang ».
+// Une question du sujet type, à partir de sa graine écrite : « q:chapitre:nombre » ou « s:situation:nombre:rang » ou « i:situation:nombre ». « a:sujet:rang » : un des 40 examens blancs.
 export function relireBepc(graine) {
-  const [genre, nom, g, k] = graine.split(':'), alea = tirage(+g);
+  const [genre, nom, g, k] = graine.split(':');
+  if (genre === 'a') return relireSujet(nom, +g);
+  const alea = tirage(+g);
   if (genre === 'q') return creerQcm(nom, ...alea);
+  if (genre === 'i') return creerIntegration(nom, ...alea);
   const { contexte, parties } = SITUATIONS[nom](...alea), p = parties[+k];
   // « contexte » et « question » servent à l'examen, qui n'affiche la situation qu'une fois.
   return { ...p, contexte, question: p.q, q: `<p>${contexte}</p><p>${p.q}</p>` };

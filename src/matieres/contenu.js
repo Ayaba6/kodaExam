@@ -45,5 +45,5 @@ export function composerExamen(m) {
   return choisis.map((id) => ({ id, graine: nouvelleGraine(id, vus) }));
 }
 
-// Le sujet de 2 heures : 20 questions d'un point, en 4 groupes.
+// Le sujet de 2 heures : 16 questions d'un point, puis une situation d'intégration de 4 points.
 export const composerSujetBepc = (m) => composerBepc(m.chapitres.map((c) => c.id), tirage(hasard())[0], hasard);

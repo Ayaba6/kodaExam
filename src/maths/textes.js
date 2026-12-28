@@ -409,6 +409,20 @@ export const TEXTES = {
 
 // Une phrase par étape. Une leçon peut avoir la sienne, dans « paroles ».
 export const DIRE = {
+  // La situation d'intégration du BEPC : une histoire, sans questions pour guider.
+  'Trouve ce qu\'il faut calculer': 'Aucune question ne nous guide. Alors je relis la fin, et je me demande : qu\'est-ce que je dois trouver pour répondre ?',
+  'Traduis en deux équations': 'On sait deux choses. Donc on écrit deux équations.', 'Calcule y': 'Je divise pour trouver y.', Compare: 'Maintenant, je compare.',
+  'Réponds à la question': 'Et je n\'oublie pas de répondre à la question, avec une phrase.', 'Calcule le prix total': 'J\'ai la longueur. Maintenant, je calcule le prix.', 'Calcule le volume nécessaire': 'Et combien de sable faut-il pour la commande ?',
+  'Calcule la baisse du prix': 'Je calcule d\'abord la baisse.', 'Calcule le prix à payer': 'J\'enlève la baisse.', 'Calcule l\'argent économisé': 'Je calcule l\'argent qu\'elle va mettre de côté.', 'Ajoute l\'argent du départ': 'Attention, elle avait déjà de l\'argent. Je l\'ajoute.',
+  'Multiplie chaque masse par son effectif': 'Je multiplie chaque masse par le nombre de mangues.', 'Divise par le nombre de mangues': 'Pour la moyenne, je divise par le nombre de mangues.',
+  'Dessine la situation': 'Je fais un dessin. On voit deux triangles, un petit et un grand.', 'Écris les rapports égaux': 'J\'écris les rapports. Le petit triangle en haut, le grand triangle en bas.',
+  // Les examens blancs.
+  'Lis le coefficient directeur': 'Maintenant, je lis le nombre devant x.', 'Développe le haut': 'En haut, c\'est une identité remarquable.', 'Repère le plus grand effectif': 'Je cherche le plus grand effectif.',
+  'Enlève la fraction': 'La fraction me gêne. Je l\'enlève.', 'Calcule la moitié de la diagonale': 'Il me faut la moitié de la diagonale.', 'Cherche la même parenthèse': 'Je veux retrouver la même parenthèse dans le deuxième terme.', 'Remplace dans P(x)': 'Je remplace.',
+  'Écris les deux égalités': 'Deux vecteurs égaux ont les mêmes coordonnées. J\'écris donc deux égalités.', 'Place chaque point': 'Je place les points un par un.', 'Utilise la question d\'avant': 'La question d\'avant va m\'aider.', 'Trace le cercle': 'Je prends le compas.',
+  'Cherche où chaque intérieur vaut #': 'Il y a deux valeurs absolues. Je cherche où chacune change de signe.', 'À gauche : les deux sont négatifs': 'Je commence à gauche. Les deux intérieurs sont négatifs.', 'Au milieu : un seul est négatif': 'Au milieu, le premier est positif, le deuxième est négatif.', 'À droite : les deux sont positifs': 'À droite, les deux sont positifs.',
+  'Regarde le nombre devant x': 'Pour le sens, je regarde seulement le nombre devant x.', 'Prends le morceau de gauche': 'Je choisis le bon morceau. Ici, c\'est celui de gauche.', 'Prends le morceau du milieu': 'Ces deux nombres sont au bord du morceau du milieu.', 'Prends le morceau de droite': 'Et pour finir, le morceau de droite.',
+  'Place les quatre points': 'Je place les quatre points que j\'ai calculés.', 'Relie les points à la règle': 'Je prends la règle, et je relie les points.',
   'Écris la réponse': 'Et voici la réponse.', Conclus: 'Je peux conclure.', 'Calcule et réponds': 'Je termine le calcul.', 'Simplifie et réponds': 'Je simplifie, et j\'ai fini.',
   'Enlève les signes −': 'Je regarde d\'abord s\'il y a un signe moins.', 'Range les vecteurs bout à bout': 'Je mets les vecteurs à la suite, comme les étapes d\'un voyage.', 'Garde la première et la dernière lettre': 'Je garde le départ et l\'arrivée.',
   'Fais la figure': 'Je commence par un dessin. Avec un dessin, on ne se trompe pas.', 'Cherche le côté parallèle': 'Je cherche le côté qui est en face.', 'Respecte le sens': 'Attention au sens de la flèche.', 'Remplace un des vecteurs': 'Les deux vecteurs partent du même point. J\'en remplace un.', 'Mets-les bout à bout': 'Maintenant, ils se suivent.',

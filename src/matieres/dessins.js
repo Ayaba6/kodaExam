@@ -99,12 +99,15 @@ export function cercle(genre, t = {}) {
 
 // Solides : pyramide, cône, ou pyramide coupée.
 export const pyramide = (c, h) => svg(320, 180, `Pyramide à base carrée de côté ${c}, de hauteur ${h}`, `<path d="M70 150H200L250 114H120Z" fill="${SOFT}" stroke="${INK}" stroke-width="3"/><path d="M160 16L70 150M160 16L200 150M160 16L250 114M160 16L120 114" fill="none" stroke="${INK}" stroke-width="2.5"/>` + trait(160, 16, 160, 132, RED, 3, 'stroke-dasharray="6 5"') + texte(168, 104, h, { c: RED, a: 'start' }) + texte(135, 172, c));
+// Pyramide SABCD, O au centre de la base. vif : le triangle AOS en rouge.
+export const pyramideNommee = (vif) => svg(320, 196, 'Pyramide SABCD à base carrée, O est le centre de la base et [SO] la hauteur', `<path d="M60 160H210L264 112H114Z" fill="${SOFT}"/>` + trait(60, 160, 210, 160) + trait(210, 160, 264, 112) + [[60, 160, 114, 112], [114, 112, 264, 112], [60, 160, 264, 112], [114, 112, 210, 160], [162, 20, 114, 112]].map((l) => trait(...l, INK, 1.5, 'stroke-dasharray="5 4"')).join('') + trait(162, 20, 210, 160) + trait(162, 20, 264, 112) + trait(162, 20, 60, 160, vif ? RED : INK, vif ? 5 : 3) + trait(162, 20, 162, 136, vif ? RED : INK, vif ? 5 : 2, vif ? '' : 'stroke-dasharray="5 4"') + (vif ? trait(60, 160, 162, 136, RED, 5) : '') + texte(162, 14, 'S') + texte(46, 172, 'A') + texte(214, 180, 'B') + texte(278, 116, 'C') + texte(102, 108, 'D') + texte(172, 156, 'O'));
 export const cone = (r, h) => svg(320, 180, `Cône de rayon ${r}, de hauteur ${h}`, `<ellipse cx="160" cy="138" rx="90" ry="22" fill="${SOFT}" stroke="${INK}" stroke-width="3"/><path d="M70 138L160 14L250 138" fill="none" stroke="${INK}" stroke-width="3"/>` + trait(160, 14, 160, 138, RED, 3, 'stroke-dasharray="6 5"') + trait(160, 138, 250, 138, OK, 4) + texte(152, 90, h, { c: RED, a: 'end' }) + texte(204, 153, r, { c: OK, s: 15 }));
 export const coupe = (p, g, r = Math.min(0.8, Math.max(0.25, parseFloat(p) / parseFloat(g) || 0.5))) => svg(320, 176, `Petite pyramide de hauteur ${p}, dans une grande de hauteur ${g}`, `<path d="M150 14L60 150H240Z" fill="none" stroke="${INK}" stroke-width="3"/><path d="M150 14L${k(150 - 90 * r)} ${k(14 + 136 * r)}H${k(150 + 90 * r)}Z" fill="${SOFT}" stroke="${RED}" stroke-width="4"/>` + fleche(40, 14, 40, 150, INK, 2) + texte(30, 166, g, { s: 14 }) + fleche(262, 14, 262, 14 + 136 * r, RED, 2) + texte(270, 19 + 68 * r, p, { c: RED, a: 'start', s: 14 }));
 
 // Repère : points {A: [x, y]}, segments [['A', 'B', couleur?]], droites [[a, b, couleur?]].
-export function repere(points, segments = [], droites = [], { marches } = {}) {
-  const P = Object.values(points), xs = [0, ...P.map((p) => p[0])], ys = [0, ...P.map((p) => p[1]), ...droites.map((d) => d[1])], y0 = Math.min(-2, ...ys) - 1, y1 = Math.max(2, ...ys) + 1;
+export function repere(points, segments = [], droites = [], { marches, cercle: rayon } = {}) {
+  const bords = rayon ? [-1, 1].map((s) => [rayon[0] + s * rayon[2], rayon[1] + s * rayon[2]]) : [];
+  const P = Object.values(points), xs = [0, ...[...P, ...bords].map((p) => p[0])], ys = [0, ...[...P, ...bords].map((p) => p[1]), ...droites.map((d) => d[1])], y0 = Math.min(-2, ...ys) - 1, y1 = Math.max(2, ...ys) + 1;
   let x0 = Math.min(...xs) - 1, x1 = Math.max(...xs) + 1;
   const u = Math.min(300 / (x1 - x0), 210 / (y1 - y0), 34), l = 320, h = u * (y1 - y0) + 20, reste = (300 / u - (x1 - x0)) / 2, m = 10;
   x0 -= reste; x1 += reste; // le quadrillage prend toute la largeur
@@ -116,6 +119,7 @@ export function repere(points, segments = [], droites = [], { marches } = {}) {
   // Une droite est coupée aux bords du dessin.
   for (const [a, b, c = RED] of droites) { const bouts = [[x0, a * x0 + b], [x1, a * x1 + b], ...(a ? [[(y0 - b) / a, y0], [(y1 - b) / a, y1]] : [])].filter(([x, y]) => x >= x0 - 1e-9 && x <= x1 + 1e-9 && y >= y0 - 1e-9 && y <= y1 + 1e-9).sort((s, t) => s[0] - t[0]); if (bouts.length > 1) g += trait(X(bouts[0][0]), Y(bouts[0][1]), X(bouts.at(-1)[0]), Y(bouts.at(-1)[1]), c, 3); }
   if (marches) { const [p, q] = marches.map((s) => points[s]); g += trait(X(p[0]), Y(p[1]), X(q[0]), Y(p[1]), OK, 3, 'stroke-dasharray="5 4"') + trait(X(q[0]), Y(p[1]), X(q[0]), Y(q[1]), OK, 3, 'stroke-dasharray="5 4"'); }
+  if (rayon) g += rond(X(rayon[0]), Y(rayon[1]), k(u * rayon[2]), OK, 'none');
   for (const [p, q, c = INK, pointe] of segments) g += (pointe ? fleche : trait)(X(points[p][0]), Y(points[p][1]), X(points[q][0]), Y(points[q][1]), c, 3);
   for (const [nom, [x, y]] of Object.entries(points)) {
     // La lettre se met loin des traits : hors de la figure, ou à côté de la droite.
@@ -144,6 +148,8 @@ export function barres(valeurs, eff, vif = [], legende = '') {
   const l = 300 / valeurs.length, m = Math.max(...eff);
   return svg(320, 134, `${legende} ${valeurs.map((v, i) => `${v} : ${eff[i]}`).join(', ')}`, valeurs.map((v, i) => { const h = 84 * eff[i] / m, c = vif.includes(i) ? RED : INK; return `<rect x="${k(14 + i * l)}" y="${k(106 - h)}" width="${k(l - 10)}" height="${k(h)}" fill="${SOFT}" stroke="${c}" stroke-width="3"/>` + texte(10 + i * l + l / 2, 100 - h, eff[i], { c, s: 14 }) + texte(10 + i * l + l / 2, 126, v, { s: l < 50 ? 14 : 15 }); }).join(''));
 }
+// Un bâton et un arbre, avec leurs ombres qui partent du même point S.
+export const ombre = (baton, petite, grande) => svg(320, 196, `Le bâton AB de ${baton} a une ombre SA de ${petite}. L'arbre CD a une ombre SC de ${grande}.`, trait(30, 140, 270, 20, INK, 2, 'stroke-dasharray="6 5"') + trait(30, 140, 270, 140) + trait(110, 140, 110, 100, RED, 6) + trait(270, 140, 270, 20, OK, 7) + texte(18, 146, 'S') + texte(110, 160, 'A') + texte(104, 90, 'B') + texte(284, 156, 'C') + texte(286, 24, 'D') + texte(118, 126, baton, { a: 'start', c: RED, s: 15 }) + texte(260, 90, '?', { a: 'end', c: OK }) + texte(64, 160, petite, { s: 15 }) + trait(30, 170, 270, 170, INK, 1.5) + texte(150, 188, `ombre de l'arbre : ${grande}`, { s: 15 }));
 // Une partie d'un total, dessinée avec des cases.
 export function cases(partie, total) {
   const par = total > 25 ? 25 : total > 20 ? 25 : 20, c = 312 / par, lignes = Math.ceil(total / par);

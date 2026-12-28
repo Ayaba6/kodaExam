@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { composerSujetBepc, creer } from '../src/matieres/contenu.js';
 import { leconDe, leconRacines } from '../src/maths/prof.js';
 import { dire } from '../src/maths/voix.js';
+import { INTEGRATION_IDS } from '../src/maths/integration.js';
 import { MATIERES } from '../src/matieres/liste.js';
 
 test('le prof dit et trouve la même chose que la correction', () => {
@@ -25,6 +26,7 @@ test('le prof dit et trouve la même chose que la correction', () => {
 
 test('le prof sait écrire et dire toutes les corrections de maths', () => {
   const ids = MATIERES[0].chapitres.map((c) => c.id), exercices = ids.flatMap((id) => Array.from({ length: 250 }, (_, g) => [id, creer(id, g)]));
+  for (const nom of INTEGRATION_IDS) for (let g = 0; g < 150; g++) { const ex = creer('racines', `i:${nom}:${g}`); exercices.push([ex.chapitre, ex]); }
   for (let i = 0; i < 25; i++) for (const s of composerSujetBepc(MATIERES[0])) exercices.push([s.id, creer(s.id, s.graine)]);
   const absents = new Set(exercices.filter(([id, ex]) => !leconDe(id, ex, true)).map(([id]) => id));
   assert.deepEqual([...absents], []);

@@ -52,7 +52,7 @@ main button,main .bouton{transition:transform .15s,background-color .15s}:is(mai
 .s-couverture .s-jauge{width:min(100%,320px);margin-bottom:12px}.s-couverture .bouton{min-height:52px;padding-inline:24px}
 .s-mince{padding-block:22px 24px;gap:2px}.s-mince h1{font-size:clamp(28px,4.4vw,46px)}
 .s-sommaire{list-style:none;margin:22px 0 0;padding:0}
-.s-sommaire a{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 14px;align-items:center;min-height:70px;padding:12px 10px 12px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:background-color .2s,padding .2s}
+.s-sommaire :is(a,.s-attente){display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 14px;align-items:center;min-height:70px;padding:12px 10px 12px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:background-color .2s,padding .2s}
 /* Un vecteur : la flèche au-dessus des lettres */
 .vec{position:relative;white-space:nowrap}
 .vec::before{content:"";position:absolute;left:0;right:1px;top:.1em;border-top:1.6px solid}
@@ -120,14 +120,19 @@ main button,main .bouton{transition:transform .15s,background-color .15s}:is(mai
 .s-examen .feuille{scroll-margin-top:130px}.s-examen .feuille:focus{outline:none}
 .s-epreuve{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;margin:22px 0 30px;padding:20px 22px;border:2px solid var(--ink);border-radius:4px;outline:1px solid var(--ink);outline-offset:-7px}
 .s-epreuve>div{flex:1 1 280px}.s-epreuve h2{margin:0}.s-epreuve p{margin:4px 0 0}
+.s-attente{opacity:.62}.s-examens .s-etat b{font:700 22px "Patrick Hand",Andika,cursive;color:var(--red)}.s-points{margin-left:10px;font-weight:400;font-size:15px}
+.s-papier{font-style:italic}.s-senoter{margin:18px 0 0;padding:14px 16px;border:2px solid var(--ink);border-radius:8px}.s-senoter legend{padding:0 6px;font-weight:700}.s-senoter [aria-pressed=true]{background:var(--btn);color:var(--btnt)}
+.s-numeros .attente{border-style:dashed}.s-essais h2{margin:26px 0 6px}.s-essais ol{margin:0;padding-left:1.4em}
+.tab{border-collapse:collapse;margin:12px 0;font-size:16px}.tab :is(th,td){padding:6px 9px;border:1.5px solid var(--ink);text-align:center;white-space:nowrap}.tab th{text-align:left;background:var(--soft)}
 .s-essai{margin:0 0 14px;padding:8px 12px;border:1.5px dashed var(--ink);font-size:15px}
 .s-ensemble{padding:18px 18px 22px;border:2px solid var(--ink);border-radius:8px}.s-ensemble h2{margin-top:0}.s-ensemble button{margin-top:6px}.s-cours .s-ensemble .etapes{list-style:decimal;padding-left:1.5em}.s-cours .s-ensemble .etapes li{display:list-item}
 .e-dessin{max-width:300px!important;margin:10px 0 4px!important}
 @media(max-width:480px){.e-dessin{width:calc(100% + 34px)!important;margin-left:-34px!important}}
 .etapes .e-pas{margin-bottom:18px;padding-left:4px;font:18px/1.55 Andika,sans-serif}.e-pas strong{display:block}.e-pas.fin{color:inherit}.e-pas.fin strong,.e-pas.fin .e-calcul{color:var(--ok)}
+.e-redaction{margin-top:22px;padding:14px 16px;border:2px solid var(--line);border-radius:12px}.e-redaction p{margin:6px 0 0}
 .e-calcul{margin-top:4px;font:23px/1.4 "Patrick Hand",Andika,cursive;overflow-wrap:anywhere}.e-pourquoi{margin:4px 0 0;font-size:16px;line-height:1.5}
 .s-partie{margin:38px 0 18px}.s-partie h2{margin:0;font-size:clamp(24px,3.4vw,32px)}.s-partie>p{margin:4px 0 0}.s-partie .enonce{margin-top:14px;padding:16px 18px;border:2px solid var(--ink);border-radius:4px}
-.s-bepc .feuille h3{margin:0 0 6px}.s-bepc .feuille{scroll-margin-top:180px}
+.s-bepc .feuille h3{margin:0 0 6px}.s-bepc .feuille{scroll-margin-top:220px}
 .s-resultat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px clamp(28px,6vw,72px);align-items:center;margin:18px 0 28px}
 .s-note{position:relative;margin:0;padding:26px 44px 30px;font:96px/1 "Patrick Hand",Andika,cursive;color:var(--red);white-space:nowrap}.s-note small{font-size:42px}
 .s-note svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.s-note path{fill:none;stroke:var(--red);stroke-width:4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
@@ -139,12 +144,13 @@ main button,main .bouton{transition:transform .15s,background-color .15s}:is(mai
   .s-programme{padding:20px 14px 8px 40px;background:linear-gradient(90deg,transparent 24px,var(--red) 24px 26px,transparent 26px),repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px),var(--paper)}
   .s-programme a{gap:12px}.s-programme strong{font-size:18px}.s-fait{font-size:21px}
   .s-etagere{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .s-sommaire a{grid-template-columns:36px minmax(0,1fr)}.s-sommaire a>:last-child{grid-column:2}
+  .s-sommaire :is(a,.s-attente){grid-template-columns:36px minmax(0,1fr)}.s-sommaire :is(a,.s-attente)>:last-child{grid-column:2}
   .s-chapitre .s-sommaire{margin-left:0}.s-chapitre .s-sommaire a{grid-template-columns:44px minmax(0,1fr)}.s-chapitre .s-bientot{margin-left:58px}
   .s-exemple div{padding-left:44px;background:linear-gradient(90deg,transparent 28px,var(--red) 28px 30px,transparent 30px),repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px),var(--paper)}
   .s-verrou{grid-template-columns:minmax(0,1fr)}.s-ferme{width:130px}
   .s-resultat{grid-template-columns:minmax(0,1fr);justify-items:start}
 }
+@media(max-width:400px){.s-note{padding-inline:30px;font-size:80px}.s-note small{font-size:34px}}
 @media(max-width:350px){.s-cahier{padding-right:6px;padding-left:18px}.s-etiquette{padding-inline:4px}.s-etiquette strong{font-size:13px}}
 
 @media(prefers-reduced-motion:no-preference){

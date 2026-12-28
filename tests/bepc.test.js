@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { MATIERES } from '../src/matieres/liste.js';
 import { composerSujetBepc, creer } from '../src/matieres/contenu.js';
 import { creerQcm, QCM_IDS, SITUATIONS } from '../src/maths/bepc.js';
+import { INTEGRATION_IDS, pointsDe } from '../src/maths/integration.js';
 import { tirage } from '../src/maths/generateurs.js';
 import { verifier } from '../src/maths/verifier.js';
 
@@ -98,12 +99,40 @@ test('exercices de 4 points : les quatre réponses sont recalculées', () => {
   } assert.ok(vus.size >= 10, `${nom} : ${vus.size}`); }
 });
 
-test('le sujet type a 20 questions, 6 + 6 + 4 + 4, et se relit à l\'identique', () => {
+test('situations d\'intégration : calcul et conclusion retrouvés depuis l\'histoire seule', () => {
+  const RI = {
+    soiree: ([a, b, S, T, N]) => { const y = (S - a * T) / (b - a); return [y, y >= N]; },
+    tuyau: ([L, l, p, B]) => { const C = p * Math.hypot(L, l); return [C, B >= C]; },
+    briques: ([r, h, un, k, N, pi]) => { assert.equal(un * pi, 3.14); const V = pi * r * r * h / 3; return [V, V * k >= N]; },
+    velo: ([prix, t, A, s, N]) => { const p = prix - prix * t / 100; return [p, A + s * N, A + s * N >= p]; },
+    mangues: ([min, total, ...l]) => { let e = 0, S = 0; for (let i = 0; i < l.length; i += 2) { e += l[i]; S += l[i] * l[i + 1]; } assert.equal(e, total); return [S / e, S / e >= min]; },
+    arbre: ([D, b, o, O]) => [b * O / o, b * O / o >= D],
+  };
+  assert.deepEqual(Object.keys(RI), INTEGRATION_IDS);
+  for (const nom of INTEGRATION_IDS) { const vus = new Set(), fins = { Oui: 0, Non: 0 }; for (let g = 0; g < 2000; g++) {
+    const x = creer('racines', `i:${nom}:${g * 17 + 5}`), w = RI[nom](nbs(brut(x.contexte))), fin = x.v.at(-1), n = x.v.length - 1;
+    vus.add(x.contexte); fins[fin]++;
+    egaux(x.v, [...w.slice(0, -1), w.at(-1) ? 'Oui' : 'Non'], x.contexte);
+    assert.ok(x.v.slice(0, n).every((v) => v > 0) && nbs(brut(x.contexte)).every((v) => v > 0), x.contexte);
+    // La correction et la réponse rédigée donnent le résultat et la même conclusion.
+    const ecrit = x.v.slice(0, n).map((v) => String(+v.toFixed(6)).replace('.', ',')), tout = brut(x.redaction.join(' ')).replace(/(\d) (?=\d{3})/g, '$1');
+    ecrit.forEach((v) => assert.ok(tout.includes(v), `${v} dans ${tout}`));
+    assert.ok(x.s.at(-1).calcul[0].startsWith(fin) && /\bne\b|n'a pas/.test(x.redaction.at(-1)) === (fin === 'Non'), x.redaction.at(-1));
+    assert.ok(!/undefined|NaN|\d\.\d|\+ −|− −/.test(JSON.stringify([x.q, x.a, x.s, x.redaction]).replace(/<svg.*?<\/svg>/g, '')), x.q);
+    // 4 points si tout est juste, 3 si seule la conclusion est fausse, 0 pour une conclusion devinée.
+    const autre = fin === 'Oui' ? 'Non' : 'Oui', note = (r) => pointsDe(x, r, verifier);
+    assert.deepEqual([[...ecrit, fin], [...ecrit, autre], [...ecrit], [...ecrit.map(() => '7777'), fin], ['', '', ''], []].map(note), [4, 3, 3, 0, 0, 0]);
+  } assert.ok(vus.size >= 20 && fins.Oui > 400 && fins.Non > 400, `${nom} ${vus.size} ${JSON.stringify(fins)}`); }
+  const simple = creer('racines', 3); assert.deepEqual([pointsDe(simple, simple.v.map(String), verifier, 2), pointsDe(simple, ['1', '1'], verifier, 2)], [2, 0]);
+});
+
+test('le sujet type fait 20 points, 6 + 6 + 4 + 4, et se relit à l\'identique', () => {
   const m = MATIERES[0], ids = m.chapitres.map((c) => c.id), couverts = new Set();
   for (let i = 0; i < 300; i++) {
     const s = composerSujetBepc(m);
-    assert.deepEqual([0, 1, 2, 3].map((g) => s.filter((x) => x.groupe === g).length), [6, 6, 4, 4]);
+    assert.deepEqual([0, 1, 2, 3, 4].map((g) => s.filter((x) => x.groupe === g).reduce((t, x) => t + (creer(x.id, x.graine).points ?? 1), 0)), [6, 6, 4, 0, 4]);
     assert.equal(new Set(s.slice(0, 12).map((x) => x.id)).size, 12);
+    assert.ok(s.slice(12, 16).every((x) => x.id !== s[16].id) && creer(s[16].id, s[16].graine).chapitre === s[16].id);
     assert.ok(s.some((x) => x.id === 'rationnelles') && s.every((x) => ids.includes(x.id)));
     const t = JSON.parse(JSON.stringify(s)); s.forEach((x, k) => { couverts.add(x.id); assert.equal(creer(x.id, x.graine).q, creer(t[k].id, t[k].graine).q); });
     assert.ok(s.slice(0, 6).every((x) => creer(x.id, x.graine).qcm));

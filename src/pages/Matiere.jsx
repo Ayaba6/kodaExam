@@ -38,10 +38,10 @@ export default function Matiere() {
       </div>
       <section className="s-epreuve">
         <div>
-          <h2>Examen blanc</h2>
-          <p>{m.bepc ? `Un sujet de ${m.bepc / 60} heures comme au BEPC, ou un examen rapide de ${m.duree} minutes.` : `10 questions en ${m.duree} minutes.`} Note et correction expliquée à la fin.</p>
+          <h2>{m.bepc ? 'Examens blancs' : 'Examen blanc'}</h2>
+          <p>{m.bepc ? `40 sujets de ${m.bepc / 60} heures : d'après les années passées, mélangés, puis créés par Kodaexam.` : `10 questions en ${m.duree} minutes.`} Note et correction expliquée à la fin.</p>
         </div>
-        <Link className={`bouton ${etat === 'ouverte' ? 'principal' : ''}`} to={`/matiere/${m.id}/examen`}>{etat === 'ouverte' ? 'Faire un examen blanc' : 'Voir l\'examen, à débloquer'}</Link>
+        <Link className={`bouton ${etat === 'ouverte' ? 'principal' : ''}`} to={`/matiere/${m.id}/examen`}>{etat === 'ouverte' ? (m.bepc ? 'Voir les 40 sujets' : 'Faire un examen blanc') : 'Voir l\'examen, à débloquer'}</Link>
       </section>
       {m.programme ? <Programme m={m} ligne={ligne} /> : <><h2>Chapitres</h2><ol className="s-sommaire">{m.chapitres.map((x, i) => ligne(x, i, i + 1))}</ol></>}
     </>

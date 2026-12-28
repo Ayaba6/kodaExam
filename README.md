@@ -76,7 +76,8 @@ Envoyer le dossier sur GitHub, l'importer dans Vercel et y ajouter toutes les va
 - `src/maths/trimestre1.js`, `trimestre2.js`, `trimestre3.js` : les 38 leçons des chapitres 3 à 19 ; leurs cours, méthodes et paroles du prof sont dans `src/maths/textes.js`
 - `src/maths/prof.js` : la leçon du prof, tirée de chaque correction de maths ; `ecriture.js` : les traits de la main ; `paroles.js` : les phrases du prof, étape par étape ; `voix.js` : la lecture des signes de maths
 - `src/composants/Prof.jsx` : le lecteur (main, voix, pause), dans le cours, les exercices et les examens de maths
-- `src/maths/bepc.js` : sujet type BEPC de 2 heures (questions à choix et exercices de 4 points)
+- `src/maths/bepc.js` : sujet type BEPC de 2 heures (questions à choix et exercices guidés de 4 points) ; `integration.js` : les situations d'intégration de 2026, sans questions guidées
+- `src/maths/sujets.js` : la liste des 40 examens blancs et les sujets prêts ; `gabarits.js` : leurs questions à paramètres ; `src/pages/Examens.jsx` : la liste ; `src/lib/notes.js` : les notes, gardées sur le téléphone. `tests/sujets.test.js` contrôle le barème et les réponses
 - `src/matieres/dessins.js` : petits dessins des corrections, donnés en 4e argument de `E(faire, calcul, pourquoi, dessin)`
 - `src/matieres/methodes.js` : la méthode de chaque type d'exercice (étapes fixes), affichée dans le cours et suivie par chaque correction ; `tests/methodes.test.js` refuse tout écart
 - `src/pages/Accueil.jsx` : page d'accueil

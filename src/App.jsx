@@ -53,6 +53,7 @@ export default function App() {
             <Route path="/matieres" element={<Matieres />} />
             <Route path="/matiere/:id" element={<Matiere />} />
             <Route path="/matiere/:id/examen" element={<Examen />} />
+            <Route path="/matiere/:id/examen/:sujet" element={<Examen />} />
             <Route path="/chapitre/:id" element={<Chapitre />} />
             <Route path="/erreurs" element={<Erreurs />} />
             <Route path="/debloquer/:id" element={<Debloquer />} />

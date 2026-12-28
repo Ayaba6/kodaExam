@@ -24,6 +24,11 @@ export function Etapes({ etapes, complet }) {
   })}</ol>;
 }
 
+// La réponse rédigée, comme sur une copie. Seulement pour les situations d'intégration.
+export const Redaction = ({ ex }) => ex.redaction && (
+  <div className="e-redaction"><strong>Un exemple de réponse bien rédigée</strong>{ex.redaction.map((t) => <Html de="p" key={t} texte={t} />)}</div>
+);
+
 export function Champs({ ex, valeurs, changer, bloque }) {
   const groupe = useId();
   if (ex.qcm) return (
@@ -44,7 +49,7 @@ export function Champs({ ex, valeurs, changer, bloque }) {
         if (i < 0) return m && <Html key={k} texte={m} />;
         const commun = { value: valeurs[i] ?? '', disabled: bloque, onChange: (e) => { const v = [...valeurs]; v[i] = e.target.value; changer(v); } };
         return ex.sel?.[i]
-          ? <select key={k} aria-label="Signe" {...commun}><option value="">?</option>{ex.sel[i].map((o) => <option key={o}>{o}</option>)}</select>
+          ? <select key={k} aria-label={`Réponse ${i + 1}, à choisir`} {...commun}><option value="">?</option>{ex.sel[i].map((o) => <option key={o}>{o}</option>)}</select>
           : <input key={k} aria-label={`Réponse ${i + 1}`} autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck="false" {...commun} />;
       })}
       {ex.note && <Fragment><br /><small>{ex.note}</small></Fragment>}

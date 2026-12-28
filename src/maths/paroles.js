@@ -333,7 +333,8 @@ const RETIENS = {
   classes: [[/centre/, 'on travaille avec le centre de chaque classe'], [/Lis sa classe/, 'la classe modale a le plus grand effectif']],
 };
 export function finDe(id, titres) {
-  const mot = (RETIENS[id] ?? TEXTES[id]?.retiens)?.find(([motif]) => titres.some((t) => motif.test(t)))?.[1];
+  const libre = titres.includes('Trouve ce qu\'il faut calculer') && 'on cherche d\'abord ce qu\'il faut calculer, et on finit par une phrase';
+  const mot = libre || (RETIENS[id] ?? TEXTES[id]?.retiens)?.find(([motif]) => titres.some((t) => motif.test(t)))?.[1];
   return `C'est fini.${mot ? ` Retiens bien : ${mot}.` : ''} Maintenant, refais-le seul sur ta feuille.`;
 }
 

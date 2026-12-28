@@ -4,10 +4,12 @@ import assert from 'node:assert/strict';
 import { composerSujetBepc, creer } from '../src/matieres/contenu.js';
 import { paroleDe, parolesEtape } from '../src/maths/paroles.js';
 import { simple } from '../src/maths/ecriture.js';
+import { INTEGRATION_IDS } from '../src/maths/integration.js';
 import { MATIERES } from '../src/matieres/liste.js';
 
 test('le prof a ses mots pour chaque étape, et ils disent vrai', () => {
   const exercices = MATIERES[0].chapitres.flatMap(({ id }) => Array.from({ length: 300 }, (_, g) => [id, creer(id, g)]));
+  for (const nom of INTEGRATION_IDS) for (let g = 0; g < 150; g++) { const ex = creer('racines', `i:${nom}:${g}`); exercices.push([ex.chapitre, ex]); }
   for (let i = 0; i < 40; i++) for (const s of composerSujetBepc(MATIERES[0])) exercices.push([s.id, creer(s.id, s.graine)]);
   for (const [id, ex] of exercices) {
     if (id === 'racines') continue;

@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { composerExamen, composerSujetBepc, CONTENU, creer } from '../matieres/contenu.js';
-import { composerSujet, EXAMENS, SUJETS } from '../maths/sujets.js';
+import { composerSujet, EXAMENS, SUJETS, POINTS_CHOISIS } from '../maths/sujets.js';
 import { matiere } from '../matieres/liste.js';
 import { pointsDe } from '../maths/integration.js';
 import { verifier } from '../maths/verifier.js';
@@ -84,7 +84,7 @@ function Examen({ m, cle, blanc }) {
         <div><dt>Durée</dt><dd>{m.bepc / 60} heures, sans calculatrice</dd></div>
         {SUJETS[blanc.id].map((p) => <div key={p.titre}><dt>{p.titre}</dt><dd>{p.sous}</dd></div>)}
       </dl>
-      <p>Mêmes notions et mêmes points que le vrai sujet. Les énoncés et les nombres sont de Kodaexam.</p>
+      <p>{POINTS_CHOISIS.includes(blanc.id) ? 'Mêmes notions que le vrai sujet. Nous avons choisi les points de chaque question.' : 'Mêmes notions et mêmes points que le vrai sujet.'} Les énoncés et les nombres sont de Kodaexam.</p>
       <p>Prends une feuille, une règle, un compas et un stylo. Les figures se font sur ta feuille : à la fin, tu les compares avec la correction et tu te donnes tes points.</p>
       <p>Le temps continue même si tu fermes l'appli.</p>
       <button className="principal" onClick={() => commencer(true)}>Commencer</button>

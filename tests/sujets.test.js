@@ -94,7 +94,7 @@ test('d\'après 2025, 1er tour : réponses retrouvées depuis les énoncés', ()
   assert.deepEqual(v[21], [-4, -2, 4, 6].map(f));
 });
 
-/* Les 14 autres années : chaque réponse est recalculée depuis l'énoncé, sans passer par les gabarits. */
+/* Les autres années : chaque réponse est recalculée depuis l'énoncé, sans passer par les gabarits. */
 const FR = '(-?\\d+(?:,\\d+)?(?:/\\d+)?)', COUPLE = `\\(${FR} ; ${FR}\\)`, num = (t) => { const [a, b = 1] = t.replace(',', '.').split('/'); return a / b; };
 const texte = (s) => brut(s.replace(/<br>/g, ' ⏎ ').replace(/<\/t[dh]>/g, ' | ')).replace(/\s+/g, ' ').replace(/√ /g, '√').trim();
 // Une expression de maths en JavaScript.
@@ -108,6 +108,9 @@ const droiteDe = (e) => { const [g, d] = e.split('=').map((s) => s.trim()), F = 
 const paires = (t) => Object.fromEntries([...t.matchAll(new RegExp(`([A-Z])${COUPLE}`, 'g'))].map((m) => [m[1], [num(m[2]), num(m[3])]]));
 const statistiques = (t) => { const l = [...t.matchAll(/\[(\d+) ; (\d+)\[ \| (\d+) \|/g)].map((m) => m.slice(1).map(Number)); if (!l.length) return null; const T = l.reduce((s, x) => s + x[2], 0); let c = 0; return { l, T, ce: l.map((x) => (x[0] + x[1]) / 2), cu: l.map((x) => (c += x[2])), m: l.reduce((s, x) => s + (x[0] + x[1]) / 2 * x[2], 0) / T }; };
 
+// Des nombres essayés un par un : de −10 à 10, de 0,05 en 0,05.
+const PAS = Array.from({ length: 401 }, (_, i) => (i - 200) / 20);
+
 // Rend true (juste), false (faux) ou undefined (à vérifier dans la liste à la main).
 function recalcule(q, a, v, ctx, choix) {
   let m; const P = { O: [0, 0], ...paires(ctx), ...paires(q) }, pres = (l, w = v) => l.length === w.length && l.every((x, i) => (typeof x === 'number' ? Math.abs(x - w[i]) < 1e-9 : x === w[i]));
@@ -118,25 +121,48 @@ function recalcule(q, a, v, ctx, choix) {
   if ((m = q.match(/factorisée de (.+?) \?/))) return seul((o) => meme(m[1], o));
   if ((m = q.match(/^Écris A = (.+?) sous la forme a√(\d+)/))) return Math.abs(calc(m[1]) - v[0] * Math.sqrt(m[2])) < 1e-9;
   if ((m = q.match(/^Écris (.+?) sans racine carrée au dén/))) return Math.abs(calc(m[1]) - (v[0] * Math.sqrt(v[1]) + v[2])) < 1e-9;
-  if (/sans les barres/.test(q)) { const e = (q.match(/^(?:A|g\(x\)) = (.+?)\. Écris/) ?? ctx.match(/f\(x\) = (.+?)\.$/))[1]; if (v.length === 5 && /Entre|≤ x ≤/.test(a)) { const [g, d] = a.match(/Si (\d) ≤ x ≤ (\d)/).slice(1).map(Number); return [g, g - 4].every((x) => calc(e, x) === v[0] * x + v[1]) && [g, d].every((x) => calc(e, x) === v[2]) && [d, d + 4].every((x) => calc(e, x) === v[3] * x + v[4]); }
+  if (v.length === 6 && /sans les barres/.test(q)) { const e = q.match(/f\(x\) = (.+?)\. Montre/)[1], [g, d] = a.match(/Si (-?\d) ≤ x ≤ (-?\d)/).slice(1).map(Number); return [[g - 4, 0], [g, 0], [g, 2], [d, 2], [d, 4], [d + 4, 4]].every(([x, i]) => Math.abs(calc(e, x) - v[i] * x - v[i + 1]) < 1e-9); }
+  if (/sans les barres/.test(q)) { const e = (q.match(/^(?:A|g\(x\)) = (.+?)\. Écris/) ?? ctx.match(/f\(x\) = (.+?)\.$/))[1]; if (v.length === 5 && /Entre|≤ x ≤/.test(a)) { const [g, d] = a.match(/Si (-?\d) ≤ x ≤ (-?\d)/).slice(1).map(Number); return [g, g - 4].every((x) => calc(e, x) === v[0] * x + v[1]) && [g, d].every((x) => calc(e, x) === v[2]) && [d, d + 4].every((x) => calc(e, x) === v[3] * x + v[4]); }
     const s = /^Si x ≥/.test(a) ? 1 : -1; return [0, 3].every((k) => Math.abs(calc(e, v[0] + s * k) - (v[1] * (v[0] + s * k) + v[2])) < 1e-9 && Math.abs(calc(e, v[0] - s * k) - (v[3] * (v[0] - s * k) + v[4])) < 1e-9); }
   if ((m = q.match(/([kPfhtQ]\(x\)|A) = (.+?)(?: avec |\. (?:Quelle est (?:sa|la) forme|Développe|Réduis|Ordonne)| sous la forme d'un)/))) return choix ? seul((o) => meme(m[2], o)) : meme(m[2], remplir(a.split(' = ')[1], v));
   if ((m = q.match(/^Résous dans ℝ : (.+?) = (.+?)\.$/))) return Math.abs(calc(m[1], v[0]) - calc(m[2], v[0])) < 1e-9;
   if (/f\(x\) = g\(x\)/.test(q)) { const [, f, g] = ctx.match(/f\(x\) = (.+?) et g\(x\) = (.+?)\.$/); return v[0] < v[1] && v.every((x) => Math.abs(calc(f, x) - calc(g, x)) < 1e-9); }
+  if (choix && /ensemble de définition/.test(q)) { const bas = q.match(/ \/ (\[.+?\])/)[1], z = PAS.filter((x) => Math.abs(calc(bas, x)) < 1e-9); return seul((o) => pres(z, o.match(/\{(.+)\}/)[1].split(' ; ').map(num))); }
   if (/n'est(?:-elle)? pas définie|n'est-elle pas|ensemble de définition/.test(q)) { const bas = `${ctx} ${q}`.match(/ \/ (\[.+?\]|\([^)]+\))(?=\.| )/g).at(-1).slice(3); return v.every((x, i) => Math.abs(calc(bas, x)) < 1e-9 && (!i || v[i - 1] < x)); }
   if (/Simplifie|image/.test(q) && !/isom|symétrie|translation|croissante/.test(q)) { const e = `${q} ${ctx}`.match(/[fghqQ]\(x\) = (.+? \/ (?:\[.+?\]|\([^)]+\)))(?=[ .,]|$)/)?.[1]; if (e) {
     if (/Simplifie/.test(q)) return meme(e, remplir(a.split(' = ')[1], v));
     if (choix) { const x = num(q.match(/image de (-?\d+)/)[1]); return seul((o) => Math.abs(num(o) - calc(e, x)) < 1e-9); }
     const x = [...q.split(/image/).slice(1).join().replace(/par \w/g, '').matchAll(/-?\d+(?:,\d+)?/g)].map((y) => calc(e, num(y[0]) + 1e-12)); return x.every((y, i) => (Math.abs(y) > 1e6 || (typeof v[i] === 'string' && /\[\(x - 3\)/.test(e)) ? v[i] === 'n\'existe pas' : Math.abs(y - v[i]) < 1e-6)); } }
-  if ((m = q.match(/antécédent de (-?\d+) par/))) { const e = ctx.match(/f\(x\) = (.+? \/ .+?)\.$/)?.[1] ?? '(3x + 2) / (x + 5)'; return Math.abs(calc(e, v[0]) - m[1]) < 1e-9; }
+  if ((m = q.match(/antécédent de (-?\d+) par/)) && !/^h\(x\)/.test(q)) { const e = ctx.match(/f\(x\) = (.+? \/ .+?)\.$/)?.[1] ?? '(3x + 2) / (x + 5)'; return Math.abs(calc(e, v[0]) - m[1]) < 1e-9; }
+  // 2018, 2024 (2nd tour) et 2026
+  const nombres = (t) => t.match(/-?\d+(?:,\d+)?(?:\/\d+)?/g).map(num);
+  if ((m = q.match(/A = (.+?)\. Lequel de ces nombres/))) return seul((o) => Math.abs(calc(o) - calc(m[1])) < 1e-9);
+  if ((m = q.match(/égaux \?$/)) && choix) { const y = q.match(/u\(x \+ (\d+) ; (\d+)\) et v\((\d+) ; (\d+) - (\d+)y\)/).slice(1).map(Number); return seul((o) => { const [X, Y] = nombres(o); return X + y[0] === y[2] && y[3] - y[4] * Y === y[1]; }); }
+  if ((m = q.match(/u\((.+?) ; (-?\d+)\) et v\((-?\d+) ; (.+?)\)\. Trouve les nombres a et b/))) return calc(m[1].replace('a', 'x'), v[0]) === +m[3] && calc(m[4].replace('b', 'x'), v[1]) === +m[2];
+  if ((m = q.match(/réels x tels que (-?\d+) (<|≤) (.+?) (<|≤) (-?\d+)\. Quelle égalité/))) { const T = (a1, s, b1) => (s === '<' ? a1 < b1 : a1 <= b1), dans = (x) => T(+m[1], m[2], calc(m[3], x)) && T(calc(m[3], x), m[4], +m[5]); return seul((o) => { const [, g, a1, b1, d] = o.match(/E = ([[\]])(.+?) ; (.+?)([[\]])/); return PAS.every((x) => dans(x) === (T(num(a1), g === '[' ? '≤' : '<', x) && T(x, d === ']' ? '≤' : '<', num(b1)))); }); }
+  if ((m = q.match(/tel que (-?\d+) < (.+?) < (\S+)\. Quel est l'encadrement de y/))) return seul((o) => { const [a1, , b1] = [num(o.split(' < ')[0]), 0, num(o.split(' < ')[2])]; return PAS.every((y) => (calc(m[2], 0, y) > +m[1] && calc(m[2], 0, y) < num(m[3])) === (a1 < y && y < b1)); });
+  if ((m = q.match(/tel que (-?\d+) ≤ x ≤ (-?\d+)\. Dans quel intervalle se trouve (-\d+)x/))) return seul((o) => pres([+m[1] * m[3], +m[2] * m[3]].sort((x, y) => x - y), nombres(o)));
+  if ((m = q.match(/points est sur la droite d'équation (.+?) = 0/))) return seul((o) => calc(m[1], ...nombres(o)) === 0);
+  if (/inéquation h\(x\) ≤ 0/.test(q)) { const e = q.match(/^h\(x\) = (.+?) quand/)[1], T = { '≤': (x, y) => x <= y, '>': (x, y) => x > y, '<': (x, y) => x < y, '≥': (x, y) => x >= y }; return PAS.every((x) => (calc(e, x) <= 0) === (T[v[0]](x, v[1]) || T[v[2]](x, v[3]))); }
+  if ((m = q.match(/^h\(x\) = (.+?) quand h est définie\. Trouve l'antécédent de (\S+) par/))) return Math.abs(calc(m[1], v[0]) - num(m[2])) < 1e-9;
+  if (/équation g\(x\) = 0/.test(q)) { const g = ctx.match(/et g\(x\) = (.+?)\.$/)[1]; return v[0] < v[1] && v.every((x) => Math.abs(calc(g, x)) < 1e-9); }
+  if ((m = q.match(/^Résous dans ℝ : (.+?) ≤ (.+?)$/))) return PAS.every((x) => (calc(m[1], x) <= calc(m[2], x)) === (v[0] === '≥' ? x >= v[1] : x <= v[1]));
+  if ((m = q.match(/translation de vecteur (\w\w)\./)) && /image de (\w) par/.test(q) && P.C) { const w = vect(m[1]), c = P[q.match(/image de (\w) par/)[1]]; return pres([c[0] + w[0], c[1] + w[1]]); }
+  if (/Valeur|Note|Âge \(ans\) \| Cousins/.test(q) && (m = [...q.matchAll(/(\d+) \| (\d+) \|/g)]).length) { const T = m.reduce((t, x) => t + +x[2], 0), M = m.reduce((t, x) => t + x[1] * x[2], 0) / T; return /total/.test(q) ? pres([T]) : choix ? seul((o) => Math.abs(num(o) - M) < 1e-9) : pres([M]); }
+  if ((m = q.match(/rectangle en \w\. (\w\w) = (.+?) cm et (\w\w) = (.+?) cm\. Calcule (\w\w)\.$/))) return Math.abs(calc(m[2]) ** 2 - calc(m[4]) ** 2 - (/√/.test(a) ? v[0] : v[0] ** 2)) < 1e-9;
+  if ((m = q.match(/rectangle en \w\. (\w\w) = (\S+√\d+) cm et (\w\w) = (\S+√\d+) cm\. Calcule sin/))) return Math.abs(calc(m[4]) / calc(m[2]) - v[0]) < 1e-9;
+  if ((m = q.match(/f\((\d+\/\d+)\) = (\d+)\. Trouve/))) return pres([m[2] / num(m[1])]);
+  if ((m = q.match(/Quel est le coefficient|équation -x \+ (\d+)y = (\d+)√(\d+)\. A/)) && m[1]) return m[1] - m[2] === v[0];
+  if ((m = q.match(/signe de (\d+) - (√\d+)/))) return pres([m[1] ** 2, calc(m[2]) > +m[1] ? 'négatif' : 'positif']);
   // Repère, vecteurs, droites
   if (/coordonnées des vecteurs/.test(q)) return pres([...a.matchAll(/([A-Z]{2}) \( \{/g)].flatMap((x) => vect(x[1])));
+  if ((m = q.match(new RegExp(`u${COUPLE} et v${COUPLE}\\. Ces vecteurs sont-ils orthogonaux`)))) { const [x, y, z, t] = m.slice(1).map(num), S = x * z + y * t; return pres([S, S ? 'ne sont pas' : 'sont']); }
   if (/orthogonaux|perpendiculaires\.$/.test(q) && /x × x'/.test(a)) { const [s, t] = q.match(/([A-Z]{2})\)? et \(?([A-Z]{2})/).slice(1), u = vect(s), w = vect(t), z = u[0] * w[0] + u[1] * w[1]; return v.length === 5 ? pres([...u, ...w, z]) : pres([z, 'sont']); }
   if (/^Calcule les distances/.test(q)) return /CI/.test(q) ? undefined : [...a.matchAll(/([A-Z]{2}) = (√?)\{/g)].every((x, i) => Math.abs(dd(x[1]) - (x[2] ? v[i] : v[i] ** 2)) < 1e-9);
   if ((m = q.match(/^Dans un repère orthonormé.+la distance (\w\w)/))) return v[0] === dd(m[1]);
   if ((m = q.match(/milieu \w de \[(\w\w)\]/)) && /Calcule/.test(q)) return pres(mil(m[1]));
   if ((m = q.match(/(?:coordonnées du|donne [^.]+\. Quelles sont les coordonnées du) vecteur (\w\w)/))) { const w = vect(m[1]); return choix ? seul((o) => { const y = o.match(COUPLE); return num(y[1]) === w[0] && num(y[2]) === w[1]; }) : pres(w); }
-  if ((m = q.match(/(\w) est le symétrique de (\w) par rapport à (\w)/))) { const c = P[m[3]] ?? mil('EG'); return pres([0, 1].map((i) => 2 * c[i] - P[m[2]][i])); }
+  if ((m = q.match(/(\w) est le symétrique de (\w) par rapport à (\w)/))) { const c = P[m[3]] ?? mil(q.match(/milieu de \[(\w\w)\]/)?.[1] ?? 'EG'); return pres([0, 1].map((i) => 2 * c[i] - P[m[2]][i])); }
   if ((m = q.match(/centre (\w)\.$/)) && /circonscrit/.test(q)) { const T = q.match(/triangle (\w)(\w)(\w)/).slice(1), c = v.slice(-2), r = T.map((x) => (P[x][0] - c[0]) ** 2 + (P[x][1] - c[1]) ** 2); return r.every((x) => Math.abs(x - r[0]) < 1e-9) && (v.length === 2 || Math.abs(v[0] / 4 - r[0]) < 1e-9); }
   if (/^Quelle est la nature exacte du triangle/.test(q)) { const T = q.match(/triangle (\w)(\w)(\w)/).slice(1), S = v[0].at(-1), [x, y] = T.filter((z) => z !== S), iso = dd(S + x) === dd(S + y), rect = dd(S + x) + dd(S + y) === dd(x + y); return v[0] === `${[rect && 'rectangle', iso && 'isocèle'].filter(Boolean).join(' et ')} en ${S}`; }
   if ((m = q.match(/Montre que le triangle (\w)(\w)(\w) est rectangle en (\w)/))) { const [x, y] = m.slice(1, 4).filter((z) => z !== m[4]); return pres([dd(x + y), dd(m[4] + x) + dd(m[4] + y), 'est']); }
@@ -160,11 +186,47 @@ function recalcule(q, a, v, ctx, choix) {
   if ((m = q.match(/triangle rectangle en (\w)\. .*? = ([\d√,]+)(?: cm)?(?:, l'angle \w mesure \d+°)? et (sin|cos|tan) (?:\d+°|\w) = (√?\d+(?: ?\/ ?\d)?)\./))) { const t = calc(m[4]), [cote, S] = [calc(m[2]), 0], d = m[1], cherche = (q.match(/Calcule (\w\w)\.|longueur (\w\w) \?/)).slice(1).find(Boolean), donne = q.match(/en \w\. (\w\w) =/)[1], h = !donne.includes(d); const w = h ? cote * t : cherche.includes(d) ? cote / t : cote / t; return S === 0 && (choix ? seul((o) => Math.abs(calc(o.replace(' cm', '')) - w) < 1e-9) : Math.abs(calc(remplir(a, v).split(' = ')[1].replace(' cm', '').replace(/\)√/, ')*√')) - w) < 1e-9); }
   // Statistiques
   const s = statistiques(`${ctx} ${q}`);
-  if (s) { if (/population/.test(q)) return undefined; if (/centre de chaque/.test(q)) return pres(s.ce); if (/cumulés/.test(q)) return pres(s.cu); if (/fréquence/.test(q)) return s.l.every((x, i) => Math.abs(x[2] / s.T * 100 - v[i]) < 1e-9); if (/modale/.test(q)) return pres(s.l.toSorted((x, y) => y[2] - x[2])[0].slice(0, 2)); if (/moyen/.test(q)) return pres([s.m]); if (/total/.test(q)) return pres([s.T]); if ((m = q.match(/au moins (\d+)/))) return pres([s.l.filter((x) => x[0] >= m[1]).reduce((t, x) => t + x[2], 0) / s.T * 100]); }
+  if (s) { if (/population/.test(q)) return undefined; if (/centre de chaque/.test(q)) return pres(s.ce); if (/cumulés/.test(q)) return pres(s.cu); if (/cumulées/.test(q)) return pres(s.cu); if (/fréquence/.test(q)) return s.l.every((x, i) => Math.abs(x[2] / s.T * 100 - v[i]) < 1e-9); if (/modale/.test(q)) return pres(s.l.toSorted((x, y) => y[2] - x[2])[0].slice(0, 2)); if (/moyen/.test(q)) return pres([s.m]); if (/total/.test(q)) return pres([s.T]); if ((m = q.match(/au moins (\d+)/))) return pres([s.l.filter((x) => x[0] >= m[1]).reduce((t, x) => t + x[2], 0) / s.T * 100]); }
   return undefined;
 }
 // Les réponses que le programme ne sait pas relire : vérifiées une à une, à la main.
 const A_LA_MAIN = {
+  '2026-1 n°3': ['NP / MP'],
+  '2026-1 n°5': ['-(√3 / 5) x'],
+  '2026-1 n°7': [4],
+  '2026-1 n°8': [9],
+  '2026-1 n°10': ['décroissante', 'croissante'],
+  '2026-1 n°19': [50, 65, 'A'],
+  '2026-2 n°10': [10],
+  '2026-2 n°15': [9, 'Non'],
+  '2024-2 n°3': ['RS = 7 cm'],
+  '2024-2 n°4': ['√7 / 3'],
+  '2024-2 n°5': ['KH² = KL × KM'],
+  '2024-2 n°6': ['ab + 12 = 0'],
+  '2024-2 n°7': [-6, 3, -3],
+  '2024-2 n°11': [95, 900],
+  '2024-2 n°13': ['histogramme'],
+  '2024-2 n°14': ['l\'âge'],
+  '2024-2 n°15': [40],
+  '2024-2 n°16': [14, 15],
+  '2024-2 n°17': [37.5],
+  '2024-2 n°18': [14.5],
+  '2024-2 n°20': ['rectangle en M', 'un diamètre'],
+  '2024-2 n°21': [5],
+  '2024-2 n°22': [1, 2],
+  '2024-2 n°23': [30],
+  '2018-1 n°3': ['5/12'],
+  '2018-1 n°4': ['3 / √3'],
+  '2018-1 n°5': ['3 cm'],
+  '2018-1 n°11': [0.6, 0.6, 'sont'],
+  '2018-2 n°6': [4, -6],
+  '2018-2 n°13': ['rectangle en D'],
+  '2018-2 n°14': [13],
+  '2018-2 n°19': [40],
+  '2018-2 n°21': [10, 'est'],
+  '2018-2 n°22': ['un carré'],
+  '2018-2 n°23': [220, 75000],
+  '2018-2 n°25': [140, 80],
   '2025-2 n°1': ['7 < x + y < 13'],
   '2025-2 n°3': [']2 ; +∞['],
   '2025-2 n°5': ['f est décroissante'],
@@ -286,7 +348,7 @@ const A_LA_MAIN = {
   '2017-2 n°20': [20, 5],
   '2017-2 n°21': [35, 15],
 };
-test('années 2017 à 2025 : chaque réponse est retrouvée depuis l\'énoncé', () => {
+test('années 2017 à 2026 : chaque réponse est retrouvée depuis l\'énoncé', () => {
   let n = 0; const reste = [];
   for (const id of Object.keys(SUJETS).filter((x) => x !== '2025-1')) {
     let k = 0;
@@ -298,5 +360,5 @@ test('années 2017 à 2025 : chaque réponse est retrouvée depuis l\'énoncé',
   }
   for (const [cle, v, q] of reste) assert.deepEqual(v, A_LA_MAIN[cle], `${cle} : ${q}`);
   assert.equal(reste.length, Object.keys(A_LA_MAIN).length);
-  assert.equal(n, 150);
+  assert.equal(n, 213);
 });

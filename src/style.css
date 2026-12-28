@@ -67,6 +67,7 @@ summary{min-height:46px;display:flex;align-items:center;cursor:pointer;font-weig
   header:not(.vitrine){padding-bottom:10px;justify-content:center}.marque{padding:0}
   header:not(.vitrine) nav{position:fixed;inset:auto 0 0;background:var(--cover);z-index:5;gap:0;padding-bottom:env(safe-area-inset-bottom)}
   header:not(.vitrine) nav a{flex:1;justify-content:center;min-height:56px;padding:0 4px;border-radius:0;font-size:16px}
+  header:not(.vitrine) nav a:nth-last-child(5),header:not(.vitrine) nav a:nth-last-child(5) ~ a{flex:auto;font-size:14px;padding:0 2px}
   main{padding-bottom:110px}
   .reponse input{width:3.7em}
   .feuille{padding:16px 12px 20px 32px;background:linear-gradient(90deg,transparent 19px,var(--red) 19px 21px,transparent 21px),repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px)}

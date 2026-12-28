@@ -4,16 +4,19 @@
 import * as g1 from './gabarits.js';
 import * as g2 from './gabarits2.js';
 import * as g3 from './gabarits3.js';
+import * as g4 from './gabarits4.js';
 import { E } from '../matieres/outils.js';
 import { repere as dessinRepere } from '../matieres/dessins.js';
 import { point, rt } from './outils.js';
 
-const g = { ...g1, ...g2, ...g3 };
+const g = { ...g1, ...g2, ...g3, ...g4 };
 
 const ANNEES = [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017];
+// Le barème officiel de ces trois sujets n'a pas été retrouvé : la répartition des points est la nôtre.
+export const POINTS_CHOISIS = ['2024-2', '2018-1', '2018-2'];
 const suite = (n, type, t) => Array.from({ length: n }, (_, i) => ({ id: `${type}-${i + 1}`, type, t: `${t} ${i + 1}` }));
 export const FAMILLES = [
-  ['annales', 'Années passées', 'Comme aux vrais sujets de 2017 à 2026 : mêmes notions, mêmes points, avec d\'autres nombres.'],
+  ['annales', 'Années passées', 'Comme aux vrais sujets de 2017 à 2026 : mêmes notions, même format, avec d\'autres nombres.'],
   ['melange', 'Sujets mélangés', 'Des exercices de plusieurs années dans un même sujet.'],
   ['kodaexam', 'Sujets Kodaexam', 'Nos propres sujets, au format le plus récent.'],
 ];
@@ -30,6 +33,35 @@ const pts = (t, n) => `${t} ${String(n).replace('.', ',')} points.`, ex = (n) =>
 
 // Chaque sujet est écrit une fois, et calculé seulement quand on en a besoin.
 const SOURCES = {
+  '2026-1': () => {
+    const s = g.serieSimple([[8, 4], [10, 9], [13, 6], [15, 6]], ['Note', 'Élèves'], 'Voici les notes d\'une classe de 3e à un devoir de maths.');
+    return [
+      partie(I, pts(QCM, 6), [
+        g.choisirVecteursEgaux(3, 3, 1, [9, 2], 1), g.choisirDirecteur(3, -2, 5, [[3, 2], [-2, 3], [3, -2]], 2), g.choisirRapport(['N', 'P', 'M'], '', 'NP / MP', ['MP / NP', 'MN / MP', 'NP / MN'], 3),
+        g.choisirEncadre(-4, '<', -1, 0, '≤', 1, 4), g.choisirExpression('linéaire', `−(${rt(3)} / 5) x`, `Ici a = −${rt(3)} / 5`, ['5 / x', 'x + 2', `${rt(2)} x²`], 5),
+        g.choisirCouple('Lequel de ces points est sur la droite d\'équation 3x + 2y − 4 = 0 ?', [['(2 ; −1)', '6 − 2 − 4 = 0'], ['(−1 ; 2)', '−3 + 4 − 4 = −3'], ['(1 ; 1)', '3 + 2 − 4 = 1'], ['(0 ; −2)', '0 − 4 − 4 = −8']], 1, 6, 'droites-points'),
+      ]),
+      partie(II, pts(COURT, 6), [
+        g.hauteurProduit(['A', 'B', 'C'], `2${rt(5)}`, `4${rt(5)}`, '10', [`AH = 2${rt(5)} × 4${rt(5)} / 10`, 'AH = 40 / 10 = 4'], 4), g.thalesReste(6, 15, 5, 1), g.sansBarresPlus(2, 4, 3, 1), g.sensBarres(2, 4, 3, 1), s.total(1), s.moyenne(1),
+      ]),
+      partie(EX(1), ex(4), g.exerciceFactorise({ s: -1, p: 4, a: 2, b: -2, K: -3, r: 2, t: -1, y: [-1, 3], points: [1, 0.5, 0.5, 0.5, 0.5, 1] })),
+      partie(`${EX(2)} : situation d'intégration`, ex(4), g.situationPlan([[2, -3], [-4, 5], [7, 9]], 500)),
+    ];
+  },
+  '2026-2': () => {
+    const s = g.serieSimple([[11, 3], [12, 4], [9, 2], [16, 1]], ['Valeur', 'Effectif'], 'On donne cette série statistique.'), r = g.repere({ A: [-4, 1], B: [-1, -3], C: [7, 3] }, [['A', 'B'], ['B', 'C']]);
+    return [
+      partie(I, pts(QCM, 6), [
+        g.choisirDenominateur(2, 5, 2, 1), g.choisirDomaine('(x + 3)', 2, [-1, -5], '−5', ['−2 ; 5', '−3', '2 ; 5'], 2), g.choisirEncadrement(-1, 3, 2, 5, ['1/5', 1], [[-4, -1], [-1, 4], [2, 8]], 3),
+        g.vecteurPoints('A', 'B', [2, -1], [-1, 4], 1, 4, [[3, -5], [1, 3], [-3, 3]]), g.coefficient(-2, [1, 3], 5, ['−2', '2/3', '−6'], 5), s.choisir([12, 10, 11], 1, 6),
+      ]),
+      partie(II, pts(COURT, 6), [
+        g.systeme([3, 1, 5], [2, -5, 9], 1.5, [1, 'y']), g.pythagoreTextes(['P', 'N', 'M'], [`6${rt(2)}`, 72], [`2${rt(2)}`, 8], 1.5), g.differenceBarres(2, 6, 3, 3, 1.5), g.thalesInconnue(12, 8, 5, 1.5),
+      ]),
+      partie(EX(1), ex(4), { contexte: r.contexte('ABC'), questions: [r.placer('ABC', 1.5), r.distances(['AB', 'BC'], 1), r.orthogonaux('AB', 'BC', 1), r.milieu('A', 'C', 'I', 0.5)] }),
+      partie(`${EX(2)} : situation d'intégration`, ex(4), g.situationPieces(22, 9, 100, 500, 5000)),
+    ];
+  },
   '2025-1': () => [
     partie('Première partie, I', 'Choisis la bonne réponse. 5 points.', [
       g.choisirDroite([2, 5], [[-4, 10, -3], [-2, -5, 1], [5, -2, 4], [-4, -1, 2]], 1),
@@ -74,6 +106,23 @@ const SOURCES = {
       partie(EX(2), ex(4), { contexte: r.contexte('ABC'), questions: [
         r.placer('ABC', 1), r.vecteurs(['AB', 'BC'], 0.5), r.orthogonaux('AB', 'BC', 0.5, true), r.distances(['AB', 'BC', 'AC'], 0.75),
         r.nature('ABC', 'rectangle et isocèle en B', ['(AB) et (BC) sont perpendiculaires', 'AB = BC'], 0.75, 'Un angle droit, et deux côtés égaux.'), r.cosinus('ABC', 'A', 'AB', 'AC', 0.5)] }),
+    ];
+  },
+  '2024-2': () => {
+    const s = g.serie([[12, 13], [13, 14], [14, 15], [15, 16], [16, 17]], [8, 5, 12, 9, 6], ['Âge (ans)', 'Élèves']);
+    return [
+      partie(I, pts(QCM, 6), [
+        g.choisirEncadre(-7, '<', -2, 1, '≤', 5, 1), g.choisirCarreFraction(3, ['(x + 9/4)²', '(x + 3/4)²', '(3/2 x + 1)²'], 2),
+        g.isometrie(1, 'KLMN est un rectangle, KL = 7 cm et LM = 4 cm. Par une isométrie, K, L, M et N ont pour images P, Q, R et S. Quelle égalité est vraie ?', 'RS = 7 cm', ['QR = 7 cm', 'PQ = 4 cm', 'PS = 7 cm'], 3, ['C\'est une isométrie', '[RS] est l\'image de [MN], et MN = 7 cm', 'Une isométrie garde les longueurs.']),
+        g.choisirRapport(['S', 'R', 'T'], ` RT = 3, RS = ${rt(7)} et ST = ${rt(2)}.`, `${rt(7)} / 3`, [`${rt(2)} / 3`, `3 / ${rt(7)}`, `3 / ${rt(2)}`], 4), g.choisirRelationFausse(5), g.choisirCondition(3, -4, 6),
+      ]),
+      partie(II, pts(COURT, 6), [
+        g.multiplierRacine(3, 2, 5, 3, 1), g.pointRacine(5, 2, 3, 1), g.deuxDroites('parallèles', ['y = 1/3 x − 4', null, [1, 3]], [`−x + 3y + ${rt(2)} = 0`, [`3y = x − ${rt(2)}`, `y = 1/3 x − ${rt(2)} / 3`], [1, 3]]),
+        g.reciproque({ TO: ['6', 36], TP: [`3${rt(3)}`, 27], OP: ['3', 9] }, 1), g.facture(900, 95, 1), g.signeRacine(7, 50, 1),
+      ]),
+      partie(EX(1), ex(4), { contexte: `Ce graphique donne l'âge des élèves présents à un cours de maths.${s.histogramme}`, questions: [
+        g.nomDiagramme(0.5), g.caractere('l\'âge', ['le cours de maths', 'le nombre d\'élèves'], 0.5), s.total(0.5, 'Combien d\'élèves sont présents ? Appelle ce nombre x.'), s.modale(0.5), s.pourcentage(3, 1), s.moyenne(1, 'Calcule l\'âge moyen des élèves, avec les centres des classes.')] }),
+      partie(EX(2), ex(4), g.exerciceDemiCercle(5)),
     ];
   },
   '2024-1': () => {
@@ -293,6 +342,37 @@ const SOURCES = {
         g.question('droites-points', 0.5, '(D) est la droite d\'équation 2x + y − 10 = 0. Trouve y pour x = 6.', 'y = {0}', [-2], [E('Remplace x', '12 + y − 10 = 0'), E('Range et réduis', 'y = 10 − 12 = −2')], { note: 'Si le nombre est négatif, écris le signe − dans la case.' }),
         g.tracer('droites-tracer', 0.5, 'Construis la droite (D) dans le repère, sur ta feuille.', ['E(3 ; 4)', 'C(6 ; −2)'], { E: [3, 4], C: [6, -2] }, [-2, 10], 'Les deux questions d\'avant les donnent.')] }),
       partie(EX(2), ex(4), g.exerciceCercle(15, 9, [[52, 0.6157], [53, 0.6018], [54, 0.5878], [55, 0.5736]])),
+    ];
+  },
+  '2018-1': () => {
+    const c = [[6, 8], [8, 10], [10, 12], [12, 14], [14, 16], [16, 18]], l = [10, 30, 25, 15, 12, 8], s = g.serie(c, l, ['Heure', 'Malades (%)']), r = g.repere({ A: [4, 1], B: [1, 3], C: [-1, 0] }, [['A', 'B'], ['B', 'C'], ['A', 'C']]), t = `Un centre de santé note l'heure d'arrivée des malades, en pourcentage.${s.tableau}`;
+    return [
+      partie(I, pts(QCM, 5), [
+        g.choisirCouple('Lequel de ces couples est solution de l\'inéquation 2x − y − 5 &lt; 0 ?', [['(1 ; 2)', '2 − 2 − 5 = −5'], ['(4 ; 1)', '8 − 1 − 5 = 2'], ['(3 ; 0)', '6 − 0 − 5 = 1'], ['(2 ; −4)', '4 + 4 − 5 = 3']], 1, 1, 'inequations-couple'),
+        g.choisirCarreDemi(5, 2), g.choisirTangente(['R', 'S', 'T'], 12, 5, 13, 3), g.choisirPente(3, 4), g.choisirSablier(4.5, 9, 6, [2, 4, 13.5], 5),
+      ]),
+      partie(II, pts(COURT, 7), [
+        g.representer([[']−2 ; 3[', [[-2, 'vide'], [3, 'vide']], [-2, 3]], [']−∞ ; −1]', [[-1, 'plein']], [-Infinity, -1]]], 1), g.systeme([3, -1, 7], [2, 3, 1], 1.5),
+        { ...g.vecteurPoints('A', 'B', [3, -2], [-1, 4], 1), q: `Dans un repère, on donne A(3 ; −2) et B(−1 ; 4). Calcule les coordonnées du vecteur ${g.vec('AB')}, un vecteur directeur de la droite (AB).` },
+        g.cumulerPourcent(c, l, 1.5, t), { ...s.modale(0.5), q: `${t}Quelle est la classe modale ?` }, g.deja('thales-reciproque', 5, 1.5),
+      ]),
+      partie(EX(1), ex(4.5), { contexte: r.contexte('ABC'), questions: [
+        r.placer('ABC', 0.5), r.distances(['AB', 'BC', 'AC'], 0.75), r.nature('ABC', 'rectangle et isocèle en B', ['AB = BC', 'AC² = AB² + BC², car 26 = 13 + 13'], 0.5, 'Deux côtés égaux, et un angle droit entre eux.'), g.imageTranslation('D', ['C', [-1, 0]], ['B', [1, 3]], ['A', [4, 1]], 0.5),
+        r.droite('Trouve l\'équation y = ax + b de la droite (BC).', 'B', 'BC', 'passe', 0.75), r.droite('La droite (L) passe par A et elle est parallèle à (BC). Trouve son équation y = ax + b.', 'A', 'BC', 'parallèle', 0.5), g.bande([[-3, 2, -3, '≤'], [-3, 2, 10, '≥']], '3/2', 1.5, -5, ['(BC)', '(L)'], 1)] }),
+      partie(EX(2), ex(3.5), g.exerciceFactorise({ s: 1, p: 2, a: -4, b: 1, K: -1, r: 2, t: -5, y: [4, 1], points: [1, 0.5, 0.5, 0.5, 1] })),
+    ];
+  },
+  '2018-2': () => {
+    const s = g.serieSimple([[6, 2], [9, 1], [10, 3], [12, 2], [15, 2]], ['Âge (ans)', 'Cousins'], 'Awa a noté l\'âge de ses cousins.'), r = g.repere({ A: [3, 1], B: [-1, 3], C: [1, 7], K: [2, 4], D: [5, 5] }, [['A', 'B'], ['B', 'C'], ['A', 'C']]), hyp = `4${rt(3)}`, cote = `3${rt(3)}`;
+    return [
+      partie(SEULE, pts(COURT, 12), [
+        g.vecteursEgaux(2, 4, 3, -2, -5), g.denominateurRacine(2, 3, 1), g.pythagoreTextes(['A', 'B', 'I'], [hyp, 48], [cote, 27], 1), g.sinusTextes(['A', 'B', 'I'], hyp, cote, [3, 4], 0.5), g.lineaireFraction([3, 4], 6, 1), g.combinaisonIJ([3, -4], [-1, 2], 1),
+        g.inequationDeux(8, 1, 3, 5, 2, 1), g.deja('orthogonaux', 24, 0.5), g.choisirFois(-3, -1, 3, [[-9, -3], [1, 3], [-3, -1]], 0.5, 9), g.developperDeux(3, 2, 4, 1), g.sansBarres(3, 9), s.moyenne(1, 'Calcule l\'âge moyen de ses cousins.'), g.natureDansPave(0.5), g.longueurDansPave(12, 10, 1),
+      ]),
+      partie(EX(1), ex(5), { contexte: r.contexte('ABC'), questions: [
+        r.placer('ABC', 0.5), r.distances(['AB', 'BC', 'AC'], 0.75), r.nature('ABC', 'rectangle et isocèle en B', ['AB = BC', 'AC² = AB² + BC², car 40 = 20 + 20'], 0.75, 'Deux côtés égaux, et un angle droit entre eux.'), r.milieu('A', 'C', 'K', 0.5),
+        { ...r.rayon('AC', 0.5), q: 'Le cercle de diamètre [AC] est circonscrit au triangle ABC. Calcule son rayon.' }, r.symetrique('B', 'K', 'D', 0.5, ' K est le milieu de [AC].'), g.surCercle('D', 'K', [5, 5], [2, 4], 0.75), g.natureCarre('ABCD', 'K', 0.75)] }),
+      partie(EX(2), ex(3), g.exerciceBillets(140, 80, 250, 2)),
     ];
   },
   '2017-1': () => {

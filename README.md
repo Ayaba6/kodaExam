@@ -74,8 +74,9 @@ Envoyer le dossier sur GitHub, l'importer dans Vercel et y ajouter toutes les va
 - `src/maths/reels.js` : les leçons ajoutées au chapitre 1, « Nombres réels »
 - `src/maths/radicaux.js` : les leçons ajoutées au chapitre 2, « Racine carrée »
 - `src/maths/trimestre1.js`, `trimestre2.js`, `trimestre3.js` : les 38 leçons des chapitres 3 à 19 ; leurs cours, méthodes et paroles du prof sont dans `src/maths/textes.js`
-- `src/maths/prof.js` : la leçon du prof, tirée de chaque correction de maths ; `ecriture.js` : les traits de la main ; `paroles.js` : les phrases du prof, étape par étape ; `voix.js` : la lecture des signes de maths
-- `src/composants/Prof.jsx` : le lecteur (main, voix, pause), dans le cours, les exercices et les examens de maths
+- `src/maths/prof.js` : la leçon du prof, tirée de chaque correction ; `ecriture.js` : les traits de la main ; `paroles.js` : les phrases du prof, étape par étape ; `voix.js` : la lecture des signes de maths
+- `src/pc/paroles.js`, `voix.js` : les phrases du prof et la lecture des unités et des formules en physique-chimie
+- `src/composants/Prof.jsx` : le lecteur (main, voix, pause), dans le cours, les exercices et les examens, en maths et en physique-chimie
 - `src/maths/bepc.js` : sujet type BEPC de 2 heures (questions à choix et exercices guidés de 4 points) ; `integration.js` : les situations d'intégration de 2026, sans questions guidées
 - `src/maths/astuces.js` : une astuce par leçon de maths, montrée dans le cours et comme premier indice ; `src/composants/Lecon.jsx` : le cours en cartes ; `src/composants/Etoiles.jsx` : les 3 étoiles d'une leçon
 - `src/pc/` : les astuces, les idées à toucher et les films de la physique-chimie, au même modèle que les maths

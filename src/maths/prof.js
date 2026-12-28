@@ -1,7 +1,8 @@
 import { carres } from './generateurs.js';
 import { couper, DROITE, ecrire, enHtml, longueur, simple, TAILLE as E } from './ecriture.js';
 import { finDe, parolesEtape } from './paroles.js';
-import { dire } from './voix.js';
+import { dire as direMaths } from './voix.js';
+import { direPc } from '../pc/voix.js';
 
 // La leçon du prof : des passages { page, titre, dit, ecrit, traits }.
 // La voix lit « dit » pendant que la main trace « traits ». « ecrit » est la phrase affichée, si elle diffère.
@@ -67,7 +68,7 @@ function figure(svg) {
 
 // Toute correction détaillée devient une leçon : le titre de l'étape, chaque calcul, puis le dessin et la raison.
 function leconEtapes(id, ex, lire) {
-  const l = [], n = ex.s.length;
+  const l = [], n = ex.s.length, dire = id.startsWith('pc-') ? direPc : direMaths;
   let page = 1, y = 0;
   // Une phrase s'affiche avec les signes de maths, et se dit avec des mots.
   // Une longue parole est dite en plusieurs fois : le texte tient en trois lignes, et les boutons ne bougent pas.
@@ -75,12 +76,14 @@ function leconEtapes(id, ex, lire) {
   const debut = lire ? { dit: `On lit d'abord la question. ${dire(ex.question ?? ex.q)}`, ecrit: "On lit d'abord la question." } : { dit: 'On corrige ensemble. Regarde bien chaque étape.' };
   l.push({ page, titre: lire ? 'La question' : 'La correction', ...debut, traits: [] });
   const tourner = () => { page++; y = 0; };
-  ex.s.forEach((e, i) => {
+  ex.s.forEach((etape, i) => {
+    // Sans calcul, le prof écrit la leçon au tableau : une phrase par ligne.
+    const e = etape.calcul.length ? etape : { ...etape, calcul: etape.pourquoi.split('<br>'), pourquoi: '' };
     const lignes = e.calcul.map((c) => couper(simple(c))), fig = e.dessin && figure(e.dessin), dernier = i === n - 1;
     const total = (c) => c.lignes.reduce((a, r) => a + r.n, 0), nb = lignes.reduce((a, c) => a + total(c), 0), haut = nb * PAS + (fig ? fig.h + 10 : 0);
     const tient = (h) => y + h <= BAS - 8;
-    // Une étape reste entière sur une page quand c'est possible.
-    if (y > 0 && !tient(haut)) tourner();
+    // Une étape reste entière sur une page quand c'est possible. Une leçon écrite peut avoir son dessin sur la page suivante.
+    if (y > 0 && !tient(e === etape ? haut : nb * PAS)) tourner();
     const mots = parolesEtape(id, simple(e.faire), e.calcul.map(simple), simple(e.pourquoi || ''), !!fig);
     const titre = `Étape ${i + 1} sur ${n} : ${e.faire}`;
     parle(titre, mots.avant, ecrire(`${i + 1})`, 5, y + PREMIERE + (lignes[0].lignes[0].n - 1) * 15, 'red', 0.8));
@@ -100,7 +103,7 @@ function leconEtapes(id, ex, lire) {
     // On reprend sur une ligne du cahier.
     y = Math.ceil(y / PAS) * PAS;
   });
-  parle('C\'est fini', finDe(id, ex.s.map((e) => simple(e.faire))), []);
+  parle('C\'est fini', finDe(id, ex.s.map((e) => simple(e.faire)), simple(ex.s.flatMap((e) => [...e.calcul, e.pourquoi || '']).join(' '))), []);
   return l.map((x) => ({ ...x, pas: PAS }));
 }
 

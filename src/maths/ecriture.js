@@ -38,10 +38,15 @@ const SIGNES = {
   '∞': [17, 'M8.5 11C4 4 0 7 0 11C0 15 4 18 8.5 11C13 4 17 7 17 11C17 15 13 18 8.5 11'], '%': [14, 'M12 0L2 20', 'M3 1C-1 1 -1 8 3 8C7 8 7 1 3 1', 'M11 12C7 12 7 19 11 19C15 19 15 12 11 12'],
   ',': [2, 'M1.5 18.5L0 23.5'], '.': [1.5, 'M0.7 19.4L0.7 20'], ':': [1.5, 'M0.7 9L0.7 9.6', 'M0.7 18L0.7 18.6'], ';': [2, 'M1.5 9L1.5 9.6', 'M1.5 18L0 23'], '\'': [1.5, 'M1.2 0L0.4 5'],
   '?': [9, 'M0 4C1 -1 9 -1 9 4.5C9 9 4.500 9 4.5 14', 'M4.5 19.4L4.5 20'], '!': [1.5, 'M0.7 0L0.7 14', 'M0.7 19.4L0.7 20'], '°': [6, 'M3 0C-1 0 -1 6 3 6C7 6 7 0 3 0'],
+  'œ': [17, 'M4.7 9C-1.5 9 -1.5 20 4.7 20C9.5 20 9.5 9 4.7 9', 'M8.5 14.5L17 14C17 7 8.5 7.5 8.5 14.5C8.5 20.5 14 21.5 17 18'], '«': [11, 'M5 8L0 13L5 18', 'M11 8L6 13L11 18'], '»': [11, 'M0 8L5 13L0 18', 'M6 8L11 13L6 18'],
+  // La physique-chimie : ohm, dioptrie, masse volumique, R prime, puissance.
+  'Ω': [15, 'M0 20L5 20C-2 15 -2 0 7.5 0C17 0 17 15 10 20L15 20'], 'δ': [9, 'M8 1.5C5 -1 1.5 0 2.5 3.5C3.5 7 9 9 9 14.5C9 22 0 22 0 14.5C0 10 3 8 6 8.5'], 'ρ': [9, 'M0 27L0 14.5C0 7 9 7 9 14.5C9 21.5 2 21.5 0 17'], '′': [3, 'M3 -1L1 6'],
+  '𝒫': [15, 'M7 3C7 10 5 18 1 20', 'M0 7C0 -2 15 -3 15 5C15 11 9 13 6 10.5'],
   '→': [22, 'M0 10L21 10', 'M15 4L21 10L15 16'], 'π': [11, 'M0 9.5L11 9.5', 'M3 9.5L2.5 20', 'M8 9.5L8.5 20'],
 };
 const ACCENTS = { '\u0301': 'M-1.5 6L3 2.5', '\u0300': 'M-3 2.5L1.5 6', '\u0302': 'M-3.5 6L0 3L3.5 6', '\u0308': 'M-2.5 4.5L-2.5 5.1M2.5 4.5L2.5 5.1', '\u0327': 'M0 20C3 22 2 25 -1.5 24.5' };
-const PETITS = { '²': '2', '³': '3', '¹': '1' };
+const PETITS = { '²': '2', '³': '3', '¹': '1', '⁺': '+', '⁻': '−' };
+const BAS = '₀₁₂₃₄₅₆₇₈₉';
 const ECART = 3.5, ESPACE = 5.5;
 export const TAILLE = 1.35; // la plus grande écriture
 
@@ -52,8 +57,8 @@ const signe = (c) => { if (!SIGNES[c]) throw new Error(`Signe non dessiné : ${c
 // Pose un mot à partir de x. Sans « traits », on mesure seulement. Rend la position suivante.
 function mot(t, x, y, e, couleur, traits) {
   const haut = y - 20 * e, poser = (d, px = x, py = haut, pe = e) => traits?.push({ d, x: px, y: py, e: pe, couleur });
-  for (const [c, num, den, r1, r2, bas, vec] of t.normalize('NFC').matchAll(MOTIF)) {
-    const sous = r1 ?? r2;
+  for (const [c, num, den, r1, r2, indice, vec] of t.normalize('NFC').matchAll(MOTIF)) {
+    const sous = r1 ?? r2, bas = indice ?? (BAS.includes(c) ? String(BAS.indexOf(c)) : undefined);
     if (num !== undefined) {
       // Une fraction : le haut, la barre, puis le bas, centrés sur le milieu des autres signes.
       const f = e * 0.92, ln = mot(num, 0, 0, f), ld = mot(den, 0, 0, f), l = Math.max(ln, ld) + 4 * e, m = y - 9 * e;
@@ -93,20 +98,22 @@ export function ecrire(texte, x, y, couleur = 'ink', taille = TAILLE) {
 
 // Le HTML des corrections devient un texte simple : √⟦96⟧ pour une racine, x_B pour un indice.
 export const simple = (html) => html.replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<span class="rac">√<span class="r">(.*?)<\/span><\/span>/g, (_, r) => `√⟦${r.replace(/ /g, '\u00a0')}⟧`)
-  .replace(/<span class="vec">(.*?)<\/span>/g, '⟪$1⟫').replace(/<sub>(.)<\/sub>/g, '_$1').replace(/<br>/g, ' ').replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, '\u00a0').replace(/&amp;/g, '&').replace(/ {2,}/g, ' ').trim();
+  .replace(/<span class="vec">(.*?)<\/span>/g, '⟪$1⟫').replace(/<sub>(.*?)<\/sub>/g, (_, i) => [...i].map((c) => `_${c}`).join('')).replace(/<br>/g, ' ').replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, '\u00a0').replace(/&amp;/g, '&').replace(/ {2,}/g, ' ').trim();
 
 // Le chemin inverse, pour afficher une phrase.
-export const enHtml = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/√⟦([^⟧]*)⟧/g, '<span class="rac">√<span class="r">$1</span></span>').replace(/⟪([^⟫]*)⟫/g, '<span class="vec">$1</span>').replace(/_([A-Z])/g, '<sub>$1</sub>');
+export const enHtml = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/√⟦([^⟧]*)⟧/g, '<span class="rac">√<span class="r">$1</span></span>').replace(/⟪([^⟫]*)⟫/g, '<span class="vec">$1</span>').replace(/(?:_[^\s_])+/g, (x) => `<sub>${x.replace(/_/g, '')}</sub>`);
 
 // « 48 / 6 » devient une vraie fraction. Le haut va jusqu'au signe précédent : 4 × 20 / 10, c'est (4 × 20) sur 10.
 const seul = (m) => { let p = 0; return /^[([]/.test(m) && [...m].every((c, i) => { p += '(['.includes(c) - ')]'.includes(c); return p > 0 || i === m.length - 1; }) ? m.slice(1, -1) : m; };
 function fractions(t) {
   const sortie = [];
   let bas = false;
-  for (const m of t.split(' ')) {
+  for (const m of t.replace(/ \/ (\p{Ll}{3,}(?: [\p{Ll}']+)+)/gu, (_, x) => ` / ${x.replace(/ /g, '\u00a0')}`).split(' ')) {
     if (m === '/') {
       const haut = [];
-      while (sortie.length && !/^[=≤≥<>≠+−]$|[:,.]$/.test(sortie.at(-1).replace(/\u00a0/g, ''))) haut.unshift(sortie.pop());
+      // « 80 % veut dire 80 / 100 » : devant un nombre, les mots restent hors de la fraction.
+      const nombre = /^[\d\u00a0,]+$/.test(sortie.at(-1));
+      while (sortie.length && !/^[=≤≥<>≠+−]$|[:,.]$/.test(sortie.at(-1).replace(/\u00a0/g, '')) && !(nombre && /^\p{Ll}{3,}$/u.test(sortie.at(-1)))) haut.unshift(sortie.pop());
       sortie.push(`⦃${seul(haut.join('\u00a0'))}¦`); bas = true;
     } else if (bas) { const [, d, reste] = m.match(/^(.*?)([.,;]?)$/); sortie[sortie.length - 1] += `${seul(d)}⦄${reste}`; bas = false; } else sortie.push(m);
   }
@@ -120,11 +127,11 @@ const lier = (t) => { let p = 0; return [...t.replace(/[[\]][^[\]();]*;[^[\]();]
 const GAUCHE = 40, PLACE = DROITE - GAUCHE, GRAND = 1.12, PETIT = 0.92;
 const rangs = (lignes) => lignes.map((t) => ({ t, n: t.includes('⦃') ? 2 : 1 }));
 export function couper(calcul) {
-  const texte = fractions(lier(calcul)), l = longueur(texte);
+  const texte = fractions(lier(calcul.replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0'))), l = longueur(texte);
   if (l * GRAND <= PLACE) return { e: GRAND, lignes: rangs([texte]) };
   if (l * PETIT <= PLACE) return { e: PLACE / l, lignes: rangs([texte]) };
   const e = PETIT, lignes = [''];
-  for (const m of texte.replace(/ (?=[:;?!%])/g, '\u00a0').replace(/(^|[ \u00a0])([=≤≥<>≠+−×]) /g, '$1$2\u00a0').replace(/(\d) (?=(cm|m|F|km)\b)/g, '$1\u00a0').split(' ')) {
+  for (const m of texte.replace(/ (?=[:;?!%])/g, '\u00a0').replace(/(^|[ \u00a0])([=≤≥<>≠+−×]) /g, '$1$2\u00a0').replace(/« /g, '«\u00a0').replace(/ et (?=(?:\p{L}|𝒫)$)/u, ' et\u00a0').replace(/(\d) (?=[A-Z][a-z]?[₀-₉])|(?<=, \d) (?=\p{Ll}{5})/gu, '$1\u00a0').replace(/(\d) (?=(?:[cm]?m[²³]?|F|km|N|N\/kg|k?g|g\/cm³|k?J|k?W|kWh|V|m?A|Ω|δ|L|°C|m\/s|km\/h|s|min|h)(?![\p{L}\/]))/gu, '$1\u00a0').replace(/ »/g, '\u00a0»').split(' ')) {
     const essai = lignes.at(-1) ? `${lignes.at(-1)} ${m}` : m;
     if (lignes.at(-1) && longueur(essai) * e > PLACE - (lignes.length > 1 ? 14 : 0)) lignes.push(m); else lignes[lignes.length - 1] = essai;
   }

@@ -11,7 +11,7 @@ const TOUTES = Object.keys(UNITES).join('|'), LONGUES = 'N/kg|g/cm³|g/L|km/h|m/
 const singulier = (u) => u.replace(/s\b/g, (x, i) => (/(à l'heure|par)$/.test(u.slice(0, i)) ? x : ''));
 const nommer = (n, u) => (parseFloat(n.replace(',', '.')) < 2 ? singulier(UNITES[u]) : UNITES[u]);
 const RANGS = { '1er': 'premier', '2e': 'deuxième', '3e': 'troisième', '4e': 'quatrième' };
-const ELEMENT = '(?:Cl|Na|Cu|Fe|Zn|Al|Ag|Au(?=[²³]|$| →|[,.])|Mn|Cr|Mg|Pb|(?:Si|Ni)(?=[O₀-₉]| [+→:=]|$|[,.])|[HCONSF])';
+const ELEMENT = '(?:Cl|Na|Cu|Fe|Zn|Al|Ag|Au(?=[²³]|$| →|[,.])|Mn|Cr|Mg|Pb|Sn|Li|Br|Ca|[KI](?=[²³]?[⁺⁻])|(?:Si|Ni)(?=[O₀-₉²³]| [+→:=]|$|[,.])|[HCONSF])';
 const CHARGES = { '⁺': 'plus', '⁻': 'moins', '²': '2', '³': '3' };
 // « F » vaut « francs » après un nombre : dans « 3 Fe », on le cache le temps de lire.
 const CACHE = '\uE000';

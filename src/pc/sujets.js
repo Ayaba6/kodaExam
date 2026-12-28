@@ -4,6 +4,7 @@
 import { fabrique } from '../matieres/fabrique.js';
 import { ANNALES_1 } from './annales1.js';
 import { ANNALES_2 } from './annales2.js';
+import { KODAEXAM } from './kodaexam.js';
 
 // Le barème officiel de ces sujets n'a pas été retrouvé en entier : la répartition des points est la nôtre.
 export const POINTS_CHOISIS = ['pc-2020', 'pc-2019-2', 'pc-2018', 'pc-2018-2', 'pc-2017'];
@@ -24,7 +25,8 @@ const moitie = (nom, cours, exercices) => [
   { titre: `${nom} : le cours`, sous: `Réponds aux questions. ${points(cours)}.`, questions: cours },
   ...exercices.map((e, i) => ({ titre: e.titre ?? `${nom} : exercice${exercices.length > 1 ? ` ${i + 1}` : ''}`, sous: e.sous ?? points(e.questions), contexte: e.contexte, questions: e.questions })),
 ];
-const SOURCES = Object.fromEntries(Object.entries({ ...ANNALES_1, ...ANNALES_2 }).map(([id, creer]) => [id, () => { const s = creer(); return [...moitie('Chimie', s.chimie, s.exosChimie), ...moitie('Physique', s.physique, s.exosPhysique)]; }]));
+const sujet = (s) => [...moitie('Chimie', s.chimie, s.exosChimie), ...moitie('Physique', s.physique, s.exosPhysique)];
+const SOURCES = Object.fromEntries(Object.entries({ ...ANNALES_1, ...ANNALES_2 }).map(([id, creer]) => [id, () => sujet(creer())]));
 
 // Les 10 sujets mélangés. Chaque ligne : cours de chimie (« année:numéro de la question »), exercice de chimie (« année:rang »), cours de physique, exercices de physique.
 // Une question ne sert que dans un seul sujet mélangé. Celles qui parlent de la question d'avant restent ensemble.
@@ -47,4 +49,5 @@ MELANGES.forEach((ligne, n) => {
   const exercice = (parties, k, source) => { const p = parties[k], libre = p.titre.includes('situation'); return { titre: libre ? p.titre : undefined, sous: p.sous, contexte: p.contexte, points: somme(p.questions), questions: p.questions.map((x) => ({ ...x, source })) }; };
   SOURCES[`pc-melange-${n + 1}`] = () => ['Chimie', 'Physique'].flatMap((nom, i) => moitie(nom, lire(nom, ligne[2 * i], question), lire(nom, ligne[2 * i + 1], exercice)));
 });
+KODAEXAM.forEach((creer, i) => { SOURCES[`pc-kodaexam-${i + 1}`] = () => sujet(creer()); });
 export const { SUJETS, composerSujet, relireSujet } = fabrique(EXAMENS, SOURCES);

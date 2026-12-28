@@ -74,7 +74,7 @@ test('le prof écrit, dit et explique chaque correction des sujets de PC', () =>
 
 test('sujets mélangés de PC : questions des années passées, une seule fois, rien d\'orphelin', () => {
   const vues = new Set(), l = Object.keys(SUJETS).filter((id) => id.startsWith('pc-melange')); assert.equal(l.length, 10);
-  assert.ok(Object.keys(SUJETS).every((id) => id.startsWith('pc-melange') || CALCULS[id]));
+  assert.ok(Object.keys(SUJETS).every((id) => /^pc-(?:melange|kodaexam)/.test(id) || CALCULS[id]));
   for (const id of l) {
     const annees = new Set(), exos = SUJETS[id].filter((p) => p.contexte);
     assert.deepEqual([exos.length, SUJETS[id].length], [3, 5], id);
@@ -137,4 +137,61 @@ test('PC : alcanes trouvés, et équations équilibrées avec les nombres demand
     }
   }
   assert.ok(n >= 25 && alcanes >= 5, `${n} équations, ${alcanes} alcanes`);
+});
+
+// Les sujets créés. Pour les modèles, le nombre est relu dans l'énoncé ; les autres réponses sont refaites dans l'ordre du sujet.
+const MODELES = [
+  [/numéro atomique .* est (\d+)\. Celui .* est (\d+)/, null],
+  [/molécule d'un alcane contient (\d+) atomes d'hydrogène/, (h) => [(h - 2) / 2, h]], [/alcane a (\d+) atomes en tout/, (x) => [(x - 2) / 3, 2 * (x - 2) / 3 + 2]],
+  [/donne (\d+) molécules de dioxyde/, (k) => [k, 2 * k + 2]], [/donne (\d+) molécules d'eau/, (k) => [k - 1, 2 * k]], [/contient (\d+) atomes de carbone/, (k) => [k, 2 * k + 2]],
+  [/([\d,]+) (?:cm³|L) de gaz en tout/, (x) => [2 * x / 3, x / 3]], [/(?:recueille|avec|obtient) ([\d,]+) (?:cm³|L) de dihydrogène/, (x) => [x / 2]], [/(?:recueille|avec|obtient) ([\d,]+) (?:cm³|L) de dioxygène/, (x) => [2 * x]],
+  [/cathode d'un électrolyseur d'eau, on mesure (\d+)/, (x) => [x / 2]], [/anode d'un électrolyseur d'eau, on mesure (\d+)/, (x) => [2 * x]],
+  [/contient (\d+) L d'air\. Quel volume de dioxygène/, (x) => [x / 5]], [/contient (\d+) L d'air\. Quel volume de diazote/, (x) => [x * 4 / 5]], [/utilise ([\d,]+) L de dioxygène\. Quel volume d'air/, (x) => [5 * x]], [/masse de (\d+) L d'air/, (x) => [x * 1.2]],
+];
+const image = (f, o, h) => [[100 / f], [h * f / (o - f), f * o / (o - f)]];
+const KODAEXAM = [
+  [[240 * 54 / 160], [240 * 112 / 160], [1.2 * 0.5], [100 / 50], [12 / 60, 12 / 40], [12 / 60 + 12 / 40], [60 * 40 / (60 + 40)], [24 * g, 24 * g * 10 / 40]],
+  [[44.5 / 8.9], [10 * 44.5 / 8.9 / 100], [50 * 0.2], [2 * g], [2 * g * 1.8, 'moteur'], [2 * 6 ** 2 / 2], [2 * 800 + 4 * 25 + 2 * 80 + 120, 1980 / 220]],
+  [[2 * 20], [70 - 2 * 20], [450 / g], [100 / 10], [1.5 * c * (70 - 30)], [500 * 10 * min], [100 * 1.5 * c * 40 / (500 * 600)], [30 * 50 * g, 30 * 50 * g * 8, 30 * 50 * g * 8 / 400 / min]],
+  [[4, 10, 'butane'], [4 * 13 / 2], [5 * 4 * 13 / 2], [120 * 15], ...image(2.5, 7.5, 4), [6 * 90 + 2 * 1000 + 10 * 10, 2640 / 220]],
+  [[3, 8], [240 * 12 / 160], [240 * 128 / 160], [5 * 30 / 50], [40 / 2, 100 / 20], [1800 * g * 40], [1800 * g * 40 / (20 * min)], [600 / 0.75], [5 * 1500, 5 * (60 - 10) * 6 * 30 / 1000, 2 * 45 * 100]],
+  [[29.2 / 7.3], [10 * 29.2 / 7.3 / 40], [4 * 3 ** 2 / 2], [25, 2 * 25], [90 + 30], [24 / (90 + 30)], [24 * 30 / (90 + 30)], [6000 * g * 12, 6000 * g * 12 / 300 / min]],
+  [[36 / 2], [6 * 0.5], [10 * 36000], [90 - 25, 90 - 25], [2 * (90 - 25)], [20 * c * (65 - 25), 20 * c * 40 / 1400 / min]],
+  [[25 / 5], [25 * 4 / 5], [25 * 1.2], [12 / 48], [60 * g], [60 * g * 12 / 48], [60 * g * 10], [8 * 15 + 5 * 60 + 3 * 60, 3 * 150]],
+  [[152 * 36 / 304], [152 * 208 / 304], [500 / 2], [100 / 12.5], [10 / 0.4], [0.6 * 10 / 0.4], [120 * g, 120 * g / 2]],
+  [[21 / 10.5], [10 * 21 / 10.5 / 25], [30 * 60 / 90], [1.5, 3], [10 * 4 ** 2 / 2], [10 * g * 0.6], [10 * g * 0.6, 'résistant'], [25 / 2, 100 / 12.5]],
+  [[6, 14], [100 / 5, 100 * 4 / 5], [20 / 2], [100 - 20 / 2], [5 * g * 12], [100 / 200], [6 / 12, 18 / 12], [24 / 12], [24 * 5], [360 * 5 / 60, 360 * 5 / 60 - 28]],
+  [[2, 6, 'éthane'], [6 * 7 / 2], [5 * 6 * 7 / 2], [100 * 300 / 400], [9 - 3.5], ...image(5, 15, 4), [800 + 10 * 40 + 300 + 4 * 75, 1.5 * 6]],
+  [[75 * 54 / 225], [75 * 177 / 225], [2 * c * (50 - 20)], [200 * 3 / 120], [5 * 36000], [5 * 36000 * 0.3], [44 / 2, 220 / 22]],
+  [[9.65 / 19.3], [10 * 9.65 / 19.3 / 10], [6000 / 40], [10 + 20], [18 / 30, 18 / 60], [18 * 90 / 1800], [100 * 1728 / 2304, 900 * 40 * min, 100 * 1728000 / (900 * 40 * min)]],
+  [['perdu', 3, 'gagné', 2], [50 * 0.6], [50 * 0.6 * 1000 / 5 / 60], [2 * 65 / 100], [90 - 20, 90 - 20], [10 * c * (45 - 25)], [10 * c * 20 / (20 * min)], [700 / 200], [8000 * g * 45, 8000 * g * 45 / 60]],
+  [[116 * 24 / 232], [116 * 168 / 232], [22 + 33 + 45], [100 / 4], [6000 * 0.5], [6000 * 0.5 * 2 * min], [100 * 3000 / 4000], [220 / 20, 220 / 20 / 0.5]],
+  [[6, 14, 'hexane'], [2 * 19 / 2], [5 * 2 * 19 / 2], [9 / 0.3], [40, 2 * 30], [40 * c * 70 / 1000, 40 * c * 70 / 1000 / 0.4, 40 * c * 70 / 1000 / 0.4 / 49000]],
+  [[21.6 / 7.2], [10 * 21.6 / 7.2 / 30], [3 * c * (80 - 30)], [100 / 40], [15 + 25], [20 / (15 + 25)], [15 * 0.5, 25 * 0.5], [54 / 3.6, 1000 * (54 / 3.6) ** 2 / 2]],
+];
+// La conclusion de chaque situation, avec la limite donnée par l'énoncé.
+const CONCLUSIONS = [240 * 10 / 40 <= 70, 1980 / 220 <= 10, 120000 / 400 <= 4 * 60, 2640 / 220 <= 10, 9000 >= 7500, 720000 / 300 <= 45 * 60, 3360000 / 1400 <= 30 * 60, 450 >= 600, 1200 / 2 <= 500, 100 / 12.5 === 8, 30 <= 28, 1800 <= 2000 && 9 <= 10, 220 / 22 <= 8, 80 > 75, 60000 <= 50000, 220 / 20 <= 12, 0.6 <= 0.5, 112500 <= 100000];
+
+test('sujets Kodaexam de PC : format 2026, questions nouvelles, réponses refaites', () => {
+  const l = tous.filter(([id]) => id.startsWith('pc-kodaexam')), texte = (p, x) => `${p.contexte ?? ''} ${x.q}`.replace(/\s+/g, ' '); assert.equal(l.length, 18);
+  const enonces = (id) => SUJETS[id].flatMap((p) => p.questions.map((x) => texte(p, x) + (/^(?:Vrai ou faux|Dans chaque solution)/.test(x.q) ? x.a : ''))), vus = new Set(Object.keys(SUJETS).filter((id) => /^pc-\d/.test(id)).flatMap(enonces));
+  l.forEach(([id, questions], n) => {
+    assert.deepEqual(SUJETS[id].map((p) => p.questions.reduce((s, x) => s + x.points, 0)), [6, 4, 4, 3, 3], id);
+    assert.ok(new Set(questions.map((x) => x.id)).size >= 9, id);
+    for (const e of enonces(id)) { assert.ok(!vus.has(e), `${id} : ${e}`); vus.add(e); }
+    const reste = [...KODAEXAM[n]];
+    for (const { ex } of questions) {
+      const q = simple(ex.question ?? ex.q);
+      if (ex.trace || ex.qcm || !ex.v.some((v) => typeof v === 'number') || ex.a.includes('→')) continue;
+      if (/autant de charges plus/.test(q)) {
+        for (const [, i, p, j, m] of ex.a.matchAll(/\{(\d)\} (\S+) \+ \{(\d)\} ([^\s)]+)\)/g)) { const ch = (s) => ({ '²': 2, '³': 3 }[s.at(-2)] ?? 1), [x, y] = [ex.v[i], ex.v[j]]; assert.equal(x * ch(p), y * ch(m), ex.a); assert.ok(![2, 3].some((k) => x % k === 0 && y % k === 0), ex.a); }
+        continue;
+      }
+      const modele = MODELES.find(([r]) => r.test(q)); let v;
+      if (modele) { const x = q.match(modele[0]).slice(1).map((y) => +y.replace(',', '.')); v = modele[1] ? modele[1](...x) : [x[0], x[0] - { Na: 1, K: 1, Ca: 2, Al: 3, Li: 1, Zn: 2 }[ex.a.match(/^[A-Z][a-z]?/)[0]], x[1], x[1] + { O: 2, S: 2, Cl: 1, N: 3, Br: 1, I: 1 }[ex.a.match(/(?:>|\n)([A-Z][a-z]?) : \{2\}/)[1]]]; }
+      else { v = reste.shift(); assert.ok(v, `${id} : ${q}`); if (/Prouve-le/.test(q)) v = [...v, CONCLUSIONS[n] ? 'Oui' : 'Non', 'Oui']; }
+      assert.ok(v.length === ex.v.length && v.every((x, i) => (typeof x === 'number' ? pres(ex.v[i], x) : x === ex.v[i])), `${id} ${q} : ${v} ≠ ${ex.v}`);
+    }
+    assert.deepEqual(reste, [], id);
+  });
 });

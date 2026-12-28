@@ -42,7 +42,7 @@ export default function Matiere() {
       <section className="s-epreuve">
         <div>
           <h2>{m.bepc ? 'Examens blancs' : 'Examen blanc'}</h2>
-          <p>{m.bepc ? `${m.sujets} sujets de ${dureeBepc(m)}${m.sujets < 40 ? ' : d\'après les années passées, puis mélangés.' : ' : d\'après les années passées, mélangés, puis créés par Kodaexam.'}` : `10 questions en ${m.duree} minutes.`} Note et correction expliquée à la fin.</p>
+          <p>{m.bepc ? `${m.sujets} sujets de ${dureeBepc(m)} : d'après les années passées, mélangés, puis créés par Kodaexam.` : `10 questions en ${m.duree} minutes.`} Note et correction expliquée à la fin.</p>
         </div>
         <Link className={`bouton ${etat === 'ouverte' ? 'principal' : ''}`} to={`/matiere/${m.id}/examen`}>{etat === 'ouverte' ? (m.bepc ? `Voir les ${m.sujets} sujets` : 'Faire un examen blanc') : 'Voir l\'examen, à débloquer'}</Link>
       </section>

@@ -411,6 +411,11 @@ export const TEXTES = {
 export const DIRE = {
   // La situation d'intégration du BEPC : une histoire, sans questions pour guider.
   'Trouve ce qu\'il faut calculer': 'Aucune question ne nous guide. Alors je relis la fin, et je me demande : qu\'est-ce que je dois trouver pour répondre ?',
+  // Les situations des sujets Kodaexam.
+  'Simplifie la première racine': 'Je commence par la première racine. Je cherche le plus grand carré.', 'Simplifie la deuxième racine': 'Je fais pareil avec la deuxième racine.', 'Additionne les racines identiques': 'Les racines sont les mêmes. J\'additionne donc les nombres de devant.',
+  'Ajoute la longueur des nœuds': 'Attention, il faut aussi de quoi faire les nœuds.', 'Calcule la longueur totale': 'Je multiplie par le nombre de câbles.', 'Calcule l\'eau utilisée': 'Maintenant, je calcule l\'eau que le village utilise en un jour.',
+  'Écris le prix de x maillots': 'J\'écris le prix dans chaque atelier, pour x maillots.', 'Calcule le carré du rayon': 'Je calcule aussi le carré du rayon, pour pouvoir comparer.', 'Dis ce que tu cherches': 'Je donne un nom à ce que je cherche.', 'Résous l\'équation': 'Je résous l\'équation, étape par étape.',
+  'Calcule l\'aire du champ': 'J\'ai les deux côtés. Je calcule l\'aire.', 'Calcule l\'engrais nécessaire': 'Et je calcule combien d\'engrais il faut pour cette aire.',
   'Traduis en deux équations': 'On sait deux choses. Donc on écrit deux équations.', 'Calcule y': 'Je divise pour trouver y.', Compare: 'Maintenant, je compare.',
   'Réponds à la question': 'Et je n\'oublie pas de répondre à la question, avec une phrase.', 'Calcule le prix total': 'J\'ai la longueur. Maintenant, je calcule le prix.', 'Calcule le volume nécessaire': 'Et combien de sable faut-il pour la commande ?',
   'Calcule la baisse du prix': 'Je calcule d\'abord la baisse.', 'Calcule le prix à payer': 'J\'enlève la baisse.', 'Calcule l\'argent économisé': 'Je calcule l\'argent qu\'elle va mettre de côté.', 'Ajoute l\'argent du départ': 'Attention, elle avait déjà de l\'argent. Je l\'ajoute.',

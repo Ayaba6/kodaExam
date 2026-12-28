@@ -5,6 +5,7 @@ import * as g1 from './gabarits.js';
 import * as g2 from './gabarits2.js';
 import * as g3 from './gabarits3.js';
 import * as g4 from './gabarits4.js';
+import { KODAEXAM } from './kodaexam.js';
 import { E } from '../matieres/outils.js';
 import { repere as dessinRepere } from '../matieres/dessins.js';
 import { point, rt } from './outils.js';
@@ -421,14 +422,16 @@ const MELANGES = [
   ['2020-1:5 2023-1:3 2023-2:4 2022-1:6 2019-2:4 2023-2:1', '2019-1:4 2021-2:6 2025-2:7 2018-2:12 2026-1:7 2019-1:7', '2024-2:2 2017-2:1'],
   ['2025-1:4 2020-2:3 2020-1:2 2026-2:6 2020-1:4 2022-1:3', '2017-2:7 2022-1:8 2023-1:10 2021-1:11 2026-2:10 2024-1:9', '2023-2:2 2026-1:2'],
 ];
-const MELANGE = { qcm: pts(QCM, 6), court: pts(COURT, 6) };
+const FORMAT_2026 = { qcm: pts(QCM, 6), court: pts(COURT, 6) };
 MELANGES.forEach(([qcm, court, exos], n) => {
   const lire = (l, trouver) => l.split(' ').map((c) => { const [id, k] = c.split(':'); return trouver(SUJETS[id], k - 1, id); });
   const question = (parties, k, source) => ({ ...parties.flatMap((p) => p.questions)[k], source });
   const exercice = (parties, k, source) => { const p = parties.filter((x) => x.titre.startsWith('Deuxième'))[k]; return { ...p, questions: p.questions.map((x) => ({ ...x, source })) }; };
-  SOURCES[`melange-${n + 1}`] = () => [partie(I, MELANGE.qcm, lire(qcm, question)), partie(II, MELANGE.court, lire(court, question)),
+  SOURCES[`melange-${n + 1}`] = () => [partie(I, FORMAT_2026.qcm, lire(qcm, question)), partie(II, FORMAT_2026.court, lire(court, question)),
     ...lire(exos, exercice).map((p, i) => ({ ...p, titre: EX(i + 1) + (p.titre.split(' : ')[1] ? ` : ${p.titre.split(' : ')[1]}` : '') }))];
 });
+
+KODAEXAM.forEach((creer, n) => { SOURCES[`kodaexam-${n + 1}`] = () => { const [qcm, court, exercice, situation] = creer(); return [partie(I, FORMAT_2026.qcm, qcm), partie(II, FORMAT_2026.court, court), partie(EX(1), ex(4), exercice), partie(`${EX(2)} : situation d'intégration`, ex(4), situation)]; }; });
 
 // La bonne réponse d'une question à choix ne doit pas être toujours à la même place : on la place ici, autant de fois à chaque rang.
 const PLACES = ['1302', '2031', '0213', '3120', '1023', '2310', '0132', '3201'];

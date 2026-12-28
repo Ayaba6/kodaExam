@@ -389,3 +389,38 @@ test('années 2017 à 2026 : chaque réponse est retrouvée depuis l\'énoncé',
   assert.equal(reste.length, Object.keys(A_LA_MAIN).length);
   assert.equal(n, 213);
 });
+
+// Sujets Kodaexam : les questions que la machine ne sait pas relire, refaites à la main. Sujet, puis numéro de question.
+const KODA = {
+  1: { 1: ['16 < xy < 44'], 3: ['BM'], 5: ['15/8'], 7: [11, 6], 10: [2, 6], 11: [0.8, 0.8, 'sont'], 12: [25], 16: ['rectangle en A'], 18: [2.5], 20: [18, 'Non'] },
+  2: { 5: ['AOB = 132° et ANB = 66°'], 6: ['16 cm'], 7: [65, 19, 5], 8: [3, 5], 9: [-2], 10: [12, 10, 'n\'est pas'], 11: [100], 12: [5, 130], 13: ['les élèves de 3e interrogés'], 17: [13, 42, 'Non'] },
+  3: { 1: ['-18'], 2: ['entre 8 et 9'], 3: ['7 - 2x'], 4: ['m = 9'], 5: ['0,6'], 6: ['[10 ; 15['], 7: [4, 7], 8: [-14, 16], 11: [20], 12: [58, 116], 19: [24, 'Oui'] },
+  4: { 5: ['6√3 cm'], 6: ['deux points'], 8: [18, 32], 10: [10.8, 75], 11: [12], 12: [90, 44], 14: ['décroissante', 'croissante'], 15: [6, 4, 4, 6], 17: [12.56, 12, 'Oui'] },
+  5: { 5: ['Une rotation garde les angles'], 6: ['26 élèves et 52 %'], 7: [11, 12], 8: [-8, -4], 10: [1, 1], 11: [6], 12: [9], 18: ['un carré'], 19: [100000, 95000, 'Oui'] },
+  6: { 1: ['E = ]-∞ ; 5/2['], 3: [']1 ; +∞['], 4: ['13'], 5: ['12 cm'], 6: ['10 cm'], 7: [-13, 6], 8: [-4, 8], 9: [8], 11: [15], 12: [4, -1], 14: ['rectangle en M', 'un diamètre'], 15: [4], 16: [1, 2], 17: [30], 18: [38, 'Oui'] },
+  7: { 1: ['18√7'], 2: [']-∞ ; 9/4]'], 3: ['ab + 10 = 0'], 4: ['x - 2y - 2 = 0'], 5: ['12 habitants'], 6: ['565,2 cm³'], 7: [5, 7], 8: [12, 5, -25], 9: [2, 'n\'est pas'], 10: [1, 7], 11: [5, -3], 12: [38.5], 13: [2, 0], 15: [-3, 3, 6], 16: [25, 13, 29, 'Non'] },
+  8: { 1: ['4 - √6'], 4: ['(2 ; 3)'], 5: ['sin B = 0,96'], 6: ['un losange'], 7: ['[', 1, 3, '['], 8: [350, 175], 9: [20.5], 11: [90, 40], 12: [7, 73, 17.5], 15: [4, 'est'], 18: [50, 80, 120, 'Non'] },
+  9: { 4: ['-6x + 8y - 5 = 0'], 5: ['AM = 16 cm et MB = 12 cm'], 6: ['25 cm'], 9: [2500], 10: [6], 11: [4, -1, 1, 4, 'sont'], 12: [9, 2], 16: [2, 1, 3], 17: [0.75], 18: [2], 19: [0.08, 4, 5, 'Oui'] },
+  10: { 1: ['19 - 6√10'], 2: ['f(-5) < f(1)'], 3: ['BC(2 ; -3) et BD(-4 ; 6)'], 4: ['N(3 ; 5)'], 5: ['12 cm²'], 6: ['4x + 3 < 0'], 8: [6], 10: [2, 1], 11: [0.2916666666666667], 12: [2, 'sécante'], 13: ['histogramme'], 14: [4, 10, 16, 10], 15: [10, 15], 16: [65], 17: [11.5], 18: [6, 3, 12, 7, 'Non'] },
+};
+test('sujets Kodaexam : format de 2026, nombres nouveaux, tout le programme, et chaque réponse retrouvée', () => {
+  const cles = (id) => SUJETS[id].flatMap((p) => p.questions.map((x) => `${p.contexte ?? ''} ${x.q} ${x.sel?.[0] ? [...x.sel[0]].sort() : ''}`)), avant = new Set(Object.keys(SUJETS).filter((id) => !id.startsWith('koda')).flatMap(cles)), vus = new Set(), chapitres = new Set();
+  let auto = 0;
+  for (let n = 1; n <= 10; n++) {
+    const id = `kodaexam-${n}`, [un, deux, exo, situation] = SUJETS[id], premiere = [...un.questions, ...deux.questions];
+    assert.ok(un.questions.length === 6 && un.questions.every((x) => x.qcm) && deux.questions.length === 6 && deux.questions.every((x) => !x.qcm), id);
+    assert.deepEqual(SUJETS[id].map((p) => p.questions.reduce((t, x) => t + x.points, 0)), [6, 6, 4, 4], id);
+    assert.equal(new Set(premiere.map((x) => x.chapitre)).size, 12, `${id} : un chapitre revient`);
+    assert.ok(situation.questions.length === 1 && situation.questions[0].redaction && ['Oui', 'Non'].includes(situation.questions[0].v.at(-1)), id);
+    for (const c of cles(id)) { assert.ok(!avant.has(c) && !vus.has(c), `${id} : déjà vu, ${c}`); if (!c.includes('Place les points')) vus.add(c); }
+    let k = 0;
+    for (const { contexte = '', questions } of [un, deux, exo, situation]) for (const x of questions) {
+      k++; chapitres.add(x.chapitre); if (x.trace) continue;
+      const v = x.v.map((y) => (typeof y === 'string' ? texte(y) : y));
+      if (KODA[n][k]) assert.deepEqual(v, KODA[n][k], `${id} n°${k} : ${x.q}`);
+      else { assert.equal(recalcule(texte(x.q), texte(x.a), x.v, texte(contexte), x.qcm && x.sel[0]), true, `${id} n°${k} : ${x.q} → ${v}`); auto++; }
+    }
+  }
+  assert.equal(auto + Object.values(KODA).reduce((t, o) => t + Object.keys(o).length, 0), Object.keys(SUJETS).filter((id) => id.startsWith('koda')).flatMap((id) => composerSujet(id)).filter((q) => !creer(q.id, q.graine).trace).length);
+  assert.deepEqual(MATIERES[0].chapitres.map((c) => c.id).filter((c) => !chapitres.has(c)), []);
+});

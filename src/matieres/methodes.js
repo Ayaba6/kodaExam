@@ -2,6 +2,7 @@
 // Le cours affiche ces étapes et chaque correction les suit. tests/methodes.test.js refuse tout écart.
 import { TEXTES } from '../maths/textes.js';
 import { MATIERES } from './liste.js';
+import { METHODES_FR } from '../fr/methodes.js';
 
 const M = (quand, ...etapes) => ({ quand, etapes });
 
@@ -151,6 +152,7 @@ export const METHODES = {
   'hg-population': [M('Calculer une densité ou un taux', ...CALCUL)],
   'hg-echelle': [M('Utiliser l\'échelle d\'une carte', 'Cherche ce que représente 1 cm', 'Fais le calcul', 'Écris la réponse')],
   // Français
+  ...METHODES_FR,
   'fr-participe': [M('Accorder un participe passé', 'Cherche l\'auxiliaire', 'Cherche le mot qui commande l\'accord', 'Accorde et écris')],
   'fr-voix': [M('Changer de voix', ...PASSIF), M('Reconnaître la voix', ...INDICE)],
   'fr-discours': [M('Changer de discours', ...PAROLES), M('Reconnaître le discours', ...INDICE)],

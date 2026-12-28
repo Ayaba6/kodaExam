@@ -1,0 +1,185 @@
+// Grammaire 3e, d'après le programme officiel (docs/programme-francais-3e.md). À faire relire par un professeur de français.
+// Q(question, [bonne réponse, puis les fausses], [une phrase par étape de la méthode]). autre : deuxième méthode du chapitre.
+import { Q, T, autre } from "../matieres/outils.js";
+
+export const GRAMMAIRE = {
+  "fr-nature": {
+    cours: {
+      idee: "La nature d'un mot, c'est ce qu'il est : nom, verbe, adjectif, pronom, adverbe… Tu la trouves dans le dictionnaire.",
+      regles: ["Nom : désigne un être, une chose ou une idée. On peut mettre « un » ou « le » devant.", "Adjectif qualificatif : dit comment est le nom. Il s'accorde avec lui.", "Pronom : remplace un nom. Je, le, lui, y, en, celui-ci, qui, que…", "Adverbe : complète un verbe, un adjectif ou un autre adverbe. Il ne change jamais.", "Déterminant : se place devant le nom. Le, une, des, ce, mon, quelques…", "Préposition : à, dans, par, pour, en, vers, avec, chez, sans, sous, sur…", "Un groupe de mots a aussi une nature : groupe nominal (le village), groupe nominal prépositionnel (du village), groupe infinitif (partir tôt)."],
+      exemple: ["Quelle est la nature de « le » dans « Je le vois » ?", "« le » est devant un verbe.", "Il remplace un nom : je vois le berger.", "C'est un pronom personnel."],
+      pieges: ["« le, la, les, leur » : devant un nom, ce sont des déterminants. Devant un verbe, ce sont des pronoms.", "Nature et fonction sont différentes. La nature : ce que le mot est. La fonction : à quoi il sert dans la phrase."],
+    },
+    questions: [
+      Q("Quelle est la nature du mot en gras ? « Je <b>le</b> salue chaque matin. »", ["Pronom personnel", "Article défini", "Adverbe", "Préposition"], ["« le » est placé devant le verbe « salue ».", "On peut mettre un nom : je salue ce voisin. « le » remplace un nom.", "C'est un pronom personnel."]),
+      Q("Quelle est la nature du mot en gras ? « Elle ouvre <b>facilement</b> la porte. »", ["Adverbe", "Adjectif qualificatif", "Nom commun", "Préposition"], ["« facilement » dit comment elle ouvre. Il complète le verbe.", "On met la phrase au pluriel : elles ouvrent facilement. Le mot ne change pas.", "C'est un adverbe."]),
+      Q("Quelle est la nature du mot en gras ? « Le vieil homme porte un sac <b>lourd</b>. »", ["Adjectif qualificatif", "Adverbe", "Nom commun", "Verbe"], ["« lourd » dit comment est le sac.", "On met au féminin : une caisse lourde. Le mot s'accorde.", "C'est un adjectif qualificatif."]),
+      Q("Quelle est la nature du groupe en gras ? « Les murs <b>du dispensaire</b> sont neufs. »", ["Groupe nominal prépositionnel", "Groupe nominal sans préposition", "Groupe infinitif", "Proposition subordonnée"], ["Le groupe contient le nom « dispensaire ».", "« du » veut dire « de + le ». « de » est une préposition.", "C'est un groupe nominal prépositionnel."]),
+      Q("Quelle est la nature de « leur » dans « Je <b>leur</b> parle » ?", ["Pronom personnel", "Déterminant possessif", "Adverbe", "Pronom relatif"], ["« leur » est devant un verbe.", "On peut dire : je parle à mes amis. « leur » remplace « à mes amis ».", "C'est un pronom personnel."]),
+      Q("Quelle est la nature de « leur » dans « Ils vendent <b>leur</b> récolte » ?", ["Déterminant possessif", "Pronom personnel", "Adverbe", "Préposition"], ["« leur » est devant le nom « récolte ».", "On peut dire : ils vendent la récolte. « leur » prend la place de l'article.", "C'est un déterminant possessif, aussi appelé adjectif possessif."]),
+      Q("Quelle est la nature du groupe en gras ? « <b>Lire chaque soir</b> aide à progresser. »", ["Groupe infinitif", "Groupe nominal", "Proposition relative", "Groupe nominal prépositionnel"], ["Le premier mot est « lire », un verbe non conjugué.", "« lire » finit par -re : c'est un infinitif. Il est le chef du groupe.", "C'est un groupe infinitif."]),
+      Q("Quelle est la nature du mot en gras ? « Elle marche <b>vers</b> le puits. »", ["Préposition", "Adverbe", "Nom commun", "Conjonction de coordination"], ["« vers » introduit le groupe « le puits ».", "On peut le remplacer par « jusqu'à » ou « sur ». Il ne change jamais.", "C'est une préposition."]),
+    ],
+  },
+  "fr-fonctions": {
+    cours: {
+      idee: "La fonction d'un mot, c'est son rôle dans la phrase : qui fait l'action, sur quoi, où, quand…",
+      regles: ["Sujet : qui est-ce qui… ? C'est lui qui commande le verbe.", "COD : le verbe + quoi ? ou qui ? Sans préposition.", "COI : le verbe + à quoi ? à qui ? de quoi ? de qui ? Avec une préposition.", "Attribut du sujet : dit comment est le sujet, après être, sembler, devenir, paraître, rester.", "Attribut du COD : dit comment est le COD. « Je trouve ce livre passionnant. »", "Complément circonstanciel (CC) : où ? quand ? comment ? pourquoi ? avec quoi ?", "Épithète : adjectif collé au nom. Apposé (mis en apposition) : séparé du nom par une virgule.", "Complément du nom : complète un nom, avec une préposition. « La cour de l'école. »"],
+      exemple: ["« Les murs du dispensaire sont neufs. » Fonction de « du dispensaire » ?", "On demande : les murs de quoi ? Du dispensaire.", "« murs » est un nom.", "« du dispensaire » est complément du nom « murs »."],
+      pieges: ["Ne réponds jamais « COD » tout seul. Écris : COD de tel verbe. C'est ce que le correcteur attend.", "« être » n'a pas de COD. Après « être », cherche un attribut du sujet."],
+    },
+    questions: [
+      Q("Quelle est la fonction du groupe en gras ? « Le forgeron fabrique <b>des dabas</b>. »", ["COD du verbe « fabrique »", "Sujet du verbe « fabrique »", "Attribut du sujet « forgeron »", "COI du verbe « fabrique »"], ["Le forgeron fabrique quoi ? Des dabas.", "Il n'y a pas de préposition, et les dabas ne sont pas le forgeron.", "« des dabas » est COD du verbe « fabrique »."]),
+      Q("Quelle est la fonction du groupe en gras ? « Le marché ferme <b>à la tombée du jour</b>. »", ["CC de temps du verbe « ferme »", "CC de lieu du verbe « ferme »", "COI du verbe « ferme »", "Complément du nom « marché »"], ["Le marché ferme quand ? À la tombée du jour.", "On peut dire : le soir. C'est bien un moment.", "« à la tombée du jour » est complément circonstanciel de temps."]),
+      Q("Quelle est la fonction du mot en gras ? « La gardienne paraissait <b>inquiète</b>. »", ["Attribut du sujet « gardienne »", "Épithète du nom « gardienne »", "COD du verbe « paraissait »", "CC de manière"], ["« inquiète » dit comment est la gardienne.", "Entre les deux, il y a « paraissait », un verbe d'état.", "« inquiète » est attribut du sujet « gardienne »."]),
+      Q("Quelle est la fonction du mot en gras ? « <b>Fatiguée</b>, la vendeuse ferma sa boutique. »", ["Mis en apposition à « la vendeuse »", "Épithète du nom « vendeuse »", "Attribut du sujet « vendeuse »", "CC de cause"], ["Qui est fatiguée ? La vendeuse.", "Une virgule sépare l'adjectif du nom, et il n'y a pas de verbe d'état.", "« fatiguée » est mis en apposition à « la vendeuse »."]),
+      Q("Quelle est la fonction du mot en gras ? « Ils me donnent un <b>bon</b> conseil. »", ["Épithète du nom « conseil »", "Attribut du sujet « ils »", "COD du verbe « donnent »", "Mis en apposition à « conseil »"], ["Comment est le conseil ? Bon.", "L'adjectif est collé au nom, sans virgule ni verbe.", "« bon » est épithète du nom « conseil »."]),
+      Q("Quelle est la fonction du mot en gras ? « Le maître <b>nous</b> parle de l'examen. »", ["COI du verbe « parle »", "Sujet du verbe « parle »", "COD du verbe « parle »", "Attribut du sujet"], ["Le maître parle à qui ? À nous.", "Dans la question, il y a la préposition « à ». Le sujet, c'est « le maître ».", "« nous » est COI du verbe « parle »."]),
+      Q("Quelle est la fonction du mot en gras ? « Je trouve ce livre <b>passionnant</b>. »", ["Attribut du COD « livre »", "Épithète du nom « livre »", "Attribut du sujet « je »", "COD du verbe « trouve »"], ["Je trouve quoi ? Ce livre. Comment je le trouve ? Passionnant.", "On remplace le COD : je le trouve passionnant. L'adjectif reste seul : il n'est pas collé au nom.", "« passionnant » est attribut du COD « livre »."]),
+      Q("Quelle est la fonction du groupe en gras ? « Derrière la colline se cachait <b>un vieux barrage</b>. »", ["Sujet du verbe « se cachait »", "COD du verbe « se cachait »", "CC de lieu du verbe « se cachait »", "Attribut du sujet"], ["Qu'est-ce qui se cachait ? Un vieux barrage.", "On remet dans l'ordre : un vieux barrage se cachait derrière la colline.", "« un vieux barrage » est le sujet. Il est inversé : placé après le verbe."]),
+      Q("Quelle est la fonction du groupe en gras ? « La cour <b>de l'école</b> est vide. »", ["Complément du nom « cour »", "COI du verbe « est »", "CC de lieu du verbe « est »", "Épithète du nom « cour »"], ["La cour de quoi ? De l'école.", "Le groupe complète un nom, « cour », et commence par la préposition « de ».", "« de l'école » est complément du nom « cour »."]),
+    ],
+  },
+  "fr-expansions": {
+    cours: {
+      idee: "Développer un groupe nominal, c'est ajouter des mots au nom pour le rendre plus précis.",
+      regles: ["Avec un adjectif épithète : le mécanicien <b>courageux</b>.", "Avec un complément du nom : le mécanicien <b>du village</b>.", "Avec une subordonnée relative : le mécanicien <b>qui répare ta moto</b>.", "Avec une apposition : le mécanicien, <b>monsieur Diallo</b>, arrive.", "Réduire à la phrase minimale : on garde le sujet, le verbe et ce dont le verbe a besoin."],
+      exemple: ["Développe « ces chèvres » avec une relative.", "Le nom principal est « chèvres ».", "Une relative commence par qui, que, dont ou où.", "Ces chèvres qui broutent là-bas sont à nous."],
+      pieges: ["« Précisez le procédé » : écris aussi son nom, par exemple « avec un complément du nom ». Il y a des points pour cela.", "Une relative a toujours un verbe conjugué. Un complément du nom n'en a pas."],
+    },
+    questions: [
+      Q("Développe « Les couturières » avec un complément du nom.", ["Les couturières du quartier chantent.", "Les couturières joyeuses chantent.", "Les couturières qui sont là chantent.", "Les couturières chantent toujours."], ["Le nom principal est « couturières ».", "Un complément du nom commence par une préposition : de, du, à, en…", "Les couturières du quartier chantent."]),
+      Q("Développe « Le mécanicien » avec une subordonnée relative.", ["Le mécanicien qui répare ma moto est jeune.", "Le mécanicien du quartier est jeune.", "Le mécanicien rentre quand il fait nuit.", "Le mécanicien, un voisin, est jeune."], ["Le nom principal est « mécanicien ».", "La relative est collée au nom. Elle commence par qui, que, dont, où.", "Le mécanicien qui répare ma moto est jeune."]),
+      Q("Développe « cette nageuse » avec un adjectif épithète.", ["J'admire cette brave nageuse.", "J'admire cette nageuse du pays.", "J'admire cette nageuse que tu connais.", "J'admire beaucoup cette nageuse."], ["Le nom principal est « nageuse ».", "Un adjectif épithète est collé au nom. Ici, « brave ».", "J'admire cette brave nageuse."]),
+      Q("Développe « Mon oncle » avec une apposition.", ["Mon oncle, un grand chasseur, arriva.", "Mon oncle maternel arriva.", "Mon oncle de Dori arriva.", "Mon oncle qui chasse arriva."], ["Le nom principal est « oncle ».", "L'apposition est entre deux virgules et désigne la même personne.", "Mon oncle, un grand chasseur, arriva."]),
+      autre(Q("Quel est l'outil utilisé dans « des habits <b>de fête</b> » ?", ["Un complément du nom", "Un adjectif épithète", "Une subordonnée relative", "Une apposition"], ["Le nom complété est « habits ».", "Le groupe commence par « de », une préposition. Il n'a pas de verbe.", "C'est un complément du nom."])),
+      autre(Q("Quel est l'outil utilisé dans « le puits <b>où nous buvons</b> » ?", ["Une subordonnée relative", "Un complément du nom", "Un adjectif épithète", "Une subordonnée circonstancielle"], ["Le nom complété est « puits ».", "Le groupe commence par « où », pronom relatif, et contient un verbe : buvons.", "C'est une subordonnée relative."])),
+      Q("Quelle est la phrase minimale ? « Chaque matin, ma petite sœur balaie la grande cour avec soin. »", ["Ma sœur balaie la cour.", "Chaque matin, ma sœur balaie.", "La grande cour avec soin.", "Ma petite sœur, chaque matin."], ["Les noms principaux sont « sœur » et « cour ».", "On enlève « chaque matin », « petite », « grande » et « avec soin ».", "Ma sœur balaie la cour."]),
+      Q("Quelle est la phrase minimale ? « Hier soir, le vieux lion du parc attaqua un buffle près de la mare. »", ["Le lion attaqua un buffle.", "Hier soir, le vieux lion.", "Hier soir, près de la mare.", "Le vieux lion du parc."], ["Le nom principal est « lion », sujet du verbe « attaqua ».", "On enlève « hier soir », « vieux », « du parc » et « près de la mare ». On garde « un buffle » : c'est le COD.", "Le lion attaqua un buffle."]),
+    ],
+  },
+  "fr-phrases": {
+    cours: {
+      idee: "Le type de phrase dit ce que tu fais en parlant : raconter, demander, ordonner, t'étonner. La forme dit si la phrase est affirmative ou négative.",
+      regles: ["Déclarative : on donne une information. Elle finit par un point.", "Interrogative : on pose une question. Elle finit par ?", "Impérative : on donne un ordre ou un conseil. « Fermez vos cahiers. »", "Exclamative : on exprime un sentiment fort. Elle finit par !", "Forme négative : ne… pas, ne… plus, ne… jamais, ne… guère, ne… ni… ni…", "Négation restrictive : « ne… que » veut dire « seulement ».", "Phrase nominale : elle n'a pas de verbe conjugué. « Arrivée du train. »"],
+      exemple: ["« Il ne parle guère. » Mets à la forme affirmative.", "La négation est « ne… guère », qui veut dire « pas beaucoup ».", "Le contraire de « guère » est « beaucoup ».", "Il parle beaucoup."],
+      pieges: ["« Il n'a que dix francs » n'est pas une vraie négation. Il a dix francs, et rien de plus.", "« ne… aucun » devient « tous les » ou « un ». « ne… jamais » devient « toujours »."],
+    },
+    questions: [
+      Q("À quel type appartient cette phrase ? « Aide-moi à porter ce seau. »", ["Impératif", "Déclaratif", "Interrogatif", "Exclamatif"], ["Le verbe « aide » est à l'impératif, sans sujet.", "Celui qui parle demande une action.", "La phrase est de type impératif."]),
+      Q("À quel type appartient cette phrase ? « Il faudra travailler dur. »", ["Déclaratif", "Impératif", "Exclamatif", "Interrogatif"], ["Il y a un sujet, « il », et un point simple.", "Celui qui parle donne une information.", "La phrase est de type déclaratif."]),
+      Q("Quelle négation y a-t-il dans « Nous n'avons vendu que trois poulets » ?", ["Une négation restrictive", "Une négation totale", "Aucune négation", "Une double négation avec « ni »"], ["Autour du verbe, on lit « n' » et « que ».", "Celui qui parle veut dire : seulement trois poulets.", "C'est une négation restrictive."]),
+      Q("Quelle phrase est une phrase nominale ?", ["Victoire des Étalons.", "Les Étalons gagnent.", "Gagnez, Étalons !", "Ils ont gagné."], ["On cherche un verbe conjugué : gagnent, gagnez, ont gagné.", "Une seule phrase donne l'information avec un nom.", "« Victoire des Étalons. » est nominale."]),
+      autre(T("Mets à la forme affirmative : « Ali n'aime ni le lait ni le miel. »", ["Ali aime le lait et le miel", "Ali aime et le lait et le miel"], ["La négation est « n'… ni… ni ».", "On enlève « n' ». « ni… ni » devient « et ».", "Ali aime le lait et le miel."])),
+      autre(T("Réécris avec « seulement » : « Il ne mange que du riz. »", ["Il mange seulement du riz", "Il mange du riz seulement"], ["« ne… que » veut dire « seulement ».", "On enlève « ne » et « que ». On ajoute « seulement ».", "Il mange seulement du riz."])),
+      autre(Q("Quelle phrase nominale a le même sens que « Le directeur est arrivé » ?", ["Arrivée du directeur.", "Le directeur arrive.", "Que le directeur arrive !", "Arriver, monsieur le directeur."], ["Le verbe « est arrivé » doit disparaître.", "Le nom de la famille d'« arriver » est « arrivée ». Le sujet devient un complément du nom.", "Arrivée du directeur."])),
+      autre(Q("Mets à la forme affirmative : « Je ne réussis dans aucune matière. »", ["Je réussis dans toutes les matières.", "Je réussis dans aucune matière.", "Je ne réussis pas dans les matières.", "Est-ce que je réussis dans une matière ?"], ["La négation est « ne… aucune ».", "On enlève « ne ». « aucune matière » devient « toutes les matières ».", "Je réussis dans toutes les matières."])),
+    ],
+  },
+  "fr-registres": {
+    cours: {
+      idee: "On ne parle pas à un ami comme on écrit au directeur. Le registre, ou niveau de langue, change avec la personne.",
+      regles: ["Registre familier : entre amis. Mots raccourcis, « ne » oublié. « T'as vu ? »", "Registre courant : à l'école, dans la vie de tous les jours. « Est-ce que tu as vu ? »", "Registre soutenu : textes et discours soignés. Sujet inversé, mots rares. « As-tu vu ? »", "Au BEPC, dans ta rédaction : registre courant ou soutenu. Le familier est possible seulement dans un dialogue entre amis."],
+      exemple: ["« Avez-vous terminé ? » Quel registre ?", "Les mots sont simples.", "Le sujet « vous » est inversé, placé après l'auxiliaire.", "C'est le registre soutenu."],
+      pieges: ["Pour une question, regarde l'ordre. « Tu viens ? » : familier. « Est-ce que tu viens ? » : courant. « Viens-tu ? » : soutenu.", "Familier ne veut pas dire faux. Il faut le bon registre pour la bonne personne."],
+    },
+    questions: [
+      Q("Quel est le registre de « C'est quoi, ton boulot ? »", ["Familier", "Courant", "Soutenu"], ["« boulot » est un mot familier pour « travail ».", "La question n'est pas construite : « c'est quoi » au lieu de « quel est ».", "C'est le registre familier."]),
+      Q("Quel est le registre de « Où demeurez-vous ? »", ["Soutenu", "Familier", "Courant"], ["« demeurer » est plus rare que « habiter ».", "Le sujet « vous » est placé après le verbe.", "C'est le registre soutenu."]),
+      Q("Quel est le registre de « Est-ce que tu as terminé ton travail ? »", ["Courant", "Familier", "Soutenu"], ["Les mots sont simples et corrects.", "La question commence par « est-ce que ».", "C'est le registre courant."]),
+      autre(Q("Mets au registre soutenu : « Est-ce que vous connaissez la route ? »", ["Connaissez-vous la route ?", "Vous connaissez la route ?", "La route, vous la connaissez ?", "Vous savez la route ou quoi ?"], ["« est-ce que » est courant.", "On l'enlève et on place le sujet après le verbe.", "Connaissez-vous la route ?"])),
+      autre(Q("Mets au registre courant : « Il a paumé son fric. »", ["Il a perdu son argent.", "Il a égaré sa fortune en ces lieux.", "Il a paumé son argent.", "Il a perdu son fric."], ["« paumer » et « fric » sont familiers.", "« paumer » devient « perdre ». « fric » devient « argent ».", "Il a perdu son argent."])),
+      autre(Q("Mets au registre courant : « J'sais pas où il est. »", ["Je ne sais pas où il est.", "Je sais pas où il est.", "J'ignore en quel lieu il se trouve.", "Où il est, j'sais pas."], ["« J'sais » est coupé et « ne » est oublié.", "On remet « je » en entier et « ne ».", "Je ne sais pas où il est."])),
+      Q("Tu écris au proviseur. Quelle phrase choisis-tu ?", ["Je vous prie de bien vouloir m'écouter.", "Écoutez-moi, s'il vous plaît, quoi.", "Faut que vous m'écoutiez.", "J'ai un truc à vous dire."], ["« truc », « quoi » et « faut que » sont familiers.", "Pour un supérieur, on fait une phrase complète et polie.", "Je vous prie de bien vouloir m'écouter. C'est le registre soutenu."]),
+    ],
+  },
+  "fr-relief": {
+    cours: {
+      idee: "Mettre en relief, ou mettre en valeur, c'est attirer l'attention sur un mot de la phrase.",
+      regles: ["Avec un présentatif : <b>C'est</b> Awa <b>qui</b> chante. <b>C'est</b> ce chant <b>que</b> j'aime.", "Avec un pronom de reprise (on dit aussi segmentation) : Awa, <b>elle</b>, chante.", "Avec « quant à » : <b>Quant à</b> Awa, elle chante.", "Avec un déplacement en tête de phrase : <b>Dans la cour</b>, Awa chante."],
+      exemple: ["Mets « Mon père » en valeur avec un présentatif : « Mon père partit. »", "Le groupe est sujet.", "Pour un sujet : c'est… qui.", "C'est mon père qui partit."],
+      pieges: ["« C'est… qui » pour un sujet. « C'est… que » pour tous les autres mots.", "Après « c'est moi qui », le verbe se met à la 1re personne : c'est moi qui ai gagné."],
+    },
+    questions: [
+      Q("Quel procédé met en relief dans « C'est la pluie qui réveille la terre » ?", ["Le présentatif « c'est… qui »", "La reprise par un pronom", "L'emploi de « quant à »", "Le déplacement en tête de phrase"], ["Le groupe mis en valeur est « la pluie ».", "Il est entouré de « c'est » et « qui ».", "C'est le présentatif « c'est… qui »."]),
+      Q("Quel procédé met en relief dans « Les bergers, eux, dorment dehors » ?", ["La reprise par un pronom", "Le présentatif « c'est… que »", "L'emploi de « quant à »", "La phrase nominale"], ["Le groupe mis en valeur est « les bergers ».", "Il est repris par « eux », entre virgules.", "C'est la reprise par un pronom, ou segmentation."]),
+      Q("Quel procédé met en valeur le temps dans « À midi, la cour se vide » ?", ["Le déplacement en tête de phrase", "Le présentatif « c'est… que »", "La reprise par un pronom", "L'emploi de « quant à »"], ["Le groupe mis en valeur est « à midi ».", "Sa place normale est à la fin. Il est placé au début, avec une virgule.", "C'est le déplacement en tête de phrase."]),
+      autre(T("Mets « Awa » en relief avec un présentatif : « Awa prépare le repas. »", ["C'est Awa qui prépare le repas"], ["« Awa » est le sujet.", "Pour un sujet, on prend « c'est… qui ».", "C'est Awa qui prépare le repas."])),
+      autre(T("Mets « ce livre » en relief avec un présentatif : « Je cherche ce livre. »", ["C'est ce livre que je cherche"], ["« ce livre » est COD.", "Ce n'est pas un sujet : on prend « c'est… que ».", "C'est ce livre que je cherche."])),
+      autre(T("Enlève la mise en relief : « C'est le courage qui sauva le village. »", ["Le courage sauva le village"], ["« le courage » est mis en valeur par « c'est… qui ».", "On enlève « c'est » et « qui ». On garde le temps du verbe.", "Le courage sauva le village."])),
+      autre(T("Mets « Moussa » en relief avec « quant à » : « Moussa refusa de partir. »", ["Quant à Moussa, il refusa de partir"], ["« Moussa » est le sujet.", "Après « quant à Moussa », on met une virgule et le pronom « il ».", "Quant à Moussa, il refusa de partir."])),
+      autre(Q("Quelle phrase est juste ?", ["C'est moi qui ai gagné.", "C'est moi qui a gagné.", "C'est moi que j'ai gagné.", "C'est moi qui avez gagné."], ["« moi » est le sujet : on prend « c'est… qui ».", "« qui » remplace « moi ». On conjugue comme avec « je ».", "C'est moi qui ai gagné."])),
+    ],
+  },
+  "fr-degres": {
+    cours: {
+      idee: "Un adjectif peut être plus ou moins fort : grand, plus grand, très grand, le plus grand. Ce sont ses degrés.",
+      regles: ["Comparatif de supériorité : plus… que.", "Comparatif d'égalité : aussi… que.", "Comparatif d'infériorité : moins… que.", "Superlatif relatif : le plus… de, le moins… de. On compare avec tout un groupe.", "Superlatif absolu : très, trop, extrêmement… On ne compare avec personne.", "Formes spéciales : bon, meilleur, le meilleur. Mauvais, pire, le pire."],
+      exemple: ["« La mangue la plus sucrée. » Quel degré ?", "Devant l'adjectif : « la plus ».", "On compare avec toutes les mangues.", "C'est le superlatif relatif de supériorité."],
+      pieges: ["« plus » tout seul : comparatif. « le plus » : superlatif relatif.", "On ne dit jamais « plus bon ». On dit « meilleur »."],
+    },
+    questions: [
+      Q("À quel degré est l'adjectif ? « Les coureurs <b>les plus rapides</b> partent devant. »", ["Superlatif relatif de supériorité", "Comparatif de supériorité", "Superlatif absolu", "Comparatif d'égalité"], ["Devant « rapides », on lit « les plus ».", "On compare avec tous les autres coureurs.", "C'est le superlatif relatif de supériorité."]),
+      Q("À quel degré est l'adjectif ? « Ce vieux conteur est <b>très drôle</b>. »", ["Superlatif absolu", "Superlatif relatif de supériorité", "Comparatif de supériorité", "Comparatif d'infériorité"], ["Devant « drôle », on lit « très ».", "On ne le compare avec personne.", "C'est le superlatif absolu."]),
+      Q("À quel degré est l'adjectif ? « La tomate est <b>moins chère</b> en janvier qu'en août. »", ["Comparatif d'infériorité", "Comparatif de supériorité", "Superlatif relatif d'infériorité", "Superlatif absolu"], ["Devant « chère », on lit « moins », sans « la ».", "On compare janvier et août avec « que ».", "C'est le comparatif d'infériorité."]),
+      Q("À quel degré est l'adjectif ? « Ali est <b>aussi rapide</b> que son frère. »", ["Comparatif d'égalité", "Comparatif de supériorité", "Superlatif absolu", "Superlatif relatif de supériorité"], ["Devant « rapide », on lit « aussi ».", "On compare Ali et son frère avec « que ».", "C'est le comparatif d'égalité."]),
+      autre(Q("Mets l'adjectif au superlatif absolu : « Nous suivons des chemins étroits. »", ["Nous suivons des chemins très étroits.", "Nous suivons les chemins les plus étroits.", "Nous suivons des chemins plus étroits.", "Nous suivons des chemins aussi étroits."], ["Superlatif absolu : très fort, sans comparer.", "On ajoute « très » ou « extrêmement ».", "Nous suivons des chemins très étroits."])),
+      autre(T("Complète au comparatif de supériorité avec « bon » : « Ce tô est … que celui d'hier. »", ["meilleur"], ["Comparatif de supériorité : normalement « plus… que ».", "« bon » a une forme spéciale. « plus bon » n'existe pas.", "Ce tô est meilleur que celui d'hier."])),
+      autre(Q("Mets l'adjectif au comparatif d'infériorité : « Ce sac est lourd. »", ["Ce sac est moins lourd que l'autre.", "Ce sac est le moins lourd de tous.", "Ce sac est très peu lourd.", "Ce sac est aussi lourd que l'autre."], ["Comparatif d'infériorité : une chose est « moins » qu'une autre.", "On prend « moins… que » et on ajoute ce qu'on compare.", "Ce sac est moins lourd que l'autre."])),
+      autre(Q("Mets l'adjectif au superlatif relatif de supériorité : « Fanta est sérieuse. »", ["Fanta est la plus sérieuse de la classe.", "Fanta est plus sérieuse que Rose.", "Fanta est extrêmement sérieuse.", "Fanta est aussi sérieuse que Rose."], ["Superlatif relatif : une personne est la première d'un groupe.", "On prend « la plus… de ».", "Fanta est la plus sérieuse de la classe."])),
+    ],
+  },
+  "fr-pronoms": {
+    cours: {
+      idee: "Un pronom remplace un groupe déjà connu. Il évite de répéter.",
+      regles: ["Sujet : il, elle, ils, elles, nous, vous.", "COD avec le, la, les, ce, mon : on met le, la, l', les.", "COD avec du, de la, des, un, une : on met en. « Je mange du riz : j'en mange. »", "COI de personne avec « à » : lui, leur. « Je parle à Ali : je lui parle. »", "Lieu ou chose avec « à, dans, en, chez » : y. « Je vais au marché : j'y vais. »", "Chose avec « de » : en. « Je parle de mon projet : j'en parle. »"],
+      exemple: ["Remplace : « Je connais ce chanteur. »", "Je connais qui ? Ce chanteur : c'est un COD.", "Il commence par « ce » : on met le, la ou les.", "Je le connais."],
+      pieges: ["Avec un temps composé, le pronom se place devant l'auxiliaire : je l'ai vu.", "Toi et moi : nous. Toi et lui : vous. Lui et elle : ils."],
+    },
+    questions: [
+      T("Remplace le groupe en gras par un pronom : « Il dort <b>dans la case</b>. »", ["Il y dort"], ["Il dort où ? Dans la case : c'est un lieu.", "Le groupe commence par « dans » : on met « y ».", "Il y dort."]),
+      T("Remplace le groupe en gras par un pronom : « J'aime <b>ce village</b>. »", ["Je l'aime"], ["J'aime quoi ? Ce village : c'est un COD.", "Il commence par « ce » : on met « le », qui devient « l' » devant une voyelle.", "Je l'aime."]),
+      T("Remplace le groupe en gras par un pronom : « Rose vend <b>des beignets</b>. »", ["Rose en vend"], ["Elle vend quoi ? Des beignets : c'est un COD.", "Il commence par « des » : on met « en ».", "Rose en vend."]),
+      T("Remplace le groupe en gras par un pronom : « <b>Ma sœur et moi</b> arrosons le jardin. »", ["Nous arrosons le jardin"], ["Qui arrose le jardin ? Ma sœur et moi : c'est le sujet.", "Dans le groupe, il y a « moi ». Le verbe finit par -ons.", "Nous arrosons le jardin."]),
+      T("Remplace le groupe en gras par un pronom : « Il écrit <b>à ses parents</b>. »", ["Il leur écrit"], ["Il écrit à qui ? À ses parents : c'est un COI.", "Ce sont des personnes, au pluriel, avec « à » : on met « leur ».", "Il leur écrit."]),
+      Q("Remplace le groupe en gras : « Awa a vendu <b>les mangues</b>. »", ["Awa les a vendues.", "Awa a les vendues.", "Awa en a vendu.", "Awa leur a vendu."], ["Elle a vendu quoi ? Les mangues : c'est un COD.", "Il commence par « les » : on met « les », devant l'auxiliaire.", "Awa les a vendues. Le COD est avant : on accorde."]),
+      Q("Dans « Le gardien les ouvre à six heures. Ces portes sont lourdes. », que remplace « les » ?", ["Ces portes", "Six heures", "Le gardien", "Les gardiens"], ["« les » est COD : il ouvre quoi ?", "« les » est au pluriel. Il ouvre des choses lourdes : des portes.", "« les » remplace « ces portes »."]),
+      T("Remplace le groupe en gras par un pronom : « Tu parles <b>de ton projet</b>. »", ["Tu en parles"], ["Tu parles de quoi ? De ton projet : c'est un COI.", "C'est une chose, avec « de » : on met « en ».", "Tu en parles."]),
+    ],
+  },
+  "fr-circonstances": {
+    cours: {
+      idee: "Deux faits peuvent être liés : l'un est la cause, le but ou la conséquence de l'autre. Un petit mot montre ce lien.",
+      regles: ["Cause (pourquoi ?) : parce que, puisque, comme, car, à cause de, grâce à.", "Conséquence (résultat) : si bien que, de sorte que, tellement… que, donc, c'est pourquoi.", "But (pour quoi faire ?) : pour que, afin que + subjonctif. Pour, afin de + infinitif.", "Opposition ou concession : mais, cependant, pourtant, alors que, tandis que. Bien que, quoique + subjonctif. Malgré + nom.", "Condition : si, à condition que + subjonctif, pourvu que + subjonctif.", "Temps : quand, dès que, pendant que, après que + indicatif. Avant que, jusqu'à ce que + subjonctif."],
+      exemple: ["« Il est petit mais fort. » Quel lien ?", "Deux faits : il est petit, il est fort.", "Le deuxième surprend : il va contre le premier.", "« mais » exprime l'opposition."],
+      pieges: ["« grâce à » : pour une bonne cause. « à cause de » : pour une mauvaise.", "« après que » demande l'indicatif. « avant que » demande le subjonctif."],
+    },
+    questions: [
+      Q("Qu'exprime « mais » dans « Elle a peur mais elle avance » ?", ["Une opposition", "Une cause", "Une conséquence", "Une condition"], ["Deux faits : elle a peur, elle avance.", "Avancer va contre la peur.", "« mais » exprime une opposition."]),
+      Q("Quel lien y a-t-il dans « La journée était <b>si</b> chaude <b>que</b> personne ne sortait » ?", ["Une conséquence", "Une cause", "Un but", "Une opposition"], ["Deux faits : il fait chaud, personne ne sort.", "Rester chez soi est le résultat de la chaleur.", "« si… que » exprime une conséquence."]),
+      Q("Quel lien y a-t-il dans « Il économise <b>afin d'</b>acheter un vélo » ?", ["Un but", "Une cause", "Une conséquence", "Une condition"], ["Deux faits : il économise, il veut acheter un vélo.", "Le vélo n'est pas encore acheté. C'est ce qu'il vise.", "« afin de » exprime un but."]),
+      Q("Quel lien y a-t-il dans « <b>Comme</b> le puits était sec, elles allèrent au barrage » ?", ["Une cause", "Une comparaison", "Un but", "Une opposition"], ["Deux faits : le puits est sec, elles vont au barrage.", "Le puits sec explique pourquoi elles partent.", "Ici, « comme » exprime une cause."]),
+      autre(T("Complète avec « avant que » ou « après que » : « … les invités sont partis, nous rangeons la cour. »", ["Après que"], ["Les invités partent d'abord. Le rangement vient ensuite.", "« sont partis » est à l'indicatif. « avant que » demanderait le subjonctif.", "Après que les invités sont partis, nous rangeons la cour."])),
+      autre(Q("Complète : « … il pleuve, nous irons au champ. »", ["Bien qu'", "Parce qu'", "Si", "Puisqu'"], ["La pluie devrait les arrêter. Ils vont quand même au champ.", "« pleuve » est au subjonctif. Parce que, si et puisque demandent l'indicatif.", "Bien qu'il pleuve, nous irons au champ."])),
+      autre(Q("Complète : « … son travail, il a réussi. »", ["Grâce à", "À cause de", "Malgré", "Afin de"], ["Le travail explique la réussite : c'est une cause.", "Après le blanc, il y a un nom. La cause est bonne : on ne dit pas « à cause de ».", "Grâce à son travail, il a réussi."])),
+      autre(Q("Par quoi peut-on remplacer « mais » ? « Ali travaille <b>mais</b> il dort peu. »", ["alors qu'", "parce qu'", "si bien qu'", "pour qu'"], ["« mais » marque une opposition.", "« dort » est à l'indicatif. Il faut un mot d'opposition suivi de l'indicatif.", "Ali travaille alors qu'il dort peu."])),
+    ],
+  },
+  "fr-transformer": {
+    cours: {
+      idee: "On peut dire la même chose avec un groupe nominal ou avec une proposition : « à son retour » ou « quand il est revenu ».",
+      regles: ["Du groupe à la subordonnée : le nom devient un verbe conjugué. « Son départ » devient « il part ».", "Temps : après, pendant, avant, à… devient après que, pendant que, avant que, quand.", "Cause : par, à cause de, grâce à… devient parce que.", "COD : « je devine sa colère » devient « je devine qu'il est en colère ».", "Dans l'autre sens, le verbe redevient un nom : « quand il est mort » devient « à sa mort ».", "Garde le sens et l'époque : si la principale est au passé, la subordonnée est au passé."],
+      exemple: ["Remplace le groupe par une subordonnée : « Je devine sa colère. »", "Je devine quoi ? Sa colère : c'est un COD.", "« colère » donne « être en colère ».", "Je devine qu'il est en colère."],
+      pieges: ["Une subordonnée a un verbe conjugué. « Après avoir plu » n'en est pas une.", "« avant que » et « pour que » demandent le subjonctif."],
+    },
+    questions: [
+      Q("Remplace le groupe en gras par une subordonnée : « Tout commença <b>après la pluie</b>. »", ["Tout commença après qu'il eut plu.", "Tout commença après avoir plu.", "Tout commença avant qu'il pleuve.", "Tout commença à cause de la pluie."], ["« après la pluie » indique le temps.", "« pluie » donne « pleuvoir ». « après » devient « après que ».", "Tout commença après qu'il eut plu."]),
+      Q("Remplace le groupe en gras par une subordonnée de cause : « <b>Par peur du chien</b>, il se cache. »", ["Parce qu'il a peur du chien, il se cache.", "Pour qu'il ait peur du chien, il se cache.", "Ayant peur du chien, il se cache.", "Bien qu'il ait peur du chien, il se cache."], ["« par peur » dit pourquoi il se cache : c'est la cause.", "« peur » donne « avoir peur ». On commence par « parce que ».", "Parce qu'il a peur du chien, il se cache."]),
+      Q("Remplace la subordonnée par un groupe nominal : « Il travaille <b>pendant que les élèves sont absents</b>. »", ["Il travaille pendant l'absence des élèves.", "Il travaille malgré l'absence des élèves.", "Il travaille sans que les élèves viennent.", "Il travaille à cause de l'absence des élèves."], ["« pendant que » indique le temps.", "« absents » donne le nom « absence ».", "Il travaille pendant l'absence des élèves."]),
+      T("Remplace la subordonnée par un groupe nominal : « J'attends <b>que tu reviennes</b>. » → J'attends ton …", ["retour"], ["J'attends quoi ? C'est un COD.", "Le nom de la famille de « retourner », qui a le même sens que « revenir », est « retour ».", "J'attends ton retour."]),
+      Q("Remplace le groupe en gras par une complétive : « Je reconnais <b>son courage</b>. »", ["Je reconnais qu'il est courageux.", "Je reconnais parce qu'il est courageux.", "Je reconnais l'homme qui est courageux.", "Je reconnais être courageux."], ["Je reconnais quoi ? Son courage : c'est un COD.", "« courage » donne « être courageux ». On commence par « que ».", "Je reconnais qu'il est courageux."]),
+      Q("Remplace la subordonnée par un groupe nominal : « <b>Dès que le jour se lève</b>, elle part. »", ["Dès le lever du jour, elle part.", "Malgré le lever du jour, elle part.", "Le jour levé tard, elle part.", "Pour le lever du jour, elle part."], ["« dès que » indique le temps.", "« se lève » donne le nom « le lever ».", "Dès le lever du jour, elle part."]),
+      Q("Remplace le groupe en gras par une subordonnée : « Rentrons <b>avant la nuit</b>. »", ["Rentrons avant qu'il fasse nuit.", "Rentrons avant qu'il fait nuit.", "Rentrons quand il fait nuit.", "Rentrons avant de faire nuit."], ["« avant la nuit » indique le temps.", "« avant » devient « avant que », avec le subjonctif : fasse.", "Rentrons avant qu'il fasse nuit."]),
+    ],
+  },
+};

@@ -5,7 +5,7 @@ export default {
   'fr-participe': {
     cours: {
       idee: 'Le participe passé change de forme selon l\'auxiliaire qui l\'accompagne et la place du complément.',
-      regles: ['Avec être : il s\'accorde avec le sujet.', 'Avec avoir : il ne s\'accorde jamais avec le sujet.', 'Avec avoir : il s\'accorde avec le COD, si ce COD est placé avant le verbe.', 'Employé seul, comme un adjectif : il s\'accorde avec le nom.'],
+      regles: ['Avec être : il s\'accorde avec le sujet.', 'Avec avoir : il ne s\'accorde jamais avec le sujet.', 'Avec avoir : il s\'accorde avec le COD, si ce COD est placé avant le verbe.', 'Employé seul, comme un adjectif : il s\'accorde avec le nom.', 'Avec avoir, pose la question « qui ? » ou « quoi ? » après le verbe : la réponse est le COD.'],
       exemple: ['Les mangues que Fatou a (cueillir) sont mûres.', 'Fatou a cueilli quoi ? « que », mis pour « les mangues ».', 'Ce COD est placé avant le verbe, il est au féminin pluriel.', 'Les mangues que Fatou a cueillies sont mûres.'],
       pieges: ['« en » COD n\'entraîne pas d\'accord : des mangues, j\'en ai mangé.', 'Ne pas accorder avec le sujet quand l\'auxiliaire est avoir.'],
     },
@@ -17,12 +17,14 @@ export default {
       T('Complète avec le participe passé de « manger » : « Des bananes, nous en avons … beaucoup. »', ['mangé'], ['L\'auxiliaire est avoir et le complément placé avant est « en ».', 'Le pronom « en » n\'entraîne pas l\'accord.', 'Le participe reste invariable : mangé.']),
       Q('Quelle phrase est correctement écrite ?', ['Les élèves que j\'ai vus étaient contents.', 'Les élèves que j\'ai vu étaient contents.', 'Les élèves que j\'ai vues étaient content.', 'Les élèves que j\'ai vu étaient content.'], ['L\'auxiliaire est avoir : on cherche le COD.', 'J\'ai vu qui ? « que », mis pour « les élèves », placé avant le verbe.', 'On accorde au masculin pluriel : vus. « contents » s\'accorde aussi avec « les élèves ».']),
       T('Complète avec le participe passé de « fermer » : « La porte … , le voleur ne put entrer. »', ['fermée'], ['Il n\'y a pas d\'auxiliaire : le participe est employé comme un adjectif.', 'Il s\'accorde avec le nom « porte », féminin singulier.', 'On écrit : La porte fermée, le voleur ne put entrer.']),
+      T("Complète avec le participe passé de « réparer » : « Quels vélos as-tu … ? »", ["réparés"], ["L'auxiliaire est avoir : on cherche le COD.", "Tu as réparé quoi ? « quels vélos », placé avant : on accorde.", "Quels vélos as-tu réparés ?"]),
+      T("Complète avec le participe passé de « naître » : « Awa et Rose sont … à Banfora. »", ["nées"], ["L'auxiliaire est être : on accorde avec le sujet.", "Le sujet est « Awa et Rose », au féminin pluriel.", "Awa et Rose sont nées à Banfora."]),
     ]),
   },
   'fr-voix': {
     cours: {
       idee: 'À la voix active, le sujet fait l\'action. À la voix passive, le sujet la subit.',
-      regles: ['Passif = être, conjugué au temps du verbe actif, + participe passé.', 'Le COD de la phrase active devient le sujet de la phrase passive.', 'Le sujet actif devient le complément d\'agent, introduit par « par » ou « de ».', 'Seuls les verbes qui ont un COD peuvent se mettre au passif.', 'Si le sujet actif est « on », il n\'y a pas de complément d\'agent.'],
+      regles: ['Passif = être, conjugué au temps du verbe actif, + participe passé.', 'Le COD de la phrase active devient le sujet de la phrase passive.', 'Le sujet actif devient le complément d\'agent, introduit par « par » ou « de ».', 'Seuls les verbes qui ont un COD peuvent se mettre au passif.', 'Si le sujet actif est « on », il n\'y a pas de complément d\'agent.', 'La tournure « se + verbe » peut avoir un sens passif : « Le mil se vend bien » veut dire « le mil est bien vendu ».'],
       exemple: ['Le maçon construira la maison.', 'Le verbe est au futur, donc être aussi : sera.', '« construit » s\'accorde avec « la maison » : construite.', 'La maison sera construite par le maçon.'],
       pieges: ['« Il est venu » n\'est pas au passif : c\'est le passé composé de venir.', 'Garder le même temps : l\'imparfait actif donne « était » + participe.'],
     },
@@ -34,12 +36,14 @@ export default {
       autre(Q('Dans « Le roi était aimé de son peuple », quelle est la fonction de « de son peuple » ?', ['Complément d\'agent', 'COD', 'COI', 'Complément du nom'], ['« était aimé » est au passif : « le roi » subit l\'action.', 'Le complément d\'agent dit qui fait l\'action. Qui aimait le roi ? Son peuple.', '« de son peuple » est donc le complément d\'agent.'])),
       T('Mets au passif : « On a réparé la pompe. »', ['La pompe a été réparée'], ['Le COD « la pompe » devient le sujet.', 'Le verbe est au passé composé : être devient « a été ».', 'Le sujet « on » disparaît : La pompe a été réparée.']),
       autre(Q('Quelle phrase ne peut pas être mise au passif ?', ['Le train arrive à la gare.', 'Le chat mange la souris.', 'Le maire inaugure l\'école.', 'La pluie inonde les champs.'], ['« à la gare » est un complément de lieu, pas un COD.', 'Pour passer au passif, il faut un COD.', '« la souris », « l\'école » et « les champs » sont des COD : ces phrases peuvent changer de voix.'])),
+      T("Mets à la voix active : « Le puits sera creusé par les jeunes. »", ["Les jeunes creuseront le puits"], ["Le complément d'agent « les jeunes » redevient le sujet.", "« sera creusé » est au futur passif : l'actif est « creuseront ».", "Les jeunes creuseront le puits."]),
+      autre(Q("Quelle phrase a un sens passif ?", ["Le karité se vend bien cette année.", "Le marchand se lève tôt.", "Les amis se parlent.", "Elle se souvient de tout."], ["Le karité ne fait pas l'action : il ne vend rien.", "« se vend » veut dire « est vendu ». C'est la tournure « se + verbe ».", "Le karité se vend bien cette année."])),
     ]),
   },
   'fr-discours': {
     cours: {
       idee: 'Le discours direct répète les paroles telles quelles, entre guillemets. Le discours indirect les rapporte dans une proposition subordonnée.',
-      regles: ['Au discours indirect, les guillemets et les deux points disparaissent.', 'Si le verbe principal est au passé : présent → imparfait, futur → conditionnel présent, passé composé → plus-que-parfait.', 'Les personnes changent selon celui qui parle.', 'Si le verbe principal est au passé : aujourd\'hui → ce jour-là, demain → le lendemain, hier → la veille.', 'Ordre : impératif → de + infinitif. Question sans mot interrogatif → si.'],
+      regles: ['Au discours indirect, les guillemets et les deux points disparaissent.', 'Si le verbe principal est au passé : présent → imparfait, futur → conditionnel présent, passé composé → plus-que-parfait.', 'Les personnes changent selon celui qui parle.', 'Si le verbe principal est au passé : aujourd\'hui → ce jour-là, demain → le lendemain, hier → la veille.', 'Ordre : impératif → de + infinitif. Question sans mot interrogatif → si.', 'Discours indirect libre : les paroles sont dans le récit, sans guillemets ni « que ». « Il hésitait. Que dirait son père ? »'],
       exemple: ['Il a dit : « Je viendrai demain. »', '« a dit » est au passé : le futur devient un conditionnel.', '« Je » devient « il » ; « demain » devient « le lendemain ».', 'Il a dit qu\'il viendrait le lendemain.'],
       pieges: ['Ne pas garder le point d\'interrogation dans une question indirecte.', 'Si le verbe principal est au présent, les temps ne changent pas.'],
     },
@@ -51,12 +55,14 @@ export default {
       autre(Q('Au discours indirect, avec un verbe principal au passé, que devient « hier » ?', ['La veille', 'Le lendemain', 'Ce jour-là', 'Aujourd\'hui'], ['« hier » est le jour avant celui des paroles.', 'Quand le verbe principal est au passé, les mots de temps changent.', 'Le jour d\'avant s\'appelle alors « la veille ».'])),
       T('Mets au discours direct la partie entre guillemets : Moussa affirma qu\'il connaissait la route. → Moussa affirma : « … »', ['Je connais la route'], ['« affirma » est au passé : le temps des paroles avait changé.', 'Au discours direct, « que » disparaît.', '« il » redevient « je » et « connaissait » redevient « connais ».', 'Moussa affirma : « Je connais la route. »'], '« {0} »'),
       autre(Q('Dans quelle phrase le discours est-il indirect ?', ['Il annonça que la réunion était finie.', 'Il annonça : « La réunion est finie. »', '« La réunion est finie », annonça-t-il.', 'La réunion est finie !'], ['« que la réunion était finie » commence par « que ».', 'Au discours indirect, les paroles sont dans une subordonnée, sans guillemets.', 'Les autres phrases répètent les paroles telles quelles.'])),
+      T("Mets au discours indirect : Ali demande : « Où habites-tu ? » → Ali me demande …", ["où j'habite", "Ali me demande où j'habite"], ["« demande » est au présent : les temps ne changent pas.", "La question a déjà un mot interrogatif : on garde « où ».", "« tu » devient « je ». Le sujet repasse avant le verbe.", "Ali me demande où j'habite."]),
+      autre(Q("« Il regarda le ciel. Pleuvrait-il enfin ? » Quel est ce discours ?", ["Le discours indirect libre", "Le discours direct", "Le discours indirect", "Un dialogue"], ["Pas de guillemets, et pas de « il se demanda si ».", "La pensée du personnage est mêlée au récit : c'est le discours indirect libre.", "Le discours indirect libre."])),
     ]),
   },
   'fr-propositions': {
     cours: {
       idee: 'Une phrase complexe contient plusieurs verbes conjugués, donc plusieurs propositions. La subordonnée dépend de la principale.',
-      regles: ['Subordonnée relative : introduite par qui, que, dont, où, lequel… Elle complète un nom, l\'antécédent.', 'Subordonnée conjonctive complétive : introduite par « que », elle complète un verbe.', 'Circonstancielle : temps (quand, lorsque), cause (parce que), but (pour que), conséquence (si bien que), concession (bien que), condition (si).', 'Bien que, pour que, avant que et jusqu\'à ce que sont suivis du subjonctif.'],
+      regles: ['Subordonnée relative : introduite par qui, que, dont, où, lequel… Elle complète un nom, l\'antécédent.', 'Subordonnée conjonctive complétive : introduite par « que », elle complète un verbe.', 'Circonstancielle : temps (quand, lorsque), cause (parce que), but (pour que), conséquence (si bien que), concession (bien que), condition (si).', 'Bien que, pour que, avant que et jusqu\'à ce que sont suivis du subjonctif.', 'Propositions indépendantes : juxtaposées (séparées par une virgule) ou coordonnées (reliées par mais, ou, et, donc, or, ni, car).', 'Interrogative indirecte : une question sans point d\'interrogation. « Je me demande <b>s\'il viendra</b>. »', 'Fonction : la relative est complément de l\'antécédent. La complétive est souvent COD du verbe.'],
       exemple: ['Le livre que tu lis est passionnant.', '« que » a pour antécédent le nom « livre ».', '« que tu lis » est une subordonnée relative.', 'Elle est complément de l\'antécédent « livre ».'],
       pieges: ['« que » peut être pronom relatif (après un nom) ou conjonction (après un verbe).', 'Avec « si » de condition, pas de conditionnel juste après : si j\'avais, et non si j\'aurais.'],
     },
@@ -69,12 +75,14 @@ export default {
       T('Complète avec « avoir » : « Si j\'… de l\'argent, j\'achèterais un vélo. »', ['avais'], ['La principale est au conditionnel présent : « achèterais ».', 'Après « si », on emploie alors l\'imparfait, jamais le conditionnel.', 'Si j\'avais de l\'argent, j\'achèterais un vélo.']),
       Q('Combien de propositions y a-t-il dans : « Quand la pluie tombe, les paysans sèment le mil qui les nourrira » ?', ['3', '2', '4', '1'], ['On compte les verbes conjugués : tombe, sèment, nourrira.', 'Il y en a trois, donc trois propositions.', 'Une circonstancielle de temps, une principale et une relative.']),
       T('Complète avec le pronom relatif qui convient : « Voici l\'élève … je t\'ai parlé. »', ['dont'], ['On dit « parler de quelqu\'un » : le verbe se construit avec « de ».', 'Le pronom relatif qui remplace « de + nom » est « dont ».', 'Voici l\'élève dont je t\'ai parlé.']),
+      Q("Quelle est la nature de la subordonnée dans : « Je me demande <b>s'il viendra</b> » ?", ["Interrogative indirecte", "Circonstancielle de condition", "Subordonnée relative", "Circonstancielle de cause"], ["Elle dépend du verbe « se demander ».", "Elle cache une question : viendra-t-il ? Ce « si » ne dit pas une condition.", "C'est une subordonnée interrogative indirecte."]),
+      Q("Comment sont reliées les propositions : « Il pleut, le mil pousse » ?", ["Elles sont juxtaposées", "Elles sont coordonnées", "La deuxième est subordonnée", "Il n'y a qu'une proposition"], ["Entre les deux, il y a seulement une virgule.", "Coordonnées : il faudrait mais, ou, et, donc, or, ni, car.", "Elles sont juxtaposées."]),
     ]),
   },
   'fr-figures': {
     cours: {
       idee: 'Une figure de style est une façon de s\'exprimer qui rend le texte plus fort, plus beau ou plus frappant.',
-      regles: ['Comparaison : deux éléments rapprochés avec un outil (comme, tel, pareil à).', 'Métaphore : un rapprochement sans outil de comparaison.', 'Personnification : on prête à une chose ou à un animal des actions humaines.', 'Hyperbole : exagération. Litote : dire moins pour suggérer plus.', 'Antithèse : deux idées opposées dans la même phrase. Anaphore : répétition en début de phrase ou de vers.'],
+      regles: ['Comparaison : deux éléments rapprochés avec un outil (comme, tel, pareil à).', 'Métaphore : un rapprochement sans outil de comparaison.', 'Personnification : on prête à une chose ou à un animal des actions humaines.', 'Hyperbole : exagération. Litote : dire moins pour suggérer plus.', 'Antithèse : deux idées opposées dans la même phrase. Anaphore : répétition en début de phrase ou de vers.', 'Énumération : une liste de mots qui se suivent. Euphémisme : une façon douce de dire une chose dure. « Il nous a quittés. »'],
       exemple: ['« Le vent hurlait dans la plaine. »', 'Hurler est une action d\'être humain ou d\'animal.', 'On prête cette action au vent.', 'C\'est une personnification : elle rend le vent menaçant.'],
       pieges: ['Une comparaison a toujours un outil ; une métaphore n\'en a pas.', 'Nommer la figure ne suffit pas : il faut expliquer son effet.'],
     },
@@ -86,12 +94,14 @@ export default {
       Q('Quelle figure de style : « Ce devoir n\'est pas mauvais », pour dire qu\'il est très bon ?', ['Une litote', 'Une hyperbole', 'Une métaphore', 'Une antithèse'], ['La phrase dit moins que ce que l\'on pense.', 'Le lecteur comprend que le devoir est très bon.', 'Dire moins pour suggérer plus, c\'est une litote.']),
       Q('Quelle figure de style : « Les uns rient, les autres pleurent » ?', ['Une antithèse', 'Une comparaison', 'Une hyperbole', 'Une personnification'], ['La phrase met face à face « rient » et « pleurent ».', 'Ces deux verbes ont des sens opposés.', 'C\'est une antithèse, qui fait ressortir le contraste.']),
       Q('Quelle figure de style : « Mon pays a soif, mon pays a faim, mon pays espère » ?', ['Une anaphore', 'Une litote', 'Une comparaison', 'Une antithèse'], ['Les mots « mon pays » reviennent au début de chaque partie.', 'Cette répétition donne du rythme et de la force.', 'La répétition en début de phrase ou de vers est une anaphore.']),
+      Q("Quelle figure de style : « Mangues, papayes, goyaves, oranges : tout débordait » ?", ["Une énumération", "Une anaphore", "Un euphémisme", "Une antithèse"], ["Quatre noms de fruits se suivent.", "Une liste de mots qui se suivent s'appelle une énumération.", "C'est une énumération."]),
+      Q("Quelle figure de style : « Son grand-père s'est éteint », pour dire qu'il est mort ?", ["Un euphémisme", "Une hyperbole", "Une comparaison", "Une anaphore"], ["La mort est dite avec un mot doux : « s'est éteint ».", "Adoucir une chose dure s'appelle un euphémisme.", "C'est un euphémisme."]),
     ]),
   },
   'fr-conjugaison': {
     cours: {
       idee: 'Le mode et le temps d\'un verbe disent si l\'action est réelle, souhaitée ou imaginée, et quand elle se passe.',
-      regles: ['Indicatif : le fait est présenté comme réel.', 'Subjonctif : souhait, ordre, doute, après « que » : il faut que tu fasses.', 'Conditionnel présent : radical du futur + -ais, -ais, -ait, -ions, -iez, -aient.', 'Passé simple : action brève et achevée du récit. Imparfait : description, habitude, action qui dure.'],
+      regles: ['Indicatif : le fait est présenté comme réel.', 'Subjonctif : souhait, ordre, doute, après « que » : il faut que tu fasses.', 'Conditionnel présent : radical du futur + -ais, -ais, -ait, -ions, -iez, -aient.', 'Passé simple : action brève et achevée du récit. Imparfait : description, habitude, action qui dure.', 'Passé simple, terminaisons : -a, -èrent (chanter) ; -it, -irent (finir) ; -ut, -urent (courir) ; -int, -inrent (venir).', 'Futur simple : -ai, -as, -a, -ons, -ez, -ont. Présent des verbes en -er : -e, -es, -e, -ons, -ez, -ent.'],
       exemple: ['Il faut que nous (finir) le travail.', '« Il faut que » demande le subjonctif.', 'Radical « finiss- » et terminaison « -ions ».', 'Il faut que nous finissions le travail.'],
       pieges: ['Futur « je viendrai » et conditionnel « je viendrais » : essaie avec « nous » pour entendre la différence.', 'Au passé simple, « il prit » ; à l\'imparfait du subjonctif, « qu\'il prît ».'],
     },
@@ -103,6 +113,9 @@ export default {
       T('Conjugue au plus-que-parfait : « Quand je suis arrivé, il … (finir) son repas. »', ['avait fini'], ['Le plus-que-parfait marque une action terminée avant une autre action passée.', 'Il se forme avec l\'auxiliaire à l\'imparfait et le participe passé.', 'Il avait fini son repas.']),
       autre(Q('À quel mode est le verbe dans « Que la paix <b>règne</b> dans notre pays ! » ?', ['Subjonctif', 'Indicatif', 'Conditionnel', 'Impératif'], ['La phrase exprime un souhait et commence par « que ».', 'On peut comparer : « Qu\'il vienne ! », où la forme du subjonctif s\'entend.', '« règne » est donc au subjonctif présent.'])),
       autre(Q('Quelle est la valeur de l\'imparfait dans « Chaque matin, elle <b>puisait</b> de l\'eau » ?', ['L\'habitude', 'L\'action brève', 'L\'ordre', 'L\'action future'], ['Les mots « chaque matin » montrent que l\'action se répète.', 'L\'imparfait peut décrire, durer ou exprimer une habitude.', 'Ici, il exprime l\'habitude dans le passé.'])),
+      T("Conjugue au passé simple : « Un matin, les chasseurs … (revenir) au village. »", ["revinrent"], ["« Un matin » annonce une action finie du récit : passé simple.", "« revenir » suit « venir » : terminaison -inrent avec « ils ».", "Un matin, les chasseurs revinrent au village."]),
+      T("Conjugue au présent : « Ali … (copier) sa leçon. »", ["copie"], ["La consigne demande le présent, avec « il ».", "Radical « copi- ». Verbe en -er : terminaison « -e ».", "Ali copie sa leçon."]),
+      T("Conjugue à l'imparfait : « Nous … (crier) de joie. »", ["criions"], ["La consigne demande l'imparfait, avec « nous ».", "Radical « cri- », terminaison « -ions » : il y a deux i.", "Nous criions de joie."]),
     ]),
   },
 };

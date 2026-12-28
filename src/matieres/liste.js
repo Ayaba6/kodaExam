@@ -44,9 +44,15 @@ export const MATIERES = [
     ['svt-puberte', 'Puberté et organes génitaux'], ['svt-reproduction', 'Cycle et fécondation'], ['svt-grossesse', 'Grossesse, naissance, allaitement'], ['svt-contraception', 'Contraception'], ['svt-avortement', 'Avortement'],
     ['svt-microbes', 'Les microbes'], ['svt-infection', 'De la plaie à l\'infection'], ['svt-immunite', 'Comment le corps se défend'], ['svt-maladies', 'Paludisme, VIH et autres maladies'], ['svt-vaccins', 'Sérum et vaccins'],
     ['svt-alcool', 'Alcoolisme'], ['svt-tabac', 'Tabagisme'], ['svt-drogues', 'Autres drogues']) },
-  { id: 'francais', nom: 'Français', couleur: '#b81f63', duree: 30, consigne: '', chapitres: ch(
-    ['fr-participe', 'Accord du participe passé'], ['fr-voix', 'Voix active et voix passive'], ['fr-discours', 'Discours direct et indirect'],
-    ['fr-propositions', 'Propositions subordonnées'], ['fr-figures', 'Figures de style'], ['fr-conjugaison', 'Modes et temps']) },
+  // Le plan du programme officiel (docs/programme-francais-3e.md) : grammaire, conjugaison, orthographe, vocabulaire, lire, écrire.
+  { id: 'francais', nom: 'Français', couleur: '#b81f63', duree: 30, consigne: '', libre: 'fr-participe', chapitres: ch(
+    ['fr-nature', 'La nature des mots'], ['fr-fonctions', 'La fonction des mots'], ['fr-expansions', 'Développer un groupe nominal'], ['fr-phrases', 'Types et formes de phrases'], ['fr-registres', 'Les registres de langue'], ['fr-voix', 'Voix active et voix passive'], ['fr-relief', 'La mise en relief'],
+    ['fr-degres', 'Les degrés de l\'adjectif'], ['fr-pronoms', 'Remplacer par un pronom'], ['fr-propositions', 'Propositions subordonnées'], ['fr-circonstances', 'Cause, but, conséquence, opposition'], ['fr-transformer', 'Du groupe nominal à la subordonnée'], ['fr-discours', 'Discours direct et indirect'],
+    ['fr-conjugaison', 'Modes et temps'], ['fr-composes', 'Les temps composés'], ['fr-modes', 'Conditionnel, subjonctif, impératif'], ['fr-valeurs', 'Bien choisir le temps d\'un récit'],
+    ['fr-participe', 'Accord du participe passé'], ['fr-pronominaux', 'Participe passé des verbes avec « se »'], ['fr-accords', 'Accords du verbe et de l\'adjectif'], ['fr-homophones', 'Mes, mais, met : les homophones'], ['fr-ponctuation', 'Ponctuation et majuscules'], ['fr-dictee', 'Réussir l\'orthographe et la dictée'],
+    ['fr-derives', 'Familles de mots et mots dérivés'], ['fr-sens', 'Synonymes, antonymes, homonymes'], ['fr-champs', 'Champ lexical et sens des mots'], ['fr-figures', 'Figures de style'],
+    ['fr-comprendre', 'Comprendre un texte'], ['fr-types', 'Les types de textes'],
+    ['fr-lettre', 'Écrire à un proche'], ['fr-lettre-officielle', 'La lettre officielle'], ['fr-portrait', 'Récit avec portrait'], ['fr-dialogue', 'Récit avec dialogue'], ['fr-suite', 'Suite ou début d\'un texte'], ['fr-argumenter', 'Le texte argumentatif'], ['fr-debat', 'Le dialogue pour convaincre']) },
   // Le plan du programme officiel (docs/programme-hg-3e.md) : impérialisme, monde de 1914 à 1945, décolonisation ; Burkina Faso, Afrique occidentale, Afrique.
   { id: 'hg', nom: 'Histoire-géographie', couleur: '#945600', duree: 30, bepc: 120, sujets: 40, consigne: '', libre: 'hg-guerre1', chapitres: ch(
     ['hg-imperialisme', 'Pourquoi l\'Europe a conquis l\'Afrique'], ['hg-berlin', 'Explorations et conférence de Berlin'], ['hg-conquetes', 'Conquêtes et résistances en Afrique de l\'Ouest'], ['hg-resistances', 'Conquêtes et résistances au Burkina Faso'], ['hg-partage', 'La carte de l\'Afrique en 1914'],

@@ -1,0 +1,23 @@
+// Une astuce par chapitre de physique-chimie. À faire relire par le professeur.
+export default {
+  'pc-poids': 'Kilogrammes pour la masse, newtons pour le poids. Avec g = 10, le poids en newtons est 10 fois la masse en kilogrammes.',
+  'pc-poulies': 'Compte les brins de corde qui portent la charge. Deux brins : la force est divisée par 2, mais tu tires 2 fois plus de corde.',
+  'pc-travail': 'Dans 𝒫 = W / t, le temps est toujours en secondes. 1 minute = 60 s : convertis avant de calculer.',
+  'pc-mecanique': 'v² se calcule en premier. Et km/h devient m/s en divisant par 3,6 : 36 km/h = 10 m/s, 72 km/h = 20 m/s.',
+  'pc-rendement': 'La petite énergie va toujours en haut, la grande en bas. Si tu trouves plus que 100 %, tu as inversé.',
+  'pc-moteur': 'Retiens l\'ordre avec quatre mots : j\'aspire, je serre, j\'explose, je rejette.',
+  'pc-circuits': 'Série : un seul chemin, donc même intensité partout. Dérivation : les chemins se partagent le courant, mais ont la même tension.',
+  'pc-ohm': 'U est tout seul : U = R × I. Pour les deux autres, U passe toujours en haut : R = U / I et I = U / R.',
+  'pc-associations': 'Vérifie ta réponse : en série, R est plus grande que la plus grande. En dérivation, plus petite que la plus petite.',
+  'pc-energie': 'Pour la facture, prépare d\'abord des kW et des heures. Divise les watts par 1000, puis multiplie.',
+  'pc-chaleur': 'Commence toujours par la soustraction : température finale − température de départ. Et 1 litre d\'eau, c\'est 1 kg.',
+  'pc-lentilles': 'Mets f en mètres avant tout : 20 cm = 0,2 m. À retenir : 10 cm donne 10 δ, 20 cm donne 5 δ, 50 cm donne 2 δ.',
+  'pc-lumiere': 'L\'énoncé donne l\'angle avec le miroir ? Fais d\'abord 90 moins cet angle : tu obtiens l\'angle avec la normale.',
+  'pc-air': 'Dessine 5 cases : 1 pour le dioxygène, 4 pour le diazote. Trouve ce que vaut une case, et tout devient facile.',
+  'pc-chimie': 'Garde l\'oxygène pour la fin. Commence par C, puis H, et termine par O : tu auras moins à recommencer.',
+  'pc-ions': 'Croise les charges : Al³⁺ et SO₄²⁻ donnent 2 Al³⁺ et 3 SO₄²⁻. Simplifie si les deux nombres se divisent.',
+  'pc-electrolyse': 'Cathode commence comme cation : les ions positifs vont vers elle. C\'est là que le métal se dépose.',
+  'pc-eau': 'Regarde la formule H₂O : 2 H pour 1 O. Les volumes de gaz suivent : 2 de dihydrogène pour 1 de dioxygène.',
+  'pc-alcanes': 'Pour l\'ordre des noms, retiens « Mets Et Pro Bu Pent » : méthane, éthane, propane, butane, pentane.',
+  'pc-oxydation': 'L\'oxydant Offre son oxygène. Le réducteur le Reçoit. Regarde seulement à gauche de la flèche.',
+};

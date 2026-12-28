@@ -8,7 +8,7 @@ import { AppelerProf } from '../composants/Prof.jsx';
 import Icone from '../composants/Icone.jsx';
 import Lecon from '../composants/Lecon.jsx';
 import Regles from '../composants/Regles.jsx';
-import { ASTUCES } from '../maths/astuces.js';
+import { ASTUCES } from '../matieres/astuces.js';
 import { ecrire, lire } from '../lib/journal.js';
 import Verrou from '../composants/Verrou.jsx';
 import { useApparitions } from '../lib/mouvement.js';

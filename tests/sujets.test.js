@@ -42,6 +42,33 @@ test('chaque sujet vaut 20 points, et les bonnes réponses les donnent tous', ()
   }
 });
 
+test('la bonne réponse d\'une question à choix est à toutes les places', () => {
+  const total = [0, 0, 0, 0];
+  for (const [id, l] of tous) {
+    const places = l.filter(({ ex }) => ex.qcm).map(({ ex }) => ex.sel[0].indexOf(ex.v[0])), n = [0, 1, 2, 3].map((k) => places.filter((p) => p === k).length);
+    assert.ok(Math.max(...n) - Math.min(...n) <= 1, `${id} ${places}`); n.forEach((x, k) => { total[k] += x; });
+  }
+  assert.ok(Math.max(...total) - Math.min(...total) <= 8, String(total));
+});
+
+test('sujets mélangés : questions des années passées, jamais deux fois la même, et tout le programme', () => {
+  const vues = new Set(), melanges = Object.keys(SUJETS).filter((id) => id.startsWith('melange'));
+  assert.equal(melanges.length, 10);
+  for (const id of melanges) {
+    const [un, deux, ...exos] = SUJETS[id], premiere = [...un.questions, ...deux.questions];
+    assert.ok(un.questions.length === 6 && un.questions.every((x) => x.qcm) && deux.questions.every((x) => !x.qcm) && exos.length === 2, id);
+    assert.equal(new Set(premiere.map((x) => x.chapitre)).size, premiere.length, `${id} : un chapitre revient`);
+    assert.ok(new Set([...premiere, ...exos.flatMap((p) => p.questions)].map((x) => x.source.slice(0, 4))).size >= 6, id);
+    for (const p of SUJETS[id]) for (const x of p.questions) {
+      const modele = SUJETS[x.source].find((y) => y.questions.some((z) => z.q === x.q && z.a === x.a && z.points === x.points));
+      assert.ok(modele && modele.contexte === p.contexte, `${id} ${x.q}`);
+      const cle = `${x.source} ${p.contexte ?? ''} ${x.q}`; assert.ok(!vues.has(cle), cle); vues.add(cle);
+    }
+  }
+  const chapitres = new Set(melanges.flatMap((id) => composerSujet(id).map((x) => x.id)));
+  assert.ok(chapitres.size >= 40, String(chapitres.size));
+});
+
 test('le prof sait corriger chaque question des sujets', () => {
   for (const [, l] of tous) for (const { id, ex } of l) {
     assert.doesNotMatch(JSON.stringify([ex.q, ex.a, ex.s]).replace(/<svg.*?<\/svg>/g, ''), /undefined|NaN|\+ −|− −|\d\.\d|(?<![\d,])1x/, ex.q);
@@ -350,7 +377,7 @@ const A_LA_MAIN = {
 };
 test('années 2017 à 2026 : chaque réponse est retrouvée depuis l\'énoncé', () => {
   let n = 0; const reste = [];
-  for (const id of Object.keys(SUJETS).filter((x) => x !== '2025-1')) {
+  for (const id of Object.keys(SUJETS).filter((x) => /^\d/.test(x) && x !== '2025-1')) {
     let k = 0;
     for (const { contexte = '', questions } of SUJETS[id]) for (const x of questions) {
       k++; if (x.trace) continue;

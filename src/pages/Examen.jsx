@@ -84,7 +84,7 @@ function Examen({ m, cle, blanc }) {
         <div><dt>Durée</dt><dd>{m.bepc / 60} heures, sans calculatrice</dd></div>
         {SUJETS[blanc.id].map((p) => <div key={p.titre}><dt>{p.titre}</dt><dd>{p.sous}</dd></div>)}
       </dl>
-      <p>{POINTS_CHOISIS.includes(blanc.id) ? 'Mêmes notions que le vrai sujet. Nous avons choisi les points de chaque question.' : 'Mêmes notions et mêmes points que le vrai sujet.'} Les énoncés et les nombres sont de Kodaexam.</p>
+      <p>{blanc.type === 'melange' ? `Des questions de ${new Set(SUJETS[blanc.id].flatMap((p) => p.questions.map((q) => q.source.slice(0, 4)))).size} années différentes, avec les mêmes nombres que dans les années passées. La correction te dit d'où vient chaque question.` : <>{POINTS_CHOISIS.includes(blanc.id) ? 'Mêmes notions que le vrai sujet. Nous avons choisi les points de chaque question.' : 'Mêmes notions et mêmes points que le vrai sujet.'} Les énoncés et les nombres sont de Kodaexam.</>}</p>
       <p>Prends une feuille, une règle, un compas et un stylo. Les figures se font sur ta feuille : à la fin, tu les compares avec la correction et tu te donnes tes points.</p>
       <p>Le temps continue même si tu fermes l'appli.</p>
       <button className="principal" onClick={() => commencer(true)}>Commencer</button>
@@ -144,7 +144,7 @@ function Examen({ m, cle, blanc }) {
           {x.bepc ? <h3>Question {i + 1}{blanc && <small className="s-points">{pointsEcrits(maximum(i))}</small>}</h3> : <h2>Question {i + 1}</h2>}
           <Html de="div" className="enonce" texte={q.ex.question ?? q.ex.q} />
           {q.ex.trace ? !x.fini && <p className="s-papier">À faire sur ta feuille.</p> : <Champs ex={q.ex} valeurs={x.reponses[i]} bloque={x.fini} changer={(v) => { setAvis(''); maj({ ...x, reponses: x.reponses.map((r, k) => (k === i ? v : r)) }); }} />}
-          {x.fini && <>{!q.ex.trace && <p className={`message ${justes[i] ? 'oui' : 'non'}`}><span>{justes[i] ? `Juste, ${pointsEcrits(notes[i])}` : !notes[i] ? 'Faux, 0 point' : q.ex.redaction ? `${notes[i]} points sur ${q.ex.points}. Ton calcul est juste, mais pas ta conclusion.` : `${pointsEcrits(notes[i])} sur ${ecrireNote(maximum(i))}. Une partie est juste.`}</span></p>}<AppelerProf id={q.id} ex={q.ex} /><Etapes etapes={q.ex.s} complet /><Redaction ex={q.ex} />{q.ex.trace && <SeNoter max={maximum(i)} choisi={x.traces?.[i]} choisir={(p) => maj({ ...x, traces: { ...x.traces, [i]: p } })} />}</>}
+          {x.fini && <>{!q.ex.trace && <p className={`message ${justes[i] ? 'oui' : 'non'}`}><span>{justes[i] ? `Juste, ${pointsEcrits(notes[i])}` : !notes[i] ? 'Faux, 0 point' : q.ex.redaction ? `${notes[i]} points sur ${q.ex.points}. Ton calcul est juste, mais pas ta conclusion.` : `${pointsEcrits(notes[i])} sur ${ecrireNote(maximum(i))}. Une partie est juste.`}</span></p>}<AppelerProf id={q.id} ex={q.ex} /><Etapes etapes={q.ex.s} complet /><Redaction ex={q.ex} />{q.ex.source && <p className="s-source">Source : <Link to={`/matiere/${m.id}/examen/${q.ex.source}`}>{EXAMENS.find((e) => e.id === q.ex.source).t}</Link></p>}{q.ex.trace && <SeNoter max={maximum(i)} choisi={x.traces?.[i]} choisir={(p) => maj({ ...x, traces: { ...x.traces, [i]: p } })} />}</>}
         </section>
         </Fragment>
       ))}

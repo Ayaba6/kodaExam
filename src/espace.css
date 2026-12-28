@@ -120,7 +120,7 @@ main button,main .bouton{transition:transform .15s,background-color .15s}:is(mai
 .s-examen .feuille{scroll-margin-top:130px}.s-examen .feuille:focus{outline:none}
 .s-epreuve{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;margin:22px 0 30px;padding:20px 22px;border:2px solid var(--ink);border-radius:4px;outline:1px solid var(--ink);outline-offset:-7px}
 .s-epreuve>div{flex:1 1 280px}.s-epreuve h2{margin:0}.s-epreuve p{margin:4px 0 0}
-.s-attente{opacity:.62}.s-examens .s-etat b{font:700 22px "Patrick Hand",Andika,cursive;color:var(--red)}.s-points{margin-left:10px;font-weight:400;font-size:15px}
+.s-attente{opacity:.62}.s-examens .s-etat b{font:700 22px "Patrick Hand",Andika,cursive;color:var(--red)}.s-source{font-size:15px}.s-points{margin-left:10px;font-weight:400;font-size:15px}
 .s-papier{font-style:italic}.s-senoter{margin:18px 0 0;padding:14px 16px;border:2px solid var(--ink);border-radius:8px}.s-senoter legend{padding:0 6px;font-weight:700}.s-senoter [aria-pressed=true]{background:var(--btn);color:var(--btnt)}
 .s-numeros .attente{border-style:dashed}.s-essais h2{margin:26px 0 6px}.s-essais ol{margin:0;padding-left:1.4em}
 .tab{border-collapse:collapse;margin:12px 0;font-size:16px}.tab :is(th,td){padding:6px 9px;border:1.5px solid var(--ink);text-align:center;white-space:nowrap}.tab th{text-align:left;background:var(--soft)}

@@ -406,8 +406,42 @@ const SOURCES = {
     partie(EX(3), ex(2), g.exerciceReunion(35, 15, 5, 2)),
   ],
 };
+// Les 10 sujets mélangés, au format de 2026 : 6 questions à choix, 6 points de calcul, puis deux exercices (8 points).
+// Chaque ligne : questions à choix, questions à calculer (« sujet:numéro de la question »), exercices (« sujet:rang de l'exercice »).
+// Une question ne sert que dans un seul sujet mélangé.
+const MELANGES = [
+  ['2025-2:2 2019-2:1 2024-1:5 2024-2:6 2019-2:3 2024-2:4', '2017-1:2 2023-1:7 2017-2:10 2018-2:3 2017-1:4 2023-1:11', '2025-1:1 2026-2:2'],
+  ['2025-2:1 2023-2:2 2025-1:5 2021-2:5 2018-1:3 2026-1:3', '2019-1:10 2023-2:8 2022-2:3 2019-1:11 2026-2:8 2021-1:13', '2024-1:2 2020-1:2'],
+  ['2021-2:4 2018-1:1 2022-1:5 2020-2:2 2023-1:2 2021-2:1', '2019-2:9 2026-1:12 2017-2:4 2017-1:6 2023-1:9 2020-2:7', '2025-2:2 2023-2:1'],
+  ['2026-2:1 2024-2:1 2022-1:4 2023-2:5 2024-1:1 2017-1:9', '2026-2:7 2021-1:7 2020-1:8 2020-2:11 2023-2:12 2018-1:11', '2023-1:2 2021-2:2'],
+  ['2018-1:2 2026-1:4 2024-1:4 2024-1:6 2023-1:12 2019-1:9', '2017-1:8 2018-2:5 2017-1:7 2021-1:8 2022-1:11 2021-1:5', '2026-2:1 2020-2:2'],
+  ['2020-2:1 2026-2:2 2022-1:1 2026-1:1 2025-1:1 2025-2:11', '2019-2:6 2025-2:6 2018-1:9 2024-1:10 2019-1:8 2026-1:8', '2021-2:1 2023-1:1'],
+  ['2026-2:3 2023-1:1 2026-2:4 2018-1:4 2020-2:5 2024-2:3', '2019-2:5 2021-1:4 2020-1:6 2021-2:8 2024-2:10 2021-2:9', '2019-1:2 2024-1:1'],
+  ['2024-2:2 2025-2:3 2025-1:2 2026-1:6 2024-1:2 2018-1:5', '2018-1:6 2021-1:12 2019-1:6 2019-2:12 2023-2:11 2021-2:7', '2018-2:1 2022-1:1'],
+  ['2020-1:5 2023-1:3 2023-2:4 2022-1:6 2019-2:4 2023-2:1', '2019-1:4 2021-2:6 2025-2:7 2018-2:12 2026-1:7 2019-1:7', '2024-2:2 2017-2:1'],
+  ['2025-1:4 2020-2:3 2020-1:2 2026-2:6 2020-1:4 2022-1:3', '2017-2:7 2022-1:8 2023-1:10 2021-1:11 2026-2:10 2024-1:9', '2023-2:2 2026-1:2'],
+];
+const MELANGE = { qcm: pts(QCM, 6), court: pts(COURT, 6) };
+MELANGES.forEach(([qcm, court, exos], n) => {
+  const lire = (l, trouver) => l.split(' ').map((c) => { const [id, k] = c.split(':'); return trouver(SUJETS[id], k - 1, id); });
+  const question = (parties, k, source) => ({ ...parties.flatMap((p) => p.questions)[k], source });
+  const exercice = (parties, k, source) => { const p = parties.filter((x) => x.titre.startsWith('Deuxième'))[k]; return { ...p, questions: p.questions.map((x) => ({ ...x, source })) }; };
+  SOURCES[`melange-${n + 1}`] = () => [partie(I, MELANGE.qcm, lire(qcm, question)), partie(II, MELANGE.court, lire(court, question)),
+    ...lire(exos, exercice).map((p, i) => ({ ...p, titre: EX(i + 1) + (p.titre.split(' : ')[1] ? ` : ${p.titre.split(' : ')[1]}` : '') }))];
+});
+
+// La bonne réponse d'une question à choix ne doit pas être toujours à la même place : on la place ici, autant de fois à chaque rang.
+const PLACES = ['1302', '2031', '0213', '3120', '1023', '2310', '0132', '3201'];
+function placer(id, parties) {
+  const n = EXAMENS.findIndex((x) => x.id === id); let j = 0;
+  return parties.map((p) => ({ ...p, questions: p.questions.map((x) => {
+    if (!x.qcm) return x;
+    const l = x.sel[0].filter((o) => o !== x.v[0]); l.splice(+PLACES[(n + 3 * Math.floor(j / 4)) % 8][j++ % 4], 0, x.v[0]);
+    return { ...x, sel: { 0: l } };
+  }) }));
+}
 export const SUJETS = {};
-for (const [id, creer] of Object.entries(SOURCES)) { let l; Object.defineProperty(SUJETS, id, { enumerable: true, get: () => (l ??= creer()) }); }
+for (const [id, creer] of Object.entries(SOURCES)) { let l; Object.defineProperty(SUJETS, id, { enumerable: true, get: () => (l ??= placer(id, creer())) }); }
 
 const questions = (id) => SUJETS[id].flatMap(({ contexte, questions: l }, groupe) => l.map((x) => ({ ...x, contexte, groupe })));
 export const composerSujet = (id) => questions(id).map((x, k) => ({ id: x.chapitre, graine: `a:${id}:${k}`, groupe: x.groupe }));

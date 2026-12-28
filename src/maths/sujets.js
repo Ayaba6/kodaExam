@@ -6,6 +6,7 @@ import * as g2 from './gabarits2.js';
 import * as g3 from './gabarits3.js';
 import * as g4 from './gabarits4.js';
 import { KODAEXAM } from './kodaexam.js';
+import { fabrique } from '../matieres/fabrique.js';
 import { E } from '../matieres/outils.js';
 import { repere as dessinRepere } from '../matieres/dessins.js';
 import { point, rt } from './outils.js';
@@ -433,23 +434,4 @@ MELANGES.forEach(([qcm, court, exos], n) => {
 
 KODAEXAM.forEach((creer, n) => { SOURCES[`kodaexam-${n + 1}`] = () => { const [qcm, court, exercice, situation] = creer(); return [partie(I, FORMAT_2026.qcm, qcm), partie(II, FORMAT_2026.court, court), partie(EX(1), ex(4), exercice), partie(`${EX(2)} : situation d'intégration`, ex(4), situation)]; }; });
 
-// La bonne réponse d'une question à choix ne doit pas être toujours à la même place : on la place ici, autant de fois à chaque rang.
-const PLACES = ['1302', '2031', '0213', '3120', '1023', '2310', '0132', '3201'];
-function placer(id, parties) {
-  const n = EXAMENS.findIndex((x) => x.id === id); let j = 0;
-  return parties.map((p) => ({ ...p, questions: p.questions.map((x) => {
-    if (!x.qcm) return x;
-    const l = x.sel[0].filter((o) => o !== x.v[0]); l.splice(+PLACES[(n + 3 * Math.floor(j / 4)) % 8][j++ % 4], 0, x.v[0]);
-    return { ...x, sel: { 0: l } };
-  }) }));
-}
-export const SUJETS = {};
-for (const [id, creer] of Object.entries(SOURCES)) { let l; Object.defineProperty(SUJETS, id, { enumerable: true, get: () => (l ??= placer(id, creer())) }); }
-
-const questions = (id) => SUJETS[id].flatMap(({ contexte, questions: l }, groupe) => l.map((x) => ({ ...x, contexte, groupe })));
-export const composerSujet = (id) => questions(id).map((x, k) => ({ id: x.chapitre, graine: `a:${id}:${k}`, groupe: x.groupe }));
-// Une question d'un sujet : « a:2025-1:rang ». Une question à tracer n'a pas de case à remplir.
-export function relireSujet(id, rang) {
-  const { contexte, ...x } = questions(id)[rang], ex = x.trace ? { a: '', v: [], ...x } : x;
-  return contexte ? { ...ex, contexte, question: x.q, q: `<p>${contexte}</p><p>${x.q}</p>` } : ex;
-}
+export const { SUJETS, composerSujet, relireSujet } = fabrique(EXAMENS, SOURCES);

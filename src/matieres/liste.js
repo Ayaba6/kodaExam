@@ -27,11 +27,12 @@ const PROGRAMME = [
     { t: 'Isométries du plan', lecons: ch(['isometries-images', 'Image d\'un point'], ['isometries-proprietes', 'Propriétés des isométries']) },
     { t: 'Solides', lecons: ch(['solides', 'Pyramide et cône'], ['solides-longueurs', 'Longueurs dans un solide'], ['solides-section', 'Section d\'une pyramide']) }] },
 ];
-// duree : examen rapide de 10 questions, en minutes. bepc : durée du sujet type BEPC, s'il existe.
+// duree : examen rapide de 10 questions, en minutes. bepc : durée du sujet du BEPC, en minutes, si la matière a des examens blancs.
+// sujets : nombre d'examens blancs prêts. auHasard : l'appli sait composer un sujet type BEPC toujours différent.
 export const MATIERES = [
   // En maths, un chapitre du programme contient plusieurs leçons : « chapitres » est la liste des leçons, dans l'ordre de l'année.
-  { id: 'maths', nom: 'Mathématiques', couleur: '#2545e0', duree: 45, bepc: 120, consigne: 'Sans calculatrice.', libre: 'racines', programme: PROGRAMME, chapitres: PROGRAMME.flatMap((x) => x.chapitres.flatMap((c) => c.lecons)) },
-  { id: 'pc', nom: 'Physique-chimie', couleur: '#c23a1e', duree: 45, consigne: 'Calculatrice autorisée.', chapitres: ch(
+  { id: 'maths', nom: 'Mathématiques', couleur: '#2545e0', duree: 45, bepc: 120, sujets: 40, auHasard: true, consigne: 'Sans calculatrice.', libre: 'racines', programme: PROGRAMME, chapitres: PROGRAMME.flatMap((x) => x.chapitres.flatMap((c) => c.lecons)) },
+  { id: 'pc', nom: 'Physique-chimie', couleur: '#c23a1e', duree: 45, bepc: 90, sujets: 12, consigne: 'Calculatrice autorisée.', chapitres: ch(
     ['pc-poids', 'Poids et masse'], ['pc-poulies', 'Poulies et treuil'], ['pc-travail', 'Travail et puissance'], ['pc-mecanique', 'Énergie cinétique et potentielle'], ['pc-rendement', 'Rendement'],
     ['pc-moteur', 'Moteur à quatre temps'], ['pc-circuits', 'Intensité et tension'], ['pc-ohm', 'Loi d\'Ohm'], ['pc-associations', 'Association de résistances'], ['pc-energie', 'Énergie électrique'],
     ['pc-chaleur', 'Chauffer de l\'eau'], ['pc-lentilles', 'Lentilles'], ['pc-lumiere', 'Lumière, couleurs et miroir'], ['pc-air', 'L\'air et les gaz'], ['pc-chimie', 'Équations chimiques'],
@@ -49,6 +50,8 @@ export const MATIERES = [
     ['en-present', 'Present simple and continuous'], ['en-past', 'Past simple and present perfect'], ['en-passive', 'Passive voice'],
     ['en-reported', 'Reported speech'], ['en-conditionals', 'Conditionals'], ['en-comparatives', 'Comparatives and superlatives']) },
 ];
+// « 2 heures », « 1 h 30 ».
+export const dureeBepc = (m) => (m.bepc % 60 ? `${Math.floor(m.bepc / 60)} h ${m.bepc % 60}` : `${m.bepc / 60} heures`);
 export const matiere = (id) => MATIERES.find((m) => m.id === id);
 export const matiereDe = (chapitre) => MATIERES.find((m) => m.chapitres.some((c) => c.id === chapitre));
 export const libre = (m) => m.chapitres.find((c) => c.id === m.libre) ?? m.chapitres[0];

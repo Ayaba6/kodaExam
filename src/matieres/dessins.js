@@ -1,14 +1,14 @@
 // Les petits dessins des corrections. Chaque fonction rend un SVG prêt à afficher.
 // Encre = ce qui est connu, rouge = ce qu'il faut regarder, vert = le résultat.
 const n = (x) => String(+(+x).toFixed(6)).replace('-', '−').replace('.', ',');
-const k = (x) => Math.round(x * 10) / 10; // coordonnées courtes
-const INK = 'var(--ink)', RED = 'var(--red)', OK = 'var(--ok)', SOFT = 'var(--soft)', LINE = 'var(--line)';
-const svg = (l, h, titre, dedans) => `<svg class="fig e-dessin" viewBox="0 0 ${l} ${h}" role="img" aria-label="${titre}">${dedans}</svg>`;
-const texte = (x, y, t, { c = INK, a = 'middle', s = 16, gras } = {}) => `<text x="${k(x)}" y="${k(y)}" text-anchor="${a}" style="fill:${c};font-size:${s}px${gras ? ';font-weight:700' : ''}">${t}</text>`;
-const trait = (x1, y1, x2, y2, c = INK, e = 3, plus = '') => `<path d="M${k(x1)} ${k(y1)}L${k(x2)} ${k(y2)}" fill="none" stroke="${c}" stroke-width="${e}" stroke-linecap="round" ${plus}/>`;
-const boite = (x, y, l, h, t, c = INK, fond = SOFT) => `<rect x="${k(x)}" y="${k(y)}" width="${k(l)}" height="${h}" rx="6" fill="${fond}" stroke="${c}" stroke-width="2.5"/>${texte(x + l / 2, y + h / 2 + 6, t, { c })}`;
-const rond = (x, y, r, c = INK, fond = c) => `<circle cx="${k(x)}" cy="${k(y)}" r="${r}" fill="${fond}" stroke="${c}" stroke-width="2.5"/>`;
-function fleche(x1, y1, x2, y2, c = RED, e = 3) {
+export const k = (x) => Math.round(x * 10) / 10; // coordonnées courtes
+export const INK = 'var(--ink)', RED = 'var(--red)', OK = 'var(--ok)', SOFT = 'var(--soft)', LINE = 'var(--line)';
+export const svg = (l, h, titre, dedans) => `<svg class="fig e-dessin" viewBox="0 0 ${l} ${h}" role="img" aria-label="${titre}">${dedans}</svg>`;
+export const texte = (x, y, t, { c = INK, a = 'middle', s = 16, gras } = {}) => `<text x="${k(x)}" y="${k(y)}" text-anchor="${a}" style="fill:${c};font-size:${s}px${gras ? ';font-weight:700' : ''}">${t}</text>`;
+export const trait = (x1, y1, x2, y2, c = INK, e = 3, plus = '') => `<path d="M${k(x1)} ${k(y1)}L${k(x2)} ${k(y2)}" fill="none" stroke="${c}" stroke-width="${e}" stroke-linecap="round" ${plus}/>`;
+export const boite = (x, y, l, h, t, c = INK, fond = SOFT) => `<rect x="${k(x)}" y="${k(y)}" width="${k(l)}" height="${h}" rx="6" fill="${fond}" stroke="${c}" stroke-width="2.5"/>${texte(x + l / 2, y + h / 2 + 6, t, { c })}`;
+export const rond = (x, y, r, c = INK, fond = c) => `<circle cx="${k(x)}" cy="${k(y)}" r="${r}" fill="${fond}" stroke="${c}" stroke-width="2.5"/>`;
+export function fleche(x1, y1, x2, y2, c = RED, e = 3) {
   const a = Math.atan2(y2 - y1, x2 - x1), p = (d) => `${k(x2 - 10 * Math.cos(a + d))} ${k(y2 - 10 * Math.sin(a + d))}`;
   return trait(x1, y1, x2, y2, c, e) + `<path d="M${p(0.5)}L${k(x2)} ${k(y2)}L${p(-0.5)}" fill="none" stroke="${c}" stroke-width="${e}" stroke-linecap="round" stroke-linejoin="round"/>`;
 }

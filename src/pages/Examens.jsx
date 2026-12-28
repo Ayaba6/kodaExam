@@ -1,10 +1,12 @@
-import { Link } from 'react-router-dom';
-import { EXAMENS, FAMILLES, SUJETS } from '../maths/sujets.js';
+import { Link, NavLink } from 'react-router-dom';
+import { BLANCS } from '../matieres/examens.js';
+import { dureeBepc, MATIERES } from '../matieres/liste.js';
 import { lire } from '../lib/journal.js';
 import { ecrireNote, lireNotes, meilleure } from '../lib/notes.js';
 
 // La liste des 40 examens blancs, avec la meilleure note de l'élève.
 export default function Examens({ m, eleve, cle }) {
+  const { EXAMENS, FAMILLES, SUJETS } = BLANCS[m.id], prets = EXAMENS.filter((x) => SUJETS[x.id]).length;
   const notes = lireNotes(eleve?.id, m.id), faits = EXAMENS.filter((x) => notes[x.id]?.length).length;
   const etat = (x) => {
     const e = notes[x.id], cours = lire(`${cle}-${x.id}`, null);
@@ -15,7 +17,8 @@ export default function Examens({ m, eleve, cle }) {
   return (
     <>
       <h1>Examens blancs</h1>
-      <p>{EXAMENS.length} sujets de {m.bepc / 60} heures, notés sur 20 et corrigés pas à pas. {faits ? `Tu en as fait ${faits}.` : 'Tu peux refaire un sujet autant de fois que tu veux.'}</p>
+      <nav className="s-bascule" aria-label="Matière des examens">{MATIERES.filter((x) => x.bepc).map((x) => <NavLink key={x.id} to={`/matiere/${x.id}/examen`}>{x.nom}</NavLink>)}</nav>
+      <p>{prets} sujets de {dureeBepc(m)}, notés sur 20 et corrigés pas à pas. {prets < EXAMENS.length && 'Les autres arrivent bientôt. '}{faits ? `Tu en as fait ${faits}.` : 'Tu peux refaire un sujet autant de fois que tu veux.'}</p>
       {FAMILLES.map(([type, titre, texte]) => (
         <section className="s-examens" key={type}>
           <h2>{titre}</h2><p>{texte}</p>
@@ -26,7 +29,7 @@ export default function Examens({ m, eleve, cle }) {
         </section>
       ))}
       <section className="s-epreuve">
-        <div><h2>Entraînement libre</h2><p>Un sujet au hasard, toujours différent, ou un examen rapide de {m.duree} minutes.</p></div>
+        <div><h2>Entraînement libre</h2><p>{m.auHasard ? `Un sujet au hasard, toujours différent, ou un examen rapide de ${m.duree} minutes.` : `Un examen rapide de ${m.duree} minutes, toujours différent.`}</p></div>
         <Link className="bouton" to={`/matiere/${m.id}/examen/libre`}>S'entraîner</Link>
       </section>
     </>

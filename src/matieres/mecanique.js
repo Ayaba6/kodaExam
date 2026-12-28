@@ -35,7 +35,7 @@ export default {
   'pc-poulies': {
     cours: {
       idee: 'Une poulie ou un treuil aide à soulever une charge. Certaines machines demandent moins de force, mais il faut alors tirer plus de corde.',
-      regles: ['Poulie fixe : F = P. Elle change seulement le sens de la force.', 'Poulie mobile : F = P / 2. On tire deux fois plus de corde.', 'Treuil : F × L = P × r, avec L la longueur de la manivelle et r le rayon du tambour.', 'Le travail est le même avec ou sans machine : W = P × h.'],
+      regles: ['Poulie fixe : F = P. Elle change seulement le sens de la force.', 'Poulie mobile : F = P / 2. On tire deux fois plus de corde.', 'Treuil : F × L = P × r, avec L la longueur de la manivelle et r le rayon du tambour.', 'Le travail est le même avec ou sans machine : W = P × h.', 'Moment d\'une force : M = F × longueur du bras, en newtons-mètres (N·m).', 'Puissance d\'une machine qui tourne : 𝒫 = 2π × N × M, avec N en tours par seconde.'],
       exemple: ['Caisse de 50 kg, poulie mobile.', 'P = 50 × 10 = 500 N', 'F = 500 / 2 = 250 N'],
       pieges: ['Diviser par 2 avec une poulie fixe : c\'est seulement avec une poulie mobile.', 'Utiliser la masse à la place du poids.', 'Avec une poulie mobile, oublier que la corde se tire sur deux fois la hauteur.'],
     },
@@ -84,7 +84,7 @@ export default {
   'pc-moteur': {
     cours: {
       idee: 'Un moteur à piston brûle un carburant. Les gaz chauds poussent le piston, et le piston fait tourner les roues.',
-      regles: ['1er temps, admission : la soupape d\'admission est ouverte, le piston descend, les gaz frais entrent.', '2e temps, compression : les soupapes sont fermées, le piston monte et serre les gaz.', '3e temps, explosion : la bougie fait une étincelle, les gaz poussent le piston. C\'est le temps moteur.', '4e temps, échappement : la soupape d\'échappement est ouverte, le piston monte et chasse les gaz brûlés.', 'Le système bielle-manivelle change le va-et-vient du piston en rotation.'],
+      regles: ['1er temps, admission : la soupape d\'admission est ouverte, le piston descend, les gaz frais entrent.', '2e temps, compression : les soupapes sont fermées, le piston monte et serre les gaz.', '3e temps, explosion : la bougie fait une étincelle, les gaz poussent le piston. C\'est le temps moteur.', '4e temps, échappement : la soupape d\'échappement est ouverte, le piston monte et chasse les gaz brûlés.', 'Le système bielle-manivelle change le va-et-vient du piston en rotation.', 'Les gaz frais sont un mélange d\'air et d\'essence.'],
       exemple: ['Le piston monte et les soupapes sont fermées.', 'Le gaz est serré.', 'C\'est le 2e temps : la compression.'],
       pieges: ['Croire que les quatre temps poussent le piston : seul le 3e est moteur.', 'Confondre les gaz frais (air et essence) et les gaz brûlés.', 'Mettre une bougie d\'allumage dans un moteur diesel.'],
     },
@@ -93,7 +93,7 @@ export default {
   'pc-circuits': {
     cours: {
       idee: 'L\'intensité est le débit du courant : on la mesure avec un ampèremètre, en série. La tension se mesure avec un voltmètre, en dérivation.',
-      regles: ['En série : l\'intensité est la même partout et les tensions s\'ajoutent, U = U₁ + U₂.', 'En dérivation : la tension est la même et les intensités s\'ajoutent, I = I₁ + I₂.', 'Lecture : I = calibre × divisions lues / nombre total de divisions.', 'Diviseur de tension : Us = Ue × R′ / (R + R′), où la sortie est aux bornes de R′.'],
+      regles: ['En série : l\'intensité est la même partout et les tensions s\'ajoutent, U = U₁ + U₂.', 'En dérivation : la tension est la même et les intensités s\'ajoutent, I = I₁ + I₂.', 'Lecture : I = calibre × divisions lues / nombre total de divisions.', 'Diviseur de tension : Us = Ue × R′ / (R + R′), où la sortie est aux bornes de R′.', 'Ampèremètre : en série. Voltmètre : en dérivation. On prend le plus petit calibre qui dépasse la mesure.', 'Lampe (6 V ; 3 W) : tension d\'usage 6 V, puissance 3 W. Avec moins de 6 V, elle brille faiblement. Avec beaucoup plus, elle grille.'],
       exemple: ['Calibre 0,3 A, échelle 100, aiguille sur 50.', 'I = 0,3 × 50 / 100 = 0,15 A'],
       pieges: ['Additionner des intensités dans un circuit en série.', 'Oublier le calibre quand on lit l\'ampèremètre.', 'Mélanger des ampères et des milliampères.'],
     },

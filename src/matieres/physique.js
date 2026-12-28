@@ -43,7 +43,7 @@ export default {
   'pc-travail': {
     cours: {
       idee: 'Une force travaille quand elle déplace un objet. La puissance dit à quelle vitesse ce travail est fait.',
-      regles: ['W = F × d, si la force a la même direction et le même sens que le déplacement.', 'W est en joules (J), F en newtons (N) et d en mètres (m).', 'Travail du poids pour une hauteur h : W = P × h = m × g × h.', 'Puissance : 𝒫 = W / t, en watts (W), avec t en secondes (s).'],
+      regles: ['W = F × d, si la force a la même direction et le même sens que le déplacement.', 'W est en joules (J), F en newtons (N) et d en mètres (m).', 'Travail du poids pour une hauteur h : W = P × h = m × g × h.', 'Puissance : 𝒫 = W / t, en watts (W), avec t en secondes (s).', 'Travail moteur : la force aide le mouvement. Travail résistant : la force le gêne.', 'Force et mouvement dans le même sens, à vitesse constante : 𝒫 = F × v, avec v en mètres par seconde (m/s).'],
       exemple: ['On tire une charrette avec une force de 200 N sur 30 m, en 60 s.', 'W = F × d = 200 × 30 = 6000 J', '𝒫 = W / t = 6000 / 60 = 100 W'],
       pieges: ['Confondre W, le travail, et W, le symbole du watt.', 'Oublier de convertir les minutes en secondes.', 'Une force perpendiculaire au déplacement ne travaille pas : W = 0.'],
     },
@@ -59,7 +59,7 @@ export default {
   'pc-ohm': {
     cours: {
       idee: 'Un conducteur ohmique, ou résistor, s\'oppose au passage du courant. La tension à ses bornes est proportionnelle à l\'intensité qui le traverse.',
-      regles: ['Loi d\'Ohm : U = R × I', 'U est en volts (V), R en ohms (Ω) et I en ampères (A).', 'On en tire I = U / R et R = U / I.', 'La caractéristique d\'un conducteur ohmique est une droite qui passe par l\'origine.'],
+      regles: ['Loi d\'Ohm : U = R × I', 'U est en volts (V), R en ohms (Ω) et I en ampères (A).', 'On en tire I = U / R et R = U / I.', 'La caractéristique d\'un conducteur ohmique est une droite qui passe par l\'origine.', 'Une résistance hors du circuit se mesure avec un ohmmètre.', 'Rhéostat : une résistance réglable. Il fait varier l\'intensité du courant.', 'Photorésistance : sa résistance diminue à la lumière. Thermistance : sa résistance change avec la température.'],
       exemple: ['R = 200 Ω et I = 30 mA.', 'I = 30 mA = 0,03 A', 'U = R × I = 200 × 0,03', 'U = 6 V'],
       pieges: ['Laisser l\'intensité en milliampères.', 'Écrire R = I / U : c\'est R = U / I.'],
     },
@@ -91,7 +91,7 @@ export default {
   'pc-energie': {
     cours: {
       idee: 'La puissance d\'un appareil dit ce qu\'il consomme à chaque instant. L\'énergie dépend aussi de la durée : c\'est elle qu\'on paie sur la facture.',
-      regles: ['Puissance : 𝒫 = U × I, en watts (W).', 'Énergie : E = 𝒫 × t', 'Avec 𝒫 en watts et t en secondes, E est en joules (J).', 'Avec 𝒫 en kilowatts et t en heures, E est en kilowattheures (kWh). 1 kWh = 3 600 000 J.'],
+      regles: ['Puissance : 𝒫 = U × I, en watts (W).', 'Énergie : E = 𝒫 × t', 'Avec 𝒫 en watts et t en secondes, E est en joules (J).', 'Avec 𝒫 en kilowatts et t en heures, E est en kilowattheures (kWh). 1 kWh = 3 600 000 J.', 'Compteur : on ajoute les puissances de tous les appareils. Le calibre I doit donner U × I plus grand que ce total.', 'Centrales de la SONABEL : thermique (fuel), hydroélectrique (barrage), solaire (panneaux).'],
       exemple: ['Un ventilateur de 50 W tourne 10 h.', '𝒫 = 50 W = 0,05 kW', 'E = 𝒫 × t = 0,05 × 10', 'E = 0,5 kWh'],
       pieges: ['Multiplier des watts par des heures donne des wattheures, pas des kilowattheures.', 'Confondre la puissance (kW) et l\'énergie (kWh).'],
     },
@@ -107,7 +107,7 @@ export default {
   'pc-lentilles': {
     cours: {
       idee: 'Une lentille convergente, plus épaisse au centre, rassemble la lumière en un point appelé foyer. Plus elle est convergente, plus sa distance focale est courte.',
-      regles: ['Vergence : C = 1 / f', 'C est en dioptries (δ) et f, la distance focale, en mètres (m).', 'Un rayon qui passe par le centre optique O n\'est pas dévié.', 'Un rayon parallèle à l\'axe optique sort en passant par le foyer image F′.', 'Grandissement : G = taille de l\'image / taille de l\'objet.'],
+      regles: ['Vergence : C = 1 / f', 'C est en dioptries (δ) et f, la distance focale, en mètres (m).', 'Un rayon qui passe par le centre optique O n\'est pas dévié.', 'Un rayon parallèle à l\'axe optique sort en passant par le foyer image F′.', 'Grandissement : G = taille de l\'image / taille de l\'objet.', 'Les foyers F et F′ sont à la même distance de O : FF′ = 2 × f.', 'Loupe : l\'objet est entre O et F. L\'image est virtuelle, droite et agrandie.', 'Œil normal : l\'image se forme sur la rétine. Œil myope : devant. Œil hypermétrope : derrière.'],
       exemple: ['Une lentille a une distance focale de 20 cm.', 'f = 20 cm = 0,2 m', 'C = 1 / f = 1 / 0,2', 'C = 5 δ'],
       pieges: ['Laisser f en centimètres dans C = 1 / f.', 'Croire qu\'une grande vergence donne une grande distance focale : c\'est l\'inverse.'],
     },

@@ -3,7 +3,7 @@
 // puis une situation d'intégration de 4 points, sans questions guidées, comme en 2026 (integration.js).
 // Énoncés écrits par Kodaexam. À faire relire par le professeur de maths.
 import { simplifier, tirage } from './generateurs.js';
-import { relireSujet } from './sujets.js';
+import { relireBlanc } from '../matieres/examens.js';
 import { creerIntegration, INTEGRATION_IDS, INTEGRATIONS } from './integration.js';
 import { E, grand } from '../matieres/outils.js';
 import * as dessin from '../matieres/dessins.js';
@@ -113,7 +113,7 @@ export function composerBepc(ids, R, nouvelle) {
 // Une question du sujet type, à partir de sa graine écrite : « q:chapitre:nombre » ou « s:situation:nombre:rang » ou « i:situation:nombre ». « a:sujet:rang » : un des 40 examens blancs.
 export function relireBepc(graine) {
   const [genre, nom, g, k] = graine.split(':');
-  if (genre === 'a') return relireSujet(nom, +g);
+  if (genre === 'a') return relireBlanc(nom, +g);
   const alea = tirage(+g);
   if (genre === 'q') return creerQcm(nom, ...alea);
   if (genre === 'i') return creerIntegration(nom, ...alea);

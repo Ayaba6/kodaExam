@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
-import { gratuit, matiere, unite } from '../matieres/liste.js';
+import { dureeBepc, gratuit, matiere, unite } from '../matieres/liste.js';
 import { francs, PRIX } from '../lib/paiement.js';
 import { useOuvrir } from '../lib/ouverture.js';
 import Etoiles, { etoiles } from '../composants/Etoiles.jsx';
@@ -42,9 +42,9 @@ export default function Matiere() {
       <section className="s-epreuve">
         <div>
           <h2>{m.bepc ? 'Examens blancs' : 'Examen blanc'}</h2>
-          <p>{m.bepc ? `40 sujets de ${m.bepc / 60} heures : d'après les années passées, mélangés, puis créés par Kodaexam.` : `10 questions en ${m.duree} minutes.`} Note et correction expliquée à la fin.</p>
+          <p>{m.bepc ? `${m.sujets} sujets de ${dureeBepc(m)}${m.sujets < 40 ? ', d\'après les années passées.' : ' : d\'après les années passées, mélangés, puis créés par Kodaexam.'}` : `10 questions en ${m.duree} minutes.`} Note et correction expliquée à la fin.</p>
         </div>
-        <Link className={`bouton ${etat === 'ouverte' ? 'principal' : ''}`} to={`/matiere/${m.id}/examen`}>{etat === 'ouverte' ? (m.bepc ? 'Voir les 40 sujets' : 'Faire un examen blanc') : 'Voir l\'examen, à débloquer'}</Link>
+        <Link className={`bouton ${etat === 'ouverte' ? 'principal' : ''}`} to={`/matiere/${m.id}/examen`}>{etat === 'ouverte' ? (m.bepc ? `Voir les ${m.sujets} sujets` : 'Faire un examen blanc') : 'Voir l\'examen, à débloquer'}</Link>
       </section>
       {m.programme ? <Programme m={m} ligne={ligne} score={score} ici={suivante?.id} /> : <><h2>Chapitres</h2><ol className="s-sommaire">{m.chapitres.map((x, i) => ligne(x, i, i + 1))}</ol></>}
     </>

@@ -3,8 +3,11 @@
 const dit = (x, c) => (typeof x === 'function' ? x(c) : x);
 const si = (motif, oui, non) => (c) => dit(motif.test(`${c.l.join(' ')} ${c.p}`) ? oui : non, c);
 
-// Les étapes qui reviennent dans plusieurs chapitres.
+import { PAROLES_EXAMENS } from './parolesExamens.js';
+
+// Les étapes qui reviennent dans plusieurs chapitres, et celles des examens blancs.
 export const COMMUN_PC = {
+  ...PAROLES_EXAMENS,
   'Note ce que tu connais': ['Je lis l\'énoncé, et je note ce qu\'il me donne, avec les unités.'],
   'Écris la formule': ['Quelle formule relie tout ça ? Je l\'écris.'],
   'Isole ce que tu cherches': [si(/donne déjà/, 'Ce que je cherche est-il déjà tout seul ?', 'Ce que je cherche n\'est pas tout seul. Je change la formule.'), [], (c) => (/Rien/.test(c.p) ? 'Oui. Donc il n\'y a rien à changer.' : c.p)],

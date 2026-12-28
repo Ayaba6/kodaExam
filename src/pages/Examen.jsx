@@ -1,8 +1,8 @@
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { composerExamen, composerSujetBepc, CONTENU, creer } from '../matieres/contenu.js';
-import { composerSujet, EXAMENS, SUJETS, POINTS_CHOISIS } from '../maths/sujets.js';
-import { matiere } from '../matieres/liste.js';
+import { BLANCS } from '../matieres/examens.js';
+import { dureeBepc, matiere } from '../matieres/liste.js';
 import { pointsDe } from '../maths/integration.js';
 import { verifier } from '../maths/verifier.js';
 import { Champs, Etapes, Html, Redaction } from '../composants/Maths.jsx';
@@ -18,7 +18,7 @@ export default function Page() {
   const { id, sujet } = useParams(), m = matiere(id);
   const { eleve, etatMatiere } = useDonnees();
   if (!m) return <><h1>Matière introuvable</h1><Link className="bouton" to="/matieres">Voir les matières</Link></>;
-  const cle = `kodaexam-examen-${eleve?.id ?? 'invite'}-${m.id}`, liste = m.bepc && !sujet, blanc = EXAMENS.find((x) => x.id === sujet && SUJETS[x.id] && m.bepc);
+  const cle = `kodaexam-examen-${eleve?.id ?? 'invite'}-${m.id}`, liste = m.bepc && !sujet, blanc = BLANCS[m.id]?.EXAMENS.find((x) => x.id === sujet && BLANCS[m.id].SUJETS[x.id]);
   if (sujet && !blanc && !(m.bepc && sujet === 'libre')) return <><h1>Ce sujet n'est pas encore prêt</h1><Link className="bouton" to={`/matiere/${m.id}/examen`}>Voir les examens</Link></>;
   return (
     <>
@@ -44,7 +44,7 @@ const GROUPES = [
 ];
 
 function Examen({ m, cle, blanc }) {
-  const { ajouter, eleve } = useDonnees();
+  const { ajouter, eleve } = useDonnees(), { composerSujet, EXAMENS, SUJETS, POINTS_CHOISIS } = BLANCS[m.id] ?? {};
   const secondes = (examen) => (examen?.bepc ? m.bepc : m.duree) * 60;
   // Gardé sur le téléphone : fermer l'appli ne fait pas perdre l'examen, et le temps continue.
   const [x, setX] = useState(() => relire(cle));
@@ -81,11 +81,11 @@ function Examen({ m, cle, blanc }) {
     <div className="s-sujet">
       <h1>{blanc.t}</h1>
       <dl>
-        <div><dt>Durée</dt><dd>{m.bepc / 60} heures, sans calculatrice</dd></div>
+        <div><dt>Durée</dt><dd>{dureeBepc(m)}, sans calculatrice</dd></div>
         {SUJETS[blanc.id].map((p) => <div key={p.titre}><dt>{p.titre}</dt><dd>{p.sous}</dd></div>)}
       </dl>
       <p>{blanc.type === 'melange' ? `Des questions de ${new Set(SUJETS[blanc.id].flatMap((p) => p.questions.map((q) => q.source.slice(0, 4)))).size} années différentes, avec les mêmes nombres que dans les années passées. La correction te dit d'où vient chaque question.` : blanc.type === 'kodaexam' ? 'Un sujet créé par Kodaexam, au format du BEPC 2026. Ses questions ne sont dans aucun autre examen.' : <>{POINTS_CHOISIS.includes(blanc.id) ? 'Mêmes notions que le vrai sujet. Nous avons choisi les points de chaque question.' : 'Mêmes notions et mêmes points que le vrai sujet.'} Les énoncés et les nombres sont de Kodaexam.</>}</p>
-      <p>Prends une feuille, une règle, un compas et un stylo. Les figures se font sur ta feuille : à la fin, tu les compares avec la correction et tu te donnes tes points.</p>
+      <p>Prends une feuille, une règle{m.id === 'maths' ? ', un compas' : ''} et un stylo. Les figures se font sur ta feuille : à la fin, tu les compares avec la correction et tu te donnes tes points.</p>
       <p>Le temps continue même si tu fermes l'appli.</p>
       <button className="principal" onClick={() => commencer(true)}>Commencer</button>
       <Essais essais={lireNotes(eleve?.id, m.id)[blanc.id]} />
@@ -96,8 +96,8 @@ function Examen({ m, cle, blanc }) {
       <h1>Examen blanc</h1>
       <dl>
         <div><dt>Matière</dt><dd>{m.nom}</dd></div>
-        {m.bepc ? <>
-          <div><dt>Sujet BEPC</dt><dd>{m.bepc / 60} heures. 12 points de questions courtes, un exercice de 4 points, puis une situation d'intégration de 4 points, comme aux sujets de 2026.</dd></div>
+        {m.auHasard ? <>
+          <div><dt>Sujet BEPC</dt><dd>{dureeBepc(m)}. 12 points de questions courtes, un exercice de 4 points, puis une situation d'intégration de 4 points, comme aux sujets de 2026.</dd></div>
           <div><dt>Examen rapide</dt><dd>{m.duree} minutes. 10 questions de 2 points.</dd></div>
         </> : <>
           <div><dt>Durée</dt><dd>{m.duree} minutes</dd></div>
@@ -106,10 +106,10 @@ function Examen({ m, cle, blanc }) {
         </>}
       </dl>
       <p>Prends une feuille et un stylo. {m.consigne} Il n'y a pas d'aide pendant l'examen : la correction expliquée arrive à la fin.</p>
-      {m.bepc && <p>Rédige sur ta feuille comme le jour du BEPC. Kodaexam note tes résultats, pas ta rédaction : compare-la avec la correction.</p>}
+      {m.auHasard && <p>Rédige sur ta feuille comme le jour du BEPC. Kodaexam note tes résultats, pas ta rédaction : compare-la avec la correction.</p>}
       <p>Le temps continue même si tu fermes l'appli.</p>
-      {m.bepc
-        ? <><button className="principal" onClick={() => commencer(true)}>Commencer le sujet de {m.bepc / 60} heures</button><button onClick={() => commencer(false)}>Faire l'examen rapide</button></>
+      {m.auHasard
+        ? <><button className="principal" onClick={() => commencer(true)}>Commencer le sujet de {dureeBepc(m)}</button><button onClick={() => commencer(false)}>Faire l'examen rapide</button></>
         : <button className="principal" onClick={() => commencer(false)}>Commencer</button>}
     </div>
   );
@@ -144,7 +144,7 @@ function Examen({ m, cle, blanc }) {
           {x.bepc ? <h3>Question {i + 1}{blanc && <small className="s-points">{pointsEcrits(maximum(i))}</small>}</h3> : <h2>Question {i + 1}</h2>}
           <Html de="div" className="enonce" texte={q.ex.question ?? q.ex.q} />
           {q.ex.trace ? !x.fini && <p className="s-papier">À faire sur ta feuille.</p> : <Champs ex={q.ex} valeurs={x.reponses[i]} bloque={x.fini} changer={(v) => { setAvis(''); maj({ ...x, reponses: x.reponses.map((r, k) => (k === i ? v : r)) }); }} />}
-          {x.fini && <>{!q.ex.trace && <p className={`message ${justes[i] ? 'oui' : 'non'}`}><span>{justes[i] ? `Juste, ${pointsEcrits(notes[i])}` : !notes[i] ? 'Faux, 0 point' : q.ex.redaction ? `${notes[i]} points sur ${q.ex.points}. Ton calcul est juste, mais pas ta conclusion.` : `${pointsEcrits(notes[i])} sur ${ecrireNote(maximum(i))}. Une partie est juste.`}</span></p>}<AppelerProf id={q.id} ex={q.ex} /><Etapes etapes={q.ex.s} complet /><Redaction ex={q.ex} />{q.ex.source && <p className="s-source">Source : <Link to={`/matiere/${m.id}/examen/${q.ex.source}`}>{EXAMENS.find((e) => e.id === q.ex.source).t}</Link></p>}{q.ex.trace && <SeNoter max={maximum(i)} choisi={x.traces?.[i]} choisir={(p) => maj({ ...x, traces: { ...x.traces, [i]: p } })} />}</>}
+          {x.fini && <>{!q.ex.trace && <p className={`message ${justes[i] ? 'oui' : 'non'}`}><span>{justes[i] ? `Juste, ${pointsEcrits(notes[i])}` : !notes[i] ? 'Faux, 0 point' : q.ex.redaction && !q.ex.bareme ? `${notes[i]} points sur ${q.ex.points}. Ton calcul est juste, mais pas ta conclusion.` : `${pointsEcrits(notes[i])} sur ${ecrireNote(maximum(i))}. Une partie est juste.`}</span></p>}<AppelerProf id={q.id} ex={q.ex} /><Etapes etapes={q.ex.s} complet /><Redaction ex={q.ex} />{q.ex.source && <p className="s-source">Source : <Link to={`/matiere/${m.id}/examen/${q.ex.source}`}>{EXAMENS.find((e) => e.id === q.ex.source).t}</Link></p>}{q.ex.trace && <SeNoter max={maximum(i)} choisi={x.traces?.[i]} choisir={(p) => maj({ ...x, traces: { ...x.traces, [i]: p } })} />}</>}
         </section>
         </Fragment>
       ))}

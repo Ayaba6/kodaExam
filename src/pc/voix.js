@@ -4,14 +4,14 @@ import { dire } from '../maths/voix.js';
 
 const UNITES = {
   'N/kg': 'newtons par kilogramme', 'g/cm³': 'grammes par centimètre cube', 'g/L': 'grammes par litre', 'km/h': 'kilomètres à l\'heure', 'm/s': 'mètres par seconde', 'cm³': 'centimètres cubes', 'cm²': 'centimètres carrés',
-  kWh: 'kilowattheures', kW: 'kilowatts', kJ: 'kilojoules', kg: 'kilogrammes', mA: 'milliampères', '°C': 'degrés', cm: 'centimètres', km: 'kilomètres',
+  'N·m': 'newtons-mètres', kWh: 'kilowattheures', Wh: 'wattheures', mm: 'millimètres', mg: 'milligrammes', kW: 'kilowatts', kJ: 'kilojoules', kg: 'kilogrammes', mA: 'milliampères', '°C': 'degrés', cm: 'centimètres', km: 'kilomètres',
   N: 'newtons', J: 'joules', W: 'watts', V: 'volts', A: 'ampères', Ω: 'ohms', δ: 'dioptries', L: 'litres', g: 'grammes', m: 'mètres', s: 'secondes', min: 'minutes', h: 'heures',
 };
-const TOUTES = Object.keys(UNITES).join('|'), LONGUES = 'N/kg|g/cm³|g/L|km/h|m/s|cm³|cm²|kWh|kW|kJ|kg|mA|°C|Ω|δ';
+const TOUTES = Object.keys(UNITES).join('|'), LONGUES = 'N/kg|g/cm³|g/L|km/h|m/s|cm³|cm²|N·m|kWh|Wh|kW|kJ|kg|mg|mm|mA|°C|Ω|δ';
 const singulier = (u) => u.replace(/s\b/g, (x, i) => (/(à l'heure|par)$/.test(u.slice(0, i)) ? x : ''));
 const nommer = (n, u) => (parseFloat(n.replace(',', '.')) < 2 ? singulier(UNITES[u]) : UNITES[u]);
 const RANGS = { '1er': 'premier', '2e': 'deuxième', '3e': 'troisième', '4e': 'quatrième' };
-const ELEMENT = '(?:Cl|Na|Cu|Fe|Zn|Al|Ag|Au(?=[²³]|$| →|[,.])|Mn|Cr|[HCONS])';
+const ELEMENT = '(?:Cl|Na|Cu|Fe|Zn|Al|Ag|Au(?=[²³]|$| →|[,.])|Mn|Cr|Mg|Pb|(?:Si|Ni)(?=[O₀-₉]| [+→:=]|$|[,.])|[HCONSF])';
 const CHARGES = { '⁺': 'plus', '⁻': 'moins', '²': '2', '³': '3' };
 // « F » vaut « francs » après un nombre : dans « 3 Fe », on le cache le temps de lire.
 const CACHE = '\uE000';
@@ -38,6 +38,6 @@ export function direPc(html) {
   r(/(\d+) e⁻/g, '$1 électrons'); r(/e⁻/g, 'électron');
   r(new RegExp(`(?<![\\p{L}])(?:${ELEMENT}[₀-₉]*)+(?:[²³]?[⁺⁻])?(?!\\p{L})`, 'gu'), (f) => (f.length > 1 ? lettres(f) : f)); r(/(plus|moins)(?= \+ )/g, '$1,'); r(/d'or Au\b/g, 'd\'or');
   r(/([A-Z])([₀-₉]+)/g, (_, a, b) => `${a} ${nombre(b)}`);
-  r(/ → /g, ' donne ');
+  r(/ → /g, ' donne '); r(/… /g, 'un nombre à trouver, ');
   return dire(t).replaceAll(CACHE, 'F');
 }

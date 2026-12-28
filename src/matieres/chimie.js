@@ -92,7 +92,7 @@ export default {
   'pc-ions': {
     cours: {
       idee: 'Un ion est un atome, ou un groupe d\'atomes, qui a gagné ou perdu des électrons. Une solution est toujours neutre : elle a autant de charges + que de charges −.',
-      regles: ['Cation : ion positif, il a perdu des électrons. Exemples : Cu²⁺, Fe²⁺, Zn²⁺, Ag⁺.', 'Anion : ion négatif, il a gagné des électrons. Exemples : Cl⁻, SO₄²⁻, NO₃⁻.', 'Test à la soude : Cu²⁺ donne un précipité bleu, Fe²⁺ verdâtre, Zn²⁺ blanc.', 'Un électrolyte est une solution qui conduit le courant, grâce à ses ions. Dans un fil de métal, ce sont les électrons qui se déplacent.'],
+      regles: ['Cation : ion positif, il a perdu des électrons. Exemples : Cu²⁺, Fe²⁺, Zn²⁺, Ag⁺.', 'Anion : ion négatif, il a gagné des électrons. Exemples : Cl⁻, SO₄²⁻, NO₃⁻.', 'Test à la soude : Cu²⁺ donne un précipité bleu, Fe²⁺ verdâtre, Zn²⁺ blanc.', 'Un électrolyte est une solution qui conduit le courant, grâce à ses ions. Dans un fil de métal, ce sont les électrons qui se déplacent.', 'pH plus petit que 7 : acide. pH égal à 7 : neutre. pH plus grand que 7 : basique. Avec beaucoup d\'eau, le pH se rapproche de 7.', 'Une solution est neutre : autant de charges + que de charges −. Exemple : Fe³⁺ + 3 Cl⁻.'],
       exemple: ['Chlorure de cuivre : Cu²⁺ et Cl⁻', 'Il faut 2 Cl⁻ pour 1 Cu²⁺', '(Cu²⁺ + 2 Cl⁻)'],
       pieges: ['Croire qu\'un cation a gagné des électrons : il en a perdu, il est donc positif.', 'Croire que toute solution bleue contient des ions cuivre : il faut faire le test à la soude.'],
     },
@@ -106,7 +106,7 @@ export default {
   'pc-electrolyse': {
     cours: {
       idee: 'Le courant électrique peut déposer un métal sur un objet. On s\'en sert pour argenter ou dorer un bijou.',
-      regles: ['L\'objet à recouvrir est la cathode, reliée à la borne − du générateur.', 'L\'anode, reliée à la borne +, est faite du métal à déposer.', 'À la cathode, les ions gagnent des électrons : Cu²⁺ + 2 e⁻ → Cu', 'À l\'anode, le métal perd des électrons : Cu → Cu²⁺ + 2 e⁻', 'Volume du dépôt : V = m / ρ, avec la masse volumique ρ (rho). Épaisseur : e = V / S.'],
+      regles: ['L\'objet à recouvrir est la cathode, reliée à la borne − du générateur.', 'L\'anode, reliée à la borne +, est faite du métal à déposer.', 'À la cathode, les ions gagnent des électrons : Cu²⁺ + 2 e⁻ → Cu', 'À l\'anode, le métal perd des électrons : Cu → Cu²⁺ + 2 e⁻', 'Volume du dépôt : V = m / ρ, avec la masse volumique ρ (rho). Épaisseur : e = V / S.', 'Pile Leclanché : borne − en zinc, borne + en carbone, électrolyte au chlorure d\'ammonium. Le zinc s\'use : Zn → Zn²⁺ + 2 e⁻'],
       exemple: ['21 g d\'argent, 40 cm², 10,5 g/cm³', 'V = 21 / 10,5 = 2 cm³', 'e = 2 / 40 = 0,05 cm'],
       pieges: ['Mettre l\'objet à l\'anode : le métal se dépose à la cathode.', 'Multiplier la masse par la masse volumique pour trouver le volume : il faut diviser.'],
     },
@@ -123,7 +123,7 @@ export default {
   'pc-eau': {
     cours: {
       idee: 'Le courant électrique coupe l\'eau en deux gaz : le dihydrogène et le dioxygène. Ces deux gaz peuvent aussi redonner de l\'eau.',
-      regles: ['Électrolyse : 2 H₂O → 2 H₂ + O₂', 'Synthèse : 2 H₂ + O₂ → 2 H₂O', 'Il y a toujours deux fois plus de dihydrogène que de dioxygène, en volume.', 'Dihydrogène : à la cathode, il fait une petite détonation. Dioxygène : à l\'anode, il rallume une bûchette.'],
+      regles: ['Électrolyse : 2 H₂O → 2 H₂ + O₂', 'Synthèse : 2 H₂ + O₂ → 2 H₂O', 'Il y a toujours deux fois plus de dihydrogène que de dioxygène, en volume.', 'Dihydrogène : à la cathode, il fait une petite détonation. Dioxygène : à l\'anode, il rallume une bûchette.', 'Le courant entre par l\'anode et sort par la cathode.'],
       exemple: ['On recueille 20 cm³ de dihydrogène.', 'V(O₂) = 20 / 2 = 10 cm³'],
       pieges: ['Inverser les gaz : le plus grand volume est toujours celui du dihydrogène.', 'Dans une synthèse, croire que tout disparaît : souvent, un des deux gaz est en trop.'],
     },
@@ -140,7 +140,7 @@ export default {
   'pc-alcanes': {
     cours: {
       idee: 'Les alcanes sont des hydrocarbures : ils contiennent seulement du carbone et de l\'hydrogène. Le butane de la cuisine est un alcane.',
-      regles: ['Formule générale : C<sub>n</sub>H<sub>2n+2</sub>, où n est le nombre d\'atomes de carbone.', 'Méthane CH₄, éthane C₂H₆, propane C₃H₈, butane C₄H₁₀, pentane C₅H₁₂.', 'Combustion complète : alcane + dioxygène → dioxyde de carbone + eau.', 'Le dioxygène fait 1/5 du volume de l\'air : volume d\'air = 5 × volume de dioxygène.', 'Deux isomères ont la même formule brute, mais pas la même formule développée.'],
+      regles: ['Formule générale : C<sub>n</sub>H<sub>2n+2</sub>, où n est le nombre d\'atomes de carbone.', 'Méthane CH₄, éthane C₂H₆, propane C₃H₈, butane C₄H₁₀, pentane C₅H₁₂.', 'Combustion complète : alcane + dioxygène → dioxyde de carbone + eau.', 'Le dioxygène fait 1/5 du volume de l\'air : volume d\'air = 5 × volume de dioxygène.', 'Deux isomères ont la même formule brute, mais pas la même formule développée.', 'Un hydrocarbure contient seulement du carbone et de l\'hydrogène.'],
       exemple: ['Un alcane a 8 atomes d\'hydrogène.', '2n + 2 = 8, donc 2n = 6 et n = 3', 'C₃H₈ : le propane'],
       pieges: ['Oublier les 2 atomes d\'hydrogène des deux bouts : c\'est 2n + 2, pas 2n.', 'Confondre le volume de dioxygène et le volume d\'air : l\'air est 5 fois plus grand.'],
     },
@@ -160,7 +160,7 @@ export default {
   'pc-oxydation': {
     cours: {
       idee: 'Dans une oxydoréduction, l\'oxygène passe d\'un corps à un autre. L\'un le donne, l\'autre le prend.',
-      regles: ['Oxydation : un corps gagne de l\'oxygène. Réduction : un corps perd de l\'oxygène.', 'L\'oxydant donne l\'oxygène : il est réduit.', 'Le réducteur prend l\'oxygène : il est oxydé.', 'Les masses qui réagissent sont proportionnelles : on utilise le produit en croix.', 'La rouille se forme par une oxydation lente du fer, à l\'air humide.'],
+      regles: ['Oxydation : un corps gagne de l\'oxygène. Réduction : un corps perd de l\'oxygène.', 'L\'oxydant donne l\'oxygène : il est réduit.', 'Le réducteur prend l\'oxygène : il est oxydé.', 'Les masses qui réagissent sont proportionnelles : on utilise le produit en croix.', 'La rouille se forme par une oxydation lente du fer, à l\'air humide.', 'Aluminothermie : l\'aluminium prend l\'oxygène d\'un oxyde, avec beaucoup de chaleur.', 'Fonte : du fer avec un peu de carbone. On la fabrique dans le haut fourneau.'],
       exemple: ['2 CuO + C → 2 Cu + CO₂', 'CuO perd O : c\'est l\'oxydant', 'C gagne O : c\'est le réducteur'],
       pieges: ['Croire que l\'oxydant est oxydé : c\'est l\'inverse, il est réduit.', 'Chercher l\'oxydant parmi les produits : il est toujours à gauche de la flèche.'],
     },

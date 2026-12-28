@@ -122,7 +122,7 @@ main button,main .bouton{transition:transform .15s,background-color .15s}:is(mai
 .l-boutons{display:flex;gap:10px;position:sticky;bottom:10px;z-index:3;padding-block:6px}.l-boutons button:not(.principal){background:var(--paper)}
 @media(max-width:640px){.l-boutons{bottom:calc(60px + env(safe-area-inset-bottom))}}.l-boutons .principal{flex:1;min-height:56px;font-size:19px}
 /* Pendant l'exemple, « Suivant » attend en bas : l'élève suit d'abord les étapes. */
-.l-nue+.l-boutons{position:static}
+:is(.l-nue,.l-animee)+.l-boutons{position:static}
 .l-lien{border:0;min-height:44px;padding:0;text-decoration:underline;text-underline-offset:3px;justify-self:center}
 .l-indice{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;margin:0 0 14px;padding:12px 14px;border-radius:12px;background:var(--vert);line-height:1.45}.l-indice .icone{color:var(--t3)}
 .s-ensemble{background:var(--paper)}
@@ -242,6 +242,22 @@ main button,main .bouton{transition:transform .15s,background-color .15s}:is(mai
 .p-lecteur :disabled{opacity:.35}.p-lecteur [aria-pressed=true]{background:var(--btn);color:var(--btnt)}
 .p-lecteur .p-jouer{width:66px;height:66px;margin-inline:4px;border-radius:50%;background:var(--btn);color:var(--btnt)}.p-jouer .icone{width:34px;height:34px;stroke-width:2.6}
 @media(max-width:350px){.p-lecteur button small{font-size:11.5px}.p-lecteur .p-jouer{width:58px;height:58px;margin-inline:2px}}
+/* L'idée animée : le dessin, la phrase, puis les boutons du lecteur */
+.l-lecon .l-animee{padding:16px}.l-animee h2{margin-bottom:10px}
+.i-idee svg:not(.icone){display:block;width:100%;height:auto;margin:0;border-radius:12px;background:var(--paper)}
+.i-idee text{fill:var(--ink);font:16px Andika,sans-serif}.i-idee .i-petit,.i-idee .i-petit text{font-size:14px}.i-idee .i-gros,.i-idee .i-gros text{font-size:21px;font-weight:700}
+.i-trait{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.i-idee .i-rouge,.i-idee .i-rouge text{fill:var(--red)}.i-rouge .i-trait{stroke:var(--red)}
+.i-case{fill:var(--bleu);stroke:var(--t1)}.i-vif{fill:var(--t1);stroke:var(--t1)}
+.i-c1{stroke:var(--t1)}.i-c2{stroke:var(--t2)}.i-c3{stroke:var(--t3)}.i-epais{stroke-width:4.5;stroke-linecap:round}
+.i-fond{fill:var(--soft)}.i-barre{stroke:none}.i-barre.i-c1{fill:var(--t1)}.i-barre.i-c2{fill:var(--t2)}.i-barre.i-c3{fill:var(--t3)}
+.i-saut{fill:none;stroke-width:3;stroke-linecap:round}.i-idee .i-t1{fill:var(--t1)}.i-idee .i-t2{fill:var(--t2)}
+.i-point{fill:var(--red);stroke:var(--paper);stroke-width:1.5}.i-trouve{fill:none;stroke:var(--t3);stroke-width:3}
+.l-carte .i-dit,.l-carte .i-toucher p{min-height:4.5em;margin:12px 2px;font-size:19px;line-height:1.5}
+.i-dit>span{opacity:0;transition:opacity .35s}.i-dit>.vu{opacity:1}.i-dit b{color:var(--kt)}
+.i-surface{position:relative;border-radius:12px}.i-surface:has(:focus-visible){outline:3px solid var(--btn);outline-offset:2px}
+.i-surface input{position:absolute;inset:0 auto 0 50%;translate:-50%;width:calc(86.25% + 16px);height:100%;min-height:0;margin:0;padding:0;opacity:0;cursor:grab;touch-action:pan-y}
+.i-idee .p-lecteur{max-width:none;padding-block:4px;background:var(--paper)}.i-idee .p-lecteur .p-jouer{width:56px;height:56px}.i-idee .p-lecteur>span{text-align:center;font-size:15px}
 .p-ouvrir{margin:14px 0 6px}
 .p-titre{margin:0 0 10px;font-weight:700;font-size:18px;min-height:2.8em;display:flex;align-items:end;max-width:460px}.p-titre .rac{white-space:nowrap}
 .p-figure text{fill:var(--ink);font:16px Andika,sans-serif}

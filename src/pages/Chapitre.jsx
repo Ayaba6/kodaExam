@@ -66,7 +66,7 @@ function Plan(props) {
   // Toujours le même exemple pour un chapitre. Les chapitres sans étapes détaillées gardent leur exemple écrit.
   const guide = useMemo(() => { const x = creer(props.id, 1); return typeof x.s[0] === 'string' ? null : x; }, [props.id]);
   const exemple = guide ? <Ensemble ex={guide} id={props.id} /> : <section className="s-exemple"><h2>Un exemple</h2><div>{props.p.exemple.map((x, i) => <Html de="p" key={i} texte={x} />)}</div></section>;
-  return page ? <Fiche {...props} exemple={exemple} cartes={() => choisir(false)} /> : <Lecon p={props.p} astuce={ASTUCES[props.id]} ensemble={exemple} continuer={props.continuer} toutVoir={() => choisir(true)} />;
+  return page ? <Fiche {...props} exemple={exemple} cartes={() => choisir(false)} /> : <Lecon id={props.id} p={props.p} astuce={ASTUCES[props.id]} ensemble={exemple} continuer={props.continuer} toutVoir={() => choisir(true)} />;
 }
 
 function Fiche({ id, p, continuer, exemple, cartes }) {

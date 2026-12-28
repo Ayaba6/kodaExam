@@ -32,7 +32,7 @@ const PROGRAMME = [
 export const MATIERES = [
   // En maths, un chapitre du programme contient plusieurs leçons : « chapitres » est la liste des leçons, dans l'ordre de l'année.
   { id: 'maths', nom: 'Mathématiques', couleur: '#2545e0', duree: 45, bepc: 120, sujets: 40, auHasard: true, consigne: 'Sans calculatrice.', libre: 'racines', programme: PROGRAMME, chapitres: PROGRAMME.flatMap((x) => x.chapitres.flatMap((c) => c.lecons)) },
-  { id: 'pc', nom: 'Physique-chimie', couleur: '#c23a1e', duree: 45, bepc: 90, sujets: 12, consigne: 'Calculatrice autorisée.', chapitres: ch(
+  { id: 'pc', nom: 'Physique-chimie', couleur: '#c23a1e', duree: 45, bepc: 90, sujets: 22, consigne: 'Calculatrice autorisée.', chapitres: ch(
     ['pc-poids', 'Poids et masse'], ['pc-poulies', 'Poulies et treuil'], ['pc-travail', 'Travail et puissance'], ['pc-mecanique', 'Énergie cinétique et potentielle'], ['pc-rendement', 'Rendement'],
     ['pc-moteur', 'Moteur à quatre temps'], ['pc-circuits', 'Intensité et tension'], ['pc-ohm', 'Loi d\'Ohm'], ['pc-associations', 'Association de résistances'], ['pc-energie', 'Énergie électrique'],
     ['pc-chaleur', 'Chauffer de l\'eau'], ['pc-lentilles', 'Lentilles'], ['pc-lumiere', 'Lumière, couleurs et miroir'], ['pc-air', 'L\'air et les gaz'], ['pc-chimie', 'Équations chimiques'],

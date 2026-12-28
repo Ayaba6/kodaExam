@@ -25,4 +25,26 @@ const moitie = (nom, cours, exercices) => [
   ...exercices.map((e, i) => ({ titre: e.titre ?? `${nom} : exercice${exercices.length > 1 ? ` ${i + 1}` : ''}`, sous: e.sous ?? points(e.questions), contexte: e.contexte, questions: e.questions })),
 ];
 const SOURCES = Object.fromEntries(Object.entries({ ...ANNALES_1, ...ANNALES_2 }).map(([id, creer]) => [id, () => { const s = creer(); return [...moitie('Chimie', s.chimie, s.exosChimie), ...moitie('Physique', s.physique, s.exosPhysique)]; }]));
+
+// Les 10 sujets mélangés. Chaque ligne : cours de chimie (« année:numéro de la question »), exercice de chimie (« année:rang »), cours de physique, exercices de physique.
+// Une question ne sert que dans un seul sujet mélangé. Celles qui parlent de la question d'avant restent ensemble.
+const MELANGES = [
+  ['2018:6 2025:2 2018-2:1 2024:3 2024:4 2024:5 2024:6', '2026:1', '2019-2:2 2017:1 2023:2 2025:1 2019:5', '2020:1 2018-2:2'],
+  ['2017:1 2018:2 2025:6 2021:3 2018-2:4', '2024:1', '2020:3 2019:2 2025:3', '2018-2:1 2019-2:2'],
+  ['2020:4 2024:1 2025:5 2023:4 2023:5 2022:1 2026:5 2026:6', '2018:1', '2019:1 2025:4 2021:5 2023:1 2018-2:4', '2024:2 2026:1'],
+  ['2022:2 2022:3 2022:4 2018:1 2023:1 2025:4', '2018-2:1', '2022:3 2022:4 2024:5 2018-2:3 2017:4', '2018:2 2023:2'],
+  ['2022:7 2019:3 2019:4 2020:1 2026:4 2021:1 2023:6', '2019:1', '2017:3 2019:3 2018:2 2025:2 2019-2:1', '2020:2 2026:2'],
+  ['2018:5 2022:6 2018-2:5 2026:1 2023:7', '2019-2:1', '2017:2 2018:1 2024:1 2021:6 2020:2', '2022:1 2019:2'],
+  ['2019-2:5 2019-2:6 2018:3 2018-2:2 2018-2:3 2019:2', '2020:1', '2024:2 2019:4 2022:2 2018-2:2', '2018:1 2017:2'],
+  ['2020:3 2026:2 2021:4 2021:5 2021:6 2018:7', '2023:1', '2018-2:1 2019-2:3 2026:1 2021:2', '2022:2 2019:1'],
+  ['2019:5 2026:3 2024:7 2024:8 2023:2 2017:2 2017:3', '2025:1', '2026:3 2020:4', '2024:1 2017:1'],
+  ['2024:2 2019:1 2023:3 2019-2:1 2019-2:2 2019-2:3 2019-2:4', '2021:1', '2022:1 2021:3 2025:5', '2023:1 2019-2:1'],
+];
+MELANGES.forEach((ligne, n) => {
+  const lire = (nom, l, trouver) => l.split(' ').map((c) => { const [annee, k] = c.split(':'), source = `pc-${annee}`; return trouver(SUJETS[source].filter((p) => p.titre.startsWith(nom)), +k, source); });
+  const question = ([cours], k, source) => ({ ...cours.questions[k - 1], source });
+  // Un exercice reprend son numéro ici ; la situation d'intégration garde son titre.
+  const exercice = (parties, k, source) => { const p = parties[k], libre = p.titre.includes('situation'); return { titre: libre ? p.titre : undefined, sous: p.sous, contexte: p.contexte, points: somme(p.questions), questions: p.questions.map((x) => ({ ...x, source })) }; };
+  SOURCES[`pc-melange-${n + 1}`] = () => ['Chimie', 'Physique'].flatMap((nom, i) => moitie(nom, lire(nom, ligne[2 * i], question), lire(nom, ligne[2 * i + 1], exercice)));
+});
 export const { SUJETS, composerSujet, relireSujet } = fabrique(EXAMENS, SOURCES);

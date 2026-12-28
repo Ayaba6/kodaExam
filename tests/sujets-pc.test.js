@@ -72,6 +72,26 @@ test('le prof écrit, dit et explique chaque correction des sujets de PC', () =>
   for (const t of Object.keys(PAROLES_EXAMENS)) assert.ok(vus.has(t), `« ${t} » n'existe pas`);
 });
 
+test('sujets mélangés de PC : questions des années passées, une seule fois, rien d\'orphelin', () => {
+  const vues = new Set(), l = Object.keys(SUJETS).filter((id) => id.startsWith('pc-melange')); assert.equal(l.length, 10);
+  assert.ok(Object.keys(SUJETS).every((id) => id.startsWith('pc-melange') || CALCULS[id]));
+  for (const id of l) {
+    const annees = new Set(), exos = SUJETS[id].filter((p) => p.contexte);
+    assert.deepEqual([exos.length, SUJETS[id].length], [3, 5], id);
+    for (const p of SUJETS[id]) p.questions.forEach((x, i) => {
+      annees.add(x.source.slice(3, 7));
+      const modele = SUJETS[x.source].find((y) => y.contexte === p.contexte && y.questions.some((z) => z.q === x.q && z.points === x.points)); assert.ok(modele, `${id} ${x.q}`);
+      const cle = `${x.source} ${p.contexte ?? ''} ${x.q}`; assert.ok(!vues.has(cle), cle); vues.add(cle);
+      // « Dans cette même réaction » : la question d'avant doit être là aussi.
+      if (/même (?:réaction|expérience|schéma|lentille|corps)|Dans cette (?:même )?(?:réaction|expérience)|Dans ce montage, l'anode|Pour ce dépôt|cette équation|cette (?:combustion|réaction)|les 60 cm³|dans le jus de citron/.test(x.q) && !x.q.startsWith('On brûle') && !p.contexte) {
+        const avant = p.questions[i - 1], rang = modele.questions.findIndex((z) => z.q === x.q); assert.ok(avant?.source === x.source && avant.q === modele.questions[rang - 1].q, `${id} : ${x.q}`);
+      }
+    });
+    assert.ok(annees.size >= 6, `${id} ${annees.size}`);
+    assert.ok(new Set(SUJETS[id].flatMap((p) => p.questions).map((x) => x.chapitre)).size >= 8, id);
+  }
+});
+
 // Chaque réponse à calculer, refaite ici depuis l'énoncé. g = 10 N/kg, 4 200 J pour 1 kg et 1 °C.
 const g = 10, c = 4200, min = 60;
 const CALCULS = {
@@ -90,7 +110,7 @@ const CALCULS = {
 };
 
 test('PC : chaque réponse à calculer est refaite depuis l\'énoncé', () => {
-  for (const [id, l] of tous) {
+  for (const [id, l] of tous.filter(([x]) => CALCULS[x])) {
     const table = Object.entries(CALCULS[id]), utiles = new Set();
     for (const { ex } of l) {
       const q = ex.question ?? ex.q, nombres = ex.v.some((v) => typeof v === 'number');

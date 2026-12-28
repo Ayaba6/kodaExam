@@ -9,7 +9,7 @@ const VITESSE = 135; // longueur de trait écrite en une seconde, quand rien ne 
 const HATE = 3.2; // la main ne va jamais plus de 3,2 fois plus vite pour suivre la voix
 const lectureDe = (texte) => 0.8 + texte.length * 0.068; // secondes pour dire ou lire une phrase
 const voix = globalThis.speechSynthesis;
-const voixFrancaise = () => {
+export const voixFrancaise = () => {
   const l = voix?.getVoices().filter((v) => /^fr/i.test(v.lang)) || [];
   // Une voix déjà dans le téléphone marche sans connexion.
   return l.find((v) => v.localService && /^fr.FR/i.test(v.lang)) || l.find((v) => v.localService) || l[0];

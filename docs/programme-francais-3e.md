@@ -1,6 +1,6 @@
 # Français 3e : le programme, les sujets et le plan de l'appli
 
-État au 28 décembre 2026 : recherche faite, les 36 chapitres sont écrits. Les examens blancs ne sont pas encore écrits.
+État au 28 décembre 2026 : recherche faite, les 36 chapitres sont écrits. Les 11 sujets « D'après le BEPC » sont écrits (`src/fr/annales1.js`, `annales2.js`, `sujets.js`). Restent 10 mélangés et 19 Kodaexam.
 
 ## Le programme officiel
 

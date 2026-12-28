@@ -7,6 +7,8 @@ import { pointsDe } from '../maths/integration.js';
 import { verifier } from '../maths/verifier.js';
 import { Champs, Etapes, Html, Redaction } from '../composants/Maths.jsx';
 import { AppelerProf } from '../composants/Prof.jsx';
+import Dictee, { NoterDictee } from '../composants/Dictee.jsx';
+import Grille from '../composants/Grille.jsx';
 import Examens from './Examens.jsx';
 import Verrou from '../composants/Verrou.jsx';
 import { ecrire, lire } from '../lib/journal.js';
@@ -45,7 +47,7 @@ const GROUPES = [
 
 function Examen({ m, cle, blanc }) {
   const { ajouter, eleve } = useDonnees(), { composerSujet, EXAMENS, SUJETS, POINTS_CHOISIS } = BLANCS[m.id] ?? {};
-  const secondes = (examen) => (examen?.bepc ? m.bepc : m.duree) * 60;
+  const secondes = (examen) => (examen?.bepc ? blanc?.duree ?? m.bepc : m.duree) * 60;
   // Gardé sur le téléphone : fermer l'appli ne fait pas perdre l'examen, et le temps continue.
   const [x, setX] = useState(() => relire(cle));
   const [reste, setReste] = useState(() => (x && !x.fini ? Math.max(0, secondes(x) - Math.floor((Date.now() - x.debut) / 1000)) : 0));
@@ -55,11 +57,12 @@ function Examen({ m, cle, blanc }) {
   const questions = useMemo(() => x?.sujets.map((s) => ({ ...s, ex: creer(s.id, s.graine) })) ?? [], [x?.debut]);
   // Une question à tracer se note soi-même, après la correction : x.traces garde les points que l'élève se donne.
   const maximum = (i) => questions[i].ex.points ?? points;
-  const obtenus = (i) => (questions[i].ex.trace ? x.traces?.[i] ?? 0 : pointsDe(questions[i].ex, x.reponses[i], verifier, points)), juste = (i) => obtenus(i) === maximum(i);
+  // Une dictée ou une rédaction est réussie dès 70 % des points : personne n'a tout.
+  const obtenus = (i) => (questions[i].ex.trace ? x.traces?.[i] ?? 0 : pointsDe(questions[i].ex, x.reponses[i], verifier, points)), juste = (i) => obtenus(i) >= maximum(i) * (questions[i].ex.sujets || questions[i].ex.dictee ? 0.7 : 1);
 
   function commencer(bepc) {
     const sujets = blanc ? composerSujet(blanc.id) : bepc ? composerSujetBepc(m) : composerExamen(m);
-    setAvis(''); setReste((bepc ? m.bepc : m.duree) * 60); maj({ bepc, debut: Date.now(), sujets, reponses: sujets.map(() => []), fini: false }); scrollTo(0, 0);
+    setAvis(''); setReste(secondes({ bepc })); maj({ bepc, debut: Date.now(), sujets, reponses: sujets.map(() => []), fini: false }); scrollTo(0, 0);
   }
   function rendre() {
     if (x.fini) return;
@@ -74,18 +77,20 @@ function Examen({ m, cle, blanc }) {
     return () => clearInterval(t);
   });
 
-  const note = x?.fini ? questions.reduce((t, _, i) => t + obtenus(i), 0) : null;
+  // En français, l'épreuve compte 60 ou 100 points, comme la vraie : la note est ramenée sur 20.
+  const surCombien = blanc?.total ?? 20, brut = x?.fini ? questions.reduce((t, _, i) => t + obtenus(i), 0) : null;
+  const note = brut === null || surCombien === 20 ? brut : Math.round(brut * 2000 / surCombien) / 100;
   useEffect(() => { if (blanc && note !== null) noter(eleve?.id, m.id, blanc.id, x.debut, note); }, [note, x?.debut]);
 
   if (!x && blanc) return (
     <div className="s-sujet">
       <h1>{blanc.t}</h1>
       <dl>
-        <div><dt>Durée</dt><dd>{dureeBepc(m)}, sans calculatrice</dd></div>
+        <div><dt>Durée</dt><dd>{blanc.duree ? dureeBepc({ bepc: blanc.duree }) : `${dureeBepc(m)}, sans calculatrice`}</dd></div>
         {SUJETS[blanc.id].map((p) => <div key={p.titre}><dt>{p.titre}</dt><dd>{p.sous}</dd></div>)}
       </dl>
-      <p>{blanc.type === 'melange' ? `Des questions de ${new Set(SUJETS[blanc.id].flatMap((p) => p.questions.map((q) => q.source.match(/\d{4}/)[0]))).size} années différentes, reprises de nos sujets d'après le BEPC. La correction te dit d'où vient chaque question.` : blanc.type === 'kodaexam' ? `Un sujet créé par Kodaexam, ${m.id === 'hg' ? 'sur le modèle du BEPC : cours, documents et situation' : 'au format du BEPC 2026'}. Ses questions ne sont dans aucun autre examen.` : <>{POINTS_CHOISIS.includes(blanc.id) ? 'Mêmes notions que le vrai sujet. Nous avons choisi les points de chaque question.' : 'Mêmes notions et mêmes points que le vrai sujet.'} Les énoncés et les nombres sont de Kodaexam.</>}</p>
-      <p>Prends une feuille, une règle{m.id === 'maths' ? ', un compas' : ''} et un stylo. {m.id === 'hg' ? 'Rédige d\'abord ta réponse sur la feuille, puis complète les phrases ici. La correction te donne un modèle de réponse.' : 'Les figures se font sur ta feuille : à la fin, tu les compares avec la correction et tu te donnes tes points.'}</p>
+      <p>{blanc.type === 'melange' ? `Des questions de ${new Set(SUJETS[blanc.id].flatMap((p) => p.questions.map((q) => q.source.match(/\d{4}/)[0]))).size} années différentes, reprises de nos sujets d'après le BEPC. La correction te dit d'où vient chaque question.` : blanc.type === 'kodaexam' ? `Un sujet créé par Kodaexam, ${m.id === 'hg' ? 'sur le modèle du BEPC : cours, documents et situation' : 'au format du BEPC 2026'}. Ses questions ne sont dans aucun autre examen.` : <>{POINTS_CHOISIS.includes(blanc.id) ? 'Mêmes notions que le vrai sujet. Nous avons choisi les points de chaque question.' : 'Mêmes notions et mêmes points que le vrai sujet.'} {m.id === 'francais' ? <>Les textes et les phrases sont de Kodaexam. {blanc.avis}</> : 'Les énoncés et les nombres sont de Kodaexam.'}</>}</p>
+      {m.id === 'francais' ? <p>Prends des feuilles et un stylo. Réponds ici aux questions de langue. {blanc.dictee && 'Pour la dictée, mets le son : la voix du téléphone te la lit. '}{blanc.type === 'annales' && 'Écris la rédaction ou l\'avis sur ta feuille, puis note-toi avec la grille.'}</p> : <p>Prends une feuille, une règle{m.id === 'maths' ? ', un compas' : ''} et un stylo. {m.id === 'hg' ? 'Rédige d\'abord ta réponse sur la feuille, puis complète les phrases ici. La correction te donne un modèle de réponse.' : 'Les figures se font sur ta feuille : à la fin, tu les compares avec la correction et tu te donnes tes points.'}</p>}
       <p>Le temps continue même si tu fermes l'appli.</p>
       <button className="principal" onClick={() => commencer(true)}>Commencer</button>
       <Essais essais={lireNotes(eleve?.id, m.id)[blanc.id]} />
@@ -113,6 +118,8 @@ function Examen({ m, cle, blanc }) {
         : <button className="principal" onClick={() => commencer(false)}>Commencer</button>}
     </div>
   );
+  // Une grille ou un compte de fautes : la note n'est gardée que quand tout est rempli.
+  const seNoter = (i, grille, p) => { const { [i]: _, ...traces } = x.traces ?? {}; maj({ ...x, grilles: { ...x.grilles, [i]: grille }, traces: p === undefined ? traces : { ...traces, [i]: p } }); };
   const justes = x.fini ? questions.map((_, i) => juste(i)) : [];
   const notes = x.fini ? questions.map((_, i) => obtenus(i)) : [], total = note ?? 0, attente = (i) => questions[i].ex.trace && x.traces?.[i] === undefined;
   const groupes = blanc ? SUJETS[blanc.id].map((p) => [p.titre, p.sous]) : GROUPES, reste20 = x.fini ? questions.reduce((t, _, i) => t + (attente(i) ? maximum(i) : 0), 0) : 0;
@@ -123,7 +130,7 @@ function Examen({ m, cle, blanc }) {
   return (
     <div className={`s-examen ${x.bepc ? 's-bepc' : ''}`}>
       <h1>{x.fini ? 'Correction' : blanc ? blanc.t : x.bepc ? 'Sujet type BEPC' : 'Examen blanc'}</h1>
-      {x.fini && <Resultat refaire={blanc ? 'Refaire ce sujet' : undefined} note={total} manque={reste20} commencer={() => { if (m.bepc) { maj(null); scrollTo(0, 0); } else commencer(false); }} revoir={revoir} />}
+      {x.fini && <Resultat refaire={blanc ? 'Refaire ce sujet' : undefined} note={total} manque={reste20} detail={surCombien !== 20 && `${ecrireNote(brut)} points sur ${surCombien}`} quoi={m.id === 'francais' ? 'relis ta feuille avec la correction' : 'compare tes figures avec la correction'} commencer={() => { if (m.bepc) { maj(null); scrollTo(0, 0); } else commencer(false); }} revoir={revoir} />}
       <div className={`s-suivi ${!x.fini && reste < 300 ? 's-presse' : ''}`}>
         {!x.fini && <>
           <p role="timer"><span>Temps restant</span> <strong>{Math.floor(reste / 60)} min {String(reste % 60).padStart(2, '0')} s</strong></p>
@@ -138,13 +145,16 @@ function Examen({ m, cle, blanc }) {
         <Fragment key={`${x.debut}-${i}`}>
         {x.bepc && q.groupe !== questions[i - 1]?.groupe && <div className="s-partie">
           <h2>{groupes[q.groupe][0]}</h2><p>{groupes[q.groupe][1]}</p>
-          {q.ex.contexte && <Html de="div" className="enonce" texte={q.ex.contexte} />}
+          {q.ex.contexte && (questions.slice(0, i).some((y) => y.ex.contexte === q.ex.contexte)
+            ? <details><summary>Relire le texte</summary><Html de="div" className="enonce" texte={q.ex.contexte} /></details>
+            : <Html de="div" className="enonce" texte={q.ex.contexte} />)}
         </div>}
         <section className="feuille" id={`q${i + 1}`} tabIndex="-1">
           {x.bepc ? <h3>Question {i + 1}{blanc && <small className="s-points">{pointsEcrits(maximum(i))}</small>}</h3> : <h2>Question {i + 1}</h2>}
           <Html de="div" className="enonce" texte={q.ex.question ?? q.ex.q} />
+          {q.ex.dictee && !x.fini && <Dictee morceaux={q.ex.dictee} />}
           {q.ex.trace ? !x.fini && <p className="s-papier">À faire sur ta feuille.</p> : <Champs ex={q.ex} valeurs={x.reponses[i]} bloque={x.fini} changer={(v) => { setAvis(''); maj({ ...x, reponses: x.reponses.map((r, k) => (k === i ? v : r)) }); }} />}
-          {x.fini && <>{!q.ex.trace && <p className={`message ${justes[i] ? 'oui' : 'non'}`}><span>{justes[i] ? `Juste, ${pointsEcrits(notes[i])}` : !notes[i] ? 'Faux, 0 point' : q.ex.redaction && !q.ex.bareme ? `${notes[i]} points sur ${q.ex.points}. Ton calcul est juste, mais pas ta conclusion.` : `${pointsEcrits(notes[i])} sur ${ecrireNote(maximum(i))}. Une partie est juste.`}</span></p>}<AppelerProf id={q.id} ex={q.ex} /><Etapes etapes={q.ex.s} complet /><Redaction ex={q.ex} />{q.ex.source && <p className="s-source">Source : <Link to={`/matiere/${m.id}/examen/${q.ex.source}`}>{EXAMENS.find((e) => e.id === q.ex.source).t}</Link></p>}{q.ex.trace && <SeNoter max={maximum(i)} choisi={x.traces?.[i]} choisir={(p) => maj({ ...x, traces: { ...x.traces, [i]: p } })} />}</>}
+          {x.fini && <>{!q.ex.trace && <p className={`message ${justes[i] ? 'oui' : 'non'}`}><span>{justes[i] ? `Juste, ${pointsEcrits(notes[i])}` : !notes[i] ? 'Faux, 0 point' : q.ex.redaction && !q.ex.bareme ? `${notes[i]} points sur ${q.ex.points}. Ton calcul est juste, mais pas ta conclusion.` : `${pointsEcrits(notes[i])} sur ${ecrireNote(maximum(i))}. Une partie est juste.`}</span></p>}<AppelerProf id={q.id} ex={q.ex} /><Etapes etapes={q.ex.s} complet /><Redaction ex={q.ex} />{q.ex.source && <p className="s-source">Source : <Link to={`/matiere/${m.id}/examen/${q.ex.source}`}>{EXAMENS.find((e) => e.id === q.ex.source).t}</Link></p>}{q.ex.sujets ? <Grille ex={q.ex} etat={x.grilles?.[i]} choisir={(g, p) => seNoter(i, g, p)} /> : q.ex.dictee ? <NoterDictee fautes={x.grilles?.[i]} donnee={x.traces?.[i]} choisir={(g, p) => seNoter(i, g, p)} /> : q.ex.trace && <SeNoter max={maximum(i)} choisi={x.traces?.[i]} choisir={(p) => maj({ ...x, traces: { ...x.traces, [i]: p } })} />}</>}
         </section>
         </Fragment>
       ))}
@@ -174,7 +184,7 @@ const Essais = ({ essais }) => essais?.length > 0 && (
 );
 
 // La note, entourée au stylo rouge comme sur une vraie copie.
-function Resultat({ note, manque, commencer, revoir, refaire = 'Refaire un examen' }) {
+function Resultat({ note, detail, quoi, manque, commencer, revoir, refaire = 'Refaire un examen' }) {
   const n = useMontee(note);
   return (
     <div className="s-resultat">
@@ -185,7 +195,8 @@ function Resultat({ note, manque, commencer, revoir, refaire = 'Refaire un exame
       </p>
       <div>
         <p className="s-mot">{note >= 16 ? 'Très bon travail.' : note >= 10 ? 'Tu as la moyenne.' : 'Reprends les chapitres ci-dessous, puis refais un examen.'}</p>
-        {manque > 0 && <p>Il reste {pointsEcrits(manque)} à noter toi-même : compare tes figures avec la correction.</p>}
+        {detail && <p>{detail}.</p>}
+        {manque > 0 && <p>Il reste {pointsEcrits(manque)} à noter toi-même : {quoi}.</p>}
         {revoir.length > 0 && <><h2>À revoir</h2><div className="rang">{revoir.map((c) => <Link className="bouton" key={c.id} to={`/chapitre/${c.id}`}>{c.t}</Link>)}</div></>}
         <div className="rang"><button className="principal" onClick={commencer}>{refaire}</button></div>
       </div>

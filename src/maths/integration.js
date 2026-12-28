@@ -139,9 +139,9 @@ export function pointsDe(ex, saisies, juger, chacune = 1) {
   if (ex.bareme) {
     let i = 0;
     return ex.bareme.reduce((t, [n, p]) => {
-      const debut = i, sel = Object.fromEntries(Object.entries(ex.sel ?? {}).map(([k, l]) => [k - debut, l]));
+      const debut = i, decaler = (x) => Object.fromEntries(Object.entries(x ?? {}).map(([k, l]) => [k - debut, l])), sel = decaler(ex.sel), txt = ex.txt?.[debut] && decaler(ex.txt);
       i += n;
-      return t + (juger({ v: ex.v.slice(debut, i), sel }, saisies.slice(debut, i)).etat === 'juste' ? p : 0);
+      return t + (juger({ v: ex.v.slice(debut, i), sel, txt }, saisies.slice(debut, i)).etat === 'juste' ? p : 0);
     }, 0);
   }
   if (!ex.redaction) return 0;

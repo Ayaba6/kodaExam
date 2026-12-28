@@ -5,7 +5,7 @@ import { ASTUCES } from '../src/matieres/astuces.js';
 import { MATIERES } from '../src/matieres/liste.js';
 
 test('chaque leçon de maths, de PC, de SVT, d\'histoire-géographie et de français a son astuce, courte et propre', () => {
-  assert.deepEqual(Object.keys(ASTUCES).sort(), MATIERES.filter((m) => m.sujets || m.id === 'francais').flatMap((m) => m.chapitres).map((c) => c.id).sort());
+  assert.deepEqual(Object.keys(ASTUCES).sort(), MATIERES.filter((m) => m.sujets).flatMap((m) => m.chapitres).map((c) => c.id).sort());
   for (const [id, t] of Object.entries(ASTUCES)) {
     const lu = t.replace(/<[^>]+>/g, '');
     assert.ok(lu.length <= 150, `${id} : ${lu.length}`);

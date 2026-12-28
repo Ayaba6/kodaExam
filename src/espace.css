@@ -136,7 +136,7 @@ main button,main .bouton{transition:transform .15s,background-color .15s}:is(mai
 /* Examen */
 .s-sujet{max-width:640px;margin-inline:auto;padding:clamp(24px,5vw,48px);border:2px solid var(--ink);border-radius:4px;outline:1px solid var(--ink);outline-offset:-9px}
 .s-sujet h1{text-align:center;font-size:clamp(32px,5vw,48px);letter-spacing:-.02em}
-.s-sujet dl{margin:22px 0}.s-sujet dl div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1.5px dotted}.s-sujet dd{margin:0;font-weight:700}
+.s-sujet dl{margin:22px 0}.s-sujet dl div{display:grid;grid-template-columns:126px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1.5px dotted}.s-sujet dd{margin:0;font-weight:700}
 .s-sujet button{width:100%;min-height:54px;margin-top:8px}
 .s-suivi{position:sticky;top:0;z-index:2;background:var(--fond);padding:10px 0;margin-bottom:22px;border-bottom:2px solid var(--ink)}
 .s-suivi p{display:flex;justify-content:space-between;margin:0 0 6px}.s-suivi strong{font-variant-numeric:tabular-nums}
@@ -272,3 +272,7 @@ main button,main .bouton{transition:transform .15s,background-color .15s}:is(mai
 .s-bascule a{display:grid;place-items:center;min-height:48px;padding:4px 6px;border-radius:8px;text-align:center;text-decoration:none;color:var(--ink)}
 .s-bascule a.active{background:var(--btn);color:var(--btnt);font-weight:700}
 @media (max-width:400px){.s-partie .tab :is(th,td){padding-inline:7px;white-space:normal}}
+/* Français : la dictée et la grille de rédaction. */
+.s-dictee{margin:14px 0;padding:14px 16px;border:2px solid var(--line);border-radius:12px}.s-dictee p{margin:10px 0 0}.s-dictee small{display:block}
+.s-critere{padding:10px 0;border-bottom:1.5px dotted}.s-critere p{margin:0}.s-critere .rang{margin:8px 0 4px;gap:6px}.s-critere button{padding:6px;font-size:15px}.s-critere+.principal{margin-top:16px}.s-critere small{font-size:15px}
+.s-partie summary,.e-redaction summary{text-decoration:underline;text-underline-offset:4px}.e-redaction ol{margin:6px 0;padding-left:22px}.s-partie details p{margin:8px 0 0}

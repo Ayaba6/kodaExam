@@ -4,7 +4,7 @@ import { dureeBepc, MATIERES } from '../matieres/liste.js';
 import { lire } from '../lib/journal.js';
 import { ecrireNote, lireNotes, meilleure } from '../lib/notes.js';
 
-// La liste des 40 examens blancs, avec la meilleure note de l'élève.
+// La liste des examens blancs, avec la meilleure note de l'élève.
 export default function Examens({ m, eleve, cle }) {
   const { EXAMENS, FAMILLES, SUJETS } = BLANCS[m.id], prets = EXAMENS.filter((x) => SUJETS[x.id]).length;
   const notes = lireNotes(eleve?.id, m.id), faits = EXAMENS.filter((x) => notes[x.id]?.length).length;

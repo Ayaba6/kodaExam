@@ -4,6 +4,7 @@ import { finDe, parolesEtape } from './paroles.js';
 import { dire as direMaths } from './voix.js';
 import { direPc } from '../pc/voix.js';
 import { direSvt } from '../svt/voix.js';
+import { direHg } from '../hg/voix.js';
 
 // La leçon du prof : des passages { page, titre, dit, ecrit, traits }.
 // La voix lit « dit » pendant que la main trace « traits ». « ecrit » est la phrase affichée, si elle diffère.
@@ -69,7 +70,7 @@ function figure(svg) {
 
 // Toute correction détaillée devient une leçon : le titre de l'étape, chaque calcul, puis le dessin et la raison.
 function leconEtapes(id, ex, lire) {
-  const l = [], n = ex.s.length, dire = id.startsWith('pc-') ? direPc : id.startsWith('svt-') ? direSvt : direMaths;
+  const l = [], n = ex.s.length, dire = id.startsWith('pc-') ? direPc : id.startsWith('svt-') ? direSvt : id.startsWith('hg-') ? direHg : direMaths;
   let page = 1, y = 0;
   // Une phrase s'affiche avec les signes de maths, et se dit avec des mots.
   // Une longue parole est dite en plusieurs fois : le texte tient en trois lignes, et les boutons ne bougent pas.

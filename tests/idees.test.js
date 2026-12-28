@@ -6,8 +6,8 @@ import { MATIERES } from '../src/matieres/liste.js';
 const nu = (h) => h.replace(/<\/?[a-z][^>]*>/g, '');
 const toutes = (idee) => positions(idee);
 
-test('chaque leçon de maths, de PC et de SVT a son idée à toucher', () => {
-  assert.deepEqual(Object.keys(IDEES).sort(), MATIERES.slice(0, 3).flatMap((m) => m.chapitres).map((c) => c.id).sort());
+test('chaque leçon de maths, de PC, de SVT et d\'histoire-géographie a son idée à toucher', () => {
+  assert.deepEqual(Object.keys(IDEES).sort(), MATIERES.filter((m) => m.sujets).flatMap((m) => m.chapitres).map((c) => c.id).sort());
 });
 
 test('tous les dessins et toutes les phrases sont propres, partout', () => {

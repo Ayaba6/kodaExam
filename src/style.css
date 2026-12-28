@@ -37,7 +37,7 @@ main{max-width:900px;margin:auto;padding:26px max(4vw,16px) 64px}
 .feuille h2{margin-top:0}
 .enonce{font-size:20px}.ensemble{font-family:"Cambria Math","STIX Two Math","Noto Sans Math","Segoe UI Symbol",serif}
 .reponse{font-size:21px;margin:18px 0;line-height:2.5}
-.reponse input,.reponse select{min-height:46px;border:2px solid var(--ink);border-radius:6px;background:var(--paper);text-align:center;padding:0 6px;opacity:1}
+.reponse input,.reponse select{min-height:46px;border:2px solid var(--ink);border-radius:6px;background:var(--paper);text-align:center;padding:0 6px;opacity:1} .reponse select{max-width:100%}
 .reponse input{width:5em}.reponse.texte{line-height:1.5}.reponse.texte input{width:100%;max-width:26em;text-align:left;padding:0 12px}
 .reponse.court input{width:2.8em}.reponse small{display:block;line-height:1.5}
 .choix{border:0;padding:0;margin:18px 0;display:grid;gap:8px;width:100%;background:var(--paper)}.choix legend{font-weight:700;padding:0 0 8px}

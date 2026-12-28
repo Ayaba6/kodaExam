@@ -75,7 +75,7 @@ export function rectangle({ noms = ['A', 'B', 'C'], vif = [], cotes = {}, angle 
   const H = e ? Math.max(50, v * e) : 112, L = e ? Math.max(60, w * e) : 200, y0 = 140 - H;
   const P = { [noms[0]]: [60, 140], [noms[1]]: [60, y0], [noms[2]]: [60 + L, 140] };
   const lire = (o, l) => l.map((x) => o[x]).find((x) => x !== undefined) ?? '', rouge = (l) => l.some((x) => vif.includes(x));
-  const cote = (l, i, j, x, y, a) => { const [p, q] = [P[noms[i]], P[noms[j]]], r = rouge(l); return trait(...p, ...q, r ? RED : INK, r ? 6 : 3) + texte(x, y, lire(cotes, l), { c: r ? RED : INK, a, s: 15 }); };
+  const cote = (l, i, j, x, y, a) => { const [p, q] = [P[noms[i]], P[noms[j]]], r = rouge(l); return trait(...p, ...q, r ? RED : INK, r ? 6 : 3) + texte(x, y, lire(cotes, l), { c: r ? RED : INK, a, s: a === 'end' && String(lire(cotes, l)).length > 7 ? 13 : 15 }); };
 
   return svg(320, 176, `Triangle ${noms.join('')} rectangle en ${noms[0]}. À regarder : ${vif.join(', ') || 'l\'angle droit'}`, `<path d="M60 124h16v16" fill="none" stroke="${INK}" stroke-width="2"/>`
     + cote(c(0, 1), 0, 1, 54, 144 - H / 2, 'end') + cote(c(0, 2), 0, 2, 60 + L / 2, 160, 'middle') + cote(c(1, 2), 1, 2, 72 + L / 2, 134 - H / 2, 'start')
@@ -307,3 +307,37 @@ export function morceaux([p, q, r], vif, legende = ['', '']) {
 export const pave = (a, b, c, d) => svg(320, 180, `Pavé droit de longueur ${a}, de largeur ${b}, de hauteur ${c}, diagonale ${d}`, chemin('M60 60H220V150H60ZM60 60L104 24H264L220 60M264 24V114L220 150', INK, 3) + chemin('M104 24V114H264M104 114L60 150', INK, 1.5, 'none', 'stroke-dasharray="5 4"') + trait(60, 150, 264, 114, OK, 3) + trait(60, 150, 264, 24, RED, 4) + texte(140, 170, a) + texte(266, 146, b) + texte(284, 74, c) + texte(142, 88, d, { c: RED, gras: true }));
 // Une figure et son image : mêmes longueurs, mêmes angles.
 export const jumelles = (u, v) => svg(320, 130, `Les triangles ${u.join('')} et ${v.join('')} ont les mêmes mesures`, chemin('M20 104H110L46 30Z', INK, 3, SOFT) + chemin('M200 104H290L226 30Z', RED, 3, SOFT) + fleche(126, 66, 182, 66, OK) + [[u, 0, INK], [v, 180, RED]].map(([s, d, c]) => texte(46 + d, 22, s[0], { c }) + texte(18 + d, 124, s[1], { c }) + texte(112 + d, 124, s[2], { c })).join(''));
+
+/* Examens blancs */
+// Cube ABCDEFGH, I au milieu de [AE]. vif : le triangle ABI en rouge. Sans milieu : le cube seul.
+export function cube({ milieu = true, vif } = {}) {
+  const P = { A: [70, 170], B: [190, 170], C: [190, 62], D: [70, 62], E: [116, 128], F: [236, 128], G: [236, 20], H: [116, 20], I: [93, 149] }, s = (a, b, c = INK, e = 3, plus) => trait(...P[a], ...P[b], c, e, plus);
+  return svg(320, 196, `Cube ABCDEFGH${milieu ? ', I est le milieu de l\'arête AE' : ''}`, ['AB', 'BC', 'CD', 'DA', 'BF', 'FG', 'GC', 'GH', 'HD'].map((x) => s(...x)).join('') + ['AE', 'EF', 'EH'].map((x) => s(...x, INK, 1.5, 'stroke-dasharray="5 4"')).join('')
+    + (vif ? s('A', 'B', RED, 5) + s('A', 'I', RED, 5) + s('I', 'B', RED, 5) : milieu ? s('I', 'B') : '') + (milieu ? rond(...P.I, 4, RED) + texte(80, 148, 'I', { c: RED }) : '')
+    + [['A', -14, 8], ['B', 14, 14], ['C', -12, 18], ['D', -14, 4], ['E', 14, -6], ['F', 14, 6], ['G', 14, 4], ['H', -14, 4]].map(([x, u, v]) => texte(P[x][0] + u, P[x][1] + v, x)).join(''));
+}
+// Trapèze KNML : les diagonales se coupent en I. vif : les triangles IKN et IML.
+export const trapeze = (vif) => svg(320, 176, 'Trapèze KNML, les diagonales KM et NL se coupent en I', (vif ? `<path d="M110 26H220L161.9 63.900ZM30 150H280L161.9 63.900Z" fill="${RED}" opacity=".18"/>` : '') + trait(110, 26, 220, 26) + trait(220, 26, 280, 150) + trait(280, 150, 30, 150) + trait(30, 150, 110, 26) + trait(110, 26, 280, 150, INK, 2) + trait(220, 26, 30, 150, INK, 2) + texte(100, 22, 'K') + texte(232, 22, 'N') + texte(292, 162, 'M') + texte(18, 162, 'L') + texte(162, 54, 'I', { c: RED }));
+// Diagramme circulaire complet : [nom, angle].
+export function secteurs(parts) {
+  let a = 0;
+  const p = (r, t) => [118 + r * Math.sin(t), 90 - r * Math.cos(t)], F = ['var(--soft)', 'var(--paper)'];
+  return svg(320, 180, `Diagramme circulaire : ${parts.map(([x, d]) => `${x} ${d} degrés`).join(', ')}`, parts.map(([, d], i) => {
+    const u = a, v = a + d * Math.PI / 180, m = p(50, (u + v) / 2); a = v;
+    return `<path d="M118 90L${p(80, u).map(k).join(' ')}A80 80 0 ${d > 180 ? 1 : 0} 1 ${p(80, v).map(k).join(' ')}Z" fill="${F[i % 2]}" stroke="${INK}" stroke-width="2.5"/>` + texte(m[0], m[1] + 5, `${d}°`, { s: 14 }) + texte(...p(92, (u + v) / 2).map((x, j) => x + (j ? 5 : 0)), i + 1, { c: RED, s: 14 });
+  }).join('') + parts.map(([x], i) => texte(222, 60 + i * 24, `${i + 1} ${x}`, { a: 'start', s: 14 })).join(''));
+}
+// Cercle de diamètre [AB], M et N sur le cercle : les angles en B et en N interceptent l'arc AM.
+export const diametreDouble = (t = {}) => svg(320, 186, 'Cercle de diamètre AB, avec M et N sur le cercle', rond(160, 92, 76, INK, SOFT) + trait(84, 92, 236, 92) + trait(84, 92, 190, 22) + trait(236, 92, 190, 22) + trait(84, 92, 205, 153, INK, 2) + trait(190, 22, 205, 153, INK, 2) + (t.vif ? `<path d="M84 92A76 76 0 0 1 190 22" fill="none" stroke="${OK}" stroke-width="7"/>` : '') + rond(160, 92, 3) + texte(160, 108, 'O', { s: 14 }) + texte(70, 98, 'A') + texte(250, 98, 'B') + texte(196, 15, 'M') + texte(214, 170, 'N') + texte(184, 134, t.N ?? '', { c: RED, s: 14 }) + texte(214, 86, t.B ?? '', { c: RED, s: 14 }));
+// Histogramme : des rectangles collés. bornes = une de plus que les effectifs.
+export function histogramme(bornes, eff, nomY = 'Effectifs', vif) {
+  const l = 250 / eff.length, m = Math.max(...eff);
+  return svg(320, 172, `Histogramme : ${eff.map((e, i) => `de ${n(bornes[i])} à ${n(bornes[i + 1])} : ${n(e)}`).join(', ')}`, texte(8, 14, nomY, { a: 'start', s: 14 }) + trait(34, 22, 34, 146, INK, 2) + trait(34, 146, 308, 146, INK, 2) + eff.map((e, i) => { const h = 100 * e / m; return `<rect x="${k(44 + i * l)}" y="${k(146 - h)}" width="${k(l)}" height="${k(h)}" fill="${SOFT}" stroke="${i === vif ? RED : INK}" stroke-width="2.5"/>` + texte(44 + (i + 0.5) * l, 140 - h, n(e), { s: 14, c: i === vif ? RED : INK }); }).join('') + bornes.map((b, i) => texte(44 + i * l, 165, n(b), { s: 14 })).join(''));
+}
+// Deux tarifs : A(x) = a x et B(x) = c x + d, de 0 à X. e = l'égalité.
+export function tarifs(a, c, d, X, e) {
+  const H = Math.max(a * X, c * X + d), x = (v) => 44 + 240 * v / X, y = (v) => 150 - 130 * v / H;
+  return svg(320, 180, `Deux droites : A passe par l'origine, B part de ${d}. Elles se coupent pour ${e} séances.`, fleche(38, 150, 312, 150, INK, 2) + fleche(44, 158, 44, 6, INK, 2) + trait(x(0), y(0), x(X), y(a * X), RED) + trait(x(0), y(d), x(X), y(c * X + d), INK) + trait(x(e), y(a * e), x(e), 150, OK, 2, 'stroke-dasharray="5 4"') + rond(x(e), y(a * e), 5, OK) + texte(x(e), 170, e, { c: OK }) + texte(x(X), 170, X) + texte(x(X) + 14, y(a * X) + 5, 'A', { c: RED }) + texte(x(X) + 14, y(c * X + d) + 5, 'B') + texte(38, y(d) + 5, d, { a: 'end', s: 13 }) + texte(56, 16, 'prix (F)', { a: 'start', s: 14 }));
+}
+// Carré ABCD, E au milieu de [BC]. vif : le triangle DCE en rouge.
+export const carreMilieu = (vif) => svg(320, 176, 'Carré ABCD, E est le milieu du côté BC', `<rect x="96" y="22" width="126" height="126" fill="${SOFT}" stroke="${INK}" stroke-width="3"/>` + trait(96, 148, 222, 85, vif ? RED : INK, vif ? 5 : 3) + (vif ? trait(96, 148, 222, 148, RED, 5) + trait(222, 148, 222, 85, RED, 5) : '') + rond(222, 85, 4, RED) + texte(82, 24, 'A') + texte(236, 24, 'B') + texte(236, 162, 'C') + texte(82, 162, 'D') + texte(238, 90, 'E', { c: RED }));

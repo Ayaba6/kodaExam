@@ -197,7 +197,7 @@ export const PAROLES = {
     'Trouve l\'angle droit': ['Et l\'angle droit ? Il est en face du plus long côté.', [], null],
   },
   trigo: {
-    'Repère les trois côtés': [(c) => `Je me place à l'angle ${c.l.join().match(/touche l'angle ([A-Z])/)[1]}, et je regarde les trois côtés.`, [], siDessin('Si tu changes d\'angle, l\'opposé et l\'adjacent changent aussi. Fais attention !')],
+    'Repère les trois côtés': [(c) => `Je me place à l'angle ${c.l.join().match(/(?:touche l'angle|sé à|cent à) ([A-Z])/)[1]}, et je regarde les trois côtés.`, [], siDessin('Si tu changes d\'angle, l\'opposé et l\'adjacent changent aussi. Fais attention !')],
     'Écris la formule': [(c) => (/^cos/.test(c.l[0]) ? 'Le côté adjacent et l\'hypoténuse : c\'est le cosinus.' : 'Le côté opposé et l\'hypoténuse : c\'est le sinus.'), [], null],
     'Écris la formule, puis remplace': [(c) => (/^cos/.test(c.l[0]) ? 'Le côté adjacent et l\'hypoténuse : c\'est le cosinus.' : /^sin/.test(c.l[0]) ? 'Le côté opposé et l\'hypoténuse : c\'est le sinus.' : 'Le côté opposé et le côté adjacent : c\'est la tangente.')],
     Calcule: ['Il reste à faire la division.', [], (c) => (/^cos/.test(c.l[0]) ? 'Pour un angle aigu, un cosinus est toujours entre 0 et 1.' : /^sin/.test(c.l[0]) ? 'Pour un angle aigu, un sinus est toujours entre 0 et 1.' : c.p)],

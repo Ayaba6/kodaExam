@@ -25,8 +25,10 @@ export function noterErreurs(cahier, resultats, maintenant = Date.now()) {
 }
 export const aRefaire = (cahier, ouvert, maintenant = Date.now()) => cahier.liste.filter((e) => e.le <= maintenant && matiereDe(e.chapitre) && ouvert(e.chapitre)).sort((a, b) => a.le - b.le);
 
-/* Programme du jour : trois tâches au plus, les plus utiles d'abord. */
-export function composerProgramme({ journal, cahier, ouvert, maintenant = Date.now() }) {
+/* Programme du jour. Avec un programme jusqu'au BEPC (plan.js), « prevues » est la liste du jour, et les erreurs passent devant.
+   Sans date : trois tâches au plus, les plus utiles d'abord. */
+export function composerProgramme({ journal, cahier, ouvert, prevues, maintenant = Date.now() }) {
+  if (prevues) { const dues = aRefaire(cahier, ouvert, maintenant).length; return [...(dues ? [{ type: 'erreurs', dues }] : []), ...prevues]; }
   const taches = [], pris = new Set();
   const ajouter = (t) => { if (taches.length < 3 && !pris.has(t.chapitre ?? t.type)) { pris.add(t.chapitre ?? t.type); taches.push(t); } };
   const parChapitre = new Map();
@@ -62,8 +64,8 @@ export function composerProgramme({ journal, cahier, ouvert, maintenant = Date.n
 export function avancement(t, { journal, cahier, ouvert, maintenant = Date.now() }) {
   const jour = cleJour(maintenant), faits = journal.filter((r) => cleJour(r.fait_le) === jour);
   if (t.type === 'erreurs') { const but = Math.min(t.dues, PAR_SEANCE); return { fait: Math.max(0, Math.min(but, t.dues - aRefaire(cahier, ouvert, maintenant).length)), but }; }
-  if (t.type === 'examen') return { fait: faits.some((r) => r.type === 'examen' && matiereDe(r.chapitre)?.id === t.matiere) ? 1 : 0, but: 1 };
-  return { fait: Math.min(OBJECTIF, faits.filter((r) => r.type !== 'examen' && r.chapitre === t.chapitre).length), but: OBJECTIF };
+  if (t.type === 'examen' || t.type === 'blanc') return { fait: faits.some((r) => r.type === 'examen' && matiereDe(r.chapitre)?.id === t.matiere) ? 1 : 0, but: 1 };
+  return { fait: Math.min(OBJECTIF, faits.filter((r) => r.type !== 'examen' && !r.epreuve === (t.type !== 'epreuve') && r.chapitre === t.chapitre).length), but: OBJECTIF };
 }
 
 // Le programme enregistré est gardé toute la journée dès qu'une tâche est entamée.

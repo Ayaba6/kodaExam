@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { client, comptesActifs, demander, identifiant } from './supabase.js';
 import { CAHIER_VIDE, noterErreurs } from './revision.js';
+import { ecrireReglages, lireReglages } from './reglages.js';
 import { gratuit, matiereDe } from '../matieres/liste.js';
 import { ecrire, ecrireJournal, fusionner, lire, lireJournal, nouvelId, viderJournal } from './journal.js';
 
@@ -130,6 +131,8 @@ export function Donnees({ children }) {
     const [a, b] = [lireErreurs(id), lireErreurs(null)];
     ecrire(cleErreurs(id), { liste: [...b.liste, ...a.liste.filter((x) => !b.liste.some((y) => y.chapitre === x.chapitre && y.graine === x.graine))], reglees: a.reglees + b.reglees });
     ecrire(cleErreurs(null), null);
+    // Son programme de révision aussi, s'il n'en a pas déjà un.
+    if (lireReglages(null)) { if (!lireReglages(id)) ecrireReglages(id, lireReglages(null)); ecrireReglages(null, null); }
   }
   async function inscrire({ prenom, ecole, numero, code }) {
     const supabase = await brancher();
@@ -159,6 +162,7 @@ export function Donnees({ children }) {
     if (error) throw error;
     viderJournal(courant.current);
     ecrire(cleErreurs(courant.current), null);
+    ecrireReglages(courant.current, null);
     await supabase.auth.signOut({ scope: 'local' });
     changerEleve(null);
   }

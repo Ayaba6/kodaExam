@@ -13,7 +13,7 @@ export const lireJournal = (id) => { const j = lire(cle(id), []); return Array.i
 export function ecrireJournal(id, journal) {
   // On ne coupe jamais un résultat pas encore envoyé.
   const trie = [...journal].sort((a, b) => (a.fait_le < b.fait_le ? 1 : -1));
-  const garde = trie.filter((r, i) => i < 1500 || (id && !r.envoye));
+  const garde = trie.filter((r, i) => i < 4000 || (id && !r.envoye));
   ecrire(cle(id), garde);
   return garde;
 }
@@ -21,7 +21,7 @@ export const viderJournal = (id) => ecrire(cle(id), null);
 
 export function fusionner(local, distant) {
   const m = new Map(local.map((r) => [r.id, r]));
-  distant.forEach((r) => m.set(r.id, { ...r, envoye: true }));
+  distant.forEach((r) => m.set(r.id, { ...m.get(r.id), ...r, envoye: true }));
   return [...m.values()];
 }
 

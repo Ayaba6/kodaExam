@@ -17,6 +17,8 @@ import './espace.css';
 // Ces écrans chargent le contenu des cours, ou ne servent qu'à l'équipe.
 const Chapitre = lazy(() => import('./pages/Chapitre.jsx'));
 const Examen = lazy(() => import('./pages/Examen.jsx'));
+const Programme = lazy(() => import('./pages/Programme.jsx'));
+const Entrainement = lazy(() => import('./pages/Entrainement.jsx'));
 const Erreurs = lazy(() => import('./pages/Erreurs.jsx'));
 const Professeur = lazy(() => import('./pages/Professeur.jsx'));
 const Admin = lazy(() => import('./pages/Admin.jsx'));
@@ -29,7 +31,7 @@ export default function App() {
   const [retenu, setRetenu] = useState(false);
   const vitrine = pathname === '/' && !eleve;
   const entree = pathname === '/compte' && comptesActifs && (!eleve || retenu);
-  const dansMatieres = /^\/(matiere|chapitre|debloquer|erreurs)/.test(pathname), dansExamens = /^\/matiere\/[^/]+\/examen/.test(pathname);
+  const dansMatieres = /^\/(matiere|chapitre|debloquer|erreurs|programme|entrainement)/.test(pathname), dansExamens = /^\/matiere\/[^/]+\/examen/.test(pathname);
   return (
     <>
       <header className={vitrine || entree ? 'vitrine' : ''}>
@@ -58,6 +60,8 @@ export default function App() {
             <Route path="/matiere/:id/examen" element={<Examen />} />
             <Route path="/matiere/:id/examen/:sujet" element={<Examen />} />
             <Route path="/chapitre/:id" element={<Chapitre />} />
+            <Route path="/programme" element={<Programme />} />
+            <Route path="/entrainement/:id" element={<Entrainement />} />
             <Route path="/erreurs" element={<Erreurs />} />
             <Route path="/debloquer/:id" element={<Debloquer />} />
             <Route path="/bilan" element={<Bilan />} />

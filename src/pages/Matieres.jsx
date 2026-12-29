@@ -1,36 +1,28 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { matiere, matiereDe, MATIERES, NOMS, unite } from '../matieres/liste.js';
+import { MATIERES, unite } from '../matieres/liste.js';
 import { francs, PRIX } from '../lib/paiement.js';
-import { ecrire, lire } from '../lib/journal.js';
 import { useOuvrir } from '../lib/ouverture.js';
-import { aRefaire, avancement, cleJour, joursAvant, programmeDuJour, semaine } from '../lib/revision.js';
+import { usePlan } from '../lib/monPlan.js';
+import { aRefaire, joursAvant, semaine } from '../lib/revision.js';
+import Jour from '../composants/Jour.jsx';
 import { useDonnees } from '../lib/Donnees.jsx';
 
 const ETATS = { ouverte: 'Débloquée', attente: 'Paiement en vérification', fermee: '1 chapitre gratuit' };
 const s = (n) => (n > 1 ? 's' : '');
 
-// Ce que l'élève lit pour chaque tâche : titre, raison, lien.
-const TEXTES = {
-  erreurs: (t, but) => [`Refais ${but} erreur${s(but)}`, 'Les questions que tu avais ratées', '/erreurs'],
-  revoir: (t) => [`Revois ${NOMS[t.chapitre]}`, `${t.bons} juste${s(t.bons)} sur tes ${t.sur} derniers essais`, `/chapitre/${t.chapitre}`],
-  commencer: (t) => [`Commence ${NOMS[t.chapitre]}`, `${matiereDe(t.chapitre).nom}, ${unite(matiereDe(t.chapitre)) === 'leçon' ? 'nouvelle leçon' : 'nouveau chapitre'}`, `/chapitre/${t.chapitre}`],
-  entretenir: (t) => [`Refais ${NOMS[t.chapitre]}`, `Pas travaillé depuis ${t.jours} jour${s(t.jours)}`, `/chapitre/${t.chapitre}`],
-  examen: (t) => ['Passe un examen blanc', `${matiere(t.matiere).nom}, avec la correction`, `/matiere/${t.matiere}/examen`],
-};
-
 export default function Matieres() {
   const { eleve, journal, cahier, etatMatiere, chapitreOuvert, rafraichir } = useDonnees();
-  const retour = useLocation().state?.ouverture;
+  const retour = useLocation().state?.ouverture, { reglages, plan } = usePlan();
   useEffect(() => { rafraichir(); }, [rafraichir]);
   return (
     <div className="s-large">
       <div className="s-accueil">
         <h1>{eleve ? `Bonjour ${eleve.prenom}` : 'Bonjour'}</h1>
-        <Rebours />
+        <Rebours reglages={reglages} />
       </div>
       <div className="s-bureau">
-        <Programme key={eleve?.id} id={eleve?.id} journal={journal} cahier={cahier} ouvert={chapitreOuvert} />
+        <Jour key={eleve?.id} plan={plan} />
         <div className="s-cote">
           <Semaine journal={journal} />
           <Cahier cahier={cahier} ouvert={chapitreOuvert} />
@@ -40,35 +32,6 @@ export default function Matieres() {
       {!MATIERES.every((m) => etatMatiere(m.id) === 'ouverte') && <p className="intro">Un chapitre de chaque matière est gratuit. Le reste s'ouvre à {francs(PRIX)} par matière.</p>}
       <Etagere eleve={eleve} journal={journal} etatMatiere={etatMatiere} entree={!retour} />
     </div>
-  );
-}
-
-function Programme({ id, journal, cahier, ouvert }) {
-  const maintenant = Date.now(), etat = { journal, cahier, ouvert, maintenant }, cle = `kodaexam-jour-${id ?? 'invite'}`;
-  const p = programmeDuJour(lire(cle, null), etat);
-  const texte = JSON.stringify(p);
-  useEffect(() => { ecrire(cle, JSON.parse(texte)); }, [cle, texte]);
-  const taches = p.taches.map((t) => ({ ...t, ...avancement(t, etat) })), finies = taches.filter((t) => t.fait >= t.but).length;
-  const prochaine = taches.findIndex((t) => t.fait < t.but);
-  return (
-    <section className="s-programme" aria-labelledby="programme">
-      <p className="s-date">{new Date(maintenant).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
-      <h2 id="programme">{taches.length && finies === taches.length ? 'Programme terminé. À demain !' : 'Ton programme'}</h2>
-      <ul>
-        {taches.map((t, i) => {
-          const [titre, raison, lien] = TEXTES[t.type](t, t.but), fini = t.fait >= t.but;
-          return (
-            <li key={t.chapitre ?? t.type + (t.matiere ?? '')} style={{ '--i': i }}>
-              <Link to={fini && t.type === 'erreurs' ? '/matieres' : lien} state={{ exos: t.type !== 'commencer' }} className={fini ? 'fini' : i === prochaine ? 'ici' : ''}>
-                <span className="s-case" aria-hidden="true" />
-                <span><strong>{titre}</strong><small>{raison}</small></span>
-                <span className="s-fait">{fini ? 'Fait' : t.type === 'examen' ? `${matiere(t.matiere).duree} min` : `${t.fait} sur ${t.but}`}</span>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-    </section>
   );
 }
 
@@ -103,21 +66,12 @@ function Cahier({ cahier, ouvert }) {
   );
 }
 
-// La date change chaque année : c'est l'élève qui la donne.
-function Rebours() {
-  const [date, setDate] = useState(() => lire('kodaexam-bepc', ''));
-  const [ouvert, setOuvert] = useState(false);
-  const n = joursAvant(date);
-  const poser = (e) => { e.preventDefault(); const d = new FormData(e.target).get('date'); if (joursAvant(d) >= 0) { ecrire('kodaexam-bepc', d); setDate(d); setOuvert(false); } };
-  if (ouvert) return (
-    <form className="s-rebours" onSubmit={poser}>
-      <label>Date de ton BEPC<input type="date" name="date" required defaultValue={n >= 0 ? date : ''} min={cleJour(Date.now())} autoFocus /></label>
-      <button className="principal">Garder</button>
-    </form>
-  );
+// Les jours qui restent, et l'entrée vers le programme de révision.
+function Rebours({ reglages }) {
+  const n = joursAvant(reglages?.date);
   return n === null || n < 0
-    ? <button className="s-poser" onClick={() => setOuvert(true)}>Compter les jours avant le BEPC</button>
-    : <button className="s-jours" onClick={() => setOuvert(true)}><strong>{n}</strong><span>{n ? `jour${s(n)} avant le BEPC` : 'C\'est aujourd\'hui. Courage !'}<small>Changer la date</small></span></button>;
+    ? <Link className="bouton s-jaune" to="/programme">Faire mon programme jusqu'au BEPC</Link>
+    : <Link className="s-jours" to="/programme"><strong>{n}</strong><span>{n ? `jour${s(n)} avant le BEPC` : 'C\'est aujourd\'hui. Courage !'}<small>Voir mon programme</small></span></Link>;
 }
 
 function Etagere({ eleve, journal, etatMatiere, entree }) {

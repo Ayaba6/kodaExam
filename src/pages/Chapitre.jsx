@@ -10,6 +10,7 @@ import Lecon from '../composants/Lecon.jsx';
 import Anime from '../composants/Anime.jsx';
 import { ANIMES } from '../anime/index.js';
 import Regles from '../composants/Regles.jsx';
+import { SANS_QUESTION } from '../matieres/bareme.js';
 import { ASTUCES, charger } from '../matieres/lots.js';
 import { useLot } from '../lib/lot.js';
 import { ecrire, lire } from '../lib/journal.js';
@@ -40,7 +41,7 @@ export default function Chapitre() {
         </div>
         <Suspense fallback={<p>Chargement…</p>}>{onglet === 'plan'
           ? <Cours key={id} id={id} matiere={m.id} continuer={() => { setOnglet('exos'); scrollTo(0, 0); }} />
-          : <div className="s-monte"><Exercice key={id} id={id} noter={(reussi, aides, graine) => ajouter([{ chapitre: id, reussi, aides, graine }])} /></div>}</Suspense>
+          : <div className="s-monte"><Exercice key={id} id={id} noter={(reussi, aides, graine) => ajouter([{ chapitre: id, reussi, aides, graine }])} />{!SANS_QUESTION.has(id) && <p className="s-suivante"><Link to={`/entrainement/${id}`}>Comme au BEPC : 3 questions d'examen</Link></p>}</div>}</Suspense>
         {suivante && <p className="s-suivante"><Link to={`/chapitre/${suivante.id}`}>Leçon suivante : {suivante.t}</Link></p>}
       </>}
     </>

@@ -7,7 +7,7 @@ import Bilan from './pages/Bilan.jsx';
 import Compte from './pages/Compte.jsx';
 import Parent from './pages/Parent.jsx';
 import Debloquer from './pages/Debloquer.jsx';
-import { ESSAI, useDonnees } from './lib/Donnees.jsx';
+import { useDonnees } from './lib/Donnees.jsx';
 import { pageAffichee } from './lib/ouverture.js';
 import { comptesActifs } from './lib/supabase.js';
 import Icone from './composants/Icone.jsx';
@@ -43,7 +43,7 @@ export default function App() {
           <a className="v-ancre" href="#tarif">Tarif</a>
           <NavLink to="/compte?mode=connexion&suite=/matieres">Se connecter</NavLink>
         </nav> : entree ? <nav className="v-liens" aria-label="Menu"><NavLink to="/matieres">Voir les matières</NavLink></nav> : pathname !== '/parent' && <nav aria-label="Menu">
-          <NavLink to="/matieres" className={dansMatieres && !dansExamens ? 'active' : ''}><Icone nom="cahier" />Matières</NavLink>
+          <NavLink to="/matieres" className={dansMatieres && !dansExamens ? 'active' : ''}><Icone nom="maison" />Accueil</NavLink>
           <NavLink to="/matiere/maths/examen" className={dansExamens ? 'active' : ''}><Icone nom="copie" />Examens</NavLink>
           <NavLink to="/bilan"><Icone nom="bilan" />Bilan</NavLink>
           <NavLink to="/compte"><Icone nom="compte" />Compte</NavLink>
@@ -51,7 +51,6 @@ export default function App() {
         </nav>}
       </header>
       <main className={vitrine || entree ? 'pleine' : ''}>
-        {ESSAI && pathname === '/matieres' && <p className="s-essai">Période d'essai : toutes les matières sont ouvertes.</p>}
         <Secours lieu={pathname}><Suspense fallback={<p>Chargement…</p>}>
           <Routes>
             <Route path="/" element={eleve ? <Navigate to="/matieres" replace /> : <Accueil />} />

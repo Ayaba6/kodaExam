@@ -17,7 +17,7 @@ export default function Erreurs() {
   const suivante = () => { setI(i + 1); scrollTo(0, 0); };
   if (!e) return (
     <div className="s-fini">
-      <p className="retour"><Link to="/matieres">Matières</Link></p>
+      <p className="retour"><Link to="/matieres">Accueil</Link></p>
       <h1>{faits.length ? `${faits.filter(Boolean).length} sur ${faits.length}` : 'Rien à refaire aujourd\'hui'}</h1>
       {faits.length > 0 && <p><Marques resultats={faits} texte="" /></p>}
       <p className="intro">{faits.length
@@ -32,7 +32,7 @@ export default function Erreurs() {
   const m = matiereDe(e.chapitre);
   return (
     <>
-      <p className="retour"><Link to="/matieres">Matières</Link></p>
+      <p className="retour"><Link to="/matieres">Accueil</Link></p>
       <div className="s-couverture s-mince" style={{ '--c': m.couleur }}>
         <p>Erreur {i + 1} sur {file.length}</p>
         <h1>{NOMS[e.chapitre]}</h1>

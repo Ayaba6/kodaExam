@@ -20,7 +20,7 @@ export default function Programme() {
   const garder = (r) => { regler(r); setChange(false); scrollTo(0, 0); };
   return (
     <div className="r-page">
-      <p className="retour"><Link to="/matieres">Matières</Link></p>
+      <p className="retour"><Link to="/matieres">Accueil</Link></p>
       {!pret || change ? <Reglages depart={reglages} garder={garder} annuler={pret ? () => setChange(false) : undefined} />
         : <Calendrier plan={plan} reglages={reglages} modifier={() => { setChange(true); scrollTo(0, 0); }} />}
     </div>

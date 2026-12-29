@@ -17,7 +17,7 @@ export default function Entrainement() {
   if (!m) return <><h1>Chapitre introuvable</h1><Link className="bouton" to="/matieres">Voir les matières</Link></>;
   return (
     <>
-      <p className="retour"><Link to="/matieres">Matières</Link></p>
+      <p className="retour"><Link to="/matieres">Accueil</Link></p>
       <div className="s-couverture s-mince" style={{ '--c': m.couleur }}><p>Comme au BEPC</p><h1>{NOMS[id]}</h1></div>
       {chapitreOuvert(id) ? <Suspense fallback={<p>Chargement…</p>}><Serie key={id} id={id} m={m} /></Suspense> : <Verrou m={m} quoi="Ce chapitre" />}
     </>

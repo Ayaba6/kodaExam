@@ -9,48 +9,60 @@ import { useDonnees } from '../lib/Donnees.jsx';
 
 const s = (n) => (n > 1 ? 's' : '');
 
-// Ce que l'élève lit pour chaque tâche : titre, raison, lien.
+// Ce que l'élève lit pour chaque tâche : ce qu'il fait, sur quoi, comment, et où aller.
 const TEXTES = {
-  erreurs: (t, but) => [`Refais ${but} erreur${s(but)}`, 'Les questions que tu avais ratées', '/erreurs'],
-  revoir: (t) => [`Revois ${NOMS[t.chapitre]}`, `${t.bons} juste${s(t.bons)} sur tes ${t.sur} derniers essais`, `/chapitre/${t.chapitre}`],
-  commencer: (t) => [`Commence ${NOMS[t.chapitre]}`, `${matiereDe(t.chapitre).nom}, ${unite(matiereDe(t.chapitre)) === 'leçon' ? 'nouvelle leçon' : 'nouveau chapitre'}`, `/chapitre/${t.chapitre}`],
-  entretenir: (t) => [`Refais ${NOMS[t.chapitre]}`, `Pas travaillé depuis ${t.jours} jour${s(t.jours)}`, `/chapitre/${t.chapitre}`],
-  epreuve: (t) => [`${t.revoir ? 'Revois' : 'Comme au BEPC'} : ${NOMS[t.chapitre]}`, `${matiereDe(t.chapitre).nom}, ${OBJECTIF} questions d'examen`, `/entrainement/${t.chapitre}`],
-  blanc: (t) => [`Examen blanc : ${t.t}`, `${matiere(t.matiere).nom}. Installe-toi au calme, avec une feuille`, `/matiere/${t.matiere}/examen/${t.sujet}`],
-  examen: (t) => ['Passe un examen blanc', `${matiere(t.matiere).nom}, avec la correction`, `/matiere/${t.matiere}/examen`],
+  erreurs: (t) => ({ action: 'À corriger', titre: `Refais ${t.but} erreur${s(t.but)}`, detail: 'Les questions que tu avais ratées.', lien: '/erreurs' }),
+  revoir: (t) => ({ action: 'À revoir', titre: NOMS[t.chapitre], detail: `${t.bons} juste${s(t.bons)} sur tes ${t.sur} derniers essais.`, lien: `/chapitre/${t.chapitre}` }),
+  commencer: (t) => ({ action: unite(matiereDe(t.chapitre)) === 'leçon' ? 'Nouvelle leçon' : 'Nouveau chapitre', titre: NOMS[t.chapitre], detail: `Le cours, puis ${OBJECTIF} exercices.`, lien: `/chapitre/${t.chapitre}` }),
+  entretenir: (t) => ({ action: 'À ne pas oublier', titre: NOMS[t.chapitre], detail: `Pas travaillé depuis ${t.jours} jour${s(t.jours)}.`, lien: `/chapitre/${t.chapitre}` }),
+  epreuve: (t) => ({ action: t.revoir ? 'À revoir' : 'Comme au BEPC', titre: NOMS[t.chapitre], detail: `${OBJECTIF} questions d'examen.`, lien: `/entrainement/${t.chapitre}` }),
+  blanc: (t) => ({ action: 'Examen blanc', titre: t.t, detail: 'Installe-toi au calme, avec une feuille.', lien: `/matiere/${t.matiere}/examen/${t.sujet}`, duree: dureeBepc(matiere(t.matiere)) }),
+  examen: (t) => ({ action: 'Examen blanc', titre: 'Passe un examen blanc', detail: 'Avec la correction.', lien: `/matiere/${t.matiere}/examen`, duree: `${matiere(t.matiere).duree} min` }),
 };
 
-// Le programme d'aujourd'hui, écrit comme sur une page de cahier.
-export default function Jour({ plan }) {
+// Le programme d'aujourd'hui : les tâches, celles qui sont finies, et la prochaine à faire.
+export function useJour(plan) {
   const { eleve, journal, cahier, chapitreOuvert: ouvert } = useDonnees();
   const aujourdhui = plan?.jours[0], maintenant = Date.now(), cle = cleDuJour(eleve?.id);
   const etat = { journal, cahier, ouvert, maintenant, prevues: aujourdhui && tachesDe(aujourdhui) };
   const p = programmeDuJour(lire(cle, null), etat);
   const texte = JSON.stringify(p);
   useEffect(() => { ecrire(cle, JSON.parse(texte)); }, [cle, texte]);
-  const taches = p.taches.map((t) => ({ ...t, ...avancement(t, etat) })), finies = taches.filter((t) => t.fait >= t.but).length;
-  const prochaine = taches.findIndex((t) => t.fait < t.but);
+  const pas = p.taches.map((brute) => {
+    const t = { ...brute, ...avancement(brute, etat) }, m = t.chapitre ? matiereDe(t.chapitre) : t.matiere ? matiere(t.matiere) : null;
+    return { ...t, ...TEXTES[t.type](t), m, id: `${t.type}-${t.chapitre ?? t.matiere}`, fini: t.fait >= t.but, enCours: t.fait, etat: { exos: t.type !== 'commencer' } };
+  });
+  // Le cours d'un chapitre et ses questions d'examen ne font qu'une ligne : elle montre l'étape où il en est.
+  const taches = [];
+  for (const t of pas) {
+    const avant = taches.at(-1);
+    if (t.type !== 'epreuve' || avant?.type !== 'commencer' || avant.chapitre !== t.chapitre) { taches.push(t); continue; }
+    taches[taches.length - 1] = { ...(avant.fini ? t : avant), id: avant.id, fait: avant.fait + t.fait, but: avant.but + t.but, fini: avant.fini && t.fini, resume: 'Cours, puis examen' };
+  }
+  return { aujourdhui, taches, finies: taches.filter((t) => t.fini).length, prochaine: taches.find((t) => !t.fini), heure: aujourdhui?.temps > 0 && aujourdhui.heure ? enHeure(aujourdhui.heure) : null };
+}
+
+export const Taches = ({ taches, prochaine }) => (
+  <ul className="j-taches">
+    {taches.map((t) => {
+      const dedans = <>
+        <span className="j-case" aria-hidden="true" />
+        <span><strong>{t.titre}</strong><small>{t.m && <b>{t.m.nom}</b>}{t.resume ?? t.action}</small></span>
+        <span className="j-fait">{t.fini ? 'Fait' : t.duree ?? `${t.fait} sur ${t.but}`}</span>
+      </>, classe = t.fini ? 'fini' : t === prochaine ? 'ici' : '';
+      return <li key={t.id} style={{ '--c': t.m?.couleur ?? 'var(--red)' }}>{t.fini && t.type === 'erreurs' ? <div className={classe}>{dedans}</div> : <Link to={t.lien} state={t.etat} className={classe}>{dedans}</Link>}</li>;
+    })}
+  </ul>
+);
+
+// Toutes les tâches du jour, sur la page du programme.
+export default function Jour({ plan }) {
+  const { aujourdhui, taches, finies, prochaine, heure } = useJour(plan);
   return (
-    <section className="s-programme" aria-labelledby="programme">
-      <p className="s-date">{new Date(maintenant).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
-      <h2 id="programme">{!taches.length ? 'Pas de travail prévu' : finies === taches.length ? 'Programme terminé. À demain !' : 'Ton programme'}</h2>
-      {aujourdhui?.heure && aujourdhui.temps > 0 && finies < taches.length && <p>Aujourd'hui, on commence à <b>{enHeure(aujourdhui.heure)}</b>.</p>}
-      {!taches.length && <p>C'est ton jour de repos. Tu peux quand même ouvrir un cahier.</p>}
+    <section aria-labelledby="programme">
+      <h2 id="programme">{!taches.length ? 'Aujourd\'hui, repos' : finies === taches.length ? 'Aujourd\'hui, tout est fait' : heure ? `Aujourd'hui, à ${heure}` : 'Aujourd\'hui'}</h2>
       {aujourdhui?.type === 'veille' && <p>Demain, c'est le BEPC. Prépare tes affaires et couche-toi tôt.</p>}
-      <ul>
-        {taches.map((t, i) => {
-          const [titre, raison, lien] = TEXTES[t.type](t, t.but), fini = t.fait >= t.but;
-          return (
-            <li key={`${t.type}-${t.chapitre ?? t.matiere}`} style={{ '--i': i }}>
-              <Link to={fini && t.type === 'erreurs' ? '/matieres' : lien} state={{ exos: t.type !== 'commencer' }} className={fini ? 'fini' : i === prochaine ? 'ici' : ''}>
-                <span className="s-case" aria-hidden="true" />
-                <span><strong>{titre}</strong><small>{raison}</small></span>
-                <span className="s-fait">{fini ? 'Fait' : t.type === 'examen' ? `${matiere(t.matiere).duree} min` : t.type === 'blanc' ? dureeBepc(matiere(t.matiere)) : `${t.fait} sur ${t.but}`}</span>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
+      {taches.length > 0 && <Taches taches={taches} prochaine={prochaine} />}
     </section>
   );
 }

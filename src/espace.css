@@ -5,8 +5,6 @@ main:has(.s-large){max-width:1120px}
 main button,main .bouton{transition:transform .15s,background-color .15s}:is(main button,main .bouton):active:not(:disabled){transform:translateY(2px)}
 
 /* Les cahiers */
-.s-accueil{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;align-items:center;margin-bottom:22px}
-.s-accueil h1{font-size:clamp(34px,5vw,56px);letter-spacing:-.025em;margin:0;overflow-wrap:anywhere}
 .s-jours{display:flex;align-items:center;margin:0;color:inherit;text-decoration:none;gap:14px;text-align:left}.s-jours strong{font:64px/1 "Patrick Hand",Andika,cursive;color:var(--red)}
 .s-jours span{font-weight:700;line-height:1.3}.s-jours small{display:block;font-weight:400;font-size:15px;text-decoration:underline}
 
@@ -33,40 +31,45 @@ main button,main .bouton{transition:transform .15s,background-color .15s}:is(mai
 .r-ligne{display:block;padding:6px 0 6px 12px;border-left:5px solid var(--c);text-decoration:none;color:inherit}.r-ligne+.r-ligne{margin-top:8px}
 .r-ligne strong{display:block;line-height:1.3}.r-ligne small{font-size:15px}
 
-/* Le programme du jour, écrit comme sur une page de cahier */
-.s-bureau{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,3.4vw,44px);align-items:start}
-.s-programme{padding:26px clamp(16px,2.6vw,32px) 14px 76px;border-radius:3px;background:linear-gradient(90deg,transparent 54px,var(--red) 54px 56px,transparent 56px),repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px),var(--paper);box-shadow:0 0 0 1px var(--line),0 22px 40px -24px #0a144080}
-.s-date{width:fit-content;margin:0 0 10px;font:27px/1.2 "Patrick Hand",Andika,cursive;border-bottom:2.5px solid var(--red)}.s-date::first-letter{text-transform:uppercase}
-.s-programme h2{font-size:clamp(25px,3vw,34px);letter-spacing:-.02em;margin:0 0 6px}
-.s-programme ul{list-style:none;margin:0;padding:0}
-.s-programme a{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:14px;align-items:center;min-height:76px;padding:12px 0;text-decoration:none}
-.s-programme li+li a{border-top:1.5px solid var(--line)}
-.s-programme strong{display:block;font-size:20px;line-height:1.25}.s-programme small{font-size:16px}
-.s-case{position:relative;width:30px;height:30px;border:2.5px solid var(--ink);border-radius:5px;background:var(--paper)}
-.fini .s-case::after{content:"";position:absolute;left:9px;top:-11px;width:12px;height:27px;border:solid var(--red);border-width:0 4px 4px 0;rotate:40deg}
-.s-programme .fini strong{font-weight:400}
-/* La prochaine chose à faire, surlignée */
-.s-programme .ici{margin-inline:-10px;padding-inline:10px;border-radius:12px;background:var(--jaune)}.s-programme .ici small::after{content:"Commence ici";display:table;margin-top:4px;padding:2px 12px;border-radius:20px;background:var(--btn);color:var(--btnt);font-weight:700;font-size:15px}
-.s-fait{font:24px/1 "Patrick Hand",Andika,cursive;white-space:nowrap}.fini .s-fait{color:var(--ok)}
-.s-cote{display:grid;gap:26px}.s-cote h2{margin:0 0 10px}.s-cote p{margin:8px 0 0}
-.s-semaine{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:380px}
-.s-semaine li{display:grid;justify-items:center;gap:4px;font-size:15px}
-.s-semaine i{position:relative;width:100%;max-width:44px;aspect-ratio:1;border-radius:6px;background:var(--soft)}
-.s-semaine .jour i{box-shadow:0 0 0 2px var(--ink)}.s-semaine .jour span{font-weight:700}
-.s-semaine .fait i::after{content:"";position:absolute;left:37%;top:14%;width:26%;height:52%;border:solid var(--red);border-width:0 3.5px 3.5px 0;rotate:40deg}
-.s-erreurs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 12px}.s-erreurs div{display:grid}.s-erreurs dt{font-size:16px}
-.s-erreurs dd{order:-1;margin:0;font:46px/1 "Patrick Hand",Andika,cursive}.s-erreurs .rouge{color:var(--red)}.s-erreurs .vert{color:var(--ok)}
-.s-titre{font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;margin:46px 0 6px}
+/* L'accueil de l'élève : une seule chose à faire, en grand, puis le reste */
+.db-tete{display:flex;gap:12px 24px;justify-content:space-between;align-items:center;margin-bottom:18px}
+.db-tete h1{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.02em;margin:0;overflow-wrap:anywhere}.db-tete p{margin:0}.db-tete p::first-letter{text-transform:uppercase}
+.db-rebours{flex:none;display:grid;justify-items:end;text-align:right;text-decoration:none;line-height:1.2}.db-rebours strong{font-size:clamp(32px,4vw,44px);line-height:1;letter-spacing:-.02em;color:var(--red)}.db-rebours span{font-size:15px;max-width:12ch}
+.db-grille{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
+.db-grille h2{font-size:22px;letter-spacing:-.01em;margin:0 0 10px}.db-grille>:first-child>h2{margin-top:34px}
+.db-main{padding:clamp(20px,3vw,34px);border-radius:18px;background:var(--cover);color:#fff}
+.db-main h2{font-size:clamp(27px,3.8vw,40px);line-height:1.14;letter-spacing:-.02em;margin:2px 0 6px;overflow-wrap:break-word;text-wrap:balance}.db-main p{margin:0;max-width:52ch}
+.db-main .bouton{min-height:56px;margin-top:20px;padding-inline:26px;font-size:19px}
+.db-pas{display:grid;gap:8px;margin-bottom:20px;font-size:16px}.db-pas i{display:flex;gap:5px}.db-pas b{flex:1;height:7px;border-radius:4px;background:#ffffff40}.db-pas .oui{background:#ffd95a}
+.db-uni{white-space:nowrap}
+.db-note{margin:-6px 0 12px;font-size:16px}
+.db-cote{display:grid;gap:30px}.db-cote p{margin:0}
+.db-lien{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--t1);text-underline-offset:4px}
+.db-avance i{display:block;height:10px;margin-top:8px;border-radius:5px;background:var(--soft);overflow:hidden}.db-avance i b{display:block;height:100%;border-radius:5px;background:var(--btn)}.db-avance span b{font-size:26px;line-height:1}
+.db-dates{margin:14px 0 4px}.db-dates div{padding:10px 0;border-top:1.5px solid var(--line)}.db-dates dt{font-size:15px}.db-dates dt::first-letter{text-transform:uppercase}.db-dates dd{margin:0;font-weight:700;line-height:1.35}
+.db-invite{padding:20px;border-radius:18px;background:var(--jaune)}.db-invite .bouton{margin-top:14px}
+.db-semaine{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:360px}
+.db-semaine li{display:grid;justify-items:center;gap:5px;font-size:15px}.db-semaine i{position:relative;width:100%;max-width:34px;aspect-ratio:1;border-radius:50%;background:var(--soft)}
+.db-semaine .jour{font-weight:700}.db-semaine .jour i{box-shadow:0 0 0 2px var(--fond),0 0 0 4px var(--btn)}
+:is(.db-semaine .fait i,.j-taches .fini .j-case){background:var(--ok);border-color:var(--ok)}
+:is(.db-semaine .fait i,.j-taches .fini .j-case)::after{content:"";position:absolute;left:36%;top:18%;width:26%;height:48%;border:solid var(--fond);border-width:0 3px 3px 0;rotate:40deg}
+
+/* Les tâches du jour */
+.j-taches{list-style:none;margin:0;padding:0 16px;border-radius:14px;background:var(--paper);box-shadow:0 0 0 1.5px var(--line)}
+.j-taches li+li{border-top:1.5px solid var(--line)}
+.j-taches :is(a,div){display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:14px;align-items:center;min-height:68px;padding:11px 0;text-decoration:none}
+.j-taches strong{display:block;line-height:1.3}.j-taches small{display:block;font-size:15px;line-height:1.35}.j-taches small b{font-weight:400}.j-taches small b::after{content:" · "}
+.j-case{position:relative;width:26px;height:26px;border:3px solid var(--c);border-radius:50%}
+.j-fait{font-size:15px;white-space:nowrap}.j-taches .fini strong{font-weight:400}.fini .j-fait{color:var(--ok);font-weight:700}
+.j-taches .ici .j-fait{padding:3px 12px;border-radius:20px;background:var(--btn);color:var(--btnt);font-weight:700}
+@media(hover:hover){.j-taches a:hover strong,.db-rebours:hover span{text-decoration:underline;text-underline-offset:3px}}
 .s-rappel{margin:16px 0}.s-fini .s-marques i{scale:1.6;margin-right:9px}.s-fini h1{font-size:clamp(32px,5vw,52px)}
 
-.s-etagere{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,1.3vw,16px)}
+.s-etagere{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .s-etagere>li{display:grid}
-.s-cahier{display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:252px;padding:22px 10px 14px 24px;border-radius:4px 14px 14px 4px;color:#fff;text-decoration:none;background:linear-gradient(90deg,#0004 0 12px,transparent 12px),repeating-linear-gradient(transparent 0 11px,#ffffff0d 11px 12px),var(--c);transition:translate .25s cubic-bezier(.2,.8,.3,1),rotate .25s}
-@media(hover:hover){.s-cahier:hover{translate:0 -8px;rotate:-1deg}}
-.s-etiquette{display:grid;padding:14px 8px 12px;border-radius:3px;background:#fffefa;color:#14205c;outline:1.5px solid #14205c55;outline-offset:-6px;text-align:center;line-height:1.2}
-.s-etiquette strong{font-size:14.5px}
-.s-etiquette b{font:21px/1.3 "Patrick Hand",Andika,cursive;color:#1d3fb0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.s-bas{display:grid;gap:2px;font-size:15px;line-height:1.35}.s-bas>:first-child{font-weight:700}.s-bas .s-jauge{margin-top:8px}
+.s-cahier{display:grid;align-content:space-between;gap:4px;min-height:128px;padding:16px;border-radius:14px;color:#fff;text-decoration:none;background:var(--c);transition:translate .2s}
+@media(hover:hover){.s-cahier:hover{translate:0 -4px}}
+.s-cahier strong{font-size:clamp(16.5px,1.6vw,19px);line-height:1.2;overflow-wrap:break-word}.s-cahier span{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:15px;line-height:1.3;align-self:end}.s-cahier .icone{width:18px;height:18px}.s-cahier .s-jauge{margin-top:4px}
 
 /* Une matière */
 .s-couverture{position:relative;display:grid;justify-items:start;gap:10px;padding:clamp(26px,5vw,52px) clamp(20px,5vw,52px) clamp(24px,4vw,40px) calc(clamp(20px,5vw,52px) + 20px);border-radius:4px 16px 16px 4px;color:#fff;background:linear-gradient(90deg,#0004 0 20px,transparent 20px),repeating-linear-gradient(transparent 0 11px,#ffffff0d 11px 12px),var(--c)}
@@ -174,7 +177,6 @@ main button,main .bouton{transition:transform .15s,background-color .15s}:is(mai
 .s-papier{font-style:italic}.s-senoter{margin:18px 0 0;padding:14px 16px;border:2px solid var(--ink);border-radius:8px}.s-senoter legend{padding:0 6px;font-weight:700}.s-senoter [aria-pressed=true]{background:var(--btn);color:var(--btnt)}
 .s-numeros .attente{border-style:dashed}.s-essais h2{margin:26px 0 6px}.s-essais ol{margin:0;padding-left:1.4em}
 .tab{border-collapse:collapse;margin:12px 0;font-size:16px}.tab :is(th,td){padding:6px 9px;border:1.5px solid var(--ink);text-align:center;white-space:nowrap}.tab th{text-align:left;background:var(--soft)}
-.s-essai{margin:0 0 14px;padding:8px 12px;border:1.5px dashed var(--ink);font-size:15px}
 .s-ensemble{padding:18px 18px 22px;border:2px solid var(--ink);border-radius:8px}.s-ensemble h2{margin-top:0}.s-ensemble button{margin-top:6px}.s-cours .s-ensemble .etapes{list-style:decimal;padding-left:1.5em}.s-cours .s-ensemble .etapes li{display:list-item}
 .e-dessin{max-width:300px!important;margin:10px 0 4px!important}
 @media(max-width:480px){.e-dessin{width:calc(100% + 34px)!important;margin-left:-34px!important}}
@@ -188,12 +190,9 @@ main button,main .bouton{transition:transform .15s,background-color .15s}:is(mai
 .s-note svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.s-note path{fill:none;stroke:var(--red);stroke-width:4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
 .s-mot{font-size:22px;margin:0}.s-resultat h2{margin-top:16px}
 
-@media(max-width:1000px){.s-etagere{grid-template-columns:repeat(3,minmax(0,1fr))}.s-cahier{min-height:216px}}
 @media(max-width:700px){
-  .s-bureau{grid-template-columns:minmax(0,1fr)}
+  .db-grille{grid-template-columns:minmax(0,1fr)}.db-main{margin-inline:-4px}.db-main .bouton{width:100%}
   .s-mince{padding-block:14px 16px}.s-mince p{font-size:15px}
-  .s-programme{padding:20px 14px 8px 40px;background:linear-gradient(90deg,transparent 24px,var(--red) 24px 26px,transparent 26px),repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px),var(--paper)}
-  .s-programme a{gap:12px}.s-programme strong{font-size:18px}.s-fait{font-size:21px}
   .s-etagere{grid-template-columns:repeat(2,minmax(0,1fr))}
   .s-sommaire :is(a,.s-attente){grid-template-columns:36px minmax(0,1fr)}.s-sommaire :is(a,.s-attente)>:last-child{grid-column:2}
   .s-chapitre .s-sommaire a{grid-template-columns:26px minmax(0,1fr) auto}.s-chapitre .s-sommaire a>:last-child{grid-column:auto}
@@ -202,16 +201,10 @@ main button,main .bouton{transition:transform .15s,background-color .15s}:is(mai
   .s-resultat{grid-template-columns:minmax(0,1fr);justify-items:start}
 }
 @media(max-width:400px){.s-note{padding-inline:30px;font-size:80px}.s-note small{font-size:34px}}
-@media(max-width:350px){.s-cahier{padding-right:6px;padding-left:18px}.s-etiquette{padding-inline:4px}.s-etiquette strong{font-size:13px}}
 
 @media(prefers-reduced-motion:no-preference){
-  .s-entree>li{animation:s-donne .6s calc(var(--i)*70ms) backwards cubic-bezier(.2,.9,.3,1)}
-  .s-accueil>*{animation:s-monte .5s backwards ease-out}
-  .s-programme{animation:s-monte .5s .08s backwards ease-out}.s-cote>*{animation:s-monte .5s .2s backwards ease-out}
-  .s-date{animation:s-ecrit .6s .35s backwards linear}
-  .s-programme li{animation:s-monte .4s calc(.3s + var(--i)*90ms) backwards ease-out}
-  .fini .s-case::after{animation:s-coche .35s .8s backwards cubic-bezier(.3,1.8,.5,1)}
-  .s-semaine .fait i::after{animation:s-coche .3s calc(.5s + var(--i)*70ms) backwards cubic-bezier(.3,1.8,.5,1)}
+  .s-entree>li{animation:s-monte .4s calc(var(--i)*50ms) backwards ease-out}
+  .db-main{animation:s-monte .4s backwards ease-out}
   .s-jauge b{animation:s-remplit .8s .35s backwards cubic-bezier(.2,.8,.3,1);transform-origin:left}
   .s-sommaire li{animation:s-monte .45s calc(.12s + var(--i)*50ms) backwards ease-out}
   .s-chapitre .s-sommaire li{animation:none}
@@ -235,7 +228,6 @@ main button,main .bouton{transition:transform .15s,background-color .15s}:is(mai
 ::view-transition-old(cahier){animation-duration:.2s}
 @keyframes l-glisse{from{opacity:.3;transform:translateX(24px)}}
 @keyframes s-monte{from{opacity:0;transform:translateY(20px)}}
-@keyframes s-donne{from{opacity:0;transform:translateY(80px) rotate(7deg)}}
 @keyframes s-pose{from{opacity:0;translate:-30px 50px;rotate:-14deg}}
 @keyframes s-tend{from{scale:1 0}}
 @keyframes s-remplit{from{scale:0 1}}

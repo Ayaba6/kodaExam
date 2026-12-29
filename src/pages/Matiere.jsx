@@ -34,7 +34,7 @@ export default function Matiere() {
   };
   return (
     <>
-      <p className="retour"><Link to="/matieres" onClick={ouvrir('/matieres', m.id)}>Matières</Link></p>
+      <p className="retour"><Link to="/matieres" onClick={ouvrir('/matieres', m.id)}>Accueil</Link></p>
       <div className="s-couverture" data-cahier={m.id} style={{ '--c': m.couleur }}>
         <h1>{m.nom}</h1>
         <p>{commences ? `${commences} ${mot}${commences > 1 ? 's' : ''} ${mot === 'leçon' ? 'commencée' : 'commencé'}${commences > 1 ? 's' : ''} sur ${m.chapitres.length}` : `${m.chapitres.length} ${mot}s`}</p>

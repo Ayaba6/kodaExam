@@ -6,8 +6,8 @@ import { AFRIQUE, BURKINA, ligne, morceaux, ouest, placer, sur, tous, zone } fro
 
 const grand = (x) => nb(x).replace(/\B(?=(\d{3})+$)/g, ' ');
 const duree = (dire) => Math.ceil((0.9 + dire.length * 0.068) * 2) / 2; // le temps de lire la phrase
-const demo = (...l) => l.map(([dire, vers]) => ({ d: duree(dire), dire, vers }));
-const explorer = (dedans, lieux, { intro, ...reste }) => explorerSvt(dedans, lieux, { nom: 'endroit de la carte', depart: reste.missions[0][1] ? 0 : 1, ...reste, intro: intro.map(([dire, n]) => [duree(dire), dire, n]) });
+export const demo = (...l) => l.map(([dire, vers]) => ({ d: duree(dire), dire, vers }));
+export const explorer = (dedans, lieux, { intro, ...reste }) => explorerSvt(dedans, lieux, { nom: 'endroit de la carte', depart: reste.missions[0][1] ? 0 : 1, ...reste, intro: intro.map(([dire, n]) => [duree(dire), dire, n]) });
 // Une carte : lieux = [nom, longitude, latitude, rôle].
 const atlas = (carte, dedans, lieux, reste) => explorer(dedans, lieux.map(([nom, lon, lat, role]) => [nom, ...sur(carte, lon, lat), role]), reste);
 const etape = (n) => (x) => ({ k: ((x - 38) / 244) * (n - 1) });
@@ -20,7 +20,7 @@ const frise = (dates, { intro, missions }) => ({
   intro: demo(...intro.map(([dire, k]) => [dire, { k }])), missions: missions.map(([dire, n, bravo]) => ({ dire, ok: ({ k }) => k === n, bravo })),
 });
 // Des cartes à ranger : cases = [nom, sens], cartes = [ligne 1, ligne 2, rang de la case, bravo]. Le point part de la carte.
-const ranger = (cases, cartes, dire = 'Range cette carte dans la bonne case.') => {
+export const ranger = (cases, cartes, dire = 'Range cette carte dans la bonne case.') => {
   const w = 304 / cases.length, X = (k) => 8 + w * (k - 0.5);
   return {
     depart: { k: 0 }, reglages: { k: [0, cases.length, 1, 'case choisie'] }, sens: 'libre',
@@ -33,7 +33,7 @@ const ranger = (cases, cartes, dire = 'Range cette carte dans la bonne case.') =
 };
 
 // De petits dessins, posés autour du point (x, y).
-const homme = (x, y, e = 1, c = 'trait') => `<g transform="translate(${nb(x).replace(',', '.')} ${nb(y).replace(',', '.')}) scale(${e})">${rond(0, -16, 6, c)}${chemin('M0 -10V6M-8 -4L0 -7L8 -4M-7 18L0 6L7 18', c)}</g>`;
+export const homme = (x, y, e = 1, c = 'trait') => `<g transform="translate(${nb(x).replace(',', '.')} ${nb(y).replace(',', '.')}) scale(${e})">${rond(0, -16, 6, c)}${chemin('M0 -10V6M-8 -4L0 -7L8 -4M-7 18L0 6L7 18', c)}</g>`;
 const foule = (n, x, y, e = 1, c = 'trait', dx = 20) => Array.from({ length: n }, (_, i) => homme(x + dx * (i - (n - 1) / 2), y, e, c)).join('');
 const drapeau = (x, y, a = 'f1', b = 'f2') => l(x - 26, y - 34, x - 26, y + 34, 'trait epais') + r(x - 24, y - 32, 52, 17, a) + r(x - 24, y - 15, 52, 17, b);
 const traite = (x, y) => r(x - 24, y - 34, 48, 66, 'case') + [0, 1, 2, 3].map((i) => l(x - 16, y - 22 + 11 * i, x + 16, y - 22 + 11 * i, 'c1')).join('') + rond(x + 12, y + 24, 7, 'f2');

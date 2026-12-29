@@ -5,6 +5,7 @@ import { dire as direMaths } from './voix.js';
 import { direPc } from '../pc/voix.js';
 import { direSvt } from '../svt/voix.js';
 import { direHg } from '../hg/voix.js';
+import { direFr } from '../fr/voix.js';
 
 // La leçon du prof : des passages { page, titre, dit, ecrit, traits }.
 // La voix lit « dit » pendant que la main trace « traits ». « ecrit » est la phrase affichée, si elle diffère.
@@ -70,7 +71,7 @@ function figure(svg) {
 
 // Toute correction détaillée devient une leçon : le titre de l'étape, chaque calcul, puis le dessin et la raison.
 function leconEtapes(id, ex, lire) {
-  const l = [], n = ex.s.length, dire = id.startsWith('pc-') ? direPc : id.startsWith('svt-') ? direSvt : id.startsWith('hg-') ? direHg : direMaths;
+  const l = [], n = ex.s.length, dire = id.startsWith('pc-') ? direPc : id.startsWith('svt-') ? direSvt : id.startsWith('hg-') ? direHg : id.startsWith('fr-') ? direFr : direMaths;
   let page = 1, y = 0;
   // Une phrase s'affiche avec les signes de maths, et se dit avec des mots.
   // Une longue parole est dite en plusieurs fois : le texte tient en trois lignes, et les boutons ne bougent pas.
@@ -111,7 +112,8 @@ function leconEtapes(id, ex, lire) {
 
 // La leçon d'un exercice, ou rien s'il n'a pas d'étapes détaillées. Avec « lire », le prof lit d'abord la question.
 export function leconDe(id, ex, lire = false) {
-  if (typeof ex.s[0] === 'string') return null;
+  // Une rédaction ou une dictée se corrige avec sa grille, pas au tableau.
+  if (typeof ex.s[0] === 'string' || ex.sujets || ex.dictee) return null;
   const n = [...ex.q.matchAll(/"r">(\d+)</g)].map((x) => +x[1]);
   if (id === 'racines' && !ex.qcm && n.length === 2 && ex.q.startsWith('Calcule')) return leconRacines(...n);
   if (id === 'racines' && !ex.qcm && n.length === 1 && ex.q.startsWith('Écris')) return leconRacine(n[0]);

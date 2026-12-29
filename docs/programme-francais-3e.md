@@ -1,6 +1,6 @@
 # Français 3e : le programme, les sujets et le plan de l'appli
 
-État au 28 décembre 2026 : recherche faite, les 36 chapitres sont écrits. Les 12 sujets « D'après le BEPC » sont écrits (`src/fr/annales1.js`, `annales2.js`, `sujets.js`). Restent 10 mélangés et 18 Kodaexam.
+État au 29 décembre 2026 : recherche faite, les 36 chapitres sont écrits. Les 40 examens blancs sont écrits : 12 « D'après le BEPC » (`src/fr/annales1.js`, `annales2.js`), 10 mélangés (`sujets.js`) et 18 Kodaexam (`kodaexam1.js` à `kodaexam3.js`). Reste la relecture par un professeur de français.
 
 ## Le programme officiel
 
@@ -100,7 +100,7 @@ Rédaction, 16 sujets proposés en 8 ans au 1er tour : **argumentation 6, dialog
 ## Le plan : 40 examens blancs
 
 - **12** d'après les années passées : 8 du 1er tour, 4 du 2nd tour.
-- **10** mélangés.
+- **10** mélangés : 7 du 1er tour, 3 du 2nd tour. La compréhension reste avec son texte. Les autres questions viennent d'au moins 3 années.
 - **18** sujets Kodaexam : 13 au format 2026, 5 au format du 2nd tour.
 
 On reprend le plan, les notions et les points. **On ne copie pas les textes** : ils sont tirés de livres protégés. Chaque examen aura un texte écrit par Kodaexam, avec des personnages et des lieux d'ici.

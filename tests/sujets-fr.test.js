@@ -11,17 +11,17 @@ const { EXAMENS, FAMILLES, SUJETS, composerSujet } = BLANCS.francais, m = MATIER
 const tous = EXAMENS.map((e) => [e, composerSujet(e.id).map((q) => ({ ...q, ex: creer(q.id, q.graine) }))]);
 const somme = (l) => Math.round(l.reduce((t, x) => t + x, 0) * 100) / 100, nu = (t) => t.replace(/<[^>]+>/g, '');
 
-test('12 examens de français, tous prêts', () => {
+test('40 examens de français, tous prêts', () => {
   assert.equal(new Set(EXAMENS.map((x) => x.id)).size, m.sujets);
   assert.deepEqual(Object.keys(SUJETS).sort(), EXAMENS.map((x) => x.id).sort());
-  assert.deepEqual(FAMILLES.map(([t]) => EXAMENS.filter((x) => x.type === t).length), [12]);
+  assert.deepEqual(FAMILLES.map(([t]) => EXAMENS.filter((x) => x.type === t).length), [12, 10, 18]);
   assert.equal(relireBlanc('fr-2025-1', 0).q, SUJETS['fr-2025-1'][0].questions[0].q);
 });
 
 test('français : les points de chaque partie sont ceux du BEPC', () => {
   for (const [{ id, total }] of tous) {
     const points = SUJETS[id].map((p) => somme(p.questions.map((q) => q.points)));
-    assert.deepEqual(points, id === 'fr-2026-1' ? [6, 10, 10, 4, 10, 20] : total === 100 && id.endsWith('-1') ? [20, 20, 20, 10, 30] : [30, 30, 40], id);
+    assert.deepEqual(points, total === 60 ? [6, 10, 10, 4, 10, 20] : SUJETS[id][0].titre === 'Dictée' ? [20, 20, 20, 10, 30] : [30, 30, 40], id);
     assert.equal(somme(points), total, id);
   }
 });
@@ -81,7 +81,7 @@ test('français : rédactions avec plan, exemple de copie et grille qui fait le 
 
 test('français : dictées en morceaux courts, mots difficiles présents dans le texte', () => {
   const dictees = tous.flatMap(([, l]) => l.filter((q) => q.ex.dictee).map((q) => q.ex));
-  assert.equal(dictees.length, 7); assert.equal(new Set(dictees.map((d) => d.dictee[0])).size, 7);
+  assert.equal(dictees.length, 14); assert.equal(new Set(dictees.map((d) => d.dictee[0])).size, 7);
   for (const d of dictees) {
     const texte = d.dictee.join(' '), mots = texte.split(' ').length;
     assert.ok(mots >= 60 && mots <= 110, `${d.q} : ${mots} mots`); assert.ok(d.dictee.every((x) => x.split(' ').length <= 12), d.q);
@@ -90,9 +90,27 @@ test('français : dictées en morceaux courts, mots difficiles présents dans le
 });
 
 test('français : corrections courtes, sans texte cassé, énoncés jamais repris', () => {
-  const textes = new Set(EXAMENS.map(({ id }) => SUJETS[id].find((p) => p.contexte).contexte)); assert.equal(textes.size, 12);
+  const textes = new Set(EXAMENS.map(({ id }) => SUJETS[id].find((p) => p.contexte).contexte)); assert.equal(textes.size, 30);
   for (const [, l] of tous) for (const { ex, graine } of l) {
     assert.doesNotMatch(JSON.stringify([ex.q, ex.a, ex.s, ex.sujets ?? '']), /undefined|NaN|\[object|null/, graine);
     for (const { faire, pourquoi = '' } of ex.s) assert.ok(nu(pourquoi).length <= 95, `${graine}, « ${faire} » : ${pourquoi}`);
   }
+});
+
+test('français : un sujet mélangé vient de plusieurs années, sans question en double', () => {
+  const vues = {};
+  for (const { id, type } of EXAMENS) {
+    const l = SUJETS[id].flatMap((p) => p.questions.map((q) => [p.titre, q]));
+    if (type !== 'melange') continue;
+    assert.ok(l.every(([, q]) => /^fr-\d{4}-[12]$/.test(q.source)), id); assert.ok(new Set(l.map(([, q]) => q.source)).size >= 3, id);
+    assert.equal(new Set(l.map(([, q]) => q.q + q.a)).size, l.length, id);
+    for (const [partie, q] of l) if (['Grammaire', 'Vocabulaire'].includes(partie)) { const c = q.source + q.q + q.a; vues[c] = (vues[c] ?? 0) + 1; }
+  }
+  assert.ok(Object.values(vues).every((n) => n <= 3), 'question trop répétée');
+});
+
+test('français : les questions des sujets Kodaexam ne sont dans aucun autre examen', () => {
+  const cle = (q) => q.sujets ? q.sujets.map((s) => s.consigne ?? s.modele.join()).join() + q.q : q.q + q.a + JSON.stringify(q.sel ?? ''), ailleurs = new Set(EXAMENS.filter((x) => x.type === 'annales').flatMap(({ id }) => SUJETS[id].flatMap((p) => p.questions.map(cle))));
+  const ici = EXAMENS.filter((x) => x.type === 'kodaexam').flatMap(({ id }) => SUJETS[id].flatMap((p) => p.questions.map(cle)));
+  assert.deepEqual(ici.filter((c, i) => ailleurs.has(c) || ici.indexOf(c) !== i), []);
 });

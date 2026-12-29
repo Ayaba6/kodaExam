@@ -45,7 +45,7 @@ export const MATIERES = [
     ['svt-microbes', 'Les microbes'], ['svt-infection', 'De la plaie à l\'infection'], ['svt-immunite', 'Comment le corps se défend'], ['svt-maladies', 'Paludisme, VIH et autres maladies'], ['svt-vaccins', 'Sérum et vaccins'],
     ['svt-alcool', 'Alcoolisme'], ['svt-tabac', 'Tabagisme'], ['svt-drogues', 'Autres drogues']) },
   // Le plan du programme officiel (docs/programme-francais-3e.md) : grammaire, conjugaison, orthographe, vocabulaire, lire, écrire.
-  { id: 'francais', nom: 'Français', couleur: '#b81f63', duree: 30, bepc: 120, durees: '1 h 30 à 2 h 30', sujets: 12, consigne: '', libre: 'fr-participe', chapitres: ch(
+  { id: 'francais', nom: 'Français', couleur: '#b81f63', duree: 30, bepc: 120, durees: '1 h 30 à 2 h 30', sujets: 40, consigne: '', libre: 'fr-participe', chapitres: ch(
     ['fr-nature', 'La nature des mots'], ['fr-fonctions', 'La fonction des mots'], ['fr-expansions', 'Développer un groupe nominal'], ['fr-phrases', 'Types et formes de phrases'], ['fr-registres', 'Les registres de langue'], ['fr-voix', 'Voix active et voix passive'], ['fr-relief', 'La mise en relief'],
     ['fr-degres', 'Les degrés de l\'adjectif'], ['fr-pronoms', 'Remplacer par un pronom'], ['fr-propositions', 'Propositions subordonnées'], ['fr-circonstances', 'Cause, but, conséquence, opposition'], ['fr-transformer', 'Du groupe nominal à la subordonnée'], ['fr-discours', 'Discours direct et indirect'],
     ['fr-conjugaison', 'Modes et temps'], ['fr-composes', 'Les temps composés'], ['fr-modes', 'Conditionnel, subjonctif, impératif'], ['fr-valeurs', 'Bien choisir le temps d\'un récit'],

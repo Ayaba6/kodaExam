@@ -36,16 +36,21 @@ export function nature(p, l, natures = [], fonctions = []) {
 
 // La rédaction : l'élève écrit sur sa feuille, puis se note avec la grille de son sujet.
 const FIN = (n, orthographe, presentation) => [['Conclusion', n, 'Elle finit le texte et ne répète pas l\'introduction.'], ['Orthographe et phrases', orthographe, 'Moins de 5 fautes : tout. De 5 à 10 : la moitié. Plus de 10 : rien.'], ['Présentation', presentation, 'Copie propre, un paragraphe par idée, une vingtaine de lignes.']];
+// g : vrai pour une rédaction sur 30, faux pour une rédaction sur 20 (format 2026).
+const fin = (g) => (g ? FIN(4, 5, 2) : FIN(3, 3, 1));
 export const GRILLES = {
-  argument: ['fr-argumenter', (g) => [['Introduction', g ? 4 : 3, 'Elle donne le sujet, puis ton avis.'], ...[1, 2, 3].map((n) => [`Idée ${n}`, g ? 4 : 3, 'Elle est claire et elle a un exemple.']), ['Mots de liaison', g ? 3 : 1, 'D\'abord, ensuite, enfin, donc…'], ...(g ? FIN(4, 5, 2) : FIN(3, 3, 1))]],
-  causes: ['fr-argumenter', () => [['Introduction', 4, 'Elle donne le sujet et montre que c\'est un problème.'], ...['Cause 1', 'Cause 2', 'Solution 1', 'Solution 2'].map((t) => [t, 3, 'Elle est claire et expliquée.']), ['Mots de liaison', 3, 'D\'abord, ensuite, enfin, donc…'], ...FIN(4, 5, 2)]],
-  dialogue: ['fr-debat', () => [['Introduction', 4, 'On sait qui parle, où, et de quoi.'], ['Nombre de répliques', 4, 'Chaque personne parle au moins autant de fois que demandé.'], ['Des raisons', 8, 'Chacun explique, et répond à l\'autre.'], ['Forme du dialogue', 3, 'Tirets, guillemets et verbes de parole.'], ...FIN(4, 5, 2)]],
-  recit: ['fr-suite', () => [['Introduction', 4, 'On sait qui, où et quand.'], ['Les actions', 6, 'Elles se suivent dans un ordre clair.'], ['Ce que le sujet demande', 6, 'Relis la consigne : tout y est.'], ['Les temps', 3, 'Imparfait pour le décor, passé simple ou passé composé pour les actions.'], ...FIN(4, 5, 2)]],
-  portrait: ['fr-portrait', (g) => [['Introduction', g ? 4 : 3, 'On sait qui est la personne et comment tu la connais.'], ['Portrait physique', g ? 5 : 3, 'Taille, visage, démarche, vêtements.'], ['Portrait moral', g ? 7 : 5, 'Chaque qualité est prouvée par une action.'], ['Verbes précis', g ? 3 : 2, 'Pas seulement « être » et « avoir ».'], ...(g ? FIN(4, 5, 2) : FIN(3, 3, 1))]],
-  suite: ['fr-suite', () => [['Le début', 4, 'Il part de la dernière phrase du texte.'], ['Personnages et lieu', 5, 'Ce sont ceux du texte.'], ['Les temps', 4, 'Passé simple et imparfait, comme dans le texte.'], ['Les actions', 6, 'Il se passe quelque chose, dans un ordre clair.'], ...FIN(4, 5, 2)]],
+  argument: ['fr-argumenter', (g) => [['Introduction', g ? 4 : 3, 'Elle donne le sujet, puis ton avis.'], ...[1, 2, 3].map((n) => [`Idée ${n}`, g ? 4 : 3, 'Elle est claire et elle a un exemple.']), ['Mots de liaison', g ? 3 : 1, 'D\'abord, ensuite, enfin, donc…'], ...fin(g)]],
+  causes: ['fr-argumenter', (g) => [['Introduction', g ? 4 : 3, 'Elle donne le sujet et montre que c\'est un problème.'], ...['Cause 1', 'Cause 2', 'Solution 1', 'Solution 2'].map((t) => [t, g ? 3 : 2, 'Elle est claire et expliquée.']), ['Mots de liaison', g ? 3 : 2, 'D\'abord, ensuite, enfin, donc…'], ...fin(g)]],
+  dialogue: ['fr-debat', (g) => [['Introduction', g ? 4 : 3, 'On sait qui parle, où, et de quoi.'], ['Nombre de répliques', g ? 4 : 2, 'Chaque personne parle au moins autant de fois que demandé.'], ['Des raisons', g ? 8 : 5, 'Chacun explique, et répond à l\'autre.'], ['Forme du dialogue', 3, 'Tirets, guillemets et verbes de parole.'], ...fin(g)]],
+  recit: ['fr-suite', (g) => [['Introduction', g ? 4 : 3, 'On sait qui, où et quand.'], ['Les actions', g ? 6 : 4, 'Elles se suivent dans un ordre clair.'], ['Ce que le sujet demande', g ? 6 : 4, 'Relis la consigne : tout y est.'], ['Les temps', g ? 3 : 2, 'Imparfait pour le décor, passé simple ou passé composé pour les actions.'], ...fin(g)]],
+  scene: ['fr-dialogue', (g) => [['Introduction', g ? 4 : 3, 'On sait qui, où et quand.'], ['Les actions', g ? 6 : 4, 'Elles se suivent dans un ordre clair.'], ['Le dialogue', g ? 6 : 4, 'Il fait avancer l\'histoire. Tirets et guillemets sont bien placés.'], ['Les temps', g ? 3 : 2, 'Le récit est au passé, les paroles sont au présent.'], ...fin(g)]],
+  portrait: ['fr-portrait', (g) => [['Introduction', g ? 4 : 3, 'On sait qui est la personne et comment tu la connais.'], ['Portrait physique', g ? 5 : 3, 'Taille, visage, démarche, vêtements.'], ['Portrait moral', g ? 7 : 5, 'Chaque qualité est prouvée par une action.'], ['Verbes précis', g ? 3 : 2, 'Pas seulement « être » et « avoir ».'], ...fin(g)]],
+  suite: ['fr-suite', (g) => [['Le début', g ? 4 : 3, 'Il part de la dernière phrase du texte.'], ['Personnages et lieu', g ? 5 : 3, 'Ce sont ceux du texte.'], ['Les temps', g ? 4 : 3, 'Les mêmes que dans le texte.'], ['Les actions', g ? 6 : 4, 'Il se passe quelque chose, dans un ordre clair.'], ...fin(g)]],
+  lettre: ['fr-lettre', (g) => [['Lieu, date, salutation', g ? 4 : 3, 'En haut : le lieu et la date. Puis « Chère… », « Cher… ».'], ['Pourquoi tu écris', g ? 4 : 2, 'On le comprend dès les premières lignes.'], ['Ce que tu racontes', g ? 8 : 6, 'Tout ce que le sujet demande y est.'], ['Formule de fin et signature', g ? 3 : 2, '« Je t\'embrasse », puis ton prénom.'], ...fin(g)]],
+  officielle: ['fr-lettre-officielle', (g) => [['Présentation de la lettre', g ? 4 : 3, 'Expéditeur, lieu, date, destinataire et objet.'], ['Ta demande', g ? 4 : 2, 'Elle est claire et polie.'], ['Tes raisons', g ? 8 : 6, 'Au moins deux raisons, avec un exemple.'], ['Formule de politesse', g ? 3 : 2, 'Complète, avec le même titre qu\'au début.'], ...fin(g)]],
 };
 // sujets : [{ type, titre, consigne, plan, modele }]. points : 30, ou 20 en 2026.
-export const rediger = (points, sujets, consigne = 'Choisis un seul des deux sujets. Écris environ 200 mots, soit 20 lignes.') => question(GRILLES[sujets[0].type][0].slice(3), points, {
+export const rediger = (points, sujets, consigne = points === 30 ? 'Choisis un seul des deux sujets. Écris environ 200 mots, soit 20 lignes.' : 'Choisis un seul des deux sujets. Écris 20 à 25 lignes, soit 200 à 250 mots.') => question(GRILLES[sujets[0].type][0].slice(3), points, {
   trace: true, q: `<p>${consigne}</p>${sujets.map((x, i) => `<p><b>Sujet ${i + 1}.</b> ${x.consigne}</p>`).join('')}`,
   sujets: sujets.map((x) => ({ titre: x.titre, chapitre: GRILLES[x.type][0], plan: x.plan, modele: x.modele, grille: GRILLES[x.type][1](points === 30) })),
   s: [E('Vérifie ton plan', undefined, 'Choisis ton sujet ci-dessous : tu verras le plan, un exemple et la grille.')],
@@ -60,3 +65,14 @@ export const dicter = (titre, texte, difficiles) => question('dictee', 20, {
   trace: true, q: `<b>${titre}</b>. Écoute et écris sur ta feuille.`, dictee: texte.split('|').map((x) => x.trim()),
   s: [E('Compare avec le texte', texte.replace(/\s*\|\s*/g, ' ')), E('Les mots difficiles', difficiles.map(([m, r]) => `<b>${m}</b> : ${r}`), 'Souligne tes fautes, puis compte-les.')],
 });
+
+// Raccourcis des sujets Kodaexam. total : les points, partagés entre les lignes. Une ligne : [début, réponse, pourquoi].
+// Réponse à écrire : 'forme|autre forme'. Réponse à choisir : [bonne, fausses…].
+export const partage = (chapitre, total, q, l) => lignes(chapitre, q, l.map(([t, r, pourquoi]) => [total / l.length, t, typeof r === 'string' ? ecrit(...r.split('|')) : r, pourquoi]));
+export const titrer = ([bon, ...faux], [raison, ...fausses], pourquoi) => lignes('comprendre', 'Donne un autre titre au texte.', [[1, 'Le meilleur titre :', [bon, ...faux], 'Un bon titre dit l\'idée principale.'], [2, 'La raison :', [raison, ...fausses], pourquoi]]);
+export const prouver = ([a, b], q, reponse, idee, passages, pourquoi) => lignes('comprendre', q, [[a, 'Réponse :', reponse ? ['Oui', 'Non'] : ['Non', 'Oui'], idee], [b, 'Passage qui le prouve :', passages, pourquoi]]);
+// Un sujet au format 2026. Les parties : orthographe, grammaire, vocabulaire, conjugaison, compréhension, puis deux sujets de rédaction.
+export const nouveau = (titre, texte, o, g, v, j, c, r) => () => ({ titre, texte, parties: [['Orthographe', o], ['Grammaire', g], ['Vocabulaire', v], ['Conjugaison', j], ['Compréhension', c], ['Rédaction', [rediger(20, r)]]] });
+// Un sujet au format du 2nd tour.
+export const second = (titre, texte, g, v, c) => () => ({ titre, texte, parties: [['Grammaire', g], ['Vocabulaire', v], ['Compréhension', c]] });
+export const texte = (...l) => l.map((t) => `<p>${t}</p>`).join('');

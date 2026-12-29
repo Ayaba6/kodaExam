@@ -122,3 +122,5 @@ On reprend le plan, les notions et les points. **On ne copie pas les textes** : 
 L'élève écrit le writing sur sa feuille, puis coche une grille et lit un modèle. **Prof animé, fait le 29 décembre 2026** : il explique en français, et une voix anglaise lit les mots et les phrases en anglais. Sans voix anglaise sur le téléphone, il laisse l'élève lire ces mots.
 
 Un professeur d'anglais doit relire.
+
+**Dessins à toucher et films, faits le 29 décembre 2026** : un dessin par chapitre (36) et 7 films (questions, passif, relatifs, present perfect, modaux, discours rapporté, conditionnels). À faire relire par un professeur d'anglais.

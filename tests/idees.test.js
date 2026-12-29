@@ -6,8 +6,8 @@ import { MATIERES } from '../src/matieres/liste.js';
 const nu = (h) => h.replace(/<\/?[a-z][^>]*>/g, '');
 const toutes = (idee) => positions(idee);
 
-test('chaque leçon des cinq matières prêtes a son idée à toucher', () => {
-  assert.deepEqual(Object.keys(IDEES).sort(), MATIERES.filter((m) => m.sujets && m.id !== 'anglais').flatMap((m) => m.chapitres).map((c) => c.id).sort());
+test('chaque leçon des six matières a son idée à toucher', () => {
+  assert.deepEqual(Object.keys(IDEES).sort(), MATIERES.filter((m) => m.sujets).flatMap((m) => m.chapitres).map((c) => c.id).sort());
 });
 
 test('tous les dessins et toutes les phrases sont propres, partout', () => {
@@ -78,4 +78,9 @@ test('les films sont courts, lisibles et propres à chaque instant', () => {
       }
     });
   }
+});
+
+// « fin » est le pas d'arrondi : trop grand, le film montrerait une autre étape que celle de la phrase.
+test('à la fin de chaque phrase, un film qui bouge montre ce qui est annoncé', () => {
+  for (const [id, { style, phrases, fin }] of Object.entries(FILMS)) if (style === 'bouge') for (const { dire, vers } of phrases) for (const [k, a] of Object.entries(vers)) assert.ok(Math.abs(Math.round(a / fin[k]) * fin[k] - a) < 1e-6, `${id} : ${k} n'arrive pas à ${a} (${dire})`);
 });

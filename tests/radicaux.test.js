@@ -1,6 +1,7 @@
 // Chapitre 2 de maths : la réponse est contrôlée en calculant la valeur de l'énoncé, sans refaire le raisonnement du générateur.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import './tout.js';
 import { creer } from '../src/matieres/contenu.js';
 import { MATIERES } from '../src/matieres/liste.js';
 import { RADICAUX } from '../src/maths/radicaux.js';

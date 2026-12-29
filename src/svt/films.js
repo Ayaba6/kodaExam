@@ -1,5 +1,4 @@
-import { bouge, construit } from '../maths/idees/films.js';
-import { chemin, fleche, l, r, rond, t } from '../maths/idees/traits.js';
+import { bouge, construit, chemin, fleche, l, r, rond, t } from '../maths/idees/traits.js';
 import { femme } from './figures.js';
 
 // Les chapitres de SVT qui se regardent avant de se toucher.

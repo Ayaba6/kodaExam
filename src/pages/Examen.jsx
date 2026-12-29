@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { composerExamen, composerSujetBepc, CONTENU, creer } from '../matieres/contenu.js';
 import { BLANCS } from '../matieres/examens.js';
 import { dureeBepc, matiere } from '../matieres/liste.js';
-import { pointsDe } from '../maths/integration.js';
+import { pointsDe } from '../matieres/points.js';
 import { verifier } from '../maths/verifier.js';
 import { Champs, Etapes, Html, Redaction } from '../composants/Maths.jsx';
 import { AppelerProf } from '../composants/Prof.jsx';
@@ -16,11 +16,13 @@ import { ecrire, lire } from '../lib/journal.js';
 import { ecrireNote, lireNotes, noter } from '../lib/notes.js';
 import { calme, useMontee } from '../lib/mouvement.js';
 import { useDonnees } from '../lib/Donnees.jsx';
+import { useLot } from '../lib/lot.js';
 
 export default function Page() {
   const { id, sujet } = useParams(), m = matiere(id);
   const { eleve, etatMatiere } = useDonnees();
   if (!m) return <><h1>Matière introuvable</h1><Link className="bouton" to="/matieres">Voir les matières</Link></>;
+  useLot(m.id);
   const cle = `kodaexam-examen-${eleve?.id ?? 'invite'}-${m.id}`, liste = m.bepc && !sujet, blanc = BLANCS[m.id]?.EXAMENS.find((x) => x.id === sujet && BLANCS[m.id].SUJETS[x.id]);
   if (sujet && !blanc && !(m.bepc && sujet === 'libre')) return <><h1>Ce sujet n'est pas encore prêt</h1><Link className="bouton" to={`/matiere/${m.id}/examen`}>Voir les examens</Link></>;
   return (

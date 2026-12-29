@@ -1,4 +1,4 @@
-import { nombre } from './generateurs.js';
+import { nombre } from './nombres.js';
 
 // Majuscules, apostrophes, espaces et point final ne comptent pas. Les accents comptent.
 export const normaliser = (s) => String(s).normalize('NFC').toLowerCase().replace(/[’‘`´]/g, "'").replace(/[«»"“”]/g, '').replace(/\s+/g, ' ').replace(/[\s.!?]+$/, '').trim();

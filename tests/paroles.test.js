@@ -1,6 +1,7 @@
 // Ce que dit le prof à chaque étape, pour toutes les leçons de maths.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import './tout.js';
 import { composerSujetBepc, creer } from '../src/matieres/contenu.js';
 import { paroleDe, parolesEtape } from '../src/maths/paroles.js';
 import { simple } from '../src/maths/ecriture.js';

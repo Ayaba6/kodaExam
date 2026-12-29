@@ -10,8 +10,7 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['icone.svg', 'icone-192.png'],
-      // Les cours et les examens font plus de 2 Mo : sans cette limite plus haute, ils ne seraient pas gardés hors connexion.
-      workbox: { maximumFileSizeToCacheInBytes: 5 * 1024 * 1024, globPatterns: ['**/*.{js,css,html,svg,png,woff2}'], navigateFallback: '/index.html' },
+      workbox: { globPatterns: ['**/*.{js,css,html,svg,png,woff2}'], navigateFallback: '/index.html' },
       manifest: {
         name: 'Kodaexam',
         short_name: 'Kodaexam',

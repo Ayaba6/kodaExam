@@ -1,13 +1,6 @@
 import { rt } from '../outils.js';
 import { vec } from '../gabarits2.js';
-import { chemin, droit, l, poly, pt, r, rond, rs, t } from './traits.js';
-
-// Les leçons qui se regardent avant de se toucher. Deux styles :
-// « bouge » : le dessin de la leçon avance tout seul ; « vers » = où il va, « fin » = la finesse du mouvement.
-// « construit » : chaque phrase ajoute des morceaux [seconde, svg, dx, dy]. Avec dx et dy, le morceau arrive en
-// glissant depuis cet écart. « efface » : on repart d'une feuille vide.
-export const bouge = (fin, ...phrases) => ({ style: 'bouge', fin, phrases: phrases.map(([d, dire, vers]) => ({ d, dire, vers })) });
-export const construit = (...phrases) => ({ style: 'construit', phrases: phrases.map(([d, dire, morceaux, efface]) => ({ d, dire, morceaux, efface: !!efface })) });
+import { bouge, chemin, construit, droit, l, poly, pt, r, rond, rs, t } from './traits.js';
 
 // Racines : 49 carreaux en vrac, puis rangés.
 const vrac = (i) => [12 + 23 * (i % 13), 40 + 23 * Math.floor(i / 13)], range = (i) => [44 + 18 * (i % 7), 40 + 18 * Math.floor(i / 7)];

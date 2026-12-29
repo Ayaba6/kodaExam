@@ -85,3 +85,10 @@ export const droite = (a, b, c = 'c1 epais') => {
   if (a) for (const y of [-5.1, 5.1]) { const x = (y - b) / a; if (Math.abs(x) <= 8.2) bouts.push([x, y]); }
   return bouts.length < 2 ? '' : l(...XY(bouts[0]), ...XY(bouts.at(-1)), c);
 };
+
+// Les leçons qui se regardent avant de se toucher. Deux styles :
+// « bouge » : le dessin de la leçon avance tout seul ; « vers » = où il va, « fin » = la finesse du mouvement.
+// « construit » : chaque phrase ajoute des morceaux [seconde, svg, dx, dy]. Avec dx et dy, le morceau arrive en
+// glissant depuis cet écart. « efface » : on repart d'une feuille vide.
+export const bouge = (fin, ...phrases) => ({ style: 'bouge', fin, phrases: phrases.map(([d, dire, vers]) => ({ d, dire, vers })) });
+export const construit = (...phrases) => ({ style: 'construit', phrases: phrases.map(([d, dire, morceaux, efface]) => ({ d, dire, morceaux, efface: !!efface })) });

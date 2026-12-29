@@ -1,6 +1,7 @@
 // Les leçons du programme (chapitres 3 à 19) : chaque réponse est retrouvée depuis l'énoncé seul, par un autre chemin que le générateur.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import './tout.js';
 import { creer } from '../src/matieres/contenu.js';
 import { TEXTES } from '../src/maths/textes.js';
 

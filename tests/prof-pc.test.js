@@ -1,6 +1,7 @@
 // Le prof animé en physique-chimie : il écrit tout, il dit tout, et il dit vrai.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import './tout.js';
 import { creer } from '../src/matieres/contenu.js';
 import { MATIERES } from '../src/matieres/liste.js';
 import { leconDe } from '../src/maths/prof.js';

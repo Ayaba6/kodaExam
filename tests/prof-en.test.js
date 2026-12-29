@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
+import './tout.js';
 import { creer } from '../src/matieres/contenu.js';
 import { MATIERES } from '../src/matieres/liste.js';
 import { BLANCS } from '../src/matieres/examens.js';

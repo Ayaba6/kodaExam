@@ -3,16 +3,15 @@
 // q = énoncé, a = modèle de réponse ({0}, {1} = cases), v = réponses attendues, s = étapes : E(ce qu'on fait, calcul, pourquoi).
 import { E } from '../matieres/outils.js';
 import * as dessin from '../matieres/dessins.js';
+import { carres, nombre, tirage } from './nombres.js';
 const n=x=>String(x).replace('-','−').replace('.',','),
  sg=x=>x<0?'− '+n(-x):'+ '+n(x), co=x=>x===1?'':x===-1?'−':n(x), scx=x=>(x<0?'− ':'+ ')+(Math.abs(x)===1?'':Math.abs(x)),
  pa=x=>x<0?'('+n(x)+')':n(x), rt=x=>'<span class="rac">√<span class="r">'+x+'</span></span>';
-function rng(s){return()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const tri=(a,b,c)=>`<svg class="fig" viewBox="0 0 320 190" role="img" aria-label="Triangle ABC rectangle en A"><path d="M50 160V30L270 160Z" fill="var(--soft)" stroke="var(--ink)" stroke-width="3"/><path d="M50 142h18v18" fill="none" stroke="var(--red)" stroke-width="2"/><text x="30" y="178">A</text><text x="30" y="26">B</text><text x="276" y="172">C</text><text x="4" y="100">${a}</text><text x="140" y="182">${b}</text><text x="172" y="86">${c}</text></svg>`;
 const tha=()=>`<svg class="fig" viewBox="0 0 320 200" role="img" aria-label="Triangle ABC, M sur [AB], N sur [AC], (MN) parallèle à (BC)"><path d="M130 24L30 170H290Z" fill="var(--soft)" stroke="var(--ink)" stroke-width="3"/><path d="M75.200 104H210" stroke="var(--red)" stroke-width="3"/><text x="124" y="16">A</text><text x="12" y="186">B</text><text x="294" y="186">C</text><text x="52" y="104">M</text><text x="218" y="104">N</text></svg>`;
 const T=[[3,4,5],[6,8,10],[5,12,13],[9,12,15],[8,15,17],[12,16,20]];
 // Simplifier une racine, toujours pareil : diviser par 4, 9, 25 ou 49 tant que ça tombe juste, puis faire sortir les carrés.
 const ESSAIE='Essaie 4, puis 9, 25 et 49, tant que ça tombe juste.';
-export const carres=N=>{for(const c of [4,9,25,49])if(N%c===0)return [c,...carres(N/c)];return []};
 const divisions=N=>{let r=N;return carres(N).map(c=>{const l=`${r} / ${c} = ${r/c}`;r/=c;return l})};
 export const sortie=N=>{const l=carres(N).map(Math.sqrt),k=l.reduce((a,b)=>a*b,1),m=rt(N/k/k);return `${rt(N)} = ${l.join(' × ')} × ${m}`+` = ${k}${m}`};
 const enBref=N=>[...divisions(N),sortie(N)];
@@ -52,10 +51,7 @@ export const CHAPITRES=[
 {id:'stats',t:'Statistiques',g(R){const N=[6,8,10,12,14],e=[1,1,1,1,1];for(let i=0;i<15;i++)e[R(0,4)]++;const S=N.reduce((s,x,i)=>s+x*e[i],0),p=e[2]+e[3]+e[4];
  return{q:`Voici les notes de 20 élèves : ${N.map((x,i)=>`${e[i]} élève${e[i]>1?'s ont':' a'} ${x}`).join(', ')}. Calcule la moyenne, puis le pourcentage d'élèves qui ont au moins 10.`,a:'Moyenne : {0}<br>Pourcentage : {1} %',v:[S/20,p*5],s:[E('Multiplie chaque note par son effectif',N.map((x,i)=>`${x} × ${e[i]} = ${x*e[i]}`),'Chaque barre : le nombre d\'élèves.',dessin.barres(N,e,[],'Notes')),E('Additionne',`${N.map((x,i)=>x*e[i]).join(' + ')} = ${S}`),E('Divise par le nombre d\'élèves',`Moyenne = ${S} / 20 = ${n(S/20)}`,'Il y a 20 élèves.'),E('Compte ceux qui ont au moins 10',`${e[2]} + ${e[3]} + ${e[4]} = ${p}`,'« Au moins 10 » : 10, 12 et 14.',dessin.barres(N,e,[2,3,4],'Notes')),E('Transforme en pourcentage',[`${p} / 20 × 100 = ${p*5}`,`${p*5} % des élèves ont au moins 10`],'Partie / total × 100.',dessin.cases(p,20))]}}}
 ];
-// R(a, b) = entier au hasard entre a et b, P(liste) = élément au hasard. Même graine, mêmes tirages.
-export const tirage=seed=>{const r=rng(seed),R=(a,b)=>a+Math.floor(r()*(b-a+1)),P=l=>l[R(0,l.length-1)];return[R,P]};
 export const creer=(c,seed)=>CHAPITRES[c].g(...tirage(seed));
-export const nombre=s=>{s=String(s).trim().replace(/[−–]/g,'-').replace(/\s/g,'').replace(',','.');const m=s.match(/^([+-]?\d+(?:\.\d+)?)(?:\/(\d+))?$/);return m&&+(m[2]??1)?+m[1]/(m[2]?+m[2]:1):NaN};
 
 // Repris par outils.js et suite.js.
-export { co, n, pa, rt, sg, tri };
+export { carres, co, n, nombre, pa, rt, sg, tirage, tri };

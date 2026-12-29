@@ -1,6 +1,8 @@
+import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { dureeBepc, gratuit, matiere, unite } from '../matieres/liste.js';
 import { francs, PRIX } from '../lib/paiement.js';
+import { charger } from '../matieres/lots.js';
 import { useOuvrir } from '../lib/ouverture.js';
 import Etoiles, { etoiles } from '../composants/Etoiles.jsx';
 import { useDonnees } from '../lib/Donnees.jsx';
@@ -9,6 +11,8 @@ export default function Matiere() {
   const m = matiere(useParams().id);
   const { journal, etatMatiere, chapitreOuvert } = useDonnees();
   const ouvrir = useOuvrir();
+  // On prépare le contenu pendant que l'élève choisit. Sans connexion, la page suivante réessaiera.
+  useEffect(() => { if (m) charger(m.id).catch(() => {}); }, [m]);
   if (!m) return <><h1>Matière introuvable</h1><Link className="bouton" to="/matieres">Voir les matières</Link></>;
   const etat = etatMatiere(m.id), mot = unite(m);
   const commences = m.chapitres.filter((c) => journal.some((r) => r.chapitre === c.id)).length;

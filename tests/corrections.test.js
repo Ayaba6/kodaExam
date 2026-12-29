@@ -1,6 +1,7 @@
 // Les corrections : chaque ligne de calcul écrite pour l'élève est recalculée.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import './tout.js';
 import { MATIERES } from '../src/matieres/liste.js';
 import { creer } from '../src/matieres/contenu.js';
 import { QCM_IDS, SITUATIONS } from '../src/maths/bepc.js';

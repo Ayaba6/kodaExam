@@ -1,11 +1,10 @@
 // La méthode de chaque type d'exercice : toujours les mêmes étapes, dans le même ordre.
 // Le cours affiche ces étapes et chaque correction les suit. tests/methodes.test.js refuse tout écart.
-import { TEXTES } from '../maths/textes.js';
 import { MATIERES } from './liste.js';
 import { METHODES_FR } from '../fr/methodes.js';
 import { METHODES_EN } from '../en/methodes.js';
 
-const M = (quand, ...etapes) => ({ quand, etapes });
+export const M = (quand, ...etapes) => ({ quand, etapes });
 
 // Méthodes communes à plusieurs chapitres.
 const CALCUL = ['Note ce que tu connais', 'Écris la formule', 'Isole ce que tu cherches', 'Remplace et calcule'];
@@ -16,8 +15,7 @@ const PAROLES = ['Regarde le verbe du début', 'Choisis le mot de liaison', 'Cha
 const lecon = [M('Répondre à une question de cours', ...LECON)], indice = [M('Compléter ou choisir', ...INDICE)];
 
 export const METHODES = {
-  // Les leçons de trimestre1.js, trimestre2.js et trimestre3.js écrivent leurs étapes avec leur cours, dans textes.js.
-  ...Object.fromEntries(Object.entries(TEXTES).map(([id, t]) => [id, t.methodes.map((m) => M(...m))])),
+  // Les leçons de maths de trimestre1.js à trimestre3.js ont leurs étapes dans textes.js : elles arrivent avec le lot de maths.
   // Mathématiques
   racines: [
     M('Simplifier une racine', 'Divise par 4, 9, 25 ou 49', 'Fais sortir chaque carré', 'Laisse le reste sous la racine', 'Multiplie ce qui est sorti'),

@@ -1,10 +1,11 @@
 // Les examens blancs de physique-chimie : barème, réponses refaites à part, corrections et prof animé.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import './tout.js';
 import { creer } from '../src/matieres/contenu.js';
 import { MATIERES } from '../src/matieres/liste.js';
 import { BLANCS } from '../src/matieres/examens.js';
-import { pointsDe } from '../src/maths/integration.js';
+import { pointsDe } from '../src/matieres/points.js';
 import { cleDe, paroleDe, parolesEtape } from '../src/maths/paroles.js';
 import { simple } from '../src/maths/ecriture.js';
 import { leconDe } from '../src/maths/prof.js';

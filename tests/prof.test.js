@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import './tout.js';
 import { composerSujetBepc, creer } from '../src/matieres/contenu.js';
 import { leconDe, leconRacines } from '../src/maths/prof.js';
 import { dire } from '../src/maths/voix.js';

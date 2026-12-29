@@ -1,10 +1,11 @@
 // Les examens blancs d'anglais : barème, réponses acceptées, places des bonnes réponses, citations du texte, grilles et modèles.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import './tout.js';
 import { creer } from '../src/matieres/contenu.js';
 import { MATIERES } from '../src/matieres/liste.js';
 import { BLANCS, relireBlanc } from '../src/matieres/examens.js';
-import { pointsDe } from '../src/maths/integration.js';
+import { pointsDe } from '../src/matieres/points.js';
 import { normaliser, verifier } from '../src/maths/verifier.js';
 
 const { EXAMENS, FAMILLES, SUJETS, composerSujet } = BLANCS.anglais, m = MATIERES.find((x) => x.id === 'anglais');

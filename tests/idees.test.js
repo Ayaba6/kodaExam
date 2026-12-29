@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import './tout.js';
 import { caler, FILMS, IDEES, image, positions } from '../src/maths/idees/index.js';
 import { MATIERES } from '../src/matieres/liste.js';
 

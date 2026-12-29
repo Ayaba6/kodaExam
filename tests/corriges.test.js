@@ -1,6 +1,7 @@
 // Les corrigés des vraies feuilles de français et d'anglais : un par année, sans numéro en double, avec les points de l'épreuve.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import './tout.js';
 import { BLANCS } from '../src/matieres/examens.js';
 import { lireCorrige } from '../src/matieres/corrige.js';
 

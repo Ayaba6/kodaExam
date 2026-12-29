@@ -1,8 +1,7 @@
 // Les idées à toucher de l'anglais. Même forme que celles des maths : voir maths/idees/index.js.
 // Les phrases sont en anglais, les explications en français. Les modèles viennent du français et de l'histoire-géographie.
 import { chemin, fleche, l, main, poly, r, rond, t } from '../maths/idees/traits.js';
-import { demo, explorer, homme, ranger } from '../hg/idees.js';
-import { deux, enfant, etats, phrase, rouge, titre } from '../fr/idees.js';
+import { demo, deux, enfant, etats, homme, phrase, ranger, rouge, titre, visiter as explorer } from '../maths/idees/gestes.js';
 
 const gras = (y, x, c = '') => t(160, y, x, `gras ${c}`);
 const maj = (x) => x[0].toUpperCase() + x.slice(1);

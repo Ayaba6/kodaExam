@@ -1,11 +1,7 @@
-// Les examens blancs de chaque matière qui en a.
-import * as maths from '../maths/sujets.js';
-import * as pc from '../pc/sujets.js';
-import * as svt from '../svt/sujets.js';
-import * as hg from '../hg/sujets.js';
-import * as francais from '../fr/sujets.js';
-import * as anglais from '../en/sujets.js';
+// Les examens blancs de chaque matière déjà chargée : voir lots.js.
+import { BLANCS } from './lots.js';
 
-export const BLANCS = { maths, pc, svt, hg, francais, anglais };
+export { BLANCS };
 // Une question d'un sujet, quelle que soit la matière : les sujets de maths n'ont pas de préfixe.
-export const relireBlanc = (id, rang) => (id.startsWith('pc-') ? pc : id.startsWith('svt-') ? svt : id.startsWith('hg-') ? hg : id.startsWith('fr-') ? francais : id.startsWith('en-') ? anglais : maths).relireSujet(id, rang);
+const PREFIXES = { pc: 'pc', svt: 'svt', hg: 'hg', fr: 'francais', en: 'anglais' };
+export const relireBlanc = (id, rang) => BLANCS[PREFIXES[id.split('-')[0]] ?? 'maths'].relireSujet(id, rang);

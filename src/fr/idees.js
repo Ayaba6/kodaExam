@@ -1,36 +1,7 @@
 // Les idées à toucher du français. Même forme que celles des maths : voir maths/idees/index.js.
 // Quatre modèles : une phrase dont on touche les groupes, une phrase qui change, deux réglages, et des cartes à ranger.
 import { chemin, l, main, r, rond, t } from '../maths/idees/traits.js';
-import { pas, rail, rails } from '../svt/idees.js';
-import { demo, explorer, homme, ranger } from '../hg/idees.js';
-
-export const rouge = (x) => `<tspan class="rouge">${x}</tspan>`;
-// La largeur d'un texte à 15 px, pour dessiner sa case.
-export const large = (s) => [...s].reduce((n, c) => n + (/[iljI'.,:!|]/.test(c) ? 4.8 : /[ftr ]/.test(c) ? 5.8 : /[mwMW—…]/.test(c) ? 13 : /\p{Lu}/u.test(c) ? 10 : 8.7), 0);
-
-// Une phrase en une, deux ou trois lignes de groupes : [mots, nom, rôle]. Sans nom, le groupe ne se touche pas. Le point est sous le groupe.
-export const phrase = (rangs, reste) => {
-  const Y = { 1: [58], 2: [14, 82], 3: [4, 56, 108] }[rangs.length], cases = rangs.flatMap((rang, i) => {
-    const w = rang.map(([m]) => large(m) + 14), total = w.reduce((a, b) => a + b + 5, -5);
-    let x = 160 - total / 2;
-    return rang.map(([m, nom, role], k) => { const c = { m, nom, role, x, y: Y[i], w: w[k] }; x += w[k] + 5; return c; });
-  }), utiles = cases.filter((c) => c.nom);
-  return { ...explorer((n) => cases.map((c) => r(c.x, c.y, c.w, 30, c === utiles[n] ? 'surligne' : c.nom ? 'case' : 'doux') + t(c.x + c.w / 2, c.y + 21, c.m, c === utiles[n] ? 'gras' : '')).join(''), utiles.map((c) => [c.nom, c.x + c.w / 2, c.y + 43, c.role]), { nom: 'groupe de mots', ...reste }), cases };
-};
-// Une phrase qui change quand on glisse : [titre, lignes de la phrase, explication, dessin].
-export const etats = (liste, { intro, missions, nom = 'étape' }) => ({
-  depart: { k: missions[0][1] ? 0 : 1 }, reglages: { k: [0, liste.length - 1, 1, nom] }, toucher: (x) => ({ k: ((x - 38) / 244) * (liste.length - 1) }),
-  dessin: ({ k }) => { const [titre, lignes, , dessin] = liste[k], y = dessin ? 128 : lignes.length > 1 ? 74 : 86; return t(160, 28, titre, 'gros t1') + (dessin ?? '') + lignes.map((x, i) => t(160, y + 25 * i, x, 'gras')).join('') + pas(k, liste.length, 166); },
-  lire: ({ k }) => liste[k][2],
-  intro: demo(...intro.map(([dire, k]) => [dire, { k }])), missions: missions.map(([dire, n, bravo]) => ({ dire, ok: ({ k }) => k === n, bravo })),
-});
-// Deux réglages : a en haut, b en bas. a et b : [nom affiché, combien de choix, nom lu]. Une mission : [consigne, rang de a, rang de b, bravo].
-export const deux = (a, b, dessin, lire, { intro, missions }) => ({
-  depart: { a: 0, b: 0 }, reglages: { a: [0, a[1] - 1, 1, a[2]], b: [0, b[1] - 1, 1, b[2]] }, toucher: rails('a', [0, a[1] - 1], 'b', [0, b[1] - 1], 154),
-  dessin: (v) => dessin(v) + rail(v.a, 0, a[1] - 1, 138, a[0]) + rail(v.b, 0, b[1] - 1, 170, b[0]), lire,
-  intro: demo(...intro), missions: missions.map(([dire, x, y, bravo]) => ({ dire, ok: (v) => v.a === x && v.b === y, bravo })),
-});
-export const titre = (x, y = 28) => t(160, y, x, 'gros t1');
+import { demo, deux, enfant, etats, homme, pas, phrase, ranger, rouge, titre, visiter as explorer } from '../maths/idees/gestes.js';
 
 const PERSONNES = ['je', 'tu', 'elle', 'nous', 'vous', 'elles'];
 const CHANTER = [['Présent', 'chant', ['e', 'es', 'e', 'ons', 'ez', 'ent'], 'Cela se passe maintenant.'], ['Imparfait', 'chant', ['ais', 'ais', 'ait', 'ions', 'iez', 'aient'], 'Cela durait, ou se répétait, dans le passé.'], ['Passé simple', 'chant', ['ai', 'as', 'a', 'âmes', 'âtes', 'èrent'], 'C\'est arrivé une fois, dans un récit.'], ['Futur simple', 'chanter', ['ai', 'as', 'a', 'ons', 'ez', 'ont'], 'Cela se passera plus tard.']];
@@ -39,7 +10,6 @@ const NOMS = [['le fruit', ''], ['la mangue', 'e'], ['les fruits', 's'], ['les m
 const maj = (x) => x[0].toUpperCase() + x.slice(1);
 const PREFIXES = [['', ''], ['re', 'de nouveau'], ['dé', 'le contraire']], SUFFIXES = [['er', 'le verbe'], ['age', 'le nom de l\'action'], ['é', 'l\'adjectif, ou le participe']];
 const DEGRES = [null, ['Superlatif relatif', 'Awa est la moins grande des trois.', 'On la compare à tout le groupe.'], ['Comparatif d\'infériorité', 'Awa est moins grande qu\'Issa.', 'moins… que.'], ['Comparatif d\'égalité', 'Awa est aussi grande qu\'Issa.', 'aussi… que.'], ['Comparatif de supériorité', 'Awa est plus grande qu\'Issa.', 'plus… que.'], ['Superlatif relatif', 'Awa est la plus grande des trois.', 'On la compare à tout le groupe.']];
-export const enfant = (x, h, nom, c) => r(x - 15, 146 - 22 * h + 18, 30, 22 * h - 18, c) + rond(x, 146 - 22 * h + 8, 9, 'trait') + t(x, 162, nom, 'petit');
 const DISCOURS = [
   ['Issa dit : « Je pars demain. »', 'Les paroles exactes, entre guillemets.'], ['Issa a dit : « Je pars demain. »', 'Au discours direct, les paroles ne changent jamais.'],
   ['Issa dit qu\'il part demain.', 'Verbe au présent : on change la personne, pas le temps.'], ['Issa a dit qu\'il partait le lendemain.', 'Verbe au passé : « pars » devient « partait », « demain » devient « le lendemain ».']];

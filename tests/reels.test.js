@@ -1,6 +1,7 @@
 // Chapitre 1 de maths : chaque réponse est contrôlée en essayant des nombres dans l'énoncé, sans refaire le calcul du générateur.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import './tout.js';
 import { creer } from '../src/matieres/contenu.js';
 import { MATIERES, place } from '../src/matieres/liste.js';
 import { REELS } from '../src/maths/reels.js';

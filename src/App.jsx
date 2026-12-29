@@ -11,6 +11,7 @@ import { ESSAI, useDonnees } from './lib/Donnees.jsx';
 import { pageAffichee } from './lib/ouverture.js';
 import { comptesActifs } from './lib/supabase.js';
 import Icone from './composants/Icone.jsx';
+import Secours from './composants/Secours.jsx';
 import './espace.css';
 
 // Ces écrans chargent le contenu des cours, ou ne servent qu'à l'équipe.
@@ -49,7 +50,7 @@ export default function App() {
       </header>
       <main className={vitrine || entree ? 'pleine' : ''}>
         {ESSAI && pathname === '/matieres' && <p className="s-essai">Période d'essai : toutes les matières sont ouvertes.</p>}
-        <Suspense fallback={<p>Chargement…</p>}>
+        <Secours lieu={pathname}><Suspense fallback={<p>Chargement…</p>}>
           <Routes>
             <Route path="/" element={eleve ? <Navigate to="/matieres" replace /> : <Accueil />} />
             <Route path="/matieres" element={<Matieres />} />
@@ -66,7 +67,7 @@ export default function App() {
             <Route path="/admin" element={<Admin />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
-        </Suspense>
+        </Suspense></Secours>
       </main>
     </>
   );

@@ -1,10 +1,11 @@
 // Les examens blancs de SVT : barème, choix, places des bonnes réponses, dessins et textes des corrections.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import './tout.js';
 import { creer } from '../src/matieres/contenu.js';
 import { MATIERES } from '../src/matieres/liste.js';
 import { BLANCS, relireBlanc } from '../src/matieres/examens.js';
-import { pointsDe } from '../src/maths/integration.js';
+import { pointsDe } from '../src/matieres/points.js';
 import { verifier } from '../src/maths/verifier.js';
 
 const { EXAMENS, FAMILLES, SUJETS, composerSujet, POINTS_CHOISIS } = BLANCS.svt, m = MATIERES.find((x) => x.id === 'svt');

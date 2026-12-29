@@ -1,12 +1,8 @@
-import { carres } from './generateurs.js';
+import { carres } from './nombres.js';
 import { couper, DROITE, ecrire, enHtml, longueur, simple, TAILLE as E } from './ecriture.js';
 import { finDe, parolesEtape } from './paroles.js';
-import { dire as direMaths } from './voix.js';
-import { direPc } from '../pc/voix.js';
-import { direSvt } from '../svt/voix.js';
-import { direHg } from '../hg/voix.js';
-import { direFr } from '../fr/voix.js';
-import { direEn } from '../en/voix.js';
+import { VOIX } from '../matieres/lots.js';
+import { matiereDe } from '../matieres/liste.js';
 
 // La leçon du prof : des passages { page, titre, dit, ecrit, traits }.
 // En anglais, « morceaux » dit quelle voix lit chaque bout de « dit » : { en, t }.
@@ -73,8 +69,8 @@ function figure(svg) {
 
 // Toute correction détaillée devient une leçon : le titre de l'étape, chaque calcul, puis le dessin et la raison.
 function leconEtapes(id, ex, lire) {
-  const l = [], n = ex.s.length, anglais = id.startsWith('en-'), dire = id.startsWith('pc-') ? direPc : id.startsWith('svt-') ? direSvt : id.startsWith('hg-') ? direHg : id.startsWith('fr-') ? direFr : direMaths;
-  const voix = (html) => { if (!anglais) return { dit: dire(html) }; const morceaux = direEn(html); return { dit: morceaux.map((x) => x.t).join(' '), morceaux }; };
+  const l = [], n = ex.s.length, matiere = matiereDe(id)?.id ?? 'maths', anglais = matiere === 'anglais', dire = VOIX[matiere];
+  const voix = (html) => { if (!anglais) return { dit: dire(html) }; const morceaux = dire(html); return { dit: morceaux.map((x) => x.t).join(' '), morceaux }; };
   let page = 1, y = 0;
   // Une phrase s'affiche avec les signes de maths, et se dit avec des mots.
   // Une longue parole est dite en plusieurs fois : le texte tient en trois lignes, et les boutons ne bougent pas.

@@ -1,5 +1,4 @@
-import { bouge, construit } from '../maths/idees/films.js';
-import { fleche, r, t } from '../maths/idees/traits.js';
+import { bouge, construit, fleche, r, t } from '../maths/idees/traits.js';
 
 // Les chapitres d'anglais qui se regardent avant de se toucher.
 const mot = (x, y, w, texte, c = 'case') => r(x, y, w, 30, c) + t(x + w / 2, y + 21, texte, c === 'case' ? '' : 'gras blanc');

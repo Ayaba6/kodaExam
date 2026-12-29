@@ -1,13 +1,10 @@
 // Les idées à toucher de l'histoire-géographie. Même forme que celles des maths : voir maths/idees/index.js.
 // Quatre modèles : une carte à explorer, une frise à parcourir, des cartes à ranger, et des dessins à régler.
 import { chemin, fleche, l, lirePiste, main, nb, piste, poly, r, rond, t } from '../maths/idees/traits.js';
-import { explorer as explorerSvt, pas, rail, rails } from '../svt/idees.js';
+import { demo, homme, pas, rail, rails, ranger, visiter as explorer } from '../maths/idees/gestes.js';
 import { AFRIQUE, BURKINA, ligne, morceaux, ouest, placer, sur, tous, zone } from './cartes.js';
 
 const grand = (x) => nb(x).replace(/\B(?=(\d{3})+$)/g, ' ');
-const duree = (dire) => Math.ceil((0.9 + dire.length * 0.068) * 2) / 2; // le temps de lire la phrase
-export const demo = (...l) => l.map(([dire, vers]) => ({ d: duree(dire), dire, vers }));
-export const explorer = (dedans, lieux, { intro, ...reste }) => explorerSvt(dedans, lieux, { nom: 'endroit de la carte', depart: reste.missions[0][1] ? 0 : 1, ...reste, intro: intro.map(([dire, n]) => [duree(dire), dire, n]) });
 // Une carte : lieux = [nom, longitude, latitude, rôle].
 const atlas = (carte, dedans, lieux, reste) => explorer(dedans, lieux.map(([nom, lon, lat, role]) => [nom, ...sur(carte, lon, lat), role]), reste);
 const etape = (n) => (x) => ({ k: ((x - 38) / 244) * (n - 1) });
@@ -19,21 +16,7 @@ const frise = (dates, { intro, missions }) => ({
   lire: ({ k }) => `<b>${dates[k][1]}.</b> ${dates[k][2]}`,
   intro: demo(...intro.map(([dire, k]) => [dire, { k }])), missions: missions.map(([dire, n, bravo]) => ({ dire, ok: ({ k }) => k === n, bravo })),
 });
-// Des cartes à ranger : cases = [nom, sens], cartes = [ligne 1, ligne 2, rang de la case, bravo]. Le point part de la carte.
-export const ranger = (cases, cartes, dire = 'Range cette carte dans la bonne case.') => {
-  const w = 304 / cases.length, X = (k) => 8 + w * (k - 0.5);
-  return {
-    depart: { k: 0 }, reglages: { k: [0, cases.length, 1, 'case choisie'] }, sens: 'libre',
-    toucher: (x, y) => ({ k: y < 104 ? 0 : Math.min(cases.length, Math.max(1, Math.ceil((x - 8) / w))) }),
-    dessin: ({ k }, m) => { const [a, b, bon] = cartes[m]; return (k ? r(24, 8, 272, 62, k === bon ? 'aire' : 'rougetrait') : r(24, 8, 272, 62, 'rail') + r(24, 8, 272, 62, 'trait')) + t(160, b ? 34 : 45, a, 'gras') + (b ? t(160, 57, b, 'gras') : '') + cases.map(([nom], i) => r(10 + w * i, 112, w - 4, 36, i + 1 === k ? 'f1' : 'case') + t(X(i + 1), 135, nom, i + 1 === k ? 'petit blanc' : 'petit')).join('') + (k ? main(X(k), 168) : l(160, 98, 160, 106, 'tirets') + main(160, 88)); },
-    lire: ({ k }) => (k ? `<b>${cases[k - 1][0]}.</b> ${cases[k - 1][1]}` : 'Glisse le point rouge jusqu\'à une case.'),
-    intro: demo(['Lis la carte. Puis choisis sa case.', { k: cartes[0][2] === 1 ? 2 : 1 }], ['La phrase du bas dit ce que veut dire la case.', { k: 0 }]),
-    missions: cartes.map(([, , bon, bravo]) => ({ dire, ok: ({ k }) => k === bon, bravo })),
-  };
-};
 
-// De petits dessins, posés autour du point (x, y).
-export const homme = (x, y, e = 1, c = 'trait') => `<g transform="translate(${nb(x).replace(',', '.')} ${nb(y).replace(',', '.')}) scale(${e})">${rond(0, -16, 6, c)}${chemin('M0 -10V6M-8 -4L0 -7L8 -4M-7 18L0 6L7 18', c)}</g>`;
 const foule = (n, x, y, e = 1, c = 'trait', dx = 20) => Array.from({ length: n }, (_, i) => homme(x + dx * (i - (n - 1) / 2), y, e, c)).join('');
 const drapeau = (x, y, a = 'f1', b = 'f2') => l(x - 26, y - 34, x - 26, y + 34, 'trait epais') + r(x - 24, y - 32, 52, 17, a) + r(x - 24, y - 15, 52, 17, b);
 const traite = (x, y) => r(x - 24, y - 34, 48, 66, 'case') + [0, 1, 2, 3].map((i) => l(x - 16, y - 22 + 11 * i, x + 16, y - 22 + 11 * i, 'c1')).join('') + rond(x + 12, y + 24, 7, 'f2');

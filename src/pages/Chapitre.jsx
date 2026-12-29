@@ -1,4 +1,4 @@
-import { Fragment, useMemo, useState } from 'react';
+import { Fragment, Suspense, useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { cours, creer } from '../matieres/contenu.js';
 import { matiereDe, NOMS, place } from '../matieres/liste.js';
@@ -10,7 +10,8 @@ import Lecon from '../composants/Lecon.jsx';
 import Anime from '../composants/Anime.jsx';
 import { ANIMES } from '../anime/index.js';
 import Regles from '../composants/Regles.jsx';
-import { ASTUCES } from '../matieres/astuces.js';
+import { ASTUCES, charger } from '../matieres/lots.js';
+import { useLot } from '../lib/lot.js';
 import { ecrire, lire } from '../lib/journal.js';
 import Verrou from '../composants/Verrou.jsx';
 import { useApparitions } from '../lib/mouvement.js';
@@ -21,6 +22,8 @@ export default function Chapitre() {
   const m = matiereDe(id);
   const { ajouter, chapitreOuvert } = useDonnees();
   const [onglet, setOnglet] = useState(useLocation().state?.exos ? 'exos' : 'plan');
+  // Le cours animé n'attend pas le reste : la matière se charge pendant qu'il joue.
+  useEffect(() => { if (m) charger(m.id).catch(() => {}); }, [m]);
   if (!m) return <><h1>Chapitre introuvable</h1><Link className="bouton" to="/matieres">Voir les matières</Link></>;
   const n = m.chapitres.findIndex((c) => c.id === id), p = place(m, id), suivante = p?.lecons[p.rang];
   return (
@@ -35,9 +38,9 @@ export default function Chapitre() {
           <button aria-pressed={onglet === 'plan'} onClick={() => setOnglet('plan')}>Cours</button>
           <button aria-pressed={onglet === 'exos'} onClick={() => setOnglet('exos')}>Exercices</button>
         </div>
-        {onglet === 'plan'
-          ? <Cours key={id} id={id} p={cours(id)} continuer={() => { setOnglet('exos'); scrollTo(0, 0); }} />
-          : <div className="s-monte"><Exercice key={id} id={id} noter={(reussi, aides, graine) => ajouter([{ chapitre: id, reussi, aides, graine }])} /></div>}
+        <Suspense fallback={<p>Chargement…</p>}>{onglet === 'plan'
+          ? <Cours key={id} id={id} matiere={m.id} continuer={() => { setOnglet('exos'); scrollTo(0, 0); }} />
+          : <div className="s-monte"><Exercice key={id} id={id} noter={(reussi, aides, graine) => ajouter([{ chapitre: id, reussi, aides, graine }])} /></div>}</Suspense>
         {suivante && <p className="s-suivante"><Link to={`/chapitre/${suivante.id}`}>Leçon suivante : {suivante.t}</Link></p>}
       </>}
     </>
@@ -78,13 +81,15 @@ function Cours(props) {
 }
 
 // Le cours en cartes, ou tout sur une page pour réviser. Le choix de l'élève est gardé.
-function Plan(props) {
+function Plan({ matiere, ...props }) {
+  useLot(matiere);
+  const p = cours(props.id);
   const [page, setPage] = useState(() => lire('kodaexam-cours', 'cartes') === 'page');
   const choisir = (x) => { ecrire('kodaexam-cours', x ? 'page' : 'cartes'); setPage(x); scrollTo(0, 0); };
   // Toujours le même exemple pour un chapitre. Les chapitres sans étapes détaillées gardent leur exemple écrit.
   const guide = useMemo(() => { const x = creer(props.id, 1); return typeof x.s[0] === 'string' ? null : x; }, [props.id]);
-  const exemple = guide ? <Ensemble ex={guide} id={props.id} /> : <section className="s-exemple"><h2>Un exemple</h2><div>{props.p.exemple.map((x, i) => <Html de="p" key={i} texte={x} />)}</div></section>;
-  return page ? <Fiche {...props} exemple={exemple} cartes={() => choisir(false)} /> : <Lecon id={props.id} p={props.p} astuce={ASTUCES[props.id]} ensemble={exemple} continuer={props.continuer} toutVoir={() => choisir(true)} />;
+  const exemple = guide ? <Ensemble ex={guide} id={props.id} /> : <section className="s-exemple"><h2>Un exemple</h2><div>{p.exemple.map((x, i) => <Html de="p" key={i} texte={x} />)}</div></section>;
+  return page ? <Fiche {...props} p={p} exemple={exemple} cartes={() => choisir(false)} /> : <Lecon id={props.id} p={p} astuce={ASTUCES[props.id]} ensemble={exemple} continuer={props.continuer} toutVoir={() => choisir(true)} />;
 }
 
 function Fiche({ id, p, continuer, exemple, cartes }) {

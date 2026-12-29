@@ -1,6 +1,7 @@
 // Les dessins des corrections : aucun nombre cassé, tout le texte dans le cadre, des phrases courtes.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import './tout.js';
 import { creer } from '../src/matieres/contenu.js';
 import { MATIERES } from '../src/matieres/liste.js';
 import { QCM_IDS, SITUATIONS } from '../src/maths/bepc.js';

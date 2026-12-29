@@ -1,10 +1,12 @@
 // Nouveaux chapitres de maths et sujet type BEPC : chaque réponse est recalculée depuis l'énoncé.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import './tout.js';
 import { MATIERES } from '../src/matieres/liste.js';
 import { composerSujetBepc, creer } from '../src/matieres/contenu.js';
 import { creerQcm, QCM_IDS, SITUATIONS } from '../src/maths/bepc.js';
-import { INTEGRATION_IDS, pointsDe } from '../src/maths/integration.js';
+import { INTEGRATION_IDS } from '../src/maths/integration.js';
+import { pointsDe } from '../src/matieres/points.js';
 import { tirage } from '../src/maths/generateurs.js';
 import { verifier } from '../src/maths/verifier.js';
 

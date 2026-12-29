@@ -1,5 +1,4 @@
-import { bouge, construit } from '../maths/idees/films.js';
-import { chemin, fleche, l, r, rond, t } from '../maths/idees/traits.js';
+import { bouge, construit, chemin, fleche, l, r, rond, t } from '../maths/idees/traits.js';
 import { BURKINA, morceaux, placer } from './cartes.js';
 
 // Les chapitres d'histoire-géographie qui se regardent avant de se toucher.

@@ -5,12 +5,15 @@ import { Champs, Etapes, Html, Redaction } from './Maths.jsx';
 import { AppelerProf, avecProf } from './Prof.jsx';
 import Marques from './Marques.jsx';
 import Icone from './Icone.jsx';
-import { ASTUCES } from '../matieres/astuces.js';
+import { ASTUCES } from '../matieres/lots.js';
+import { matiereDe } from '../matieres/liste.js';
+import { useLot } from '../lib/lot.js';
 
 // Un exercice avec ses étapes. noter(reussi, aides, graine) est appelé une fois, à la fin.
 // Avec « graine », c'est une question précise ; « suite » est alors le bouton de la fin : { texte, action }.
 // Après deux erreurs, l'étape suivante s'ouvre toute seule : l'élève ne reste jamais bloqué.
 export default function Exercice({ id, noter = () => {}, graine, suite }) {
+  useLot(matiereDe(id).id);
   const vus = useRef(new Set());
   const neuf = () => ({ graine: graine ?? nouvelleGraine(id, vus.current), vues: 0, fini: false, valeurs: [], message: '', ton: '', essai: 0, rates: 0, astuce: false });
   const [serie, setSerie] = useState([]);

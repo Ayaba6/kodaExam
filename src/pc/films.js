@@ -1,5 +1,4 @@
-import { bouge, construit } from '../maths/idees/films.js';
-import { chemin, l, r, rond, t } from '../maths/idees/traits.js';
+import { bouge, construit, chemin, l, r, rond, t } from '../maths/idees/traits.js';
 
 // Les chapitres de physique-chimie qui se regardent avant de se toucher.
 const atome = (x, y, nom, c, R = 15) => rond(x, y, R, c) + t(x, y + 6, nom, c === 'case' ? '' : 'gras blanc');

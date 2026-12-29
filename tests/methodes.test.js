@@ -1,6 +1,7 @@
 // Chaque correction suit la méthode affichée dans le cours : mêmes étapes, même ordre.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import './tout.js';
 import { MATIERES } from '../src/matieres/liste.js';
 import { cours, creer } from '../src/matieres/contenu.js';
 import { METHODES } from '../src/matieres/methodes.js';

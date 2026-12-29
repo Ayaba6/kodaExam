@@ -1,10 +1,11 @@
 // Les examens blancs d'histoire-géographie : barème, choix, places des bonnes réponses, calculs refaits et textes des corrections.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import './tout.js';
 import { creer } from '../src/matieres/contenu.js';
 import { MATIERES } from '../src/matieres/liste.js';
 import { BLANCS, relireBlanc } from '../src/matieres/examens.js';
-import { pointsDe } from '../src/maths/integration.js';
+import { pointsDe } from '../src/matieres/points.js';
 import { verifier } from '../src/maths/verifier.js';
 
 const { EXAMENS, FAMILLES, SUJETS, composerSujet } = BLANCS.hg, m = MATIERES.find((x) => x.id === 'hg');

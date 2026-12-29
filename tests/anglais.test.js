@@ -1,6 +1,7 @@
 // Contrôle les 36 chapitres d'anglais : étapes, verbes irréguliers, choix.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import './tout.js';
 import { CONTENU, creer } from '../src/matieres/contenu.js';
 import { MATIERES } from '../src/matieres/liste.js';
 import { METHODES } from '../src/matieres/methodes.js';

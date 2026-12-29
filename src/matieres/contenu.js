@@ -1,32 +1,17 @@
-// Tout le contenu : cours et exercices. Chargé seulement par les écrans qui en ont besoin.
-import { CHAPITRES as MATHS, tirage } from '../maths/generateurs.js';
-import { COURS as COURS_MATHS } from '../maths/cours.js';
-import { COURS_SUITE, SUITE } from '../maths/suite.js';
-import { COURS_REELS, REELS } from '../maths/reels.js';
-import { COURS_RADICAUX, RADICAUX } from '../maths/radicaux.js';
-import { PROGRAMME_1 } from '../maths/trimestre1.js';
-import { PROGRAMME_2 } from '../maths/trimestre2.js';
-import { PROGRAMME_3 } from '../maths/trimestre3.js';
-import { TEXTES } from '../maths/textes.js';
-import { composerBepc, relireBepc } from '../maths/bepc.js';
+// Lire les cours et les exercices d'une matière déjà chargée : voir lots.js.
+import { tirage } from '../maths/nombres.js';
+import { relireBlanc } from './examens.js';
+import { CONTENU, HASARD } from './lots.js';
 import { METHODES } from './methodes.js';
-import physique from './physique.js';
-import chimie from './chimie.js';
-import mecanique from './mecanique.js';
-import svt from './svt.js';
-import { CHAPITRES as SVT } from '../svt/chapitres.js';
-import francais from './francais.js';
-import { CHAPITRES as FR } from '../fr/chapitres.js';
-import histoire from './histoire.js';
-import { CHAPITRES as HG } from '../hg/chapitres.js';
-import anglais from './anglais.js';
-import { CHAPITRES as EN } from '../en/chapitres.js';
 
-const maths = Object.fromEntries([...MATHS, ...SUITE, ...REELS, ...RADICAUX, ...PROGRAMME_1, ...PROGRAMME_2, ...PROGRAMME_3].map((c) => [c.id, { cours: COURS_MATHS[c.id] ?? COURS_SUITE[c.id] ?? COURS_REELS[c.id] ?? COURS_RADICAUX[c.id] ?? TEXTES[c.id].cours, g: (R, P) => c.g(R, P) }]));
-export const CONTENU = { ...maths, ...physique, ...chimie, ...mecanique, ...svt, ...SVT, ...francais, ...FR, ...histoire, ...HG, ...anglais, ...EN };
-
-// Une même graine redonne toujours le même exercice. Une graine écrite vient d'un sujet type BEPC.
-export const creer = (id, graine) => (typeof graine === 'string' ? relireBepc(graine) : CONTENU[id].g(...tirage(graine)));
+export { CONTENU };
+// Une même graine redonne toujours le même exercice. Une graine écrite vient d'un examen :
+// « a:sujet:rang » pour un des 40 examens blancs, sinon un sujet de maths au hasard.
+export function creer(id, graine) {
+  if (typeof graine !== 'string') return CONTENU[id].g(...tirage(graine));
+  const [genre, sujet, rang] = graine.split(':');
+  return genre === 'a' ? relireBlanc(sujet, +rang) : HASARD.maths.relire(graine);
+}
 export const cours = (id) => ({ ...CONTENU[id].cours, methodes: METHODES[id] });
 
 const hasard = () => Math.floor(Math.random() * 2 ** 31);
@@ -50,4 +35,4 @@ export function composerExamen(m) {
 }
 
 // Le sujet de 2 heures : 16 questions d'un point, puis une situation d'intégration de 4 points.
-export const composerSujetBepc = (m) => composerBepc(m.chapitres.map((c) => c.id), tirage(hasard())[0], hasard);
+export const composerSujetBepc = (m) => HASARD[m.id].composer(m.chapitres.map((c) => c.id), tirage(hasard())[0], hasard);

@@ -1,27 +1,12 @@
 // Les idées à toucher de la SVT. Même forme que celles des maths : voir maths/idees/index.js.
 import { arc, chemin, fleche, l, lirePiste, main, nb, piste, polaire, poly, r, rond, t } from '../maths/idees/traits.js';
+import { explorer, pas, rail, rails } from '../maths/idees/gestes.js';
 import { coeur, crane, dent, digestif, urinaire } from './figures.js';
 
 const mil = (x) => nb(x).replace(/\B(?=(\d{3})+$)/g, ' ');
 const ov = (x, y, a, b, c = 'case') => `<ellipse cx="${nb(x).replace(',', '.')}" cy="${nb(y).replace(',', '.')}" rx="${a}" ry="${b}" class="${c}"/>`;
 const gros = (d, c, e) => `<path d="${d}" stroke="${c}" stroke-width="${e}"/>`; // un trait large : os, vaisseau, nerf
 const croix = (x, y) => l(x - 12, y - 12, x + 12, y + 12, 'rougetrait epais') + l(x + 12, y - 12, x - 12, y + 12, 'rougetrait epais');
-// Une petite glissière avec son nom à gauche.
-export const rail = (v, min, max, y, nom) => t(8, y + 5, nom, 'petit', 'start') + r(112, y - 4, 188, 8, 'rail') + main(122 + (168 * (v - min)) / (max - min), y);
-const lireRail = (x, min, max) => min + ((x - 122) / 168) * (max - min);
-export const rails = (a, [a0, a1], b, [b0, b1], limite) => (x, y, d) => (d[1] < limite ? { [a]: lireRail(x, a0, a1) } : { [b]: lireRail(x, b0, b1) });
-// Une glissière d'étapes, sans nombres.
-export const pas = (k, n, y = 164) => r(30, y - 4, 260, 8, 'rail') + Array.from({ length: n }, (_, i) => rond(38 + (244 * i) / (n - 1), y, 3, 'point')).join('') + main(38 + (244 * k) / (n - 1), y);
-
-// « Touche et découvre » : un dessin, des endroits [nom, x, y, rôle]. Le point rouge va au plus proche du doigt.
-export const explorer = (dedans, lieux, { depart = 0, intro, missions, nom = 'endroit du dessin' }) => ({
-  depart: { n: depart }, reglages: { n: [0, lieux.length - 1, 1, nom] }, sens: 'libre',
-  toucher: (x, y) => ({ n: lieux.reduce((m, [, a, b], i) => (Math.hypot(a - x, b - y) < Math.hypot(lieux[m][1] - x, lieux[m][2] - y) ? i : m), 0) }),
-  dessin: ({ n }) => (typeof dedans === 'function' ? dedans(n) : dedans) + lieux.map(([, x, y], i) => (i === n ? '' : rond(x, y, 3.5, 'point'))).join('') + main(lieux[n][1], lieux[n][2]) + t(160, 184, lieux[n][0], 'gras rouge'),
-  lire: ({ n }) => `<b>${lieux[n][0]}.</b> ${lieux[n][3]}`,
-  intro: intro.map(([d, dire, n]) => ({ d, dire, vers: { n } })),
-  missions: missions.map(([dire, n, bravo]) => ({ dire, ok: (v) => v.n === n, bravo })),
-});
 // Un dessin du cours, réduit : les lieux sont ses repères. lieux : [repère, rôle, nom affiché].
 const planche = (f, e, lieux, reste) => {
   const x = Math.round(160 - 160 * e);

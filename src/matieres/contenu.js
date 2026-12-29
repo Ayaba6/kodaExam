@@ -20,9 +20,10 @@ import { CHAPITRES as FR } from '../fr/chapitres.js';
 import histoire from './histoire.js';
 import { CHAPITRES as HG } from '../hg/chapitres.js';
 import anglais from './anglais.js';
+import { CHAPITRES as EN } from '../en/chapitres.js';
 
 const maths = Object.fromEntries([...MATHS, ...SUITE, ...REELS, ...RADICAUX, ...PROGRAMME_1, ...PROGRAMME_2, ...PROGRAMME_3].map((c) => [c.id, { cours: COURS_MATHS[c.id] ?? COURS_SUITE[c.id] ?? COURS_REELS[c.id] ?? COURS_RADICAUX[c.id] ?? TEXTES[c.id].cours, g: (R, P) => c.g(R, P) }]));
-export const CONTENU = { ...maths, ...physique, ...chimie, ...mecanique, ...svt, ...SVT, ...francais, ...FR, ...histoire, ...HG, ...anglais };
+export const CONTENU = { ...maths, ...physique, ...chimie, ...mecanique, ...svt, ...SVT, ...francais, ...FR, ...histoire, ...HG, ...anglais, ...EN };
 
 // Une même graine redonne toujours le même exercice. Une graine écrite vient d'un sujet type BEPC.
 export const creer = (id, graine) => (typeof graine === 'string' ? relireBepc(graine) : CONTENU[id].g(...tirage(graine)));

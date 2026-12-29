@@ -62,9 +62,14 @@ export const MATIERES = [
     ['hg-ao-carte', 'Afrique occidentale : pays et capitales'], ['hg-ao-milieux', 'Afrique occidentale : les milieux'], ['hg-ao-population', 'Afrique occidentale : la population'], ['hg-ao-agriculture', 'Afrique occidentale : l\'agriculture'], ['hg-ao-industrie', 'Afrique occidentale : l\'industrie'], ['hg-ao-echanges', 'Afrique occidentale : les échanges'], ['hg-integration', 'UEMOA et CEDEAO'],
     ['hg-afrique', 'L\'Afrique : relief, climats, fleuves'], ['hg-afrique-population', 'La population de l\'Afrique'], ['hg-villes', 'Les villes d\'Afrique'], ['hg-afrique-agriculture', 'L\'agriculture en Afrique'], ['hg-afrique-industrie', 'L\'industrie en Afrique'], ['hg-organisations', 'CILSS, UMA, SADC'],
     ['hg-echelle', 'Échelle des cartes']) },
-  { id: 'anglais', nom: 'Anglais', couleur: '#6a3fd0', duree: 30, consigne: '', chapitres: ch(
-    ['en-present', 'Present simple and continuous'], ['en-past', 'Past simple and present perfect'], ['en-passive', 'Passive voice'],
-    ['en-reported', 'Reported speech'], ['en-conditionals', 'Conditionals'], ['en-comparatives', 'Comparatives and superlatives']) },
+  // Le plan du programme officiel (docs/programme-anglais-3e.md) : les temps, la phrase, le nom, le vocabulaire, lire, écrire.
+  { id: 'anglais', nom: 'Anglais', couleur: '#6a3fd0', duree: 30, consigne: '', libre: 'en-present', chapitres: ch(
+    ['en-present', 'Present simple and continuous'], ['en-past', 'Past simple'], ['en-continuous', 'Past continuous'], ['en-perfect', 'Present perfect, for and since'], ['en-pluperfect', 'Past perfect'], ['en-future', 'Le futur'], ['en-modals', 'Can, must, may et leurs équivalents'], ['en-verbforms', 'To go, going ou go ?'], ['en-irregular', 'Verbes irréguliers'],
+    ['en-questions', 'Questions et négation'], ['en-tags', 'Tag questions'], ['en-short', 'So do I, neither do I'], ['en-passive', 'Passive voice'], ['en-reported', 'Reported speech'], ['en-conditionals', 'Conditionals'], ['en-relatives', 'Who, which, whom, whose'], ['en-linkers', 'Mots de liaison'], ['en-exclamations', 'How ou what : s\'exclamer'],
+    ['en-nouns', 'Le pluriel des noms'], ['en-articles', 'A, an, the'], ['en-quantifiers', 'Some, any, much, many'], ['en-pronouns', 'Pronoms et possessifs'], ['en-comparatives', 'Comparatives and superlatives'], ['en-prepositions', 'Prépositions'], ['en-makedo', 'Make ou do ?'],
+    ['en-words', 'Familles de mots'], ['en-synonyms', 'Synonymes et contraires'], ['en-health', 'Santé et alimentation'], ['en-environment', 'Environnement et climat'], ['en-population', 'Émigration, population, travail'], ['en-society', 'École, famille, tolérance, Internet'],
+    ['en-reading', 'Comprendre un texte'], ['en-answers', 'Répondre par une phrase complète'],
+    ['en-opinion', 'Donner son avis'], ['en-letter', 'Écrire à un ami'], ['en-situation', 'La situation en trois consignes']) },
 ];
 // « 2 heures », « 1 h 30 ».
 export const dureeBepc = (m) => m.durees ?? (m.bepc % 60 ? `${Math.floor(m.bepc / 60)} h ${m.bepc % 60}` : `${m.bepc / 60} heures`);

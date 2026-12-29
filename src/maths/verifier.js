@@ -1,7 +1,7 @@
 import { nombre } from './generateurs.js';
 
 // Majuscules, apostrophes, espaces et point final ne comptent pas. Les accents comptent.
-export const normaliser = (s) => String(s).normalize('NFC').toLowerCase().replace(/[’‘`´]/g, "'").replace(/[«»"]/g, '').replace(/\s+/g, ' ').replace(/[\s.!?]+$/, '').trim();
+export const normaliser = (s) => String(s).normalize('NFC').toLowerCase().replace(/[’‘`´]/g, "'").replace(/[«»"“”]/g, '').replace(/\s+/g, ' ').replace(/[\s.!?]+$/, '').trim();
 const sansAccent = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
 // Une réponse comme elle s'écrit : 0,75 ou −2/3 quand le nombre à virgule ne s'arrête pas.

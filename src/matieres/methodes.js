@@ -3,6 +3,7 @@
 import { TEXTES } from '../maths/textes.js';
 import { MATIERES } from './liste.js';
 import { METHODES_FR } from '../fr/methodes.js';
+import { METHODES_EN } from '../en/methodes.js';
 
 const M = (quand, ...etapes) => ({ quand, etapes });
 
@@ -159,7 +160,8 @@ export const METHODES = {
   'fr-propositions': indice, 'fr-figures': [M('Reconnaître une figure de style', ...INDICE)],
   'fr-conjugaison': [M('Conjuguer un verbe', 'Cherche ce qui commande le temps', 'Trouve le radical et la terminaison', 'Écris le verbe'), M('Reconnaître un mode ou une valeur', ...INDICE)],
   // Anglais
-  'en-present': indice, 'en-past': indice, 'en-conditionals': indice, 'en-comparatives': indice,
+  ...METHODES_EN,
+  'en-present': indice, 'en-conditionals': indice, 'en-comparatives': indice,
   'en-passive': [M('Changer de voix', ...PASSIF), M('Compléter ou choisir', ...INDICE)],
   'en-reported': [M('Rapporter des paroles', ...PAROLES), M('Compléter ou choisir', ...INDICE)],
 };

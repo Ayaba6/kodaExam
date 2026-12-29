@@ -35,7 +35,7 @@ test('chaque sujet de PC vaut 20 points : 10 en chimie et 10 en physique, et les
       for (const [i, choix] of Object.entries(ex.sel ?? {})) { assert.ok(choix.includes(ex.v[i]) && new Set(choix).size === choix.length, ex.q); if (!ex.qcm) assert.ok(choix.every((c) => !/[<{]/.test(c)), ex.q); }
       assert.equal(pointsDe(ex, ecrites(ex), verifier), ex.points, ex.q);
       assert.equal(pointsDe(ex, [], verifier), 0); assert.equal(pointsDe(ex, ex.v.map(() => '777'), verifier), 0);
-      if (ex.qcm) assert.equal(ex.sel[0].length, 4, ex.q);
+      if (ex.qcm) assert.ok(ex.sel[0].length === 4 || (ex.ordre && ex.sel[0].length === 3), ex.q);
     }
   }
   assert.deepEqual([...vus].sort(), [...ids].sort());
@@ -43,7 +43,7 @@ test('chaque sujet de PC vaut 20 points : 10 en chimie et 10 en physique, et les
 
 test('PC : la bonne réponse d\'une question à choix est à toutes les places', () => {
   for (const [id, l] of tous) {
-    const places = l.filter(({ ex }) => ex.qcm).map(({ ex }) => ex.sel[0].indexOf(ex.v[0])), n = [0, 1, 2, 3].map((k) => places.filter((p) => p === k).length);
+    const places = l.filter(({ ex }) => ex.qcm && !ex.ordre).map(({ ex }) => ex.sel[0].indexOf(ex.v[0])), n = [0, 1, 2, 3].map((k) => places.filter((p) => p === k).length);
     assert.ok(Math.max(...n) - Math.min(...n) <= 1, `${id} ${places}`);
   }
 });
@@ -83,7 +83,7 @@ test('sujets mélangés de PC : questions des années passées, une seule fois, 
       const modele = SUJETS[x.source].find((y) => y.contexte === p.contexte && y.questions.some((z) => z.q === x.q && z.points === x.points)); assert.ok(modele, `${id} ${x.q}`);
       const cle = `${x.source} ${p.contexte ?? ''} ${x.q}`; assert.ok(!vues.has(cle), cle); vues.add(cle);
       // « Dans cette même réaction » : la question d'avant doit être là aussi.
-      if (/même (?:réaction|expérience|schéma|lentille|corps)|Dans cette (?:même )?(?:réaction|expérience)|Dans ce montage, l'anode|Pour ce dépôt|cette équation|cette (?:combustion|réaction)|les 60 cm³|dans le jus de citron/.test(x.q) && !x.q.startsWith('On brûle') && !p.contexte) {
+      if (/même (?:réaction|expérience|schéma|lentille|corps)|Dans cette (?:même )?(?:réaction|expérience)|Dans ce montage, l'anode|Pour ce dépôt|cette équation|cette (?:combustion|réaction)|les 40 cm³|dans le coca-cola/.test(x.q) && !/^On (?:brûle|enflamme)/.test(x.q) && !p.contexte) {
         const avant = p.questions[i - 1], rang = modele.questions.findIndex((z) => z.q === x.q); assert.ok(avant?.source === x.source && avant.q === modele.questions[rang - 1].q, `${id} : ${x.q}`);
       }
     });
@@ -95,18 +95,18 @@ test('sujets mélangés de PC : questions des années passées, une seule fois, 
 // Chaque réponse à calculer, refaite ici depuis l'énoncé. g = 10 N/kg, 4 200 J pour 1 kg et 1 °C.
 const g = 10, c = 4200, min = 60;
 const CALCULS = {
-  'pc-2017': { 'la masse d\'oxyde de zinc': [195 / 65 * 81], 'la masse de carbone': [195 / 65 * 6], 'intensités I₁ et I₂': [24 / 20, 24 / 30], 'intensité I du': [24 / 20 + 24 / 30], 'résistance équivalente R': [20 * 30 / (20 + 30)], 'angles avec la normale': [90 - 40, 90 - 40] },
-  'pc-2018': { 'd\'alumine obtenue': [34 * 116 / 58], 'd\'aluminium nécessaire': [18 * 116 / 58], '40 dioptries': [100 / 40], 'chaleur reçue': [4 * c * (60 - 30)], 'puissance électrique': [4 * c * 30 / (30 * min)], 'la tension aux bornes du chauffe-eau': [4 * c * 30 / (30 * min) / 1.4], 'travail du poids de': [1.5 * g * 3.2], '0,8 s': [1.5 * g * 3.2 / 0.8], '8 m/s': [1.5 * 8 ** 2 / 2] },
-  'pc-2018-2': { 'volume d\'air contenu': [3 / (1 / 5)], 'masse de cet air': [15 * 1.2], 'l\'autre gaz': ['diazote', 15 * 4 / 5], 'calcule la résistance du dipôle D': [8 / 0.2], 'Calcule R′': [100 - 8 / 0.2], 'la distance focale de cette lentille': [10 / 2], 'sa vergence': [100 / 5] },
-  'pc-2019': { 'n\'a pas réagi': ['dioxygène', 40 - 50 / 2], 'Complète les égalités': [2 * 3600, 4500], 'Mesure la distance focale': [4 * 4 / (4 + 4)], 'la vergence': [100 / 2], 'consomment-elles': [3 + 3], 'I₁ et I₂ dans': [3 / 6, 3 / 6], 'donné par la batterie': [6 / 6] },
-  'pc-2019-2': { '90 cm³': [90 / 2], '8,9 g/cm³': [5 * 8.9], '2 mm': [5 / 0.2], 'chaleur reçue': [0.6 * c * (75 - 25)], 'électrique consommée': [300 * 10 * min], 'rendement': [100 * 0.6 * c * 50 / (300 * 600)], 'distance focale': [2], 'sa vergence': [100 / 2], 'taille de l\'image': [2 * (2 * 6 / (6 - 2)) / 6] },
-  'pc-2020': { '4 L de propane': [4 * 5], 'volume d\'air': [4 * 5 * 5], 'la résistance du dipôle': [8 / 0.08], 'travail fourni par le maçon': [150 * 6], 'Calcule sa puissance': [150 * 6 / 15], '75 %': [150 * 6 / 5 / 0.75], 'pour une montée': [150 * 6 / 0.75] },
-  'pc-2021': { 'électriquement neutre': [1, 3, 1, 2], 'les 60 cm³': [60 / 2], 'de magnésium nécessaire': [72 * 32 / 160], 'de fer obtenue': [112 * 32 / 160], 'tension U′ aux': [15 * 40 / 100], 'le poids du sac': [40 * g], 'valeur de la force F': [40 * g], '12 m': [40 * g * 12] },
-  'pc-2022': { '10,5 g/cm³': [42 / 10.5], 'épaisseur du dépôt': [10 * 42 / 10.5 / 80], 'FF′': [8 / 2], 'la vergence de': [100 / 4], '100 km': [4 / 50 * 100], 'en kilojoules puis': [8 * 36000, 8 * 36000 * 1000], '25 %': [8 * 36000 / 4], 'équivalente à R₁': [20 + 40], 'intensité I du': [12 / (60 * 30 / (60 + 30))], 'intensité I₂': [12 / 30], 'intensité I₁': [12 / 60] },
-  'pc-2023': { '11 atomes': [3, 8], 'formule développée d\'un': [5, 12], '500 mA': [500 * 36 / 100], 'Cr₂O₃ utilisée': [152 * 81 / 54], 'chrome obtenue': [104 * 81 / 54], 'alumine obtenue': [102 * 81 / 54], 'quelle hauteur': [15 + 5], 'travail utile': [4500 * g * 20], 'puissance utile': [4500 * g * 20 / (30 * min)], '80 %': [4500 * g * 20 / 1800 / 0.8], 'en kilojoules': [4500 * g * 20 / 0.8 / 1000], 'angle de réflexion': [35] },
-  'pc-2024': { 'numéro atomique': [12, 12 - 2, 9, 9 + 1], 'Deux gaz restent': [80 / 5 - 24 / 2, 80 * 4 / 5], 'cinétique de la boule': [2 * 6 ** 2 / 2], 'augmentation de son': [2 * g * 1.2, 2 * g * 1.2], 'taille de l\'image': [4 * (18 - 12) / 12], 'puis calcule la vergence': [12 * 6 / (12 + 6), 100 * (1 / 12 + 1 / 6)] },
-  'pc-2025': { 'la masse de B est 60 g': [45 + 70 - 60], 'intensité de 2 A': [2 / 3 * 150], 'mètres par seconde': [72 / 3.6], 'puissance de cette force': [2000 * 20], '2 km': [2000 * 2000], 'résistance de la bouilloire': [200 / 4], 'chaleur reçue': [0.8 * c * (70 - 30)], 'électrique consommée': [200 * 4 * 4 * min], 'rendement': [100 * 0.8 * c * 40 / (800 * 240)] },
-  'pc-2026': { '80 % du zinc': [40 * 0.8], '8 mg': [40 * 0.8 * 1000 / 8], 'puissance utile de la grue': [4000 * 2], '20 minutes': [4000 * 2 * 20 * min], '10 000 W': [100 * 8000 / 10000], 'plus petit compteur': [5 * 20 + 3 * 100 + 150 + 120, '5 A', 30 * (100 * 5 + 300 * 8 + 150 * 10 + 120 * 5) / 1000, 30 * 5 * 90, 'Oui', 'Oui'] },
+  'pc-2017': { '10 atomes d\'hydrogène en tout': [(10 - 2) / 2, 10, 'butane'], 'la masse d\'oxyde de cuivre': [128 * 80 / 64], 'la masse de carbone': [128 * 6 / 64], 'intensités I₁ et I₂': [12 / 30, 12 / 48], 'intensité I du': [12 / 30 + 12 / 48], 'résistance équivalente R': [30 * 48 / (30 + 48)], 'angles avec la normale': [90 - 30, 90 - 30] },
+  'pc-2018': { 'd\'alumine obtenue': [68 * 29 / 58], 'd\'aluminium nécessaire': [36 * 29 / 58], '20 dioptries': [100 / 20], 'chaleur reçue': [5 * c * (55 - 35)], 'puissance électrique': [5 * c * 20 / (25 * min)], 'la tension aux bornes du chauffe-eau': [5 * c * 20 / (25 * min) / 1.4], 'travail du poids de': [0.5 * g * 5], 'une seconde': [0.5 * g * 5 / 1], '10 m/s': [0.5 * 10 ** 2 / 2] },
+  'pc-2018-2': { 'volume d\'air contenu': [2.5 / (1 / 5)], 'masse de cet air': [12.5 * 1.2], 'second gaz': ['diazote', 12.5 * 4 / 5], 'calcule la résistance du dipôle D': [4 / 0.2], 'Calcule R′': [68 - 4 / 0.2], 'la distance focale de cette lentille': [8 / 2], 'sa vergence': [100 / 4] },
+  'pc-2019': { 'n\'a pas réagi': ['dioxygène', 20 - 30 / 2], 'Complète les égalités': [1000 * 3600 / 1000, 10800], 'Mesure la distance focale': [5 * 5 / (5 + 5)], 'la vergence': [100 / 2.5], 'consomment-elles': [6 + 6], 'I₁ et I₂ dans': [6 / 12, 6 / 12], 'donné par la batterie': [12 / 12] },
+  'pc-2019-2': { '120 cm³': [120 / 2], '2,7 g/cm³': [10 * 2.7], '2,5 mm': [10 / 0.25], 'chaleur reçue': [0.8 * c * (80 - 20)], 'électrique consommée': [210 * 20 * min], 'rendement': [100 * 0.8 * c * 60 / (210 * 1200)], 'distance focale': [2], 'sa vergence': [100 / 2], 'taille de l\'image': [1.5 * (2 * 4 / (4 - 2)) / 4] },
+  'pc-2020': { '8 atomes d\'hydrogène': [(8 - 2) / 2, 8, 'propane'], '5 L d\'éthane': [5 * 7 / 2], 'volume d\'air': [5 * 7 / 2 * 5], 'la résistance du dipôle': [5 / 0.2], 'travail fourni par l\'ouvrier': [200 * 4], 'Calcule sa puissance': [200 * 4 / 10], '80 %': [200 * 4 / 5 / 0.8], 'pour une montée': [200 * 4 / 0.8] },
+  'pc-2021': { 'électriquement neutre': [1, 3, 1, 2], 'les 40 cm³': [40 / 2], 'de zinc nécessaire': [19.62 * 160 / 16], 'de fer obtenue': [11.2 * 160 / 16], 'tension aux bornes de R′': [12 * 120 / 200], 'le poids de la caisse': [50 * g], 'valeur de la force F': [50 * g], '20 m': [50 * g * 20] },
+  'pc-2022': { '10,5 g/cm³': [31.5 / 10.5], 'épaisseur de la couche': [31.5 / 10.5 / 10], '100 km, en': [10 * 36000, 10 * 36000 * 1000], 'consommé pour 100 km': [2 / 20 * 100], '30 %': [10 * 36000 * 0.3], 'équivalente à R₁': [25 + 15], 'intensité I du': [8 / (40 * 10 / (40 + 10))], 'intensité I₂': [8 / 10], 'intensité I₁': [8 / 40] },
+  'pc-2023': { '17 atomes': [5, 12, 'pentane'], 'formule développée d\'un': [6, 14], '300 mA': [300 * 45 / 100], 'l\'on peut réduire': [80 * 54 / 27], 'de fer obtenue': [56 * 54 / 27], 'alumine obtenue': [80 * 2 + 54 - 56 * 2], 'quelle hauteur': [9 + 3], 'travail de la pompe': [7500 * g * 12], 'puissance mécanique': [7500 * g * 12 / (20 * min)], '75 %': [7500 * g * 12 / 1200 / 0.75], 'en kilojoules': [7500 * g * 12 / 0.75 / 1000], 'angle de réflexion': [45] },
+  'pc-2024': { '10 électrons': [10 + 3, 17 + 1], 'Deux gaz restent': [100 / 5 - 30 / 2, 100 * 4 / 5], 'cinétique de la boule': [3 * 5 ** 2 / 2], 'augmentation de son': [3 * g * 1.5, 3 * g * 1.5], 'taille de l\'image': [4 * (12 - 6) / 6], 'puis calcule la vergence': [6 * 6 / (6 + 6), 100 / 3] },
+  'pc-2025': { 'la masse de B est 24 g': [30 + 40 - 24], 'intensité de 7,5 A': [7.5 / 9 * 150], 'mètres par seconde': [90 / 3.6], 'puissance mécanique': [1500 * 25], '1 km': [1500 * 1000], 'résistance du chauffe-eau': [200 / 2.5], 'chaleur reçue': [0.5 * c * (65 - 25)], 'électrique consommée': [200 * 2.5 * 4 * min], 'rendement': [100 * 0.5 * c * 40 / (500 * 240)] },
+  'pc-2026': { '90 % du zinc': [30 * 0.9], '10 mg': [30 * 0.9 * 1000 / 10], 'puissance mécanique de la grue': [5000 * 1.5], '30 minutes': [5000 * 1.5 * 30 * min], '10 000 W': [100 * 7500 / 10000], 'calibre qui convient': [6 * 30 + 4 * 100 + 200 + 100, 880 / 220, '5 A'], 'budget de Monsieur': [30 * (180 * 4 + 400 * 6 + 200 * 5 + 100 * 4) / 1000, 135.6 * 96, 'Oui', 'Oui'] },
 };
 
 test('PC : chaque réponse à calculer est refaite depuis l\'énoncé', () => {
@@ -114,10 +114,10 @@ test('PC : chaque réponse à calculer est refaite depuis l\'énoncé', () => {
     const table = Object.entries(CALCULS[id]), utiles = new Set();
     for (const { ex } of l) {
       const q = ex.question ?? ex.q, nombres = ex.v.some((v) => typeof v === 'number');
-      if (ex.trace || !nombres || ex.note?.startsWith('Écris 1 quand') || /→|Trouve la formule brute et|Quel est cet alcane|est-il un alcane|contient 12 atomes/.test(q + ex.a)) continue;
+      if (ex.trace || !nombres || ex.note?.startsWith('Écris 1 quand') || /→|Quel est cet alcane|est-il un alcane/.test(q + ex.a)) continue;
       const trouve = table.filter(([cle]) => q.includes(cle)); assert.equal(trouve.length, 1, `${id} : ${q} → ${trouve.map((x) => x[0])}`);
       const [cle, v] = trouve[0]; utiles.add(cle);
-      assert.ok(v.length === ex.v.length && v.every((x, i) => (typeof x === 'number' ? pres(ex.v[i], x) : x === ex.v[i])), `${id} ${q} : ${v} ≠ ${ex.v}`);
+      assert.ok(v.length === ex.v.length && v.every((x, i) => (typeof x === 'number' ? pres(ex.v[i], x) || Math.abs(ex.v[i] - x) < 0.01 * !!ex.proche?.[i] : x === ex.v[i])), `${id} ${q} : ${v} ≠ ${ex.v}`);
     }
     assert.deepEqual(table.map((x) => x[0]).filter((k) => !utiles.has(k)), [], id);
   }
@@ -132,11 +132,19 @@ test('PC : alcanes trouvés, et équations équilibrées avec les nombres demand
     if (/C\{0\}H\{1\}/.test(ex.a)) { alcanes++; assert.equal(ex.v[1], 2 * ex.v[0] + 2); }
     if (ex.trace || ex.qcm || !ex.a.includes('→')) continue;
     for (const ligne of ex.a.split('<br>').filter((x) => x.includes(' → '))) {
-      const plein = ligne.replace(/\{(\d)\}/g, (_, i) => ex.v[i]).replace(/^.* : /, ''); if (!/→/.test(plein)) continue;
+      const plein = ligne.replace(/\{(\d)\}/g, (_, i) => ex.v[i]).replace(/^.* : |^[a-e]\) /, ''); if (!/→/.test(plein)) continue;
       const [a, b] = plein.split(' → '); assert.deepEqual(lire(a), lire(b), plein); n++;
     }
   }
   assert.ok(n >= 25 && alcanes >= 5, `${n} équations, ${alcanes} alcanes`);
+});
+
+test('PC : une réponse qui ne tombe pas juste accepte l\'arrondi, pas plus', () => {
+  const trouver = (id, bout) => tous.find(([x]) => x === id)[1].map((x) => x.ex).find((x) => (x.question ?? x.q).includes(bout)), R = trouver('pc-2017', 'résistance équivalente R'), C = trouver('pc-2024', 'puis calcule la vergence');
+  for (const r of ['18,46', '18,5', '240/13']) assert.equal(pointsDe(R, [r], verifier), R.points, r);
+  for (const r of ['18', '19', '18,6']) assert.equal(pointsDe(R, [r], verifier), 0, r);
+  for (const r of ['33', '33,3', '33,33', '100/3']) assert.equal(pointsDe(C, ['3', r], verifier), C.points, r);
+  assert.equal(pointsDe(C, ['3', '30'], verifier), 0.5); assert.equal(pointsDe(C, ['3,2', '33,3'], verifier), 0.5);
 });
 
 // Les sujets créés. Pour les modèles, le nombre est relu dans l'énoncé ; les autres réponses sont refaites dans l'ordre du sujet.

@@ -21,6 +21,8 @@ Le programme part de ce que l'élève doit savoir **écrire**. La grammaire, le 
 
 ## Les vrais sujets retrouvés : 12 sur 20
 
+Chaque sujet passé a deux choses dans l'appli : le sujet à faire (nos textes, mais les vrais mots de vocabulaire, choix et points), et le corrigé numéroté de la vraie feuille (`src/fr/corriges.js`). Les textes d'auteur et les dictées ne sont pas recopiés. Il manque dans les corrigés les dictées et le sujet 2 de rédaction de 2025. Erreurs des feuilles : le vocabulaire fait 19 points en 2022 et 22 en 2023.
+
 | Année | 1er tour | 2nd tour | Corrigé |
 |---|---|---|---|
 | 2017 | oui | oui | officiel, les deux |

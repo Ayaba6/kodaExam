@@ -6,7 +6,7 @@ import { INK, LINE, svg, texte, trait } from '../matieres/dessins.js';
 // 100 000 ne doit pas se couper en fin de ligne.
 export const grand = (n) => ecrire(n).replace(/\s/g, '\u00a0');
 const hg = (creer) => (...a) => { const x = creer(...a); return { ...x, chapitre: x.chapitre.replace(/^svt-/, 'hg-') }; };
-export const choisir = hg(svt.choisir), classer = hg(svt.classer), relier = hg(svt.relier), vraiFaux = hg(svt.vraiFaux), calculer = hg(svt.calculer);
+export const choisir = hg(svt.choisir), lettres = hg(svt.lettres), classer = hg(svt.classer), relier = hg(svt.relier), vraiFaux = hg(svt.vraiFaux), calculer = hg(svt.calculer);
 // « Explique… », « Montre… » : l'élève rédige, puis choisit les idées de sa réponse.
 // idees : [début de phrase, bonne suite, fausses suites, pourquoi]. p = points d'une idée. redaction : un modèle de réponse, en phrases.
 export const expliquer = hg(svt.consigne);

@@ -26,7 +26,7 @@ export const PAROLES_EXAMENS = {
   'Trouve B': ['B, c\'est ce qui reste.'],
   // Alcanes et gaz
   'Remplace n par #': ['Je mets ce nombre à la place de n.'],
-  'Essaie avec # atomes C': ['J\'essaie la formule sur un des corps.'],
+  'Essaie avec # atome C': ['J\'essaie la formule sur un des corps.'],
   'Compte les atomes C': ['Je compte les atomes de carbone sur le dessin.'],
   'Compte les atomes H': ['Maintenant, les atomes d\'hydrogène. Je n\'en oublie aucun.'],
   'Compte tous les atomes': ['J\'ajoute les atomes de carbone et les atomes d\'hydrogène.'],
@@ -65,6 +65,7 @@ export const PAROLES_EXAMENS = {
   'Cherche avec # V': ['Je compare les tensions des lampes avec celle du générateur.'],
   // Situation d'intégration
   'Calcule la puissance totale': ['Pour choisir un compteur, il faut la puissance de tous les appareils.'],
+  'Calcule l\'intensité totale': ['Avec la puissance et la tension, je trouve l\'intensité.'],
   'Choisis le compteur': ['J\'essaie le plus petit compteur, puis le suivant.'],
   'Calcule la puissance utile': ['Je calcule d\'abord ce que la machine doit fournir.'],
   'Calcule l\'énergie d\'un jour': ['Je calcule l\'énergie de chaque appareil, puis j\'ajoute.'],

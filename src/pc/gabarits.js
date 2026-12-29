@@ -12,6 +12,9 @@ export const calcul = (donnees, formule, lignes, pourquoi, dessin) => [E('Relèv
 
 // Une réponse à choisir. La bonne est toujours la première : sujets.js la place.
 export const choisir = (chapitre, points, q, choix, s) => question(chapitre, points, { q, a: '{0}', qcm: true, sel: { 0: choix }, v: [choix[0]], s });
+// Les choix du vrai sujet, dans leur ordre. no : le numéro de la question sur la vraie feuille.
+export const lettres = (x, ...choix) => ({ ...x, sel: { 0: choix }, ordre: true });
+export const no = (place, x) => ({ ...x, place });
 // Des cases à remplir. sel : { rang: [choix] } pour les cases à choisir.
 export const remplir = (chapitre, points, q, a, v, s, plus = {}) => question(chapitre, points, { q, a: [].concat(a).join('<br>'), v, s, ...plus });
 export const tracer = (chapitre, points, q, s) => question(chapitre, points, { q, trace: true, s });

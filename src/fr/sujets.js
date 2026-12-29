@@ -5,13 +5,14 @@
 import { fabrique } from '../matieres/fabrique.js';
 import { ANNALES_1 } from './annales1.js';
 import { ANNALES_2 } from './annales2.js';
+import { CORRIGES } from './corriges.js';
 import { KODAEXAM_1 } from './kodaexam1.js';
 import { KODAEXAM_2 } from './kodaexam2.js';
 import { KODAEXAM_3 } from './kodaexam3.js';
 
 const A = { ...ANNALES_1, ...ANNALES_2 };
 export const POINTS_CHOISIS = [];
-export const FAMILLES = [['annales', 'Années passées', 'Même plan, mêmes notions et mêmes points que les vrais sujets, avec nos textes et nos phrases. Les autres années n\'ont pas été retrouvées.'],
+export const FAMILLES = [['annales', 'Années passées', 'Même plan et mêmes points que les vrais sujets, avec les vrais mots à transformer et nos textes. Chaque sujet a aussi le corrigé de la vraie feuille, avec ses numéros. Les autres années n\'ont pas été retrouvées.'],
   ['melange', 'Sujets mélangés', 'Un texte et des questions de plusieurs années dans un même sujet.'],
   ['kodaexam', 'Sujets Kodaexam', 'Écrits par nous : 13 au format de 2026, puis 5 au format du 2nd tour.']];
 // Trois formats : 1er tour jusqu'en 2025 (dictée et étude de texte), 2nd tour (étude de texte), et le nouveau 1er tour de 2026. total : les points de l'épreuve, ramenés sur 20.
@@ -23,7 +24,7 @@ export const FORMATS = {
 const suite = (type, t, formats) => formats.map((f, i) => ({ id: `fr-${type}-${i + 1}`, type, t: `${t} ${i + 1}`, ...FORMATS[f], numero: i + 1 }));
 const fois = (n, f) => Array.from({ length: n }, () => f);
 export const EXAMENS = [...[['2026', 1], ['2025', 1], ['2024', 1], ['2024', 2], ['2023', 1], ['2022', 1], ['2019', 1], ['2019', 2], ['2018', 1], ['2018', 2], ['2017', 1], ['2017', 2]].map(([a, t], i) => ({
-  id: `fr-${a}-${t}`, type: 'annales', t: `D'après le BEPC ${a}, ${t === 1 ? '1er' : '2nd'} tour`, ...FORMATS[t === 2 ? 'second' : a === '2026' ? 'nouveau' : 'premier'], numero: i + 1,
+  id: `fr-${a}-${t}`, type: 'annales', t: `D'après le BEPC ${a}, ${t === 1 ? '1er' : '2nd'} tour`, ...FORMATS[t === 2 ? 'second' : a === '2026' ? 'nouveau' : 'premier'], numero: i + 1, corrige: CORRIGES[`fr-${a}-${t}`],
 })), ...suite('melange', 'Sujet mélangé', [...fois(7, 'premier'), ...fois(3, 'second')]), ...suite('kodaexam', 'Sujet Kodaexam', [...fois(13, 'nouveau'), ...fois(5, 'second')])];
 
 // Le texte revient dans chaque partie, sauf la dictée : l'écran le replie après la première fois.

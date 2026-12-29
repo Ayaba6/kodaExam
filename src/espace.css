@@ -138,6 +138,7 @@ main button,main .bouton{transition:transform .15s,background-color .15s}:is(mai
 .s-sujet h1{text-align:center;font-size:clamp(32px,5vw,48px);letter-spacing:-.02em}
 .s-sujet dl{margin:22px 0}.s-sujet dl div{display:grid;grid-template-columns:126px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1.5px dotted}.s-sujet dd{margin:0;font-weight:700}
 .s-sujet button{width:100%;min-height:54px;margin-top:8px}
+.s-corrige{margin-top:22px;padding:14px 16px;border:2px solid var(--line);border-radius:12px}.s-corrige summary{font-weight:700;text-decoration:underline;text-underline-offset:4px}.s-corrige h3{margin:20px 0 4px}.s-corrige h3 small{font-weight:400}.s-corrige dl{margin:0}.s-corrige dl div{display:block;padding:9px 0;border-bottom:1.5px dotted}.s-corrige dt{font-weight:700;overflow-wrap:anywhere}.s-corrige dd{margin:0;font-weight:400}.s-corrige dd b{color:var(--blue,inherit)}
 .s-suivi{position:sticky;top:0;z-index:2;background:var(--fond);padding:10px 0;margin-bottom:22px;border-bottom:2px solid var(--ink)}
 .s-suivi p{display:flex;justify-content:space-between;margin:0 0 6px}.s-suivi strong{font-variant-numeric:tabular-nums}
 .s-temps{display:block;height:6px;border-radius:3px;background:var(--soft);overflow:hidden;margin-bottom:10px}.s-temps b{display:block;height:100%;background:var(--ink);transform-origin:left;transition:scale 1s linear}

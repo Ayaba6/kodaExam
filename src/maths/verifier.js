@@ -26,7 +26,7 @@ export function verifier(ex, saisies) {
   if (ex.aussi?.includes(vals[0])) return { etat: 'juste', message: 'Juste !' };
   const lues = vals.map((v, i) => (ex.sel?.[i] ? v : nombre(v)));
   if (lues.some((v) => typeof v === 'number' && Number.isNaN(v))) return { etat: 'illisible', message: 'Écris un nombre, par exemple −3, 12,5 ou 3/4.' };
-  const juste = lues.every((v, i) => (typeof v === 'string' ? v === ex.v[i] : Math.abs(v - ex.v[i]) < 1e-9));
+  const juste = lues.every((v, i) => (typeof v === 'string' ? v === ex.v[i] : Math.abs(v - ex.v[i]) < (ex.proche?.[i] ?? 1e-9)));
   if (juste) return { etat: 'juste', message: 'Juste !' };
   return { etat: 'faux', message: ex.near?.(lues) || 'Pas encore. Reprends ton calcul ou regarde une étape.' };
 }

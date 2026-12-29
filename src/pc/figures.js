@@ -11,24 +11,24 @@ const pile = (x, y) => `<rect x="${x - 6}" y="${y - 18}" width="12" height="36" 
 
 // Une lentille convergente à l'échelle : objet AB de hauteur h à o cm, distance focale f.
 // montrer : 'objet' (énoncé), 'rayons' (objet, rayons et image), 'foyers' (les foyers trouvés avec les rayons).
-export function lentille({ f, o, h, montrer = 'rayons', foyers = true }) {
+export function lentille({ f, o, h, montrer = 'rayons', foyers = true, noms: [P, Q] = ['A', 'B'] }) {
   const i = (f * o) / (o - f), hi = (h * i) / o, large = o + Math.max(i, f) + 1.2, e = Math.min(300 / large, 34), X = (cm) => 10 + (o + 0.5 + cm) * e;
   const haut = Math.max(h * e, 34) + 26, bas = Math.max(montrer === 'objet' ? 0 : hi * e, 34) + 30, Y = haut;
   const axe = trait(4, Y, 316, Y, INK, 1.5), verre = fleche(X(0), Y, X(0), Y - haut + 8, INK, 3) + fleche(X(0), Y, X(0), Y + bas - 14, INK, 3) + texte(X(0) + 11, Y + 17, 'O', { s: 14 });
   const F = foyers ? rond(X(-f), Y, 3.5, RED) + texte(X(-f), Y + 19, 'F', { c: RED, s: 15 }) + rond(X(f), Y, 3.5, RED) + texte(X(f), Y - 9, 'F′', { c: RED, s: 15 }) : '';
-  const objet = fleche(X(-o), Y, X(-o), Y - h * e, INK, 4) + texte(X(-o) - 2, Y + 19, 'A', { s: 15 }) + texte(X(-o), Y - h * e - 7, 'B', { s: 15 });
+  const objet = fleche(X(-o), Y, X(-o), Y - h * e, INK, 4) + texte(X(-o) - 2, Y + 19, P, { s: 15 }) + texte(X(-o), Y - h * e - 7, Q, { s: 15 });
   if (montrer === 'objet') return svg(320, haut + bas, `Une lentille convergente. L'objet AB mesure ${n(h)} cm. Il est à ${n(o)} cm du centre optique O.${foyers ? ` Les foyers F et F′ sont à ${n(f)} cm de O.` : ''}`, axe + verre + F + objet);
   const rayons = trait(X(-o), Y - h * e, X(0), Y - h * e, RED, 2) + trait(X(0), Y - h * e, X(i), Y + hi * e, RED, 2) + trait(X(-o), Y - h * e, X(i), Y + hi * e, RED, 2);
-  const image = fleche(X(i), Y, X(i), Y + hi * e, OK, 4) + texte(X(i), Y - 9, 'A′', { c: OK, s: 15 }) + texte(X(i), Y + hi * e + 18, 'B′', { c: OK, s: 15 });
+  const image = fleche(X(i), Y, X(i), Y + hi * e, OK, 4) + texte(X(i), Y - 9, `${P}′`, { c: OK, s: 15 }) + texte(X(i), Y + hi * e + 18, `${Q}′`, { c: OK, s: 15 });
   return svg(320, haut + bas, `L'image A′B′ mesure ${n(hi)} cm. Elle est à ${n(i)} cm de O, de l'autre côté, et renversée.`, axe + verre + F + rayons + objet + image);
 }
 
 // La lentille et ses foyers, avec un rayon qui passe par F ou par O.
-export function rayon({ f, par = 'F' }) {
+export function rayon({ f, par = 'F', monte }) {
   const e = Math.min(34, 120 / (f + 1)), X = (cm) => 160 + cm * e, Y = 80, t = 14, p = t / (f * e), x0 = 12;
   const verre = trait(4, Y, 316, Y, INK, 1.5) + fleche(160, Y, 160, 14, INK, 3) + fleche(160, Y, 160, 146, INK, 3) + texte(171, Y + 17, 'O', { s: 14 });
   const foyers = rond(X(-f), Y, 3.5, INK) + texte(X(-f), Y - 9, 'F', { s: 15 }) + rond(X(f), Y, 3.5, INK) + texte(X(f), Y - 9, 'F′', { s: 15 });
-  if (par === 'O') return svg(320, 160, 'Le rayon passe par le centre optique O. Il continue tout droit.', verre + trait(20, Y - 46, 300, Y + 46, RED, 3) + pointe(90, Y - 23, 'd') + pointe(240, Y + 26, 'd'));
+  if (par === 'O') return svg(320, 160, 'Le rayon passe par le centre optique O. Il continue tout droit.', verre + (monte ? fleche(20, Y + 46, 90, Y + 23) + fleche(90, Y + 23, 240, Y - 26.3) + trait(240, Y - 26.3, 300, Y - 46, RED, 3) : trait(20, Y - 46, 300, Y + 46, RED, 3) + pointe(90, Y - 23, 'd') + pointe(240, Y + 26, 'd')));
   return svg(320, 160, `Les foyers sont à ${n(f)} cm de O. Le rayon passe par F, puis il sort parallèle à l'axe.`, verre + foyers + trait(x0, Y - (X(-f) - x0) * p * 2.2, 160, Y + (160 - X(-f)) * p * 2.2, RED, 3) + trait(160, Y + f * e * p * 2.2, 306, Y + f * e * p * 2.2, RED, 3) + pointe(250, Y + f * e * p * 2.2, 'd'));
 }
 
@@ -86,9 +86,10 @@ export function eau(a, b, entree) {
     + trait(120, 178, 120, 86, INK, 6) + trait(200, 178, 200, 86, INK, 6) + trait(20, 178, 120, 178) + trait(200, 178, 300, 178) + (g ? pointe(74, 178, 'd') + pointe(262, 178, 'd') + texte(66, 168, 'I', { c: RED }) : pointe(58, 178, 'g') + pointe(246, 178, 'g') + texte(256, 168, 'I', { c: RED }))
     + texte(98, 160, a, { c: RED, gras: 1 }) + texte(222, 160, b, { c: RED, gras: 1 }) + texte(160, 156, 'eau + soude', { s: 13 }));
 }
-// Électrolyse avec deux tiges, les parties sont numérotées de 1 à 4.
-export const cuve = () => svg(320, 214, 'Montage numéroté : 1, l\'appareil du haut. 2, la tige reliée à la borne plus. 3, la tige reliée à la borne moins. 4, le liquide.', `<path d="M70 104H250V196H70Z" fill="${SOFT}"/><path d="M70 84V196H250V84" fill="none" stroke="${INK}" stroke-width="3"/>` + fil('M110 34H94V60M210 34H226V60') + boite(110, 14, 100, 40, '+          −') + trait(94, 60, 94, 172, INK, 9) + trait(226, 60, 226, 172, INK, 9)
-  + [[160, 34, 1], [40, 140, 2], [282, 140, 3], [160, 178, 4]].map(([x, y, t]) => rond(x, y, 12, RED, 'var(--soft)') + texte(x, y + 6, t, { c: RED })).join('') + trait(52, 140, 88, 140, RED, 2) + trait(270, 140, 232, 140, RED, 2));
+// Électrolyse du sulfate de cuivre : la tige de cuivre (3) s'use en bas (4), le cuivre se dépose (2) sur la tige de graphite (1).
+export const cuivre = () => svg(320, 214, 'Deux tiges dans une solution. À gauche, la tige 3 est reliée au grand trait du générateur, la borne plus. Son bout, 4, est plus fin. À droite, la tige 1 est reliée à la borne moins. Son bout, 2, est plus épais.', `<path d="M72 112H248V196H72Z" fill="${SOFT}"/><path d="M70 88V196H250V88" fill="none" stroke="${INK}" stroke-width="3"/>` + fil('M110 76V28H210V76') + pile(160, 28) + texte(140, 18, '+', { c: RED }) + texte(180, 18, '−')
+  + `<path d="M101 72H119V134L113 172H107L101 134Z" fill="#c26a3a" stroke="${INK}" stroke-width="2"/><rect x="201" y="72" width="18" height="100" fill="#777" stroke="${INK}" stroke-width="2"/><path d="M196 128H224V178H196Z" fill="#c26a3a" stroke="${INK}" stroke-width="2"/>`
+  + [[292, 84, 1, 220], [292, 152, 2, 226], [28, 84, 3, 100], [28, 156, 4, 104]].map(([x, y, t, a]) => trait(x < 160 ? x + 12 : x - 12, y, a, y, RED, 2) + rond(x, y, 12, RED, 'var(--soft)') + texte(x, y + 6, t, { c: RED })).join('') + texte(160, 190, 'sulfate de cuivre', { s: 13 }));
 
 // Les deux isomères du butane, en formules développées.
 export function isomeres() {

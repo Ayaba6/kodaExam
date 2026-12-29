@@ -41,7 +41,7 @@ test('histoire 10 points, géographie 10 points, et les bonnes réponses les don
 
 test('histoire-géographie : la bonne réponse d\'une question à choix est à toutes les places', () => {
   for (const [id, l] of tous) {
-    const places = l.filter(({ ex }) => ex.qcm).map(({ ex }) => ex.sel[0].indexOf(ex.v[0])), n = [0, 1, 2, 3].map((k) => places.filter((p) => p === k).length);
+    const places = l.filter(({ ex }) => ex.qcm && !ex.ordre).map(({ ex }) => ex.sel[0].indexOf(ex.v[0])), n = [0, 1, 2, 3].map((k) => places.filter((p) => p === k).length);
     assert.ok(Math.max(...n) - Math.min(...n) <= 1, `${id} ${places}`);
   }
 });
@@ -79,6 +79,12 @@ test('sujets Kodaexam d\'histoire-géographie : deux formats, énoncés nouveaux
     assert.ok(SUJETS[id].flatMap((p) => p.questions).filter((x) => x.redaction?.length).length >= 5, id);
     for (const p of SUJETS[id]) for (const x of p.questions) { const e = enonce(p, x); assert.ok(!vus.has(e), `${id} : ${e}`); vus.add(e); }
   });
+});
+
+test('histoire-géographie, années passées : les vrais choix et les vrais nombres', () => {
+  const qcm = (id) => tous.find(([x]) => x === id)[1].map((y) => y.ex).filter((ex) => ex.ordre).map((ex) => 'abcd'[ex.sel[0].indexOf(ex.v[0])]).join('');
+  assert.deepEqual(['hg-2022', 'hg-2025', 'hg-2026'].map(qcm), ['dbba', 'ba', 'db']);
+  const h = tous.find(([x]) => x === 'hg-2026')[1].at(-1).ex; assert.match(nu(h.q).replace(/\s/g, ' '), /723 172.*683 183.*247 157.*129 225/);
 });
 
 // Les calculs, refaits depuis l'énoncé.

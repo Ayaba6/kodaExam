@@ -34,7 +34,7 @@ test('chaque sujet de SVT vaut 20 points, et les bonnes réponses les donnent to
       for (const [i, choix] of Object.entries(ex.sel ?? {})) assert.ok(choix.includes(ex.v[i]) && new Set(choix).size === choix.length && choix.length > 1 && (ex.qcm || choix.every((c) => !/[<{]/.test(c))), `${ex.q} ${choix}`);
       assert.equal(pointsDe(ex, ex.v.map(String), verifier), ex.points, ex.q); assert.equal(pointsDe(ex, [], verifier), 0);
       assert.equal(pointsDe(ex, ex.v.map(() => '777'), verifier), 0);
-      if (ex.qcm) assert.equal(ex.sel[0].length, 4, ex.q);
+      if (ex.qcm) assert.ok(ex.sel[0].length === 4 || (ex.ordre && ex.sel[0].length === 3), ex.q); // ordre : les choix du vrai sujet
     }
   }
   assert.deepEqual([...vus].sort(), [...ids].sort());
@@ -42,7 +42,7 @@ test('chaque sujet de SVT vaut 20 points, et les bonnes réponses les donnent to
 
 test('SVT : la bonne réponse d\'une question à choix est à toutes les places', () => {
   for (const [id, l] of tous) {
-    const places = l.filter(({ ex }) => ex.qcm).map(({ ex }) => ex.sel[0].indexOf(ex.v[0])), n = [0, 1, 2, 3].map((k) => places.filter((p) => p === k).length);
+    const places = l.filter(({ ex }) => ex.qcm && !ex.ordre).map(({ ex }) => ex.sel[0].indexOf(ex.v[0])), n = [0, 1, 2, 3].map((k) => places.filter((p) => p === k).length);
     assert.ok(Math.max(...n) - Math.min(...n) <= 1, `${id} ${places}`);
   }
 });
@@ -82,15 +82,22 @@ test('sujets Kodaexam de SVT : format 2026, énoncés nouveaux, situation à ré
   }
 });
 
+test('SVT, années passées : les vrais choix, dans le vrai ordre', () => {
+  const qcm = (id) => tous.find(([x]) => x === id)[1].map((y) => y.ex).filter((ex) => ex.ordre).map((ex) => 'abcd'[ex.sel[0].indexOf(ex.v[0])]).join('');
+  assert.deepEqual(['svt-2017', 'svt-2019', 'svt-2019-2', 'svt-2021', 'svt-2024'].map(qcm), ['accb', 'dcbccbcbb', 'baacbcbacab', 'dccabd', 'bcaca']);
+  assert.ok(EXAMENS.every((x) => (x.type === 'annales') === Boolean(x.vrai)));
+  assert.equal(108 / 3, 36); assert.equal(250 * 3, 375 * 2);
+});
+
 // Les réponses à calculer, refaites depuis l'énoncé.
 test('SVT : cycles et énergies refaits à part', () => {
   const lire = (id, mot) => { const q = tous.find(([x]) => x === id)[1].map((y) => y.ex).filter((ex) => (ex.question ?? ex.q).includes(mot)); assert.equal(q.length, 1, `${id} ${mot}`); return q[0].v; };
   const jour = (m1, j, n) => new Date(Date.UTC(2026, m1 - 1, j + n)), date = (d) => [d.getUTCDate(), d.getUTCMonth() + 1];
-  assert.deepEqual(lire('svt-2022', 'durée du cycle'), [(Date.UTC(2026, 3, 2) - Date.UTC(2026, 2, 3)) / 864e5]);
-  assert.deepEqual([...lire('svt-2022', 'date probable de son ovulation'), 3], date(jour(3, 3, 16)));
-  assert.deepEqual([...lire('svt-2022', 'prochaines règles'), 5], date(jour(4, 2, 30)));
+  assert.deepEqual(lire('svt-2022', 'durée du cycle'), [(Date.UTC(2018, 3, 22) - Date.UTC(2018, 2, 23)) / 864e5]);
+  assert.deepEqual([...lire('svt-2022', 'date probable de son ovulation'), 4], date(jour(3, 23, 16)));
+  assert.deepEqual([...lire('svt-2022', 'prochaines règles'), 5], date(jour(4, 22, 30)));
   assert.deepEqual([date(jour(5, 4, 12)), date(jour(5, 4, 26))], [[16, 5], [30, 5]]); assert.deepEqual(lire('svt-kodaexam-7', 'dates de son cycle').slice(1, 3), ['le 16 mai', 'le 30 mai']);
   assert.deepEqual([date(jour(6, 5, 16)), date(jour(6, 5, 30))], [[21, 6], [5, 7]]); assert.deepEqual(lire('svt-kodaexam-18', 'Aide ce couple').slice(0, 2), ['le 21 juin', 'le 5 juillet']);
-  assert.equal(lire('svt-2026', 'Consigne 1')[1], `${(15600 - 10800).toLocaleString('fr').replace(/\s/g, ' ')} kJ`);
+  assert.equal(lire('svt-2026', 'Consigne 1')[1], `${(15500 - 11000).toLocaleString('fr').replace(/\s/g, ' ')} kJ`);
   assert.deepEqual(lire('svt-kodaexam-8', 'énergie totale'), ['2 250 kJ']); assert.equal(110 * 17 + 10 * 38, 2250);
 });

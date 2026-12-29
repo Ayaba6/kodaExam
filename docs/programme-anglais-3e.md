@@ -117,7 +117,9 @@ Règles expliquées en français, exemples et exercices en anglais.
 - **10** mélangés. **Écrits le 29 décembre 2026** (`src/en/melanges.js`) : le texte et son vocabulaire viennent d'une année, la grammaire et le writing d'autres années. Trois textes reviennent (2017, 2022, 2025) avec de nouvelles questions de lecture et de vocabulaire. Celui de 2026 revient avec un nouveau writing.
 - **23** sujets Kodaexam, **écrits le 29 décembre 2026** (`src/en/kodaexam1.js` à `kodaexam4.js`) : 18 au format 2026, 5 au format des années 2014 à 2025.
 
-On reprend le plan, les notions et les points. **On ne copie pas les textes** : chaque examen aura un texte écrit par Kodaexam, avec des personnages et des lieux d'ici.
+On reprend le plan, les règles et les points. En grammaire, les verbes et les réponses à trouver sont ceux du vrai sujet, dans nos phrases. **On ne copie pas les textes** : chaque examen a un texte écrit par Kodaexam, avec des personnages et des lieux d'ici.
+
+Chaque année a aussi le corrigé numéroté de la vraie feuille (`src/en/corriges.js`), écrit par nous : aucun corrigé officiel n'a été trouvé. Pour 2025, seules les pages 1 et 2 sont corrigées.
 
 L'élève écrit le writing sur sa feuille, puis coche une grille et lit un modèle. **Prof animé, fait le 29 décembre 2026** : il explique en français, et une voix anglaise lit les mots et les phrases en anglais. Sans voix anglaise sur le téléphone, il laisse l'élève lire ces mots.
 

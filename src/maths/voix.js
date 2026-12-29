@@ -45,7 +45,7 @@ export function dire(html) {
   r(/−∞/g, 'moins l\'infini'); r(/\+∞/g, 'plus l\'infini');
   r(/([A-Z]|hypoténuse|opposé|adjacent|taille|hauteur) \/ (?=[A-Zhcg])/g, '$1 sur '); r(/(\d)\/(\d)/g, '$1 sur $2'); r(/ \/ /g, ' divisé par ');
   r(/ ≤ /g, ' est inférieur ou égal à '); r(/ ≥ /g, ' est supérieur ou égal à '); r(/ < /g, ' est plus petit que '); r(/ > /g, ' est plus grand que '); r(/ ≠ /g, ' est différent de ');
-  r(/≤/g, 'inférieur ou égal'); r(/≥/g, 'supérieur ou égal'); r(/=/g, ' égale '); r(/×/g, ' fois '); r(/\+/g, ' plus '); r(/−/g, ' moins '); r(/ℝ/g, 'R'); r(/π/g, 'pi');
+  r(/≤/g, 'inférieur ou égal'); r(/≥/g, 'supérieur ou égal'); r(/=/g, ' égale '); r(/≈/g, ' égale environ '); r(/×/g, ' fois '); r(/\+/g, ' plus '); r(/−/g, ' moins '); r(/ℝ/g, 'R'); r(/π/g, 'pi');
   r(/ [:;] /g, ', '); r(/moins +moins/g, 'moins, moins'); r(/(valeur absolue de [^,]*, +)est (inf|sup)érieur/g, '$1est $2érieure');
   return t.replace(/\s+/g, ' ').replace(/(?: ?,){2,}/g, ',').replace(/ ([,.])/g, '$1').replace(/,([.?!])/g, '$1').replace(/^[ ,]+|[ ,]+$/g, '');
 }

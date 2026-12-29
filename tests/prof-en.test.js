@@ -44,7 +44,7 @@ test('la voix anglaise ne lit pas de mot français', () => {
   const mots = (t) => t.toLowerCase().match(/[\p{L}']+/gu) ?? [], autres = new Set(['fr', 'hg', 'svt'].flatMap((d) => readdirSync(`src/${d}`).filter((f) => f.endsWith('.js')).flatMap((f) => mots(readFileSync(`src/${d}/${f}`, 'utf8')))));
   const anglais = new Set(['annales', 'kodaexam1', 'kodaexam2', 'kodaexam3', 'kodaexam4'].flatMap((f) => (readFileSync(`src/en/${f}.js`, 'utf8').match(/^ {4}'.*',?$/gm) ?? []).filter((x) => !/ : /.test(x)).flatMap(mots)));
   // Ces mots sont dans les deux langues ou dans un exemple anglais des autres matières : ici, ils sont anglais.
-  'able accident add causes th impossible information join photos batteries close else ex export fill indirect interrogative keys large let object paper plants pot promise red relations rides sign sources'.split(' ').forEach((x) => anglais.add(x));
+  'able accident add causes correct parts progress th impossible information join photos batteries close else ex export fill indirect interrogative keys large let object paper plants pot promise red relations rides sign sources'.split(' ').forEach((x) => anglais.add(x));
   const doute = new Set();
   for (const [{ en, t }, phrase] of dits.values()) if (en) for (const m of mots(t)) if (autres.has(m) && !anglais.has(m) && !LES_DEUX.has(m)) doute.add(`${m} (${phrase})`);
   assert.deepEqual([...doute], []);

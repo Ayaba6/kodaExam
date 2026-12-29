@@ -9,12 +9,15 @@ import { KODAEXAM_2 } from './kodaexam2.js';
 export const POINTS_CHOISIS = [];
 const suite = (n, type, t) => Array.from({ length: n }, (_, i) => ({ id: `hg-${type}-${i + 1}`, type, t: `${t} ${i + 1}` }));
 export const FAMILLES = [
-  ['annales', 'Années passées', 'Comme aux vrais sujets de 2021, 2022, 2025 et 2026 : mêmes notions, même format, avec nos énoncés. Les autres années n\'ont pas été retrouvées.'],
+  ['annales', 'Années passées', 'Les vraies questions et les vraies réponses de 2022, 2025 et 2026, pour vérifier avec ta feuille. 2021 est refait d\'après le vrai sujet. Les autres années n\'ont pas été retrouvées.'],
   ['melange', 'Sujets mélangés', 'Des questions de plusieurs années dans un même sujet.'],
   ['kodaexam', 'Sujets Kodaexam', 'Nos propres sujets : documents, questions de cours, calculs et situations.'],
 ];
+// Ce que l'élève doit savoir quand il compare avec sa feuille.
+const DOCUMENT = 'Les documents sont résumés par Kodaexam : lis aussi ceux de ta feuille.';
+const AVIS = { 'hg-2026': `${DOCUMENT} En histoire, le vrai barème de la situation note la pertinence, la cohérence et les outils : nous l'avons partagé entre les trois consignes.`, 'hg-2022': DOCUMENT, 'hg-2021': 'La copie retrouvée est mal numérisée : compare avec ta feuille.' };
 export const EXAMENS = [
-  ...['2026', '2025', '2022', '2021'].map((a) => ({ id: `hg-${a}`, type: 'annales', t: `D'après le BEPC ${a}` })),
+  ...['2026', '2025', '2022', '2021'].map((a) => ({ id: `hg-${a}`, type: 'annales', vrai: a !== '2021', avis: AVIS[`hg-${a}`], t: `${a === '2021' ? 'D\'après le ' : ''}BEPC ${a}` })),
   ...suite(6, 'melange', 'Sujet mélangé'), ...suite(30, 'kodaexam', 'Sujet Kodaexam'),
 ].map((x, i) => ({ ...x, numero: i + 1 }));
 

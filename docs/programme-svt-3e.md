@@ -49,7 +49,7 @@ On ne sait pas s'il existe une version plus récente. Les sujets jusqu'en 2026 s
 - **2025** : aucun sujet officiel trouvé. Un « sujet probable » existe, il ne compte pas.
 - **Corrigés** : aucun corrigé officiel trouvé. **Toutes les corrections sont les nôtres** et doivent être relues par un professeur de SVT.
 
-On reprend le plan et les notions des sujets. On ne copie pas leurs textes.
+Les années passées reprennent les vraies questions : ordre, choix, lettres, points et réponses. Les phrases et les corrections sont écrites par nous, pour que l'élève vérifie avec sa feuille.
 
 ## Les 40 examens blancs de l'appli
 

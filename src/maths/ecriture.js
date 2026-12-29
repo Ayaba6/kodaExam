@@ -30,7 +30,7 @@ const SIGNES = {
   S: [11, 'M10.5 3C7 -1.5 0 -0.5 0.5 5C1 10.5 11 8.5 11 14.5C11 21 3 21.5 0 17'], T: [13, 'M0 0L13 0', 'M6.5 0L6.5 20'], U: [12, 'M0 0L0 13C0 22 12 22 12 13L12 0'],
   V: [12, 'M0 0L6 20L12 0'], W: [18, 'M0 0L4.5 20L9 4L13.5 20L18 0'], X: [12, 'M0 0L12 20', 'M12 0L0 20'], Y: [12, 'M0 0L6 10L12 0', 'M6 10L6 20'], Z: [12, 'M0 0L12 0L0 20L12 20'],
   '+': [12, 'M0 11L12 11', 'M6 5L6 17'], '−': [11, 'M0 11L11 11'], '-': [6, 'M0 13L6 13'], '=': [12, 'M0 8L12 8', 'M0 14L12 14'], '×': [10, 'M1 6L10 15', 'M10 6L1 15'], '/': [9, 'M8.5 -2L0 22'],
-  '<': [11, 'M11 4L0 11L11 18'], '>': [11, 'M0 4L11 11L0 18'], '≤': [11, 'M11 2L0 8.500L11 15', 'M0 20L11 20'], '≥': [11, 'M0 2L11 8.5L0 15', 'M0 20L11 20'], '≠': [12, 'M0 8L12 8', 'M0 14L12 14', 'M10 3L2 19'],
+  '<': [11, 'M11 4L0 11L11 18'], '>': [11, 'M0 4L11 11L0 18'], '≤': [11, 'M11 2L0 8.500L11 15', 'M0 20L11 20'], '≥': [11, 'M0 2L11 8.5L0 15', 'M0 20L11 20'], '≈': [13, 'M0 9C3 4 6 6 7 8S11 10 13 6', 'M0 16C3 11 6 13 7 15S11 17 13 13'], '≠': [12, 'M0 8L12 8', 'M0 14L12 14', 'M10 3L2 19'],
   '(': [6, 'M5 -2C0 4 0 16 5 22'], ')': [6, 'M0 -2C5 4 5 16 0 22'], '[': [5, 'M5 -2L0 -2L0 22L5 22'], ']': [5, 'M0 -2L5 -2L5 22L0 22'], '|': [1.5, 'M0.7 -2L0.7 22'],
   '{': [7, 'M7 -2C3 -2 4 2 4 5C4 9 2 10 0 10C2 10 4 11 4 15C4 18 3 22 7 22'], '}': [7, 'M0 -2C4 -2 3 2 3 5C3 9 5 10 7 10C5 10 3 11 3 15C3 18 4 22 0 22'],
   '∈': [11, 'M10.5 3C-3 1 -3 19 10.5 17', 'M0.5 10L9 10'], '∩': [12, 'M0 20L0 9C0 -1 12 -1 12 9L12 20'],
@@ -117,7 +117,7 @@ function fractions(t) {
       const haut = [];
       // « 80 % veut dire 80 / 100 » : devant un nombre, les mots restent hors de la fraction.
       const nombre = /^[\d\u00a0,]+$/.test(sortie.at(-1));
-      while (sortie.length && !/^[=≤≥<>≠+−]$|[:,.]$/.test(sortie.at(-1).replace(/\u00a0/g, '')) && !(nombre && /^\p{Ll}{3,}$/u.test(sortie.at(-1)))) haut.unshift(sortie.pop());
+      while (sortie.length && !/^[=≈≤≥<>≠+−]$|[:,.]$/.test(sortie.at(-1).replace(/\u00a0/g, '')) && !(nombre && /^\p{Ll}{3,}$/u.test(sortie.at(-1)))) haut.unshift(sortie.pop());
       sortie.push(`⦃${seul(haut.join('\u00a0'))}¦`); bas = true;
     } else if (bas) { const [, d, reste] = m.match(/^(.*?)([.,;]?)$/); sortie[sortie.length - 1] += `${seul(d)}⦄${reste}`; bas = false; } else sortie.push(m);
   }
@@ -135,7 +135,7 @@ export function couper(calcul) {
   if (l * GRAND <= PLACE) return { e: GRAND, lignes: rangs([texte]) };
   if (l * PETIT <= PLACE) return { e: PLACE / l, lignes: rangs([texte]) };
   const e = PETIT, lignes = [''];
-  for (const m of texte.replace(/ (?=[:;?!%])/g, '\u00a0').replace(/(^|[ \u00a0])([=≤≥<>≠+−×]) /g, '$1$2\u00a0').replace(/« /g, '«\u00a0').replace(/ et (?=(?:\p{L}|𝒫)$)/u, ' et\u00a0').replace(/(\d) (?=[A-Z][a-z]?[₀-₉])|(?<=, \d) (?=\p{Ll}{5})/gu, '$1\u00a0').replace(/(\d) (?=(?:[cm]?m[²³]?|F|km|N|N\/kg|k?g|g\/cm³|k?J|k?W|kWh|V|m?A|Ω|δ|L|°C|m\/s|km\/h|s|min|h)(?![\p{L}\/]))/gu, '$1\u00a0').replace(/ »/g, '\u00a0»').split(' ')) {
+  for (const m of texte.replace(/ (?=[:;?!%])/g, '\u00a0').replace(/(^|[ \u00a0])([=≈≤≥<>≠+−×]) /g, '$1$2\u00a0').replace(/« /g, '«\u00a0').replace(/ et (?=(?:\p{L}|𝒫)$)/u, ' et\u00a0').replace(/(\d) (?=[A-Z][a-z]?[₀-₉])|(?<=, \d) (?=\p{Ll}{5})/gu, '$1\u00a0').replace(/(\d) (?=(?:[cm]?m[²³]?|F|km|N|N\/kg|k?g|g\/cm³|k?J|k?W|kWh|V|m?A|Ω|δ|L|°C|m\/s|km\/h|s|min|h)(?![\p{L}\/]))/gu, '$1\u00a0').replace(/ »/g, '\u00a0»').split(' ')) {
     const essai = lignes.at(-1) ? `${lignes.at(-1)} ${m}` : m;
     if (lignes.at(-1) && longueur(essai) * e > PLACE - (lignes.length > 1 ? 14 : 0)) lignes.push(m); else lignes[lignes.length - 1] = essai;
   }

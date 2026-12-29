@@ -47,7 +47,7 @@ Des chapitres arrivent : Confédération des États du Sahel, pillage des ressou
 - **2021** : le texte trouvé est mal numérisé. Les points des deux vrai ou faux d'histoire et quelques chiffres du tableau sont à vérifier. L'année 2015, trop peu sûre, n'est pas reprise.
 - **Corrigés** : aucun corrigé officiel trouvé. **Toutes les corrections sont les nôtres.** Un professeur d'histoire-géographie doit les relire.
 
-On reprend le plan, les notions et les points. On ne copie pas les textes : les documents des sujets sont écrits par Kodaexam.
+Les années passées reprennent les vraies questions, leurs points et leurs réponses. Les documents des sujets et les corrections sont écrits par Kodaexam.
 
 ## Les 40 examens blancs de l'appli
 

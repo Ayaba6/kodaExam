@@ -10,6 +10,8 @@ export const cours = (lecon, reponse, pourquoi, dessin) => [E('Rappelle-toi la l
 
 // Quatre réponses, la bonne en premier : fabrique.js la place.
 export const choisir = (chapitre, points, q, choix, lecon, pourquoi, dessin) => question(chapitre, points, { q, a: '{0}', qcm: true, sel: { 0: choix }, v: [choix[0]], s: cours(lecon, choix[0], pourquoi, dessin) });
+// Les choix du vrai sujet, dans leur ordre. bonne : la lettre de la bonne réponse, « a » à « d ».
+export const lettres = (chapitre, points, q, bonne, choix, lecon, pourquoi, dessin) => ({ ...choisir(chapitre, points, q, [choix['abcd'.indexOf(bonne)]], lecon, pourquoi, dessin), sel: { 0: choix }, ordre: true });
 // Des lignes, et le même choix de mots pour toutes. Une ligne : [phrase, mot, pourquoi]. p = points d'une ligne.
 export const classer = (chapitre, p, q, choix, lignes, dessin) => question(chapitre, p * lignes.length, {
   q, a: lignes.map(([t], i) => `${LETTRES[i]}) ${t} : {${i}}`).join('<br>'), v: lignes.map((l) => l[1]), sel: Object.fromEntries(lignes.map((_, i) => [i, choix])), bareme: cases(lignes.length, p),

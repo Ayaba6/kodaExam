@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { libre, MATIERES, unite } from '../matieres/liste.js';
 import { BENEFICIAIRE, francs, MOYENS, PRIX, WHATSAPP } from '../lib/paiement.js';
 import { calme, useApparitions, useNombre } from '../lib/mouvement.js';
+import Perso from '../composants/Perso.jsx';
+import Tissage, { Logo } from '../composants/Tissage.jsx';
 import './accueil.css';
 
 const Exercice = lazy(() => import('../composants/Exercice.jsx'));
@@ -13,7 +15,6 @@ export default function Accueil() {
   return (
     <div className="v" ref={racine}>
       <section className="v-une">
-        <Craie />
         <div className="v-cadre">
           <div className="v-titre">
             <h1><Mots>Comprends tes</Mots> <span className="v-souligne v-mot" style={{ '--i': 2 }}>erreurs<Trait /></span> <Mots debut={3}>avant le jour du BEPC.</Mots></h1>
@@ -22,9 +23,14 @@ export default function Accueil() {
               <Link className="bouton v-jaune" to="/matieres">Commencer gratuitement</Link>
               <Link className="bouton v-clair" to="/compte?suite=/matieres">Créer mon compte</Link>
             </div>
+            <dl className="v-chiffres"><div><dt>leçons</dt><dd>{total}</dd></div><div><dt>examens blancs</dt><dd>{MATIERES.reduce((n, m) => n + (m.sujets ?? 0), 0)}</dd></div><div><dt>matières</dt><dd>{MATIERES.length}</dd></div></dl>
           </div>
-          <Copie />
         </div>
+        <Troupe />
+      </section>
+      <section className="v-cadre v-section v-preuve">
+        <div data-anime="monte"><h2>Tu te trompes ? Tu vois pourquoi.</h2><p>Kodaexam ne te dit pas seulement « faux ». Il montre l'erreur, puis la bonne méthode, une étape à la fois, comme un professeur à côté de toi.</p></div>
+        <Copie />
       </section>
       <Cahiers />
       <Methode />
@@ -32,15 +38,16 @@ export default function Accueil() {
       <Tarif />
       <Questions />
       <section className="v-fin">
+        <Tissage echelle={1.2} />
         <div className="v-cadre" data-anime="monte">
-          <h2>Ouvre ton premier cahier.</h2>
+          <h2>Ton BEPC commence ici.</h2>
           <p>Un chapitre de chaque matière est gratuit, sans compte.</p>
           <Link className="bouton v-jaune" to="/matieres">Commencer gratuitement</Link>
         </div>
       </section>
       <footer className="v-pied">
         <div className="v-cadre">
-          <span>Kodaexam</span>
+          <span><Logo />Kodaexam</span>
           <Link to="/parent">Suivi des parents</Link>
           <Link to="/compte?mode=connexion&suite=/matieres">Se connecter</Link>
           {WHATSAPP && <a href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noreferrer">Nous écrire sur WhatsApp</a>}
@@ -52,8 +59,15 @@ export default function Accueil() {
 
 const Mots = ({ children, debut = 0 }) => children.split(' ').map((m, i) => <span key={i}>{i > 0 && ' '}<span className="v-mot" style={{ '--i': debut + i }}>{m}</span></span>);
 
-// Des notions du programme, écrites à la craie autour du titre.
-const Craie = () => <div className="v-craie" aria-hidden="true">{['a² + b²', 'H₂O', 'P = m × g', 'since / for', '√49 = 7', '1960'].map((x, i) => <span key={x} style={{ '--i': i }}>{x}</span>)}</div>;
+// Awa, Issa et Madame Zongo, les trois personnages des cours animés, devant le tissu.
+const Troupe = () => (
+  <div className="v-troupe" aria-hidden="true">
+    <Tissage echelle={1.7} />
+    <svg viewBox="-104 -158 208 166">
+      <g transform="translate(-62 0) scale(.98)"><Perso qui="issa" pose="explique" /></g><g transform="translate(62 0) scale(1.08)"><Perso qui="prof" pose="explique" /></g><g transform="translate(0 4) scale(1.12)"><Perso qui="awa" pose="bravo" humeur="rit" /></g>
+    </svg>
+  </div>
+);
 
 const Trait = () => <svg viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10C40 4 96 3 197 7C140 7 80 9 42 14" /></svg>;
 
@@ -94,17 +108,17 @@ function Cahiers() {
   function ouvrir(x) {
     if (x.id === m.id) return;
     setM(x); setTourne(true);
-    // Sur téléphone, la page ouverte est sous les cahiers : on y amène l'élève.
+    // Sur téléphone, la page ouverte est sous les matières : on y amène l'élève.
     requestAnimationFrame(() => { if (page.current.getBoundingClientRect().top > innerHeight * 0.7) page.current.scrollIntoView({ block: 'start' }); });
   }
   return (
     <section className="v-cadre v-section" id="cahiers">
-      <h2 data-anime="monte">Choisis un cahier et essaie.</h2>
+      <h2 data-anime="monte">Choisis une matière et essaie.</h2>
       <p className="v-chapeau">{total} leçons dans {MATIERES.length} matières. L'exercice ci-dessous est un vrai : réponds, ou demande une étape.</p>
       <div className="v-pile" data-anime="distribue">
         {MATIERES.map((x, i) => (
           <button key={x.id} className="v-cahier" style={{ '--c': x.couleur, '--i': i }} aria-pressed={x.id === m.id} onClick={() => ouvrir(x)}>
-            <span className="v-etiquette"><strong>{x.nom}</strong><small>{x.chapitres.length} {unite(x)}s</small></span>
+            <Tissage theme={x.id} echelle={0.7} /><strong>{x.nom}</strong><small>{x.chapitres.length} {unite(x)}s</small>
           </button>
         ))}
       </div>

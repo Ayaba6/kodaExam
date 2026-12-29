@@ -16,6 +16,7 @@ import { useLot } from '../lib/lot.js';
 import { ecrire, lire } from '../lib/journal.js';
 import Verrou from '../composants/Verrou.jsx';
 import { useApparitions } from '../lib/mouvement.js';
+import { Couverture } from '../composants/Tissage.jsx';
 import { useDonnees } from '../lib/Donnees.jsx';
 
 export default function Chapitre() {
@@ -30,10 +31,10 @@ export default function Chapitre() {
   return (
     <>
       <p className="retour"><Link to={`/matiere/${m.id}`}>{m.nom}</Link></p>
-      <div className="s-couverture s-mince" style={{ '--c': m.couleur }}>
+      <Couverture m={m} mince>
         <p>{p ? `Chapitre ${p.n} : ${p.t}${p.lecons.length > 1 ? `, leçon ${p.rang} sur ${p.lecons.length}` : ''}` : `Chapitre ${n + 1} sur ${m.chapitres.length}`}</p>
         <h1>{NOMS[id]}</h1>
-      </div>
+      </Couverture>
       {!chapitreOuvert(id) ? <Verrou m={m} quoi={p ? 'Cette leçon' : 'Ce chapitre'} /> : <>
         <div className="s-onglets" data-second={onglet === 'exos' || undefined}>
           <button aria-pressed={onglet === 'plan'} onClick={() => setOnglet('plan')}>Cours</button>

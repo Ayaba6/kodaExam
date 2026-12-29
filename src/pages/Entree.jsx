@@ -4,12 +4,14 @@ import { calme } from '../lib/mouvement.js';
 import { erreurLisible, numeroLocal } from '../lib/supabase.js';
 import { useDonnees } from '../lib/Donnees.jsx';
 import Apparence from '../composants/Apparence.jsx';
+import Perso from '../composants/Perso.jsx';
+import Tissage from '../composants/Tissage.jsx';
 import './entree.css';
 
 // 70 11 22 33, quel que soit le format collé.
 const grouper = (s) => { const c = s.replace(/\D/g, ''); return (/^(00)?226\d{8}$/.test(c) ? c.slice(-8) : c.slice(0, 8)).replace(/(\d\d)(?=\d)/g, '$1 '); };
 
-// Inscription et connexion. « retenir » garde l'écran le temps que le cahier s'ouvre.
+// Inscription et connexion. « retenir » garde l'écran le temps que la carte s'ouvre.
 export default function Entree({ connexion, retenir }) {
   const { inscrire, connecter } = useDonnees();
   const [nouveau, setNouveau] = useState(!connexion);
@@ -42,12 +44,14 @@ export default function Entree({ connexion, retenir }) {
   return (
     <div className={`e ${phase === 'ouvert' ? 'e-ouvert' : ''}`}>
       <div className="e-scene" aria-hidden="true">
+        <Tissage echelle={1.3} />
         <div className="e-cahier">
           <div className="e-pages"><p>Bienvenue{f.prenom.trim() && nouveau ? ` ${f.prenom.trim()}` : ''} !</p></div>
           <div className="e-couverture">
             <div className="e-etiquette">
-              <strong>Cahier d'exercices</strong>
-              <p><span>Nom</span><b>{f.prenom}</b></p>
+              <strong>Candidat au BEPC</strong>
+              <svg viewBox="-34 -140 68 74"><Perso qui="awa" /></svg>
+              <p><span>Prénom</span><b>{f.prenom}</b></p>
               <p><span>École</span><b>{f.ecole}</b></p>
               <p><span>Classe</span><b>3e</b></p>
             </div>
@@ -56,7 +60,7 @@ export default function Entree({ connexion, retenir }) {
       </div>
       <div className="e-volet">
         <form ref={form} onSubmit={envoyer} noValidate>
-          <h1>{nouveau ? 'Mets ton nom sur le cahier.' : 'Reprends ton cahier.'}</h1>
+          <h1>{nouveau ? 'Prépare ton BEPC avec nous.' : 'Content de te revoir.'}</h1>
           <div className="e-choix" data-second={!nouveau || undefined}>
             <button type="button" aria-pressed={nouveau} onClick={() => changer(true)}>Créer un compte</button>
             <button type="button" aria-pressed={!nouveau} onClick={() => changer(false)}>Se connecter</button>

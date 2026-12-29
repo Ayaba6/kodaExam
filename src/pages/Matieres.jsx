@@ -6,6 +6,7 @@ import { useOuvrir } from '../lib/ouverture.js';
 import { usePlan } from '../lib/monPlan.js';
 import { aRefaire, joursAvant, semaine } from '../lib/revision.js';
 import { Taches, useJour } from '../composants/Jour.jsx';
+import Tissage, { Scene } from '../composants/Tissage.jsx';
 import Icone from '../composants/Icone.jsx';
 import { ESSAI, useDonnees } from '../lib/Donnees.jsx';
 
@@ -47,11 +48,11 @@ function Aujourdhui({ plan, aPlan, debut }) {
   const { aujourdhui, taches, finies, prochaine: t, heure } = useJour(plan);
   if (!aPlan && debut) return (
     <>
-      <section className="db-main">
+      <section className="db-main"><div>
         <p>Pour bien commencer</p>
         <h2>Quand <span className="db-uni">passes-tu</span> le BEPC ?</h2>
         <p>Donne la date. Kodaexam te dit quoi réviser chaque jour, jusqu'à l'examen.</p>
-        <Link className="bouton s-jaune" to="/programme">Faire mon programme</Link>
+        <Link className="bouton s-jaune" to="/programme">Faire mon programme</Link></div><Scene pose="explique" qui="prof" />
       </section>
       <h2>Ou commence tout de suite</h2>
       <Taches taches={taches} />
@@ -60,7 +61,7 @@ function Aujourdhui({ plan, aPlan, debut }) {
   const suite = taches.filter((x) => x !== t && !x.fini), faites = taches.filter((x) => x.fini);
   return (
     <>
-      <section className="db-main">
+      <section className="db-main"><div>
         {taches.length > 0 && <div className="db-pas"><span>{finies} fait{s(finies)} sur {taches.length} aujourd'hui</span><i aria-hidden="true">{taches.map((x, i) => <b key={x.id} className={i < finies ? 'oui' : ''} />)}</i></div>}
         {t ? <>
           <p>{[t.m?.nom, t.action].filter(Boolean).join(' · ')}</p>
@@ -74,7 +75,8 @@ function Aujourdhui({ plan, aPlan, debut }) {
         </> : <>
           <h2>{aujourdhui?.type === 'repos' ? 'Aujourd\'hui, repos' : 'Rien de prévu aujourd\'hui'}</h2>
           <p>Si tu as envie de travailler, ouvre une matière.</p>
-        </>}
+        </>}</div>
+        <Scene theme={t?.m?.id} qui={t?.type === 'blanc' ? 'issa' : 'awa'} pose={t ? 'montre' : taches.length ? 'bravo' : 'repos'} humeur={t || !taches.length ? 'content' : 'rit'} />
       </section>
       {(suite.length > 0 || (t && faites.length > 0)) && <><h2>{suite.length ? 'Ensuite' : 'Déjà fait'}</h2><Taches taches={[...suite, ...faites]} /></>}
     </>
@@ -143,6 +145,7 @@ function Etagere({ journal, etatMatiere, entree }) {
         return (
           <li key={m.id} style={{ '--i': i }}>
             <Link className="s-cahier" data-cahier={m.id} style={{ '--c': m.couleur }} to={`/matiere/${m.id}`} onClick={ouvrir(`/matiere/${m.id}`, m.id)}>
+              <Tissage theme={m.id} echelle={0.8} />
               <strong>{m.nom}</strong>
               <span>{etat === 'attente' ? 'Paiement en vérification' : etat === 'fermee' ? '1 chapitre gratuit' : n ? `${n} sur ${m.chapitres.length} ${unite(m)}s` : `${m.chapitres.length} ${unite(m)}s`}<Icone nom="avant" /></span>
               <i className="s-jauge"><b style={{ width: `${(100 * n) / m.chapitres.length}%` }} /></i>

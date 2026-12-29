@@ -9,7 +9,7 @@ export const lireTheme = () => { const t = lire(CLE, 'auto'); return THEMES.some
 export function poserTheme(t = lireTheme()) {
   if (t === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t;
   // La barre du téléphone prend la couleur de l'en-tête.
-  document.querySelector('meta[name=theme-color]').content = t === 'sombre' || (t === 'auto' && nuit.matches) ? '#101f63' : '#2545e0';
+  document.querySelector('meta[name=theme-color]').content = t === 'sombre' || (t === 'auto' && nuit.matches) ? '#120a2a' : '#1d1147';
 }
 export function choisirTheme(t) { ecrire(CLE, t === 'auto' ? null : t); poserTheme(t); }
 nuit.addEventListener('change', () => poserTheme());

@@ -6,6 +6,7 @@ import { BLANCS } from '../matieres/lots.js';
 import Exercice from '../composants/Exercice.jsx';
 import Marques from '../composants/Marques.jsx';
 import Verrou from '../composants/Verrou.jsx';
+import { Couverture } from '../composants/Tissage.jsx';
 import { useDonnees } from '../lib/Donnees.jsx';
 import { ecrire, lire } from '../lib/journal.js';
 import { useLot } from '../lib/lot.js';
@@ -18,7 +19,7 @@ export default function Entrainement() {
   return (
     <>
       <p className="retour"><Link to="/matieres">Accueil</Link></p>
-      <div className="s-couverture s-mince" style={{ '--c': m.couleur }}><p>Comme au BEPC</p><h1>{NOMS[id]}</h1></div>
+      <Couverture m={m} mince><p>Comme au BEPC</p><h1>{NOMS[id]}</h1></Couverture>
       {chapitreOuvert(id) ? <Suspense fallback={<p>Chargement…</p>}><Serie key={id} id={id} m={m} /></Suspense> : <Verrou m={m} quoi="Ce chapitre" />}
     </>
   );

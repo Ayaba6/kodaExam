@@ -15,7 +15,7 @@ export default function Examens({ m, eleve, cle }) {
     return <span className="s-etat">{SUJETS[x.id] ? 'À faire' : 'En préparation'}</span>;
   };
   return (
-    <>
+    <div style={{ '--c': m.couleur }}>
       <h1>Examens blancs</h1>
       <nav className="s-bascule" aria-label="Matière des examens">{MATIERES.filter((x) => x.bepc).map((x) => <NavLink key={x.id} to={`/matiere/${x.id}/examen`}>{x.nom}</NavLink>)}</nav>
       <p>{prets} sujets de {dureeBepc(m)}, notés sur 20 et corrigés pas à pas. {prets < EXAMENS.length && 'Les autres arrivent bientôt. '}{faits ? `Tu en as fait ${faits}.` : 'Tu peux refaire un sujet autant de fois que tu veux.'}</p>
@@ -32,6 +32,6 @@ export default function Examens({ m, eleve, cle }) {
         <div><h2>Entraînement libre</h2><p>{m.auHasard ? `Un sujet au hasard, toujours différent, ou un examen rapide de ${m.duree} minutes.` : `Un examen rapide de ${m.duree} minutes, toujours différent.`}</p></div>
         <Link className="bouton" to={`/matiere/${m.id}/examen/libre`}>S'entraîner</Link>
       </section>
-    </>
+    </div>
   );
 }

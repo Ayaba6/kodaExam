@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { matiereDe, NOMS } from '../matieres/liste.js';
 import Exercice from '../composants/Exercice.jsx';
 import Marques from '../composants/Marques.jsx';
+import { Couverture } from '../composants/Tissage.jsx';
 import { useDonnees } from '../lib/Donnees.jsx';
 import { aRefaire, PAR_SEANCE } from '../lib/revision.js';
 
@@ -33,10 +34,10 @@ export default function Erreurs() {
   return (
     <>
       <p className="retour"><Link to="/matieres">Accueil</Link></p>
-      <div className="s-couverture s-mince" style={{ '--c': m.couleur }}>
+      <Couverture m={m} mince>
         <p>Erreur {i + 1} sur {file.length}</p>
         <h1>{NOMS[e.chapitre]}</h1>
-      </div>
+      </Couverture>
       <p className="s-rappel">Tu avais raté cette question. <Link to={`/chapitre/${e.chapitre}`}>Relire le cours</Link></p>
       <Exercice key={`${e.chapitre}-${e.graine}`} id={e.chapitre} graine={e.graine}
         noter={(reussi, aides, graine) => { setFaits((l) => [...l, reussi]); ajouter([{ chapitre: e.chapitre, reussi, aides, graine }]); }}

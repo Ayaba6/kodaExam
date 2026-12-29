@@ -4,6 +4,8 @@ import { BrowserRouter } from 'react-router-dom';
 import '@fontsource/andika/latin-400.css';
 import '@fontsource/andika/latin-700.css';
 import '@fontsource/patrick-hand/latin-400.css';
+import '@fontsource-variable/gabarito/wght.css';
+import '@fontsource-variable/figtree/wght.css';
 import './style.css';
 import App from './App.jsx';
 import { Donnees } from './lib/Donnees.jsx';

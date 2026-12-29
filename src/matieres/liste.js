@@ -31,21 +31,21 @@ const PROGRAMME = [
 // sujets : nombre d'examens blancs prêts. auHasard : l'appli sait composer un sujet type BEPC toujours différent.
 export const MATIERES = [
   // En maths, un chapitre du programme contient plusieurs leçons : « chapitres » est la liste des leçons, dans l'ordre de l'année.
-  { id: 'maths', nom: 'Mathématiques', couleur: '#2545e0', duree: 45, bepc: 120, sujets: 40, auHasard: true, consigne: 'Sans calculatrice.', libre: 'racines', programme: PROGRAMME, chapitres: PROGRAMME.flatMap((x) => x.chapitres.flatMap((c) => c.lecons)) },
-  { id: 'pc', nom: 'Physique-chimie', couleur: '#c23a1e', duree: 45, bepc: 90, sujets: 40, consigne: 'Calculatrice autorisée.', chapitres: ch(
+  { id: 'maths', nom: 'Mathématiques', couleur: '#2f3ee6', duree: 45, bepc: 120, sujets: 40, auHasard: true, consigne: 'Sans calculatrice.', libre: 'racines', programme: PROGRAMME, chapitres: PROGRAMME.flatMap((x) => x.chapitres.flatMap((c) => c.lecons)) },
+  { id: 'pc', nom: 'Physique-chimie', couleur: '#cf3a12', duree: 45, bepc: 90, sujets: 40, consigne: 'Calculatrice autorisée.', chapitres: ch(
     ['pc-poids', 'Poids et masse'], ['pc-poulies', 'Poulies et treuil'], ['pc-travail', 'Travail et puissance'], ['pc-mecanique', 'Énergie cinétique et potentielle'], ['pc-rendement', 'Rendement'],
     ['pc-moteur', 'Moteur à quatre temps'], ['pc-circuits', 'Intensité et tension'], ['pc-ohm', 'Loi d\'Ohm'], ['pc-associations', 'Association de résistances'], ['pc-energie', 'Énergie électrique'],
     ['pc-chaleur', 'Chauffer de l\'eau'], ['pc-lentilles', 'Lentilles'], ['pc-lumiere', 'Lumière, couleurs et miroir'], ['pc-air', 'L\'air et les gaz'], ['pc-chimie', 'Équations chimiques'],
     ['pc-ions', 'Les ions'], ['pc-electrolyse', 'Électrolyse et dépôt de métal'], ['pc-eau', 'Électrolyse et synthèse de l\'eau'], ['pc-alcanes', 'Alcanes et combustion'], ['pc-oxydation', 'Oxydation et réduction']) },
   // Le plan du programme officiel (docs/programme-svt-3e.md) : le corps, la relation, la nutrition, la reproduction, les microbes, les fléaux sociaux.
-  { id: 'svt', nom: 'SVT', couleur: '#127a48', duree: 30, bepc: 90, sujets: 40, consigne: '', libre: 'svt-digestion', chapitres: ch(
+  { id: 'svt', nom: 'SVT', couleur: '#0a7d50', duree: 30, bepc: 90, sujets: 40, consigne: '', libre: 'svt-digestion', chapitres: ch(
     ['svt-cellule', 'Cellules, tissus, organes'], ['svt-squelette', 'Squelette et articulations'], ['svt-os', 'Les os : structure et croissance'], ['svt-muscle', 'Les muscles'], ['svt-nerveux', 'Système nerveux'], ['svt-reflexe', 'Sentir, vouloir, réagir'], ['svt-oeil', 'L\'œil et la vue'],
     ['svt-aliments', 'Les aliments et la ration'], ['svt-digestion', 'La digestion'], ['svt-dents', 'Dents et étapes de la digestion'], ['svt-sang', 'Le sang et les groupes sanguins'], ['svt-anomalies', 'Rhésus et maladies du sang'], ['svt-coeur', 'Le cœur et les vaisseaux'], ['svt-respiration', 'Respiration'], ['svt-poumons', 'Volumes d\'air et asphyxie'], ['svt-urinaire', 'Appareil urinaire et excrétion'],
     ['svt-puberte', 'Puberté et organes génitaux'], ['svt-reproduction', 'Cycle et fécondation'], ['svt-grossesse', 'Grossesse, naissance, allaitement'], ['svt-contraception', 'Contraception'], ['svt-avortement', 'Avortement'],
     ['svt-microbes', 'Les microbes'], ['svt-infection', 'De la plaie à l\'infection'], ['svt-immunite', 'Comment le corps se défend'], ['svt-maladies', 'Paludisme, VIH et autres maladies'], ['svt-vaccins', 'Sérum et vaccins'],
     ['svt-alcool', 'Alcoolisme'], ['svt-tabac', 'Tabagisme'], ['svt-drogues', 'Autres drogues']) },
   // Le plan du programme officiel (docs/programme-francais-3e.md) : grammaire, conjugaison, orthographe, vocabulaire, lire, écrire.
-  { id: 'francais', nom: 'Français', couleur: '#b81f63', duree: 30, bepc: 120, durees: '1 h 30 à 2 h 30', sujets: 40, consigne: '', libre: 'fr-participe', chapitres: ch(
+  { id: 'francais', nom: 'Français', couleur: '#cc1a66', duree: 30, bepc: 120, durees: '1 h 30 à 2 h 30', sujets: 40, consigne: '', libre: 'fr-participe', chapitres: ch(
     ['fr-nature', 'La nature des mots'], ['fr-fonctions', 'La fonction des mots'], ['fr-expansions', 'Développer un groupe nominal'], ['fr-phrases', 'Types et formes de phrases'], ['fr-registres', 'Les registres de langue'], ['fr-voix', 'Voix active et voix passive'], ['fr-relief', 'La mise en relief'],
     ['fr-degres', 'Les degrés de l\'adjectif'], ['fr-pronoms', 'Remplacer par un pronom'], ['fr-propositions', 'Propositions subordonnées'], ['fr-circonstances', 'Cause, but, conséquence, opposition'], ['fr-transformer', 'Du groupe nominal à la subordonnée'], ['fr-discours', 'Discours direct et indirect'],
     ['fr-conjugaison', 'Modes et temps'], ['fr-composes', 'Les temps composés'], ['fr-modes', 'Conditionnel, subjonctif, impératif'], ['fr-valeurs', 'Bien choisir le temps d\'un récit'],
@@ -54,7 +54,7 @@ export const MATIERES = [
     ['fr-comprendre', 'Comprendre un texte'], ['fr-types', 'Les types de textes'],
     ['fr-lettre', 'Écrire à un proche'], ['fr-lettre-officielle', 'La lettre officielle'], ['fr-portrait', 'Récit avec portrait'], ['fr-dialogue', 'Récit avec dialogue'], ['fr-suite', 'Suite ou début d\'un texte'], ['fr-argumenter', 'Le texte argumentatif'], ['fr-debat', 'Le dialogue pour convaincre']) },
   // Le plan du programme officiel (docs/programme-hg-3e.md) : impérialisme, monde de 1914 à 1945, décolonisation ; Burkina Faso, Afrique occidentale, Afrique.
-  { id: 'hg', nom: 'Histoire-géographie', couleur: '#945600', duree: 30, bepc: 120, sujets: 40, consigne: '', libre: 'hg-guerre1', chapitres: ch(
+  { id: 'hg', nom: 'Histoire-géographie', couleur: '#9c5200', duree: 30, bepc: 120, sujets: 40, consigne: '', libre: 'hg-guerre1', chapitres: ch(
     ['hg-imperialisme', 'Pourquoi l\'Europe a conquis l\'Afrique'], ['hg-berlin', 'Explorations et conférence de Berlin'], ['hg-conquetes', 'Conquêtes et résistances en Afrique de l\'Ouest'], ['hg-resistances', 'Conquêtes et résistances au Burkina Faso'], ['hg-partage', 'La carte de l\'Afrique en 1914'],
     ['hg-guerre1', 'Première Guerre mondiale'], ['hg-russie', 'Révolution russe'], ['hg-crise1929', 'Crise de 1929'], ['hg-fascismes', 'Les fascismes'], ['hg-guerre2', 'Seconde Guerre mondiale'], ['hg-afriqueguerre', 'L\'Afrique dans la Seconde Guerre mondiale'], ['hg-onu', 'L\'ONU'],
     ['hg-emancipation', 'Les mouvements d\'émancipation'], ['hg-anglophone', 'Indépendances : Afrique anglophone'], ['hg-francophone', 'Indépendances : Afrique francophone'], ['hg-lusophone', 'Indépendances : Afrique lusophone'], ['hg-hautevolta', 'De la Haute-Volta au Burkina Faso'], ['hg-ua', 'De l\'OUA à l\'Union africaine'], ['hg-conflits', 'Crises et conflits en Afrique'], ['hg-aes', 'La Confédération des États du Sahel'],
@@ -63,7 +63,7 @@ export const MATIERES = [
     ['hg-afrique', 'L\'Afrique : relief, climats, fleuves'], ['hg-afrique-population', 'La population de l\'Afrique'], ['hg-villes', 'Les villes d\'Afrique'], ['hg-afrique-agriculture', 'L\'agriculture en Afrique'], ['hg-afrique-industrie', 'L\'industrie en Afrique'], ['hg-organisations', 'CILSS, UMA, SADC'],
     ['hg-echelle', 'Échelle des cartes']) },
   // Le plan du programme officiel (docs/programme-anglais-3e.md) : les temps, la phrase, le nom, le vocabulaire, lire, écrire.
-  { id: 'anglais', nom: 'Anglais', couleur: '#6a3fd0', duree: 30, bepc: 120, sujets: 40, consigne: '', libre: 'en-present', chapitres: ch(
+  { id: 'anglais', nom: 'Anglais', couleur: '#7430cf', duree: 30, bepc: 120, sujets: 40, consigne: '', libre: 'en-present', chapitres: ch(
     ['en-present', 'Present simple and continuous'], ['en-past', 'Past simple'], ['en-continuous', 'Past continuous'], ['en-perfect', 'Present perfect, for and since'], ['en-pluperfect', 'Past perfect'], ['en-future', 'Le futur'], ['en-modals', 'Can, must, may et leurs équivalents'], ['en-verbforms', 'To go, going ou go ?'], ['en-irregular', 'Verbes irréguliers'],
     ['en-questions', 'Questions et négation'], ['en-tags', 'Tag questions'], ['en-short', 'So do I, neither do I'], ['en-passive', 'Passive voice'], ['en-reported', 'Reported speech'], ['en-conditionals', 'Conditionals'], ['en-relatives', 'Who, which, whom, whose'], ['en-linkers', 'Mots de liaison'], ['en-exclamations', 'How ou what : s\'exclamer'],
     ['en-nouns', 'Le pluriel des noms'], ['en-articles', 'A, an, the'], ['en-quantifiers', 'Some, any, much, many'], ['en-pronouns', 'Pronoms et possessifs'], ['en-comparatives', 'Comparatives and superlatives'], ['en-prepositions', 'Prépositions'], ['en-makedo', 'Make ou do ?'],

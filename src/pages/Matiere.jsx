@@ -5,6 +5,7 @@ import { francs, PRIX } from '../lib/paiement.js';
 import { charger } from '../matieres/lots.js';
 import { useOuvrir } from '../lib/ouverture.js';
 import Etoiles, { etoiles } from '../composants/Etoiles.jsx';
+import { Couverture } from '../composants/Tissage.jsx';
 import { useDonnees } from '../lib/Donnees.jsx';
 
 export default function Matiere() {
@@ -33,16 +34,16 @@ export default function Matiere() {
     );
   };
   return (
-    <>
+    <div style={{ '--c': m.couleur }}>
       <p className="retour"><Link to="/matieres" onClick={ouvrir('/matieres', m.id)}>Accueil</Link></p>
-      <div className="s-couverture" data-cahier={m.id} style={{ '--c': m.couleur }}>
+      <Couverture m={m} data-cahier={m.id}>
         <h1>{m.nom}</h1>
         <p>{commences ? `${commences} ${mot}${commences > 1 ? 's' : ''} ${mot === 'leçon' ? 'commencée' : 'commencé'}${commences > 1 ? 's' : ''} sur ${m.chapitres.length}` : `${m.chapitres.length} ${mot}s`}</p>
         <i className="s-jauge"><b style={{ width: `${(100 * total) / (3 * m.chapitres.length)}%` }} /></i>
         <p className="s-total">{total} étoile{total > 1 ? 's' : ''} sur {3 * m.chapitres.length}</p>
         {suivante && etat === 'ouverte' && <Link className="bouton s-jaune" to={`/chapitre/${suivante.id}`}>{commences ? 'Continuer' : 'Commencer'} : {suivante.t}</Link>}
         {etat !== 'ouverte' && <Link className="bouton s-jaune" to={`/debloquer/${m.id}`}>{etat === 'attente' ? 'Suivre mon paiement' : `Tout débloquer pour ${francs(PRIX)}`}</Link>}
-      </div>
+      </Couverture>
       <section className="s-epreuve">
         <div>
           <h2>{m.bepc ? 'Examens blancs' : 'Examen blanc'}</h2>
@@ -51,7 +52,7 @@ export default function Matiere() {
         <Link className={`bouton ${etat === 'ouverte' ? 'principal' : ''}`} to={`/matiere/${m.id}/examen`}>{etat === 'ouverte' ? (m.bepc ? `Voir les ${m.sujets} sujets` : 'Faire un examen blanc') : 'Voir l\'examen, à débloquer'}</Link>
       </section>
       {m.programme ? <Programme m={m} ligne={ligne} score={score} ici={suivante?.id} /> : <><h2>Chapitres</h2><ol className="s-sommaire">{m.chapitres.map((x, i) => ligne(x, i, i + 1))}</ol></>}
-    </>
+    </div>
   );
 }
 

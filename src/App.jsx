@@ -11,8 +11,10 @@ import { useDonnees } from './lib/Donnees.jsx';
 import { pageAffichee } from './lib/ouverture.js';
 import { comptesActifs } from './lib/supabase.js';
 import Icone from './composants/Icone.jsx';
+import Tissage, { Logo } from './composants/Tissage.jsx';
 import Secours from './composants/Secours.jsx';
 import './espace.css';
+import './tissu.css';
 
 // Ces écrans chargent le contenu des cours, ou ne servent qu'à l'équipe.
 const Chapitre = lazy(() => import('./pages/Chapitre.jsx'));
@@ -35,7 +37,7 @@ export default function App() {
   return (
     <>
       <header className={vitrine || entree ? 'vitrine' : ''}>
-        <NavLink to="/" className="marque">Kodaexam</NavLink>
+        <NavLink to="/" className="marque"><Logo />Kodaexam</NavLink>
         {vitrine ? <nav className="v-liens" aria-label="Menu">
           <a className="v-ancre" href="#cahiers">Matières</a>
           <a className="v-ancre" href="#methode">Méthode</a>
@@ -49,6 +51,7 @@ export default function App() {
           <NavLink to="/compte"><Icone nom="compte" />Compte</NavLink>
           {eleve?.role === 'admin' && <NavLink to="/admin"><Icone nom="paiement" />Paiements</NavLink>}
         </nav>}
+        {!vitrine && !entree && <span className="h-tissu"><Tissage echelle={0.7} /></span>}
       </header>
       <main className={vitrine || entree ? 'pleine' : ''}>
         <Secours lieu={pathname}><Suspense fallback={<p>Chargement…</p>}>

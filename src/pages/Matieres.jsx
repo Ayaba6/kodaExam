@@ -52,7 +52,7 @@ function Aujourdhui({ plan, aPlan, debut }) {
         <p>Pour bien commencer</p>
         <h2>Quand <span className="db-uni">passes-tu</span> le BEPC ?</h2>
         <p>Donne la date. KodaExam te dit quoi réviser chaque jour, jusqu'à l'examen.</p>
-        <Link className="bouton s-jaune" to="/programme">Faire mon programme</Link></div><Scene pose="explique" qui="prof" />
+        <Link className="bouton s-jaune" to="/programme">Tracer ma route</Link></div><Scene pose="explique" qui="prof" />
       </section>
       <h2>Ou commence tout de suite</h2>
       <Taches taches={taches} />
@@ -85,9 +85,9 @@ function Aujourdhui({ plan, aPlan, debut }) {
 
 const Invitation = () => (
   <section className="db-invite">
-    <h2>Ton programme jusqu'au BEPC</h2>
+    <h2>Ma route vers la réussite</h2>
     <p>Donne la date de l'examen. L'appli te dit quoi réviser chaque jour.</p>
-    <Link className="bouton principal" to="/programme">Faire mon programme</Link>
+    <Link className="bouton principal" to="/programme">Tracer ma route</Link>
   </section>
 );
 
@@ -104,7 +104,7 @@ function Avenir({ plan }) {
         {demain && <div><dt>Demain</dt><dd>{contenu(demain)}</dd></div>}
         {examen && examen !== demain && <div><dt>{enDate(`${examen.jour}T12:00`, { weekday: 'long', day: 'numeric', month: 'long' })}</dt><dd>{contenu(examen)}</dd></div>}
       </dl>
-      <Link className="db-lien" to="/programme">Voir tout mon programme</Link>
+      <Link className="db-lien" to="/programme">Voir ma route</Link>
     </section>
   );
 }

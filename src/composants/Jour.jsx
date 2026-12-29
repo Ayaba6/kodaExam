@@ -57,15 +57,3 @@ export const Taches = ({ taches, prochaine }) => (
     })}
   </ul>
 );
-
-// Toutes les tâches du jour, sur la page du programme.
-export default function Jour({ plan }) {
-  const { aujourdhui, taches, finies, prochaine, heure } = useJour(plan);
-  return (
-    <section aria-labelledby="programme">
-      <h2 id="programme">{!taches.length ? 'Aujourd\'hui, repos' : finies === taches.length ? 'Aujourd\'hui, tout est fait' : heure ? `Aujourd'hui, à ${heure}` : 'Aujourd\'hui'}</h2>
-      {aujourdhui?.type === 'veille' && <p>Demain, c'est le BEPC. Prépare tes affaires et couche-toi tôt.</p>}
-      {taches.length > 0 && <Taches taches={taches} prochaine={prochaine} />}
-    </section>
-  );
-}

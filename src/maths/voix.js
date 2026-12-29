@@ -5,7 +5,7 @@ const epeler = (m) => [...m].join(' ');
 export function dire(html) {
   let t = simple(html.replace(/([^\s.,:;?!])<br>/g, '$1. ')).replace(/\u00a0/g, ' ');
   const r = (a, b) => { t = t.replace(a, b); };
-  r(/[«»]/g, '');
+  r(/[«»]/g, ''); r(/Δ/g, 'delta');
   r(/⟫ ?\((−?[\d,]+) ; (−?[\d,]+)\)/g, '⟫, de coordonnées $1 et $2'); r(/([vV]ecteurs? )⟪([^⟫]*)⟫/g, '$1$2'); r(/⟪([^⟫]*)⟫/g, ' vecteur $1 ');
   // Un encadrement se dit « … est entre … et … ».
   r(/(donne |que | et )(−?[\d,]+) [<≤] ([^<≤:.]{1,12}?) [<≤] (−?[\d,]+)(?=[ .]|$)/g, '$1$3 est entre $2 et $4');
@@ -37,7 +37,7 @@ export function dire(html) {
   r(/\((\p{L}|−?[\d,]+|\d\/\d)\)²/gu, '$1, au carré, '); r(/\(( ?racine de [\d,]+? ?)\)²/g, '$1, au carré, '); r(/\(((?:cos|sin) [A-Z])\)²/g, '$1, au carré, ');
   r(/\(([^()]*)\)²/g, '$1, le tout au carré, '); r(/\(([^()]*)\)³/g, '$1, le tout au cube, ');
   r(/\)\(/g, ', fois, '); r(/([\d\p{L}])\((?=[^)]*[+−])/gu, '$1, fois, '); r(/\((−?[\d,]+)\)/g, ' $1 '); r(/[()[\]]/g, ', ');
-  r(/²/g, ' au carré '); r(/³/g, ' au cube ');
+  r(/²/g, ' au carré '); r(/³/g, ' au cube '); r(/⁴/g, ' puissance 4 '); r(/⁵/g, ' puissance 5 ');
   r(/\bcos\b/g, 'cosinus'); r(/\bsin\b/g, 'sinus'); r(/\btan\b/g, 'tangente');
   // Lettres collées : on les épelle.
   r(/\b[A-Z]{2,4}\b/g, epeler); r(/(\d)([A-Za-z])(?![\p{L}])/gu, '$1 $2'); r(/\bax\b/g, 'a x'); r(/(\d) ?AB/g, '$1 A B');

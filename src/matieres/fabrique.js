@@ -6,7 +6,7 @@ const PLACES = ['1302', '2031', '0213', '3120', '1023', '2310', '0132', '3201'];
 function placer(n, parties) {
   let j = 0;
   return parties.map((p) => ({ ...p, questions: p.questions.map((x) => {
-    if (!x.qcm) return x;
+    if (!x.qcm || x.ordre) return x; // ordre : les lettres du vrai sujet
     const l = x.sel[0].filter((o) => o !== x.v[0]); l.splice(+PLACES[(n + 3 * Math.floor(j / 4)) % 8][j++ % 4], 0, x.v[0]);
     return { ...x, sel: { 0: l } };
   }) }));

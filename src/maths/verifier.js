@@ -22,6 +22,8 @@ export function verifier(ex, saisies) {
     if (vals.every((_, i) => bon(i))) return { etat: 'juste', message: 'Juste !' };
     return { etat: 'faux', message: vals.every((_, i) => bon(i, sansAccent)) ? 'Presque. Vérifie les accents.' : 'Pas encore. Relis la phrase ou regarde une étape.' };
   }
+  // Une feuille d'examen peut avoir deux bonnes réponses.
+  if (ex.aussi?.includes(vals[0])) return { etat: 'juste', message: 'Juste !' };
   const lues = vals.map((v, i) => (ex.sel?.[i] ? v : nombre(v)));
   if (lues.some((v) => typeof v === 'number' && Number.isNaN(v))) return { etat: 'illisible', message: 'Écris un nombre, par exemple −3, 12,5 ou 3/4.' };
   const juste = lues.every((v, i) => (typeof v === 'string' ? v === ex.v[i] : Math.abs(v - ex.v[i]) < 1e-9));

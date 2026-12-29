@@ -12,7 +12,9 @@ export const nonNul = (R, a, b) => { let x; do x = R(a, b); while (!x); return x
 export const melanger = (R, liste) => { const l = [...liste]; for (let i = l.length - 1; i > 0; i--) { const j = R(0, i); [l[i], l[j]] = [l[j], l[i]]; } return l; };
 // Question à choix : la bonne réponse en premier, l'ordre est mélangé ici.
 export const choix = (R, q, propositions, s) => ({ q, a: '{0}', qcm: true, sel: { 0: melanger(R, propositions) }, v: [propositions[0]], s });
-export const point = (x, y) => `(${f(x)} ; ${f(y)})`;
+// Un nombre à virgule s'il est court, une fraction sinon : 0,5 mais −2/3.
+export const propre = (x) => { if (Math.abs(x * 1000 - Math.round(x * 1000)) > 1e-6) for (let q = 2; q < 100; q++) if (Math.abs(x * q - Math.round(x * q)) < 1e-9) return `${f(Math.round(x * q))}/${q}`; return f(x); };
+export const point = (x, y) => `(${propre(x)} ; ${propre(y)})`;
 
 // Trois points sur un cercle de rayon entier, deux d'entre eux formant un diamètre : ABC est rectangle au troisième.
 // droit = sommet de l'angle droit, u et v = les deux autres, hyp = nom de l'hypoténuse, pts = coordonnées par nom.

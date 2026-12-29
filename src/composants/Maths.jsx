@@ -34,9 +34,9 @@ export function Champs({ ex, valeurs, changer, bloque }) {
   if (ex.qcm) return (
     <fieldset className="choix" disabled={bloque}>
       <legend className="cache">Choisis une réponse</legend>
-      {ex.sel[0].map((o) => (
-        <label key={o} className={bloque && o === ex.v[0] ? 'bon' : ''}>
-          <input type="radio" name={groupe} checked={valeurs[0] === o} onChange={() => changer([o])} /><Html texte={o} />
+      {ex.sel[0].map((o, k) => (
+        <label key={o} className={bloque && (o === ex.v[0] || ex.aussi?.includes(o)) ? 'bon' : ''}>
+          <input type="radio" name={groupe} checked={valeurs[0] === o} onChange={() => changer([o])} />{ex.ordre && <b>{'abcd'[k]})</b>}<Html texte={o} />
         </label>
       ))}
     </fieldset>

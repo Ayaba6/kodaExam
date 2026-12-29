@@ -1,6 +1,7 @@
 // Les mots français des corrections d'anglais, sans leur « l' » ou « d' ». Un mot absent des deux listes est lu par la voix anglaise.
 // Un mot nouveau dans une correction ? Ajoute-le ici : tests/prof-en.test.js le demande.
 export const FRANCAIS = new Set([
+  "ajouter beaucoup bonjour bravo chante conduis dedans dessus deux grosses hier lundi mangues opposer parfois quatre recule regarde remercier reprends seulement sinon souvent vivre vois",
   "à abattus abord accepté accepter accident accord acheter actif actuellement adjectif adverbe affamé affirmative afrique âge ai aide aident aiderait aiguille aimer aimerais ajoute ajoutent aller alors améliorer ami amie",
   "amis ancêtres anglais animaux année annonce ans apostrophe appareil appartenir application applique apprend apprends appris après arbres argent arrête arrêter arrivé arrivée arrivent arriver assez assiettes atelier",
   "attaquer attendre attention attraper au augmenter aujourd'hui aussi autre autres aux auxiliaire avait avant avec avenir aveugle avide avis avoir banc bibliothèque bidons bien bizarre bon bonne boucher boulanger",

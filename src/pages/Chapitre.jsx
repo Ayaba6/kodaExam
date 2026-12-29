@@ -7,6 +7,8 @@ import Exercice from '../composants/Exercice.jsx';
 import { AppelerProf } from '../composants/Prof.jsx';
 import Icone from '../composants/Icone.jsx';
 import Lecon from '../composants/Lecon.jsx';
+import Anime from '../composants/Anime.jsx';
+import { ANIMES } from '../anime/index.js';
 import Regles from '../composants/Regles.jsx';
 import { ASTUCES } from '../matieres/astuces.js';
 import { ecrire, lire } from '../lib/journal.js';
@@ -34,7 +36,7 @@ export default function Chapitre() {
           <button aria-pressed={onglet === 'exos'} onClick={() => setOnglet('exos')}>Exercices</button>
         </div>
         {onglet === 'plan'
-          ? <Plan key={id} id={id} p={cours(id)} continuer={() => { setOnglet('exos'); scrollTo(0, 0); }} />
+          ? <Cours key={id} id={id} p={cours(id)} continuer={() => { setOnglet('exos'); scrollTo(0, 0); }} />
           : <div className="s-monte"><Exercice key={id} id={id} noter={(reussi, aides, graine) => ajouter([{ chapitre: id, reussi, aides, graine }])} /></div>}
         {suivante && <p className="s-suivante"><Link to={`/chapitre/${suivante.id}`}>Leçon suivante : {suivante.t}</Link></p>}
       </>}
@@ -56,6 +58,22 @@ function Ensemble({ ex, id }) {
         : <button onClick={() => setVues(vues + 1)}>J'ai compris, étape suivante ({vues} sur {ex.s.length})</button>}
       </AppelerProf>
     </section>
+  );
+}
+
+// Deux façons d'apprendre : une histoire animée, ou le cours à lire. Le choix de l'élève est gardé.
+function Cours(props) {
+  const anime = !!ANIMES[props.id], [texte, setTexte] = useState(() => lire('kodaexam-facon', 'anime') === 'texte');
+  const choisir = (x) => { ecrire('kodaexam-facon', x ? 'texte' : 'anime'); setTexte(x); };
+  if (!anime) return <Plan {...props} />;
+  return (
+    <>
+      <div className="a-mode" role="group" aria-label="Façon d'apprendre">
+        <button type="button" aria-pressed={!texte} onClick={() => choisir(false)}><Icone nom="lecture" />Animé</button>
+        <button type="button" aria-pressed={texte} onClick={() => choisir(true)}><Icone nom="cahier" />À lire</button>
+      </div>
+      {texte ? <Plan {...props} /> : <Anime id={props.id} continuer={props.continuer} lire={() => { choisir(true); scrollTo(0, 0); }} />}
+    </>
   );
 }
 

@@ -16,7 +16,8 @@ function langue(m) {
   return /[àâçéèêëîïôûùœ]/.test(k) ? false : true;
 }
 
-export function direEn(html) {
+// « parPhrase », pour les cours animés : hors des guillemets, une phrase qui a un mot français est toute en français.
+export function direEn(html, parPhrase) {
   // Les trous, les petites terminaisons et les signes d'abord. ⟨ ⟩ gardent les guillemets, simples ou anglais.
   let t = simple(html.replace(/([^\s.,:;?!»”])<br>/g, '$1. ')).replace(/<br>/g, ' ').replace(/\u00a0/g, ' ').replace(/[’‘]/g, "'");
   const r = (a, b) => { t = t.replace(a, b); };
@@ -32,6 +33,12 @@ export function direEn(html) {
   }
   // Une citation a une seule langue : l'anglais, sauf si tous ses mots connus sont français.
   for (let c = 1; c <= n; c++) { const l = mots.filter((m) => m.cite === c), en = l.some((m) => m.l) || l.every((m) => m.l === undefined); l.forEach((m) => { m.l = en; }); }
+  if (parPhrase) for (let i = 0; i < mots.length;) {
+    let j = i;
+    while (j < mots.length - 1 && !/[.!?]/.test(mots[j].fin ?? '')) j++;
+    const l = mots.slice(i, i = j + 1).filter((m) => !m.cite);
+    if (l.some((m) => m.l === false)) l.forEach((m) => { m.l = false; });
+  }
   // « car » : une voiture après un mot anglais (by car), sinon le mot de liaison.
   mots.forEach((m, i) => { if (/^car$/i.test(m.t) && !m.cite) m.l = mots[i - 1]?.p === m.p && mots[i - 1].l === true; });
   // Après « to », « the » ou « my », le mot est anglais.

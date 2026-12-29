@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ecrireNote } from '../lib/notes.js';
-import { voixFrancaise } from './Prof.jsx';
+import { voixFrancaise } from '../lib/parler.js';
 
 const voix = globalThis.speechSynthesis;
 // Comme le maître : la ponctuation est dite. Pas pendant la première lecture.

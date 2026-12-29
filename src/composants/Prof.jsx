@@ -1,4 +1,5 @@
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { voixAnglaise, voixFrancaise } from '../lib/parler.js';
 import Icone from './Icone.jsx';
 import { Html } from './Maths.jsx';
 import { leconDe } from '../maths/prof.js';
@@ -9,16 +10,6 @@ const VITESSE = 135; // longueur de trait écrite en une seconde, quand rien ne 
 const HATE = 3.2; // la main ne va jamais plus de 3,2 fois plus vite pour suivre la voix
 const lectureDe = (texte) => 0.8 + texte.length * 0.068; // secondes pour dire ou lire une phrase
 const voix = globalThis.speechSynthesis;
-export const voixFrancaise = () => {
-  const l = voix?.getVoices().filter((v) => /^fr/i.test(v.lang)) || [];
-  // Une voix déjà dans le téléphone marche sans connexion.
-  return l.find((v) => v.localService && /^fr.FR/i.test(v.lang)) || l.find((v) => v.localService) || l[0];
-};
-
-const voixAnglaise = () => {
-  const l = voix?.getVoices().filter((v) => /^en/i.test(v.lang)) || [];
-  return l.find((v) => v.localService && /^en.GB/i.test(v.lang)) || l.find((v) => v.localService) || l.find((v) => /^en.GB/i.test(v.lang)) || l[0];
-};
 
 function Main({ ref }) {
   const doigt = (d, l) => <><path d={d} stroke="#4a2c1c" strokeWidth={l + 2.4} /><path d={d} stroke="#8d5a3b" strokeWidth={l} /></>;

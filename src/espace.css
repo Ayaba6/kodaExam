@@ -276,3 +276,42 @@ main button,main .bouton{transition:transform .15s,background-color .15s}:is(mai
 .s-dictee{margin:14px 0;padding:14px 16px;border:2px solid var(--line);border-radius:12px}.s-dictee p{margin:10px 0 0}.s-dictee small{display:block}
 .s-critere{padding:10px 0;border-bottom:1.5px dotted}.s-critere p{margin:0}.s-critere .rang{margin:8px 0 4px;gap:6px}.s-critere button{padding:6px;font-size:15px}.s-critere+.principal{margin-top:16px}.s-critere small{font-size:15px}
 .s-partie summary,.e-redaction summary{text-decoration:underline;text-underline-offset:4px}.e-redaction ol{margin:6px 0;padding-left:22px}.s-partie details p{margin:8px 0 0}
+
+/* Le cours animé : une bulle, une scène, un lecteur. */
+.a-mode{display:flex;gap:8px;margin:-10px 0 20px}.a-mode button{flex:1;max-width:186px;min-height:48px;gap:8px}.a-mode [aria-pressed=true]{background:var(--jaune);font-weight:700}.a-mode .icone{width:22px;height:22px}
+.a-affiche{position:relative;display:block;width:100%;max-width:560px;margin-inline:auto;padding:0;border:0;border-radius:18px;overflow:hidden;background:#101f63;cursor:pointer;text-align:left}
+.a-affiche .a-scene{border-radius:0}.a-lancer{position:absolute;left:50%;top:36%;display:grid;place-items:center;width:84px;height:84px;translate:-50% -50%;border-radius:50%;background:#ffd95a;color:#14205c;box-shadow:0 0 0 8px #fff8}.a-lancer .icone{width:44px;height:44px;fill:currentColor}
+.a-invite{display:block;padding:14px 18px 16px;font-size:20px;font-weight:700;color:#fff}.a-invite small{display:block;font-size:16px;font-weight:400}
+.a-histoire{display:grid;gap:12px;max-width:560px;margin-inline:auto;scroll-margin-top:12px}
+.a-pas{display:flex;gap:4px}.a-pas i{flex:1;height:7px;border-radius:4px;background:var(--soft)}.a-pas .vu{background:var(--btn)}.a-pas .ici{background:light-dark(#ffb800,#ff9db0)}.a-pas [data-q]{flex:1.7}
+.a-bulle{position:relative;display:grid;align-items:center;min-height:98px;padding:10px 16px;border-radius:18px;background:#fffefa;color:#14205c;box-shadow:0 0 0 2px #14205c}
+.a-bulle::after{content:"";position:absolute;left:var(--x);bottom:-11px;width:18px;height:18px;margin-left:-9px;background:#fffefa;border:solid #14205c;border-width:0 2px 2px 0;rotate:45deg;transition:left .5s}.a-bulle p{margin:0;font-size:19px;line-height:1.4;font-weight:700}
+.a-scene{display:block;width:100%;height:auto;border-radius:18px;overflow:hidden}.a-scene text,.a-fin text{font-family:Andika,sans-serif}
+.a-trait{fill:none;stroke:#1c1430;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.a-choix{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;min-height:82px}.a-choix button{justify-content:center;min-height:82px;padding:8px 10px;font-size:18px;line-height:1.25;font-weight:700;background:var(--btn);color:var(--btnt)}.a-choix :disabled{background:var(--soft);color:var(--ink);opacity:.55;text-decoration:line-through}
+.a-histoire .p-lecteur{max-width:none}
+.a-fin{display:grid;gap:14px}.a-fin h2{margin:4px 0 0}.a-fin ul{display:grid;gap:10px;margin:0;padding:0;list-style:none}.a-fin li{display:grid;grid-template-columns:78px minmax(0,1fr);gap:14px;align-items:center;padding:12px;border-radius:16px;background:var(--jaune)}.a-fin li svg{width:78px;border-radius:12px;background:#1f5b46}.a-fin li p{margin:0;font-size:18px;line-height:1.4;font-weight:700}
+@media(prefers-reduced-motion:no-preference){
+  .a-place{transition:transform .9s cubic-bezier(.3,1.15,.4,1),opacity .45s}.a-decor{animation:a-voir .5s}
+  .a-bulle p{animation:a-pop .3s cubic-bezier(.3,1.5,.5,1)}.a-fin li{animation:l-glisse .4s calc(var(--i)*.18s) backwards}
+  .a-lancer{animation:a-appel 1.6s infinite ease-in-out}
+  .a-yeux{animation:a-cligne 3.7s infinite;transform-origin:0 -3px}.a-bouche{animation:a-parle .28s infinite alternate ease-in-out;transform-origin:0 9px}
+  .a-perso{animation:a-souffle 2.6s infinite ease-in-out;transform-origin:0 0}.a-cause .a-tete{animation:a-hoche .8s infinite alternate ease-in-out;transform-origin:0 -80px}
+  .a-bras{animation:a-geste .35s cubic-bezier(.3,1.6,.5,1);transform-origin:0 -70px}
+  .a-flotte{animation:a-flotte 1.8s infinite alternate ease-in-out}.a-pousse{animation:a-pousse .7s infinite alternate ease-in-out}.a-coupe{animation:a-coupe .35s infinite alternate ease-in-out}.a-remue{animation:a-remue .5s infinite linear}
+  .a-confetti{animation:a-tombe 1.5s backwards ease-in}
+}
+.a-confetti{opacity:0}
+@keyframes a-voir{from{opacity:0}}
+@keyframes a-pop{from{opacity:0;transform:scale(.94)}}
+@keyframes a-appel{50%{box-shadow:0 0 0 16px #fff4}}
+@keyframes a-cligne{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes a-parle{from{transform:scaleY(.35)}}
+@keyframes a-souffle{50%{transform:scaleY(1.012)}}
+@keyframes a-hoche{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+@keyframes a-geste{from{opacity:.4;transform:rotate(-6deg)}}
+@keyframes a-flotte{to{transform:translateY(-6px)}}
+@keyframes a-pousse{to{transform:translateX(7px)}}
+@keyframes a-coupe{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+@keyframes a-remue{25%{transform:translate(3px,2px) rotate(8deg)}50%{transform:translate(0,4px)}75%{transform:translate(-3px,2px) rotate(-8deg)}}
+@keyframes a-tombe{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(215px)}}

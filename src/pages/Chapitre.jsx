@@ -1,7 +1,7 @@
 import { Fragment, Suspense, useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { cours, creer } from '../matieres/contenu.js';
-import { matiereDe, NOMS, place } from '../matieres/liste.js';
+import { matiereDe, NOMS, unite } from '../matieres/liste.js';
 import { Etapes, Html } from '../composants/Maths.jsx';
 import Exercice from '../composants/Exercice.jsx';
 import { AppelerProf } from '../composants/Prof.jsx';
@@ -17,35 +17,52 @@ import { ecrire, lire } from '../lib/journal.js';
 import Verrou from '../composants/Verrou.jsx';
 import { useApparitions } from '../lib/mouvement.js';
 import { Couverture } from '../composants/Tissage.jsx';
+import { JUSTES, parcours, versPas } from '../lib/parcours.js';
 import { useDonnees } from '../lib/Donnees.jsx';
 
 export default function Chapitre() {
   const { id } = useParams();
   const m = matiereDe(id);
-  const { ajouter, chapitreOuvert } = useDonnees();
-  const [onglet, setOnglet] = useState(useLocation().state?.exos ? 'exos' : 'plan');
+  const { ajouter, chapitreOuvert, journal, memo, marquer } = useDonnees();
+  const direct = !!useLocation().state?.exos, [onglet, setOnglet] = useState(direct ? 'exos' : 'plan');
   // Le cours animé n'attend pas le reste : la matière se charge pendant qu'il joue.
   useEffect(() => { if (m) charger(m.id).catch(() => {}); }, [m]);
   if (!m) return <><h1>Chapitre introuvable</h1><Link className="bouton" to="/matieres">Voir les matières</Link></>;
-  const n = m.chapitres.findIndex((c) => c.id === id), p = place(m, id), suivante = p?.lecons[p.rang];
+  const p = parcours(m, journal, memo), pas = p.pas.find((x) => x.id === id), partie = p.parties[pas.partie], exos = direct || pas.cours || onglet === 'exos';
+  const finirCours = () => { if (!memo.cours.includes(id)) marquer((x) => ({ ...x, cours: [...new Set([...x.cours, id])] })); setOnglet('exos'); scrollTo(0, 0); };
   return (
     <>
       <p className="retour"><Link to={`/matiere/${m.id}`}>{m.nom}</Link></p>
       <Couverture m={m} mince>
-        <p>{p ? `Chapitre ${p.n} : ${p.t}${p.lecons.length > 1 ? `, leçon ${p.rang} sur ${p.lecons.length}` : ''}` : `Chapitre ${n + 1} sur ${m.chapitres.length}`}</p>
+        <p>{partie.t}, {unite(m)} {pas.rang + 1} sur {partie.lecons.length}</p>
         <h1>{NOMS[id]}</h1>
       </Couverture>
-      {!chapitreOuvert(id) ? <Verrou m={m} quoi={p ? 'Cette leçon' : 'Ce chapitre'} /> : <>
+      {!chapitreOuvert(id) ? <Verrou m={m} quoi={m.programme ? 'Cette leçon' : 'Ce chapitre'} /> : <>
         <div className="s-onglets" data-second={onglet === 'exos' || undefined}>
           <button aria-pressed={onglet === 'plan'} onClick={() => setOnglet('plan')}>Cours</button>
-          <button aria-pressed={onglet === 'exos'} onClick={() => setOnglet('exos')}>Exercices</button>
+          <button aria-pressed={onglet === 'exos'} disabled={!exos} onClick={() => setOnglet('exos')}>{!exos && <Icone nom="cadenas" />}Exercices</button>
         </div>
+        {!exos && <p className="c-aide">Finis le cours : les exercices s'ouvrent.</p>}
         <Suspense fallback={<p>Chargement…</p>}>{onglet === 'plan'
-          ? <Cours key={id} id={id} matiere={m.id} continuer={() => { setOnglet('exos'); scrollTo(0, 0); }} />
-          : <div className="s-monte"><Exercice key={id} id={id} noter={(reussi, aides, graine) => ajouter([{ chapitre: id, reussi, aides, graine }])} />{!SANS_QUESTION.has(id) && <p className="s-suivante"><Link to={`/entrainement/${id}`}>Comme au BEPC : 3 questions d'examen</Link></p>}</div>}</Suspense>
-        {suivante && <p className="s-suivante"><Link to={`/chapitre/${suivante.id}`}>Leçon suivante : {suivante.t}</Link></p>}
+          ? <Cours key={id} id={id} matiere={m.id} continuer={finirCours} />
+          : <div className="s-monte">{!pas.fini && <Justes n={pas.bons} />}<Exercice key={id} id={id} noter={(reussi, aides, graine) => ajouter([{ chapitre: id, reussi, aides, graine }])} />{pas.fini && <Gagne m={m} p={p} pas={pas} />}{pas.fini && !SANS_QUESTION.has(id) && <p className="s-suivante"><Link to={`/entrainement/${id}`}>Comme au BEPC : 3 questions d'examen</Link></p>}</div>}</Suspense>
       </>}
     </>
+  );
+}
+
+// Combien d'exercices justes il reste avant la leçon suivante.
+const Justes = ({ n }) => <p className="c-justes"><i aria-hidden="true">{Array.from({ length: JUSTES }, (_, i) => <b key={i} className={i < n ? 'oui' : ''} />)}</i>{n ? `${n} juste${n > 1 ? 's' : ''} sur ${JUSTES}` : `Réussis ${JUSTES} exercices pour ouvrir la suite`}</p>;
+
+// La leçon est finie : la suite est ouverte. L'élève peut aussi rester s'entraîner.
+function Gagne({ m, p, pas }) {
+  const x = p.ici, va = versPas(m, x);
+  return (
+    <div className="c-gagne" role="status">
+      <Icone nom="coche" />
+      <p><strong>{m.programme ? 'Leçon finie' : 'Chapitre fini'}</strong><span>{!x ? 'Tu as fini tout le parcours.' : x.type === 'defi' ? `Le défi est ouvert : ${p.parties[x.partie].t}` : `Ensuite : ${x.t}`}</span></p>
+      <Link className="bouton s-jaune" to={x ? `/matiere/${m.id}` : va.to} state={{ gagne: pas.id }}>Continuer</Link>
+    </div>
   );
 }
 

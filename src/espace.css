@@ -44,16 +44,7 @@ main button,main .bouton{transition:transform .15s,background-color .15s}:is(mai
 .vec::after{content:"";position:absolute;right:1px;top:calc(.1em - 1.9px);width:5px;height:5px;border:solid;border-width:1.6px 1.6px 0 0;transform:rotate(45deg)}
 
 /* Le programme de maths : une couleur par trimestre, un tiroir par chapitre */
-[data-trimestre="1"]{--t:var(--t1);--tf:var(--bleu)}[data-trimestre="2"]{--t:var(--t2);--tf:var(--violet)}[data-trimestre="3"]{--t:var(--t3);--tf:var(--vert)}
-[data-trimestre]>h2{color:var(--t);margin:34px 0 12px}
-.s-chapitre{margin-bottom:10px;border-radius:14px;background:var(--paper);box-shadow:0 0 0 1.5px var(--line)}.s-chapitre[open]{box-shadow:0 0 0 2px var(--t)}
-.s-chapitre summary{gap:12px;min-height:64px;padding:10px 14px;list-style:none}.s-chapitre summary::-webkit-details-marker{display:none}
-.s-chapitre h3{flex:1;margin:0;font-size:18.5px;line-height:1.25}
 
-.s-compte{font-weight:400;font-size:15px;white-space:nowrap}.s-compte b{margin-left:3px;color:light-dark(#d99a00,#ffb81f)}
-.s-chapitre .s-sommaire{margin:0;padding:0 14px 8px}.s-chapitre .s-sommaire a{grid-template-columns:30px minmax(0,1fr) auto;min-height:56px;padding:8px 0;border:0;border-top:1px solid var(--line)}
-
-.s-chapitre .s-sommaire strong{font-size:17.5px;font-weight:400}.s-bientot{margin:0;padding:0 14px 14px 68px;font-size:16px}
 .s-etoiles{display:inline-flex;gap:2px}.s-etoiles svg{width:21px;height:21px;fill:var(--line);stroke:light-dark(#b9c0e6,#4a5594);stroke-width:1.5;stroke-linejoin:round}.s-etoiles .pleine{fill:#ffb81f;stroke:light-dark(#c98a00,#ffb81f)}
 
 .s-suivante{margin-top:30px}
@@ -142,7 +133,7 @@ main button,main .bouton{transition:transform .15s,background-color .15s}:is(mai
   
   
   
-  .s-chapitre .s-sommaire a{grid-template-columns:26px minmax(0,1fr) auto}.s-chapitre .s-sommaire a>:last-child{grid-column:auto}
+  
   
   
   .s-resultat{grid-template-columns:minmax(0,1fr);justify-items:start}
@@ -154,7 +145,7 @@ main button,main .bouton{transition:transform .15s,background-color .15s}:is(mai
   
   .s-jauge b{animation:s-remplit .8s .35s backwards cubic-bezier(.2,.8,.3,1);transform-origin:left}
   
-  .s-chapitre .s-sommaire li{animation:none}
+  
   .s-marques i{animation:s-coche .28s calc(.3s + var(--i)*50ms) backwards cubic-bezier(.3,1.8,.5,1)}.s-serie .s-marques i{animation-delay:0s}
   
   .s-monte,.s-sujet{animation:s-monte .5s backwards ease-out}

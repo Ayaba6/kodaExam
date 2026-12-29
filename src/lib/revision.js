@@ -27,7 +27,7 @@ export const aRefaire = (cahier, ouvert, maintenant = Date.now()) => cahier.list
 
 /* Programme du jour. Avec un programme jusqu'au BEPC (plan.js), « prevues » est la liste du jour, et les erreurs passent devant.
    Sans date : trois tâches au plus, les plus utiles d'abord. */
-export function composerProgramme({ journal, cahier, ouvert, prevues, maintenant = Date.now() }) {
+export function composerProgramme({ journal, cahier, ouvert, prevues, saute = () => false, maintenant = Date.now() }) {
   if (prevues) { const dues = aRefaire(cahier, ouvert, maintenant).length; return [...(dues ? [{ type: 'erreurs', dues }] : []), ...prevues]; }
   const taches = [], pris = new Set();
   const ajouter = (t) => { if (taches.length < 3 && !pris.has(t.chapitre ?? t.type)) { pris.add(t.chapitre ?? t.type); taches.push(t); } };
@@ -45,7 +45,7 @@ export function composerProgramme({ journal, cahier, ouvert, prevues, maintenant
   // Un nouveau chapitre par matière, en partant de la dernière matière travaillée.
   const derniere = matiereDe(journal.find((r) => parChapitre.has(r.chapitre))?.chapitre);
   const matieres = [...MATIERES].sort((a, b) => (b === derniere) - (a === derniere));
-  matieres.forEach((m) => { const c = m.chapitres.find((x) => ouvert(x.id) && !parChapitre.has(x.id)); if (c) ajouter({ type: 'commencer', chapitre: c.id }); });
+  matieres.forEach((m) => { const c = m.chapitres.find((x) => ouvert(x.id) && !parChapitre.has(x.id) && !saute(x.id)); if (c) ajouter({ type: 'commencer', chapitre: c.id }); });
 
   // Un examen quand toute la matière est commencée, une fois par semaine.
   matieres.forEach((m) => {

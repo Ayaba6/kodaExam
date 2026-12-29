@@ -1,5 +1,7 @@
 // Les petites icônes de l'appli, au trait. Avec un mot à côté, ou un nom lu par le téléphone (aria-label).
 const TRACES = {
+  coche: 'M5 13l4.500 4.500L19 7',
+  coupe: 'M7 4h10v6a5 5 0 0 1-10 0zM7 6H4c0 3 1 5 3.500 5M17 6h3c0 3-1 5-3.500 5M12 15v4M8 20h8',
   cadenas: 'M5 11h14v10H5zM8 11V8a4 4 0 0 1 8 0v3M12 15v2',
   maison: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z',
   avant: 'M9 5l7 7-7 7',

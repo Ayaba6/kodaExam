@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { client, comptesActifs, demander, identifiant } from './supabase.js';
 import { CAHIER_VIDE, noterErreurs } from './revision.js';
+import { ecrireMemo, joindreMemos, lireMemo } from './parcours.js';
 import { ecrireReglages, lireReglages } from './reglages.js';
 import { gratuit, matiereDe } from '../matieres/liste.js';
 import { ecrire, ecrireJournal, fusionner, lire, lireJournal, nouvelId, viderJournal } from './journal.js';
@@ -20,6 +21,7 @@ export function Donnees({ children }) {
   const [eleve, setEleve] = useState(() => lire(CLE, null));
   const [journal, setJournal] = useState(() => lireJournal(lire(CLE, null)?.id));
   const [cahier, setCahier] = useState(() => lireErreurs(lire(CLE, null)?.id));
+  const [memo, setMemo] = useState(() => lireMemo(lire(CLE, null)?.id)); // le parcours : cours finis, défis réussis
   const courant = useRef(eleve?.id ?? null);
   const ecoute = useRef(null);
   // Ce qui a déjà été lu sur le serveur, pour ne pas le retélécharger à chaque écran.
@@ -43,6 +45,7 @@ export function Donnees({ children }) {
     setEleve(p);
     setJournal(lireJournal(p?.id));
     setCahier(lireErreurs(p?.id));
+    setMemo(lireMemo(p?.id));
   }, []);
 
   const synchroniser = useCallback(async () => {
@@ -64,7 +67,12 @@ export function Donnees({ children }) {
         maj(id, (j) => j.map((r) => (faits.has(r.id) ? { ...r, envoye: true } : r)));
       }
       if (lu.current.id === id && Date.now() - lu.current.resultats < 30 * MINUTE) return;
-      const { data, error } = await supabase.from('resultats').select('id,chapitre,type,reussi,aides,fait_le').eq('eleve', id).order('fait_le', { ascending: false }).limit(1000);
+      // Le serveur rend 1000 lignes à la fois. Il faut remonter jusqu'au début du parcours, dans la limite de ce que garde le téléphone.
+      let data = [], error = null;
+      for (let page = 0; page < 4 && !error && data.length === 1000 * page; page++) {
+        const r = await supabase.from('resultats').select('id,chapitre,type,reussi,aides,fait_le').eq('eleve', id).order('fait_le', { ascending: false }).range(1000 * page, 1000 * page + 999);
+        error = r.error; data = data.concat(r.data ?? []);
+      }
       if (!error && tour.current === t) { lu.current = { ...lu.current, id, resultats: Date.now() }; maj(id, (j) => fusionner(j, data)); }
     } catch { /* on réessaiera au retour du réseau */ } finally {
       enCours.current = false;
@@ -124,6 +132,8 @@ export function Donnees({ children }) {
     synchroniser();
   }, [maj, synchroniser]);
 
+  const marquer = useCallback((f) => { const x = f(lireMemo(courant.current)); ecrireMemo(courant.current, x); setMemo(x); }, []);
+
   // Les exercices faits avant d'avoir un compte ouvert rejoignent ce compte.
   function reprendreInvite(id) {
     ecrireJournal(id, fusionner(lireJournal(id), []).concat(lireJournal(null).map((r) => ({ ...r, envoye: false }))));
@@ -131,6 +141,7 @@ export function Donnees({ children }) {
     const [a, b] = [lireErreurs(id), lireErreurs(null)];
     ecrire(cleErreurs(id), { liste: [...b.liste, ...a.liste.filter((x) => !b.liste.some((y) => y.chapitre === x.chapitre && y.graine === x.graine))], reglees: a.reglees + b.reglees });
     ecrire(cleErreurs(null), null);
+    ecrireMemo(id, joindreMemos(lireMemo(id), lireMemo(null))); ecrireMemo(null, null);
     // Son programme de révision aussi, s'il n'en a pas déjà un.
     if (lireReglages(null)) { if (!lireReglages(id)) ecrireReglages(id, lireReglages(null)); ecrireReglages(null, null); }
   }
@@ -163,6 +174,7 @@ export function Donnees({ children }) {
     viderJournal(courant.current);
     ecrire(cleErreurs(courant.current), null);
     ecrireReglages(courant.current, null);
+    ecrireMemo(courant.current, null);
     await supabase.auth.signOut({ scope: 'local' });
     changerEleve(null);
   }
@@ -192,5 +204,5 @@ export function Donnees({ children }) {
   };
   const chapitreOuvert = (c) => gratuit(c) || etatMatiere(matiereDe(c)?.id) === 'ouverte';
 
-  return <Contexte.Provider value={{ eleve, journal, cahier, etatMatiere, chapitreOuvert, declarerPaiement, rafraichir, ajouter, inscrire, connecter, deconnecter, supprimerCompte, renouvelerCode }}>{children}</Contexte.Provider>;
+  return <Contexte.Provider value={{ eleve, journal, cahier, memo, marquer, etatMatiere, chapitreOuvert, declarerPaiement, rafraichir, ajouter, inscrire, connecter, deconnecter, supprimerCompte, renouvelerCode }}>{children}</Contexte.Provider>;
 }

@@ -15,7 +15,7 @@ export default function Lecon({ id, p, astuce, ensemble, continuer, toutVoir }) 
     ...(astuce ? [{ type: 'astuce', titre: 'L\'astuce', corps: <Html de="p" className="l-grand" texte={astuce} /> }] : []),
     { type: 'ensemble', nu: true, corps: ensemble },
     { type: 'piege', titre: p.pieges.length > 1 ? 'Les pièges' : 'Le piège', corps: <ul className="l-pieges">{p.pieges.map((x) => <Html de="li" key={x} texte={x} />)}</ul> },
-    { type: 'fin', titre: 'À toi de jouer', corps: <p className="l-grand">Tu as vu l'essentiel. Réussis 5 exercices de suite et tu gagnes les 3 étoiles.</p> },
+    { type: 'fin', titre: 'À toi de jouer', corps: <p className="l-grand">Tu as vu l'essentiel. Réussis 3 exercices et la suite s'ouvre. Avec 5 de suite, tu gagnes 3 étoiles.</p> },
   ];
   const c = cartes[n], dernier = n === cartes.length - 1;
   useEffect(() => {

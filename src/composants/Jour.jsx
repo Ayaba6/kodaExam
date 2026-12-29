@@ -5,6 +5,7 @@ import { ecrire, lire } from '../lib/journal.js';
 import { enHeure, tachesDe } from '../lib/plan.js';
 import { cleDuJour } from '../lib/reglages.js';
 import { avancement, OBJECTIF, programmeDuJour } from '../lib/revision.js';
+import { parcours } from '../lib/parcours.js';
 import { useDonnees } from '../lib/Donnees.jsx';
 
 const s = (n) => (n > 1 ? 's' : '');
@@ -22,9 +23,11 @@ const TEXTES = {
 
 // Le programme d'aujourd'hui : les tâches, celles qui sont finies, et la prochaine à faire.
 export function useJour(plan) {
-  const { eleve, journal, cahier, chapitreOuvert: ouvert } = useDonnees();
+  const { eleve, journal, memo, cahier, chapitreOuvert: ouvert } = useDonnees();
   const aujourdhui = plan?.jours[0], maintenant = Date.now(), cle = cleDuJour(eleve?.id);
-  const etat = { journal, cahier, ouvert, maintenant, prevues: aujourdhui && tachesDe(aujourdhui) };
+  // Les leçons d'avant la partie où il a choisi de commencer ne lui sont pas proposées comme nouvelles.
+  const saute = (id) => { const m = matiereDe(id); return !!memo.sauts[m.id] && parcours(m, journal, memo).pas.some((x) => x.id === id && x.etat === 'ouvert'); };
+  const etat = { journal, cahier, ouvert, saute, maintenant, prevues: aujourdhui && tachesDe(aujourdhui) };
   const p = programmeDuJour(lire(cle, null), etat);
   const texte = JSON.stringify(p);
   useEffect(() => { ecrire(cle, JSON.parse(texte)); }, [cle, texte]);

@@ -22,7 +22,7 @@ export default function Matieres() {
         <Rebours reglages={reglages} />
       </div>
       <div className="s-bureau">
-        <Jour key={eleve?.id} plan={plan} heure={reglages?.heure} />
+        <Jour key={eleve?.id} plan={plan} />
         <div className="s-cote">
           <Semaine journal={journal} />
           <Cahier cahier={cahier} ouvert={chapitreOuvert} />

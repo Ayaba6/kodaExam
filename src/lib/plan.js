@@ -12,6 +12,10 @@ export const DERNIERE_LIGNE = 21; // les 3 dernières semaines : surtout des exa
 export const SERIE = 3; // exercices, puis questions d'examen, par chapitre
 export const REGLAGES = { heure: 1080, temps: 2, jours: [1, 2, 3, 4, 5, 6], matieres: MATIERES.map((m) => m.id) };
 
+// Ce que l'élève a de libre un jour de la semaine : { temps, heure }. temps 0 : repos.
+// « semaine », s'il l'a rempli, donne un horaire par jour ; sinon le même horaire vaut pour tous ses jours de travail.
+export const horaire = ({ semaine, jours, temps, heure }, j) => semaine?.[j] ?? { temps: jours.includes(j) ? temps : 0, heure };
+
 const minuit = (d, n = 0) => { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() + n); return x; };
 const points = (id) => POINTS[id] ?? 0;
 
@@ -30,10 +34,10 @@ export function acquis(journal) {
   };
 }
 
-/* reglages : { date, temps, jours, matieres }, et l'heure de début, seulement affichée. ouvert(chapitre) : l'élève y a-t-il droit ? notes(matiere) : ses notes d'examens blancs.
-   Rend les jours restants : { jour, reste, type: 'etude' | 'examen' | 'veille' | 'repos', seances, examen }. */
-export function composerPlan({ date, temps, jours, matieres }, { journal, ouvert, notes = () => ({}), maintenant = Date.now() }) {
-  const total = joursAvant(date, maintenant);
+/* reglages : { date, heure, temps, jours, matieres, semaine }. L'heure est seulement affichée. ouvert(chapitre) : l'élève y a-t-il droit ? notes(matiere) : ses notes d'examens blancs.
+   Rend les jours restants : { jour, reste, temps, heure, type: 'etude' | 'examen' | 'veille' | 'repos', seances, examen }. */
+export function composerPlan(reglages, { journal, ouvert, notes = () => ({}), maintenant = Date.now() }) {
+  const { date, matieres } = reglages, total = joursAvant(date, maintenant);
   if (total === null || total < 0) return null;
   // Le travail d'aujourd'hui ne change pas le programme d'aujourd'hui.
   const matin = minuit(maintenant), etat = acquis(journal.filter((r) => new Date(r.fait_le) < matin));
@@ -44,17 +48,17 @@ export function composerPlan({ date, temps, jours, matieres }, { journal, ouvert
   }).filter((x) => x.l.length);
   if (!parMatiere.length) return null;
 
-  // Le jour de l'examen blanc de la semaine : le samedi, sinon le dernier jour travaillé.
-  const jourExamen = jours.includes(6) ? 6 : [...SEMAINE].reverse().find((j) => jours.includes(j));
+  // Le jour de l'examen blanc de la semaine : celui où il a le plus de temps. À égalité le samedi, sinon le dernier jour travaillé.
+  const libre = (j) => horaire(reglages, j).temps, jourExamen = [6, 0, 5, 4, 3, 2, 1].sort((a, b) => libre(b) - libre(a))[0];
   const calendrier = Array.from({ length: total }, (_, i) => {
-    const d = minuit(maintenant, i), reste = total - i, travail = jours.includes(d.getDay());
+    const d = minuit(maintenant, i), reste = total - i, { temps, heure } = horaire(reglages, d.getDay()), travail = temps > 0;
     // À la fin, un jour sur deux est un examen. Compté depuis le BEPC, pour ne pas bouger d'un jour à l'autre.
     const examen = travail && reste > 1 && (d.getDay() === jourExamen || (temps > 1 && reste <= DERNIERE_LIGNE && reste % 2 === 0));
-    return { jour: cleJour(d), reste, type: reste === 1 ? 'veille' : !travail ? 'repos' : examen ? 'examen' : 'etude', seances: [], examen: null };
+    return { jour: cleJour(d), reste, temps, heure, type: reste === 1 ? 'veille' : !travail ? 'repos' : examen ? 'examen' : 'etude', seances: [], examen: null };
   });
 
   // Tout ne tient pas toujours : on garde d'abord ce qui rapporte le plus, en avançant les matières ensemble.
-  const places = calendrier.filter((j) => j.type === 'etude').length * temps, reserve = parMatiere.map((x) => ({
+  const places = calendrier.filter((j) => j.type === 'etude').reduce((t, j) => t + j.temps, 0), reserve = parMatiere.map((x) => ({
     x, pts: x.finis.reduce((t, c) => t + points(c.id), 0), n: x.finis.length, file: [...x.aFaire].sort((a, b) => b.appris - a.appris || points(b.id) - points(a.id) || a.rang - b.rang),
   }));
   const choisis = new Set();
@@ -78,7 +82,7 @@ export function composerPlan({ date, temps, jours, matieres }, { journal, ouvert
     }
     if (j.type !== 'etude' && j.type !== 'veille') continue;
     const prises = new Set();
-    for (let k = 0; k < (j.type === 'veille' ? 1 : temps); k++) {
+    for (let k = 0; k < (j.type === 'veille' ? 1 : j.temps); k++) {
       const libres = (l) => { const neuves = l.filter((x) => !prises.has(x.m.id)); return neuves.length ? neuves : l; };
       const f = j.type === 'veille' ? null : libres(files.filter((x) => x.file.length)).sort((a, b) => a.vus / a.but - b.vus / b.but)[0];
       if (f) { const c = f.file.shift(); f.vus++; prises.add(f.m.id); j.seances.push({ chapitre: c.id, appris: c.appris }); continue; }

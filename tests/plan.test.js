@@ -60,6 +60,22 @@ test('le programme suit le travail fait, et ne bouge pas pendant la journée', (
   assert.ok(!n.jours.some((j) => j.examen?.sujet === deja));
 });
 
+test('un horaire différent chaque jour', () => {
+  const semaine = { 1: { temps: 1, heure: 1170 }, 2: { temps: 0, heure: 1080 }, 3: { temps: 4, heure: 900 }, 4: { temps: 0, heure: 1080 }, 5: { temps: 2, heure: 1080 }, 6: { temps: 2, heure: 480 }, 0: { temps: 0, heure: 1080 } };
+  const p = plan({ semaine });
+  for (const j of p.jours) {
+    const h = semaine[new Date(`${j.jour}T12:00`).getDay()];
+    assert.deepEqual([j.temps, j.heure], [h.temps, h.heure]);
+    if (j.type === 'etude') assert.equal(j.seances.length, h.temps);
+    if (!h.temps && j.reste > 1) assert.equal(j.type, 'repos');
+    // L'examen blanc de la semaine tombe le jour où il a le plus de temps : le mercredi.
+    if (j.examen && j.reste > 21) assert.equal(h.temps, 4);
+  }
+  assert.ok(p.examens > 5);
+  const pareil = Object.fromEntries([0, 1, 2, 3, 4, 5, 6].map((j) => [j, { temps: j ? 2 : 0, heure: 1080 }]));
+  assert.deepEqual(plan({ semaine: pareil }), plan());
+});
+
 test('les heures proposées s\'écrivent simplement', () => {
   assert.deepEqual([HEURES[0], HEURES.at(-1), REGLAGES.heure, 1410 + 60].map((h) => enHeure(h).replace(/\u00a0/g, ' ')), ['5 h', '22 h 30', '18 h', '0 h 30']);
   assert.ok(HEURES.includes(REGLAGES.heure));

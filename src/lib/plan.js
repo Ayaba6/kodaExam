@@ -4,11 +4,13 @@ import { matiere, MATIERES } from '../matieres/liste.js';
 import { POINTS, SANS_QUESTION, SUJETS } from '../matieres/bareme.js';
 import { cleJour, joursAvant } from './revision.js';
 
-export const TEMPS = [[1, '30 min'], [2, '1 heure'], [3, '1 h 30']]; // une séance de 30 minutes = un chapitre
+export const TEMPS = [[1, '30 min'], [2, '1 heure'], [3, '1 h 30'], [4, '2 heures'], [5, '2 h 30'], [6, '3 heures']]; // une séance de 30 minutes = un chapitre
+export const HEURES = Array.from({ length: 36 }, (_, i) => 300 + 30 * i); // de 5 h à 22 h 30, en minutes depuis minuit
+export const enHeure = (min) => `${Math.floor(min / 60) % 24}\u00a0h${min % 60 ? `\u00a0${min % 60}` : ''}`;
 export const SEMAINE = [1, 2, 3, 4, 5, 6, 0]; // du lundi au dimanche, comme Date.getDay()
 export const DERNIERE_LIGNE = 21; // les 3 dernières semaines : surtout des examens blancs
 export const SERIE = 3; // exercices, puis questions d'examen, par chapitre
-export const REGLAGES = { temps: 2, jours: [1, 2, 3, 4, 5, 6], matieres: MATIERES.map((m) => m.id) };
+export const REGLAGES = { heure: 1080, temps: 2, jours: [1, 2, 3, 4, 5, 6], matieres: MATIERES.map((m) => m.id) };
 
 const minuit = (d, n = 0) => { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() + n); return x; };
 const points = (id) => POINTS[id] ?? 0;
@@ -28,7 +30,7 @@ export function acquis(journal) {
   };
 }
 
-/* reglages : { date, temps, jours, matieres }. ouvert(chapitre) : l'élève y a-t-il droit ? notes(matiere) : ses notes d'examens blancs.
+/* reglages : { date, temps, jours, matieres }, et l'heure de début, seulement affichée. ouvert(chapitre) : l'élève y a-t-il droit ? notes(matiere) : ses notes d'examens blancs.
    Rend les jours restants : { jour, reste, type: 'etude' | 'examen' | 'veille' | 'repos', seances, examen }. */
 export function composerPlan({ date, temps, jours, matieres }, { journal, ouvert, notes = () => ({}), maintenant = Date.now() }) {
   const total = joursAvant(date, maintenant);

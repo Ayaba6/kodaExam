@@ -6,7 +6,7 @@ import { gratuit, matiereDe, MATIERES } from '../src/matieres/liste.js';
 import { SANS_QUESTION, SUJETS } from '../src/matieres/bareme.js';
 import { BLANCS } from '../src/matieres/lots.js';
 import { creer } from '../src/matieres/contenu.js';
-import { composerPlan, enSemaines, questionsDe, REGLAGES, tachesDe } from '../src/lib/plan.js';
+import { composerPlan, enHeure, enSemaines, HEURES, questionsDe, REGLAGES, tachesDe } from '../src/lib/plan.js';
 import { avancement, CAHIER_VIDE, composerProgramme } from '../src/lib/revision.js';
 import { fusionner } from '../src/lib/journal.js';
 
@@ -16,7 +16,7 @@ const fait = (chapitre, jour, epreuve, reussi = true) => Array.from({ length: 3 
 const plan = (reglages = {}, etat = {}) => composerPlan({ ...REGLAGES, date: dateDans(118), ...reglages }, { journal: [], ouvert: () => true, maintenant: J(0), ...etat });
 
 test('le programme va d\'aujourd\'hui à la veille, sans travail les jours de repos', () => {
-  for (const total of [1, 2, 3, 10, 22, 45, 118, 300]) for (const temps of [1, 2, 3]) for (const jours of [[1, 2, 3, 4, 5, 6], [3], [0, 6], [1, 2, 3, 4, 5, 6, 0]]) {
+  for (const total of [1, 2, 3, 10, 22, 45, 118, 300]) for (const temps of [1, 2, 3, 6]) for (const jours of [[1, 2, 3, 4, 5, 6], [3], [0, 6], [1, 2, 3, 4, 5, 6, 0]]) {
     const p = plan({ date: dateDans(total), temps, jours }), vus = new Set();
     assert.equal(p.jours.length, total); assert.equal(p.jours[0].jour, dateDans(0)); assert.equal(p.jours.at(-1).type, 'veille');
     for (const j of p.jours) {
@@ -58,6 +58,11 @@ test('le programme suit le travail fait, et ne bouge pas pendant la journée', (
   // Un sujet déjà passé n'est pas reproposé.
   const deja = SUJETS.pc[0][0], n = plan({}, { notes: (m) => (m === 'pc' ? { [deja]: [{ debut: J(-2), note: 12 }] } : {}) });
   assert.ok(!n.jours.some((j) => j.examen?.sujet === deja));
+});
+
+test('les heures proposées s\'écrivent simplement', () => {
+  assert.deepEqual([HEURES[0], HEURES.at(-1), REGLAGES.heure, 1410 + 60].map((h) => enHeure(h).replace(/\u00a0/g, ' ')), ['5 h', '22 h 30', '18 h', '0 h 30']);
+  assert.ok(HEURES.includes(REGLAGES.heure));
 });
 
 test('un chapitre fermé n\'est jamais proposé', () => {

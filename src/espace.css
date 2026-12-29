@@ -13,7 +13,7 @@ main button,main .bouton{transition:transform .15s,background-color .15s}:is(mai
 /* Le programme jusqu'au BEPC : réglages, étapes, calendrier */
 .r-page{max-width:760px;margin-inline:auto}.r-page h2{margin:34px 0 10px}
 .r-reglages fieldset{border:0;margin:24px 0 0;padding:0}.r-reglages :is(legend,.r-date){font-weight:700;font-size:20px;padding:0;margin-bottom:10px}
-.r-date{display:grid;gap:10px;max-width:340px}.r-date input{min-height:54px;border:2px solid var(--ink);border-radius:8px;background:var(--paper);color:inherit;font:inherit;padding:0 14px}
+.r-date{display:grid;gap:10px;max-width:340px}.r-listes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:460px;margin-top:24px;align-items:end}.r-date select{width:100%}.r-date :is(input,select){min-height:54px;border:2px solid var(--ink);border-radius:8px;background:var(--paper);color:inherit;font:inherit;padding:0 14px}
 .r-choix{display:flex;flex-wrap:wrap;gap:8px}.r-choix button{min-height:50px;min-width:0;padding:6px 16px}.r-choix [aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--btnt);font-weight:700}
 .r-jours{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;max-width:460px}.r-jours button{padding:4px 0;font-size:16px}
 .r-matieres [aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}

@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { dureeBepc, matiere, matiereDe, NOMS, unite } from '../matieres/liste.js';
 import { ecrire, lire } from '../lib/journal.js';
-import { tachesDe } from '../lib/plan.js';
+import { enHeure, tachesDe } from '../lib/plan.js';
 import { cleDuJour } from '../lib/reglages.js';
 import { avancement, OBJECTIF, programmeDuJour } from '../lib/revision.js';
 import { useDonnees } from '../lib/Donnees.jsx';
@@ -21,7 +21,7 @@ const TEXTES = {
 };
 
 // Le programme d'aujourd'hui, écrit comme sur une page de cahier.
-export default function Jour({ plan }) {
+export default function Jour({ plan, heure }) {
   const { eleve, journal, cahier, chapitreOuvert: ouvert } = useDonnees();
   const aujourdhui = plan?.jours[0], maintenant = Date.now(), cle = cleDuJour(eleve?.id);
   const etat = { journal, cahier, ouvert, maintenant, prevues: aujourdhui && tachesDe(aujourdhui) };
@@ -34,6 +34,7 @@ export default function Jour({ plan }) {
     <section className="s-programme" aria-labelledby="programme">
       <p className="s-date">{new Date(maintenant).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
       <h2 id="programme">{!taches.length ? 'Pas de travail prévu' : finies === taches.length ? 'Programme terminé. À demain !' : 'Ton programme'}</h2>
+      {heure && taches.length > 0 && finies < taches.length && aujourdhui && <p>Aujourd'hui, on commence à <b>{enHeure(heure)}</b>.</p>}
       {!taches.length && <p>C'est ton jour de repos. Tu peux quand même ouvrir un cahier.</p>}
       {aujourdhui?.type === 'veille' && <p>Demain, c'est le BEPC. Prépare tes affaires et couche-toi tôt.</p>}
       <ul>

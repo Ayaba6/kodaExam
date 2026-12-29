@@ -6,8 +6,10 @@ import { direPc } from '../pc/voix.js';
 import { direSvt } from '../svt/voix.js';
 import { direHg } from '../hg/voix.js';
 import { direFr } from '../fr/voix.js';
+import { direEn } from '../en/voix.js';
 
 // La leçon du prof : des passages { page, titre, dit, ecrit, traits }.
+// En anglais, « morceaux » dit quelle voix lit chaque bout de « dit » : { en, t }.
 // La voix lit « dit » pendant que la main trace « traits ». « ecrit » est la phrase affichée, si elle diffère.
 const aDroite = (n, x, y, c) => ecrire(String(n), x - longueur(String(n)) * E, y, c);
 const forme = (d, couleur) => [{ d, x: 0, y: 0, e: 1, couleur }];
@@ -71,12 +73,14 @@ function figure(svg) {
 
 // Toute correction détaillée devient une leçon : le titre de l'étape, chaque calcul, puis le dessin et la raison.
 function leconEtapes(id, ex, lire) {
-  const l = [], n = ex.s.length, dire = id.startsWith('pc-') ? direPc : id.startsWith('svt-') ? direSvt : id.startsWith('hg-') ? direHg : id.startsWith('fr-') ? direFr : direMaths;
+  const l = [], n = ex.s.length, anglais = id.startsWith('en-'), dire = id.startsWith('pc-') ? direPc : id.startsWith('svt-') ? direSvt : id.startsWith('hg-') ? direHg : id.startsWith('fr-') ? direFr : direMaths;
+  const voix = (html) => { if (!anglais) return { dit: dire(html) }; const morceaux = direEn(html); return { dit: morceaux.map((x) => x.t).join(' '), morceaux }; };
   let page = 1, y = 0;
   // Une phrase s'affiche avec les signes de maths, et se dit avec des mots.
   // Une longue parole est dite en plusieurs fois : le texte tient en trois lignes, et les boutons ne bougent pas.
-  const parle = (titre, texte, traits) => texte.split(/(?<=[.!?]) (?=\p{Lu})/u).reduce((a, m) => { if (a.length && `${a.at(-1)} ${m}`.length <= 70) a[a.length - 1] += ` ${m}`; else a.push(m); return a; }, []).forEach((m, i) => l.push({ page, titre, dit: dire(enHtml(m)), ecrit: enHtml(m), traits: i ? [] : traits }));
-  const debut = lire ? { dit: `On lit d'abord la question. ${dire(ex.question ?? ex.q)}`, ecrit: "On lit d'abord la question." } : { dit: 'On corrige ensemble. Regarde bien chaque étape.' };
+  const parle = (titre, texte, traits) => texte.split(/(?<=[.!?]) (?=\p{Lu})/u).reduce((a, m) => { if (a.length && `${a.at(-1)} ${m}`.length <= 70) a[a.length - 1] += ` ${m}`; else a.push(m); return a; }, []).forEach((m, i) => l.push({ page, titre, ...voix(enHtml(m)), ecrit: enHtml(m), traits: i ? [] : traits }));
+  const question = lire && voix(ex.question ?? ex.q), intro = 'On lit d\'abord la question.';
+  const debut = lire ? { dit: `${intro} ${question.dit}`, morceaux: question.morceaux && [{ en: false, t: intro }, ...question.morceaux], ecrit: "On lit d'abord la question." } : { dit: 'On corrige ensemble. Regarde bien chaque étape.' };
   l.push({ page, titre: lire ? 'La question' : 'La correction', ...debut, traits: [] });
   const tourner = () => { page++; y = 0; };
   ex.s.forEach((etape, i) => {

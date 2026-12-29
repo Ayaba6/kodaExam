@@ -7,7 +7,7 @@ const nu = (h) => h.replace(/<\/?[a-z][^>]*>/g, '');
 const toutes = (idee) => positions(idee);
 
 test('chaque leçon des cinq matières prêtes a son idée à toucher', () => {
-  assert.deepEqual(Object.keys(IDEES).sort(), MATIERES.filter((m) => m.sujets).flatMap((m) => m.chapitres).map((c) => c.id).sort());
+  assert.deepEqual(Object.keys(IDEES).sort(), MATIERES.filter((m) => m.sujets && m.id !== 'anglais').flatMap((m) => m.chapitres).map((c) => c.id).sort());
 });
 
 test('tous les dessins et toutes les phrases sont propres, partout', () => {

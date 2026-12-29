@@ -15,6 +15,11 @@ export const voixFrancaise = () => {
   return l.find((v) => v.localService && /^fr.FR/i.test(v.lang)) || l.find((v) => v.localService) || l[0];
 };
 
+const voixAnglaise = () => {
+  const l = voix?.getVoices().filter((v) => /^en/i.test(v.lang)) || [];
+  return l.find((v) => v.localService && /^en.GB/i.test(v.lang)) || l.find((v) => v.localService) || l.find((v) => /^en.GB/i.test(v.lang)) || l[0];
+};
+
 function Main({ ref }) {
   const doigt = (d, l) => <><path d={d} stroke="#4a2c1c" strokeWidth={l + 2.4} /><path d={d} stroke="#8d5a3b" strokeWidth={l} /></>;
   return (
@@ -65,7 +70,7 @@ const Morceau = memo(({ t }) => {
 // Le prof corrige : une main écrit pendant que la voix du téléphone explique. Le texte dit reste toujours lisible dessous.
 function Prof({ lecon, fermer }) {
   const [n, setN] = useState(0), [joue, setJoue] = useState(true), [fini, setFini] = useState(false);
-  const [lent, setLent] = useState(false), [son, setSon] = useState(true), [tour, setTour] = useState(0), [muette, setMuette] = useState(!voix);
+  const [lent, setLent] = useState(false), [son, setSon] = useState(true), [tour, setTour] = useState(0), [muette, setMuette] = useState(!voix), [sansAnglais, setSansAnglais] = useState(false);
   const p = lecon[n], pages = lecon.at(-1).page, pas = p.pas || 44;
   const traits = useMemo(() => lecon.flatMap((x, i) => (x.page === p.page ? x.traits.map((t) => ({ ...t, i })) : [])), [lecon, p.page]);
   const feuille = useRef(null), main = useRef(null), debut = useRef(0), panne = useRef(!voix), dessiner = useRef(null);
@@ -110,7 +115,7 @@ function Prof({ lecon, fermer }) {
     dispatchEvent(new CustomEvent('prof-parle', { detail: feuille }));
     const calme = sansMouvement(), allure = lent ? 0.7 : 1, lecture = lectureDe(p.dit) / allure;
     const parler = son && voix, etat = { dit: false, commence: false };
-    let image, attente, parole, t0 = performance.now();
+    let image, attente, paroles = [], t0 = performance.now();
     debut.current = t0;
     // La voix ne répond pas : on continue sans elle, au rythme de la lecture. Si elle revient, on l'attend de nouveau.
     const sansVoix = () => { if (!panne.current) t0 = performance.now(); panne.current = true; etat.commence = false; setMuette(true); };
@@ -120,14 +125,21 @@ function Prof({ lecon, fermer }) {
       attente = setTimeout(() => {
         const v = voixFrancaise();
         if (voix.getVoices().length && !v) return sansVoix();
-        parole = new SpeechSynthesisUtterance(p.dit);
-        if (v) parole.voice = v;
-        parole.lang = 'fr-FR'; parole.rate = lent ? 0.72 : 0.95;
-        parole.onstart = () => { etat.commence = true; t0 = performance.now(); };
-        parole.onerror = sansVoix;
+        const va = p.morceaux && voixAnglaise(), manque = p.morceaux?.some((x) => x.en) && voix.getVoices().length > 0 && !va;
+        setSansAnglais(!!manque);
+        // Sans voix anglaise, la voix française ne lit pas les mots anglais : elle les dirait mal. L'élève les lit.
+        const bouts = (p.morceaux ?? [{ t: p.dit }]).filter((x) => !(manque && x.en));
+        if (!bouts.length) { panne.current = true; etat.commence = false; return; }
+        paroles = bouts.map(({ en, t }) => {
+          const parole = new SpeechSynthesisUtterance(t), lui = en ? va : v;
+          if (lui) parole.voice = lui;
+          parole.lang = en ? 'en-GB' : 'fr-FR'; parole.rate = (lent ? 0.72 : 0.95) * (en ? 0.9 : 1); parole.onerror = sansVoix;
+          return parole;
+        });
+        paroles[0].onstart = () => { etat.commence = true; t0 = performance.now(); };
         // Une phrase finie bien trop vite n'a pas été dite.
-        parole.onend = () => { if (etat.commence && performance.now() - t0 > lecture * 350) { etat.dit = true; panne.current = false; setMuette(false); } else sansVoix(); };
-        voix.speak(parole);
+        paroles.at(-1).onend = () => { if (etat.commence && performance.now() - t0 > lecture * 350 * (bouts.reduce((s, x) => s + x.t.length, 0) / p.dit.length)) { etat.dit = true; panne.current = false; setMuette(false); } else sansVoix(); };
+        paroles.forEach((x) => voix.speak(x));
       }, 80);
     }
     const avancer = () => {
@@ -139,7 +151,7 @@ function Prof({ lecon, fermer }) {
       image = requestAnimationFrame(avancer);
     };
     image = requestAnimationFrame(avancer);
-    return () => { cancelAnimationFrame(image); clearTimeout(attente); if (parole) parole.onend = parole.onstart = parole.onerror = null; voix?.cancel(); };
+    return () => { cancelAnimationFrame(image); clearTimeout(attente); for (const x of paroles) x.onend = x.onstart = x.onerror = null; voix?.cancel(); };
   }, [n, tour, joue, fini, lent, son, lecon, p]);
 
   useEffect(() => {
@@ -170,6 +182,7 @@ function Prof({ lecon, fermer }) {
       </div>
       <Html de="p" className="p-dit" texte={p.ecrit ?? p.dit} />
       {muette && son && <p className="p-muette">La voix française ne marche pas sur cet appareil. Lis les phrases sous la page.</p>}
+      {sansAnglais && !muette && son && <p className="p-muette">Il n'y a pas de voix anglaise sur cet appareil. Lis toi-même les mots en anglais, à voix haute.</p>}
       <div className="p-lecteur" role="group" aria-label="Lecture du prof">
         <button type="button" aria-pressed={lent} aria-label="Plus lent" onClick={() => setLent(!lent)}><Icone nom="lent" /><small>Lent</small></button>
         <button type="button" aria-label="Répéter la phrase" onClick={reculer}><Icone nom="repeter" /><small>Répéter</small></button>
@@ -181,9 +194,9 @@ function Prof({ lecon, fermer }) {
   );
 }
 
-// Le bouton qui appelle le prof, sous une correction. Pour l'instant : tout sauf l'anglais.
+// Le bouton qui appelle le prof, sous une correction.
 // « direct » : la leçon commence tout de suite, sans deuxième appui.
-export const avecProf = (id) => ['maths', 'pc', 'svt', 'francais', 'hg'].includes(matiereDe(id)?.id);
+export const avecProf = (id) => !!matiereDe(id);
 export function AppelerProf({ id, ex, lire, direct = false, children }) {
   const lecon = useMemo(() => (avecProf(id) ? leconDe(id, ex, lire) : null), [id, ex, lire]);
   const [ouvert, setOuvert] = useState(direct);

@@ -1,6 +1,6 @@
 # Anglais 3e : le programme, les sujets et le plan de l'appli
 
-État au 29 décembre 2026 : recherche faite. Dans l'appli, il y a 6 chapitres courts, sans examen blanc, sans prof animé et sans dessin. Rien d'autre n'est écrit.
+État au 29 décembre 2026 : recherche faite deux fois, 36 chapitres en ligne. Pas encore d'examen blanc, de prof animé ni de dessin.
 
 ## Le programme officiel
 
@@ -37,14 +37,24 @@ Grammaire du manuel : for / in order to ; voix passive (aussi au présent contin
 | 2022 | oui | le mariage forcé |
 | 2023 | **non** | |
 | 2024 | oui | un paysan, les inondations et la sécheresse |
-| 2025 | **non** | |
+| 2025 | pages 1 et 2 sur 3 | un héros national, Iron Biby |
 | 2026 | oui | la tolérance religieuse et culturelle |
 
-De 2017 à 2026, on a donc 4 sujets sur 10. 2014 et 2016 les complètent. Aucun corrigé officiel trouvé : les réponses seront de nous.
+De 2017 à 2026, on a donc 4 sujets complets sur 10, et les deux tiers de 2025. 2014 et 2016 les complètent. Aucun corrigé officiel trouvé : les réponses seront de nous.
 
-Source des six : [AlloSujets](https://allosujets.com/pays/burkina-faso/bepc/anglais). Les scans de 2022, 2024 et 2026 ont l'en-tête du ministère. 2014, 2016 et 2017 sont retapés.
+2025 : photos du sujet officiel dans un [article de 24heures.bf](https://www.24heures.bf/bepc-2025-a-bobo-dioulasso-jour-1-sujets-plutot-abordables-sauf-en-anglais-candidats/) du 3 juin 2025 (en-tête du ministère, coefficient 1, 2 heures). Lu : le texte, Comprehension (8 points : choisir, vrai ou faux, trois questions) et Vocabulary (2 points : contraires, mots à relier). Il manque la page 3, donc Grammar et Writing, 10 points à eux deux.
+
+Source des six autres : [AlloSujets](https://allosujets.com/pays/burkina-faso/bepc/anglais). Les scans de 2022, 2024 et 2026 ont l'en-tête du ministère. 2014, 2016 et 2017 sont retapés.
 
 Cherché sans succès : epreuvesetcorriges (89 fiches BEPC Burkina ; son « anglais 2020 » vient du Bénin), promouvoircompetences, Scribd. Non lus : fomesoutra, dossier « anciens sujets d'anglais du BEPC » (trop de demandes) ; sujetsbf.com (refuse les lectures automatiques ; annonce 2017 et 2021) ; concoursbf.app (textes dans son appli).
+
+Deuxième recherche, le 29 décembre 2026, pour 2018 à 2021 et 2023 : rien de lisible.
+
+- **2019** : la page « BEPC 2019 - Anglais » d'eLearning Burkina a existé, mais elle renvoie maintenant à l'accueil du site.
+- **2021** : sujetsbf.com l'annonce (refuse les lectures automatiques). epreuvesetcorriges.com semble l'avoir aussi, mais demande un compte.
+- **2015 à 2020** : le dossier de [fomesoutra](https://www.fomesoutra.com/sujets-du-secondaire/troisieme/sujets-d-anglais-3eme/anciens-sujets-d-anglais-du-bepc) en contient d'après son résumé, sans qu'on sache lesquels viennent du Burkina. Il refuse toujours les lectures automatiques : à ouvrir à la main.
+- **2023** : le recueil Scribd 727018564 est officiel, mais ne contient que le français. Les « anglais 2023 » en zones viennent de Côte d'Ivoire.
+- Annales du ministère (fasoeducation.bf) : certificat de sécurité invalide, rien lu.
 
 Pièges :
 
@@ -103,12 +113,12 @@ Règles expliquées en français, exemples et exercices en anglais.
 
 ## Le plan : 40 examens blancs
 
-- **6** d'après les années trouvées (2014, 2016, 2017, 2022, 2024, 2026).
-- **10** mélangés.
-- **24** sujets Kodaexam, surtout au format 2026.
+- **7** d'après les années trouvées (2014, 2016, 2017, 2022, 2024, 2025, 2026). **Écrits le 29 décembre 2026** (`src/en/annales.js`). En 2025, la page 3 du vrai sujet manque : Grammar (6 points) et Writing (4 points) sont choisis par nous, et l'appli le dit à l'élève.
+- **10** mélangés. **Écrits le 29 décembre 2026** (`src/en/melanges.js`) : le texte et son vocabulaire viennent d'une année, la grammaire et le writing d'autres années. Trois textes reviennent (2017, 2022, 2025) avec de nouvelles questions de lecture et de vocabulaire. Celui de 2026 revient avec un nouveau writing.
+- **23** sujets Kodaexam, **écrits le 29 décembre 2026** (`src/en/kodaexam1.js` à `kodaexam4.js`) : 18 au format 2026, 5 au format des années 2014 à 2025.
 
 On reprend le plan, les notions et les points. **On ne copie pas les textes** : chaque examen aura un texte écrit par Kodaexam, avec des personnages et des lieux d'ici.
 
-L'élève écrit le writing sur sa feuille, puis coche une grille et lit un modèle. Le prof animé devra parler avec une **voix anglaise** pour les phrases en anglais.
+L'élève écrit le writing sur sa feuille, puis coche une grille et lit un modèle. **Prof animé, fait le 29 décembre 2026** : il explique en français, et une voix anglaise lit les mots et les phrases en anglais. Sans voix anglaise sur le téléphone, il laisse l'élève lire ces mots.
 
 Un professeur d'anglais doit relire.

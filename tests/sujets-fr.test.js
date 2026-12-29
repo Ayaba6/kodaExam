@@ -11,10 +11,10 @@ const { EXAMENS, FAMILLES, SUJETS, composerSujet } = BLANCS.francais, m = MATIER
 const tous = EXAMENS.map((e) => [e, composerSujet(e.id).map((q) => ({ ...q, ex: creer(q.id, q.graine) }))]);
 const somme = (l) => Math.round(l.reduce((t, x) => t + x, 0) * 100) / 100, nu = (t) => t.replace(/<[^>]+>/g, '');
 
-test('11 examens de français, tous prêts', () => {
+test('12 examens de français, tous prêts', () => {
   assert.equal(new Set(EXAMENS.map((x) => x.id)).size, m.sujets);
   assert.deepEqual(Object.keys(SUJETS).sort(), EXAMENS.map((x) => x.id).sort());
-  assert.deepEqual(FAMILLES.map(([t]) => EXAMENS.filter((x) => x.type === t).length), [11]);
+  assert.deepEqual(FAMILLES.map(([t]) => EXAMENS.filter((x) => x.type === t).length), [12]);
   assert.equal(relireBlanc('fr-2025-1', 0).q, SUJETS['fr-2025-1'][0].questions[0].q);
 });
 
@@ -90,7 +90,7 @@ test('français : dictées en morceaux courts, mots difficiles présents dans le
 });
 
 test('français : corrections courtes, sans texte cassé, énoncés jamais repris', () => {
-  const textes = new Set(EXAMENS.map(({ id }) => SUJETS[id].find((p) => p.contexte).contexte)); assert.equal(textes.size, 11);
+  const textes = new Set(EXAMENS.map(({ id }) => SUJETS[id].find((p) => p.contexte).contexte)); assert.equal(textes.size, 12);
   for (const [, l] of tous) for (const { ex, graine } of l) {
     assert.doesNotMatch(JSON.stringify([ex.q, ex.a, ex.s, ex.sujets ?? '']), /undefined|NaN|\[object|null/, graine);
     for (const { faire, pourquoi = '' } of ex.s) assert.ok(nu(pourquoi).length <= 95, `${graine}, « ${faire} » : ${pourquoi}`);

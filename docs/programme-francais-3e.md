@@ -1,6 +1,6 @@
 # Français 3e : le programme, les sujets et le plan de l'appli
 
-État au 28 décembre 2026 : recherche faite, les 36 chapitres sont écrits. Les 11 sujets « D'après le BEPC » sont écrits (`src/fr/annales1.js`, `annales2.js`, `sujets.js`). Restent 10 mélangés et 19 Kodaexam.
+État au 28 décembre 2026 : recherche faite, les 36 chapitres sont écrits. Les 12 sujets « D'après le BEPC » sont écrits (`src/fr/annales1.js`, `annales2.js`, `sujets.js`). Restent 10 mélangés et 18 Kodaexam.
 
 ## Le programme officiel
 
@@ -19,13 +19,13 @@ Le programme part de ce que l'élève doit savoir **écrire**. La grammaire, le 
 
 Œuvres à lire : *Gouverneurs de la rosée*, *Une si longue lettre*, *Les Mots*, *Le Petit Prince*. Aucun des sujets lus ne pose de question sur ces livres.
 
-## Les vrais sujets retrouvés : 11 sur 20
+## Les vrais sujets retrouvés : 12 sur 20
 
 | Année | 1er tour | 2nd tour | Corrigé |
 |---|---|---|---|
 | 2017 | oui | oui | officiel, les deux |
 | 2018 | oui | oui | officiel, les deux |
-| 2019 | oui | non | officiel, avec un trou |
+| 2019 | oui | oui | officiel pour le 1er tour, avec un trou |
 | 2020 | non | non | |
 | 2021 | non | non | |
 | 2022 | oui | non | non |
@@ -39,6 +39,17 @@ Sources :
 - 2017 à 2019 : [Annales de français 3e du ministère, copie Scribd](https://fr.scribd.com/document/1054594007/Annales-Francais-3e), avec corrigés et conseils. Il y a aussi 2013, 2015 et 2016.
 - 2023 : [Scribd](https://fr.scribd.com/document/727018564/BEPC-2023), avec la dictée.
 - 2017, 2022, 2024 (deux tours), 2025, 2026 : [AlloSujets](https://allosujets.com/pays/burkina-faso/bepc/francais).
+- 2019, les deux tours : [1er tour](https://epreuvesetcorriges.com/categories/burkina-faso/examens/bepc/1492-epreuve-bepc-texte-d-etude-1er-tour-burkina-2019), [2nd tour](https://epreuvesetcorriges.com/categories/burkina-faso/examens/bepc/1493-epreuve-bepc-texte-d-etude-2eme-tour-burkina-2019). Scans lus le 29 décembre 2026. Le site les nomme « texte d'étude », pas « français ».
+
+Encore introuvables après une deuxième recherche, le 29 décembre 2026 : 2020 (deux tours), 2021 (deux tours), et le 2nd tour de 2022, 2023, 2025 et 2026. Non lus : fomesoutra (trop de demandes), orniformation (certificat périmé), sujetsbf.com (refuse les lectures automatiques), concoursbf.app (textes dans son appli).
+
+### Le 2nd tour 2019, question par question
+
+Texte : une épouse qui a appris seule et dirige un grand magasin, racontée par son mari.
+
+- Grammaire 30 : degré de l'adjectif, au choix 4 ; phrase au passé simple 4 ; phrase minimale 4 ; négation restrictive remplacée par un adverbe 4 ; phrase au type interrogatif, registre soutenu 5 ; nature et fonction d'un pronom 4 ; analyse logique d'une phrase 5.
+- Vocabulaire 30 : adjectifs dérivés de 6 mots 6 ; homonymes de 3 mots 6 ; vrai ou faux synonymes, antonymes, paronymes 6 ; sens de 2 expressions 4 ; décomposer 2 mots 4 ; un mot dans un autre sens 4.
+- Compréhension 40 : vrai ou faux 8 ; deux adjectifs pour l'héroïne 4 ; relever 2 expressions 6 ; question à justifier 10 ; deux avantages de l'instruction des femmes, 6 lignes 12.
 
 Pièges :
 
@@ -88,9 +99,9 @@ Rédaction, 16 sujets proposés en 8 ans au 1er tour : **argumentation 6, dialog
 
 ## Le plan : 40 examens blancs
 
-- **11** d'après les années passées : 8 du 1er tour, 3 du 2nd tour.
+- **12** d'après les années passées : 8 du 1er tour, 4 du 2nd tour.
 - **10** mélangés.
-- **19** sujets Kodaexam : 14 au format 2026, 5 au format du 2nd tour.
+- **18** sujets Kodaexam : 13 au format 2026, 5 au format du 2nd tour.
 
 On reprend le plan, les notions et les points. **On ne copie pas les textes** : ils sont tirés de livres protégés. Chaque examen aura un texte écrit par Kodaexam, avec des personnages et des lieux d'ici.
 

@@ -34,7 +34,7 @@ export default function App() {
   const [retenu, setRetenu] = useState(false);
   const vitrine = pathname === '/' && !eleve;
   const entree = pathname === '/compte' && comptesActifs && (!eleve || retenu);
-  const dansMatieres = /^\/(matiere|chapitre|debloquer|erreurs|programme|entrainement|defi|saut)/.test(pathname), dansExamens = /^\/matiere\/[^/]+\/examen/.test(pathname);
+  const dansMatieres = /^\/(matiere|chapitre|debloquer|entrainement|defi|saut)/.test(pathname), dansRevision = /^\/(programme|erreurs)/.test(pathname), dansExamens = /^\/matiere\/[^/]+\/examen/.test(pathname);
   return (
     <>
       <header className={vitrine || entree ? 'vitrine' : ''}>
@@ -46,8 +46,9 @@ export default function App() {
           <a className="v-ancre" href="#tarif">Tarif</a>
           <NavLink to="/compte?mode=connexion&suite=/matieres">Se connecter</NavLink>
         </nav> : entree ? <nav className="v-liens" aria-label="Menu"><NavLink to="/matieres">Voir les matières</NavLink></nav> : pathname !== '/parent' && <nav aria-label="Menu">
-          <NavLink to="/matieres" className={dansMatieres && !dansExamens ? 'active' : ''}><Icone nom="maison" />Accueil</NavLink>
           <NavLink to="/matiere/maths/examen" className={dansExamens ? 'active' : ''}><Icone nom="copie" />Examens</NavLink>
+          <NavLink to="/programme" className={dansRevision ? 'active' : ''}><Icone nom="calendrier" />Révision</NavLink>
+          <NavLink to="/matieres" className={({ isActive }) => `n-accueil ${isActive || (dansMatieres && !dansExamens) ? 'active' : ''}`}><Icone nom="maison" />Accueil</NavLink>
           <NavLink to="/bilan"><Icone nom="bilan" />Bilan</NavLink>
           <NavLink to="/compte"><Icone nom="compte" />Compte</NavLink>
           {eleve?.role === 'admin' && <NavLink to="/admin"><Icone nom="paiement" />Paiements</NavLink>}

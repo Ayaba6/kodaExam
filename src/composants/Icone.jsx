@@ -4,6 +4,7 @@ const TRACES = {
   coupe: 'M7 4h10v6a5 5 0 0 1-10 0zM7 6H4c0 3 1 5 3.500 5M17 6h3c0 3-1 5-3.500 5M12 15v4M8 20h8',
   cadenas: 'M5 11h14v10H5zM8 11V8a4 4 0 0 1 8 0v3M12 15v2',
   maison: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z',
+  calendrier: 'M4 6h16v15H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4',
   avant: 'M9 5l7 7-7 7',
   cahier: 'M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6zM6 3v18M10 8h5M10 12h5',
   copie: 'M6 3h9l4 4v14H6zM15 3v4h4M9 14l2 2 4-5',

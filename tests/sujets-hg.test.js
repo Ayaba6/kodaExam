@@ -13,7 +13,7 @@ const tous = Object.keys(SUJETS).map((id) => [id, composerSujet(id).map((q) => (
 const somme = (l) => Math.round(l.reduce((t, q) => t + q.points, 0) * 100) / 100, nu = (t) => t.replace(/<svg.*?<\/svg>/gs, '').replace(/<[^>]+>/g, ' ');
 const enonce = (p, x) => `${p.contexte ?? ''} ${x.q} ${x.a ?? ''}`;
 
-test('40 examens d\'histoire-géographie, tous prêts : 4 années passées, 6 mélangés, 30 Kodaexam', () => {
+test('40 examens d\'histoire-géographie, tous prêts : 4 années passées, 6 mélangés, 30 KodaExam', () => {
   assert.equal(new Set(EXAMENS.map((x) => x.id)).size, 40); assert.equal(m.sujets, 40);
   assert.deepEqual(Object.keys(SUJETS).sort(), EXAMENS.map((x) => x.id).sort());
   assert.deepEqual(FAMILLES.map(([t]) => EXAMENS.filter((x) => x.type === t).length), [4, 6, 30]);
@@ -72,7 +72,7 @@ test('sujets mélangés d\'histoire-géographie : plusieurs années, une questio
   }
 });
 
-test('sujets Kodaexam d\'histoire-géographie : deux formats, énoncés nouveaux, réponses à rédiger', () => {
+test('sujets KodaExam d\'histoire-géographie : deux formats, énoncés nouveaux, réponses à rédiger', () => {
   const vus = new Set(EXAMENS.filter((x) => x.type === 'annales').flatMap(({ id }) => SUJETS[id].flatMap((p) => p.questions.map((x) => enonce(p, x)))));
   EXAMENS.filter((x) => x.type === 'kodaexam').forEach(({ id }, i) => {
     assert.deepEqual(SUJETS[id].map((p) => somme(p.questions)), i % 2 ? [3, 7, 3, 7] : [7, 3, 10], id);

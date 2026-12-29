@@ -110,7 +110,7 @@ test('français : un sujet mélangé vient de plusieurs années, sans question e
   assert.ok(Object.values(vues).every((n) => n <= 3), 'question trop répétée');
 });
 
-test('français : les questions des sujets Kodaexam ne sont dans aucun autre examen', () => {
+test('français : les questions des sujets KodaExam ne sont dans aucun autre examen', () => {
   const cle = (q) => q.sujets ? q.sujets.map((s) => s.consigne ?? s.modele.join()).join() + q.q : q.q + q.a + JSON.stringify(q.sel ?? ''), ailleurs = new Set(EXAMENS.filter((x) => x.type === 'annales').flatMap(({ id }) => SUJETS[id].flatMap((p) => p.questions.map(cle))));
   const ici = EXAMENS.filter((x) => x.type === 'kodaexam').flatMap(({ id }) => SUJETS[id].flatMap((p) => p.questions.map(cle)));
   assert.deepEqual(ici.filter((c, i) => ailleurs.has(c) || ici.indexOf(c) !== i), []);

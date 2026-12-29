@@ -41,7 +41,7 @@ export const paragraphe = (mots, q, plan, modele) => ({ ...feuille('opinion', 4,
 export const situation = (contexte, consignes, plan, modele) => ({ ...feuille('situation', 6, `${contexte}<br><b>Write a message of 70 to 80 words to your friend in which you:</b><br>${consignes.map((c, i) => `${i + 1}. ${c}`).join(' ;<br>')}.<br>Écris sur ta feuille.`, ['Vérifie ton plan', 'Un début, une partie pour chaque consigne, puis une formule de fin.'],
   { titre: 'Ton message', plan, modele, grille: [['Forme du message', 0.5, 'Dear… au début, une formule et ton prénom à la fin.'], ...consignes.map((_, i) => [`Consigne ${i + 1}`, 1, 'Tu as fait ce qui est demandé, avec une idée claire.']), ['Grammaire', 1.5, LANGUE], ['Mots de liaison et longueur', 1, 'First, Then, Finally… et 70 à 80 mots.']] }), mots: [70, 80] });
 
-// Les sujets Kodaexam. Une question de grammaire : le chapitre, deux lignes, et la consigne habituelle de ce chapitre.
+// Les sujets KodaExam. Une question de grammaire : le chapitre, deux lignes, et la consigne habituelle de ce chapitre.
 const TEMPS = 'Put the verbs into the correct tense.';
 const CONSIGNES = {
   present: TEMPS, past: TEMPS, continuous: TEMPS, perfect: TEMPS, pluperfect: TEMPS, future: TEMPS, conditionals: TEMPS, irregular: TEMPS,

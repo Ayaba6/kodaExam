@@ -1,4 +1,4 @@
-// Les sujets Kodaexam de SVT, de 1 à 10, au format du BEPC 2026 : texte à trous, nutrition, mots à relier, défense ou relation, dessin à annoter, situation d'intégration.
+// Les sujets KodaExam de SVT, de 1 à 10, au format du BEPC 2026 : texte à trous, nutrition, mots à relier, défense ou relation, dessin à annoter, situation d'intégration.
 // 3 + 3,5 + 3 + 3 + 2,5 + 5 = 20 points. À faire relire par un professeur de SVT.
 import { annoter, choisir, classer, conseils, consigne, relier, trous, vraiFaux } from './gabarits.js';
 import * as fig from './figures.js';

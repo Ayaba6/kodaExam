@@ -1,4 +1,4 @@
-// Les dix situations d'intégration des sujets Kodaexam : une histoire, une seule consigne, aucune question pour guider.
+// Les dix situations d'intégration des sujets KodaExam : une histoire, une seule consigne, aucune question pour guider.
 // Nombres fixes. 3 points pour les calculs, 1 point pour la conclusion (toujours la dernière case).
 // À faire relire par le professeur de maths.
 import { E } from '../matieres/outils.js';

@@ -1,4 +1,4 @@
-// Les 10 sujets Kodaexam : nos propres examens, au format de 2026, avec des nombres nouveaux.
+// Les 10 sujets KodaExam : nos propres examens, au format de 2026, avec des nombres nouveaux.
 // À eux dix, ils passent par tous les chapitres du programme.
 // Chaque sujet : [6 questions à choix, 6 questions à calculer, un exercice de 4 points, une situation d'intégration].
 // À faire relire par le professeur de maths.

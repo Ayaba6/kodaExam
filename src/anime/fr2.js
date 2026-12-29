@@ -367,7 +367,7 @@ awa: Papa, je veux un téléphone !
 prof: Voilà ton plan ! Un argument par paragraphe.
 [💡  +  📌]
 prof: L'argument, c'est l'idée. L'exemple, c'est la preuve.
-[~« Par exemple, Ali révise sur Kodaexam. »]
+[~« Par exemple, Ali révise sur KodaExam. »]
 issa?: C'est…
 ? L'argument / *L'exemple
 + Oui ! Un cas réel qui montre l'idée.

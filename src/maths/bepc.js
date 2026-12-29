@@ -1,7 +1,7 @@
 // Le sujet type BEPC en maths, sur le modèle des vrais sujets de 2022 à 2026 :
 // 12 points de questions courtes (6 à choix, 6 à calculer), un exercice guidé de 4 points,
 // puis une situation d'intégration de 4 points, sans questions guidées, comme en 2026 (integration.js).
-// Énoncés écrits par Kodaexam. À faire relire par le professeur de maths.
+// Énoncés écrits par KodaExam. À faire relire par le professeur de maths.
 import { simplifier, tirage } from './generateurs.js';
 import { creerIntegration, INTEGRATION_IDS, INTEGRATIONS } from './integration.js';
 import { E, grand } from '../matieres/outils.js';

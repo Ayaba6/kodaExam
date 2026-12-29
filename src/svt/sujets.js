@@ -14,7 +14,7 @@ const suite = (n, type, t) => Array.from({ length: n }, (_, i) => ({ id: `svt-${
 export const FAMILLES = [
   ['annales', 'Années passées', 'Les vraies questions et les vraies réponses, de 2017 à 2026, pour vérifier avec ta feuille. Il manque 2020 et 2025.'],
   ['melange', 'Sujets mélangés', 'Des exercices de plusieurs années dans un même sujet.'],
-  ['kodaexam', 'Sujets Kodaexam', 'Nos propres sujets, au format le plus récent.'],
+  ['kodaexam', 'Sujets KodaExam', 'Nos propres sujets, au format le plus récent.'],
 ];
 // Ce que l'élève doit savoir quand il compare avec sa feuille.
 const DESSIN = 'Nous avons refait le dessin à annoter : il peut avoir moins de légendes que le tien.';
@@ -25,7 +25,7 @@ const AVIS = {
 };
 export const EXAMENS = [
   ...['2026', '2024', '2023', '2022', '2021', '2019', '2019-2', '2018', '2018-2', '2017', '2017-2'].map((a) => ({ id: `svt-${a}`, type: 'annales', vrai: true, avis: AVIS[`svt-${a}`], t: `BEPC ${a.slice(0, 4)}${a.endsWith('-2') ? ', sujet 2' : ''}` })),
-  ...suite(10, 'melange', 'Sujet mélangé'), ...suite(19, 'kodaexam', 'Sujet Kodaexam'),
+  ...suite(10, 'melange', 'Sujet mélangé'), ...suite(19, 'kodaexam', 'Sujet KodaExam'),
 ].map((x, i) => ({ ...x, numero: i + 1 }));
 
 const ROMAINS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'], somme = (l) => l.reduce((t, x) => t + x.points, 0);

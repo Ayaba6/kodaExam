@@ -1,7 +1,7 @@
 import { useId } from 'react';
 import Perso from './Perso.jsx';
 
-// L'image de Kodaexam : le Faso Dan Fani, le pagne tissé du Burkina. Chaque matière a son tissu, avec ses deux motifs.
+// L'image de KodaExam : le Faso Dan Fani, le pagne tissé du Burkina. Chaque matière a son tissu, avec ses deux motifs.
 // Une bande : [largeur, couleur] ou [largeur, fond, motif, couleur du motif].
 const MOTIFS = {
   losange: 'M20 3L37 20L20 37L3 20ZM20 13L13 20L20 27L27 20Z', sablier: 'M3 3H37L23 20L37 37H3L17 20Z', triangle: 'M20 5L37 35H3Z',
@@ -50,4 +50,8 @@ export const Couverture = ({ m, mince, children, ...p }) => (
   <div className={`s-couverture ${mince ? 's-mince' : ''}`} style={{ '--c': m.couleur }} {...p}><div>{children}</div><Tissage theme={m.id} echelle={mince ? 0.8 : 1.15} /></div>
 );
 
-export const Logo = () => <svg className="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#ffb81f" /><path d="M9 8H16V32H9ZM18 20L27 8H35L26 20L35 32H27Z" fill="#1d1147" /></svg>;
+// Le K de l'icône : sa jambe est une bande tissée. Le même dessin est dans public/icone.svg.
+export const Logo = () => <svg className="logo" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="136" fill="#ffb81f" /><g transform="translate(256 256) scale(1.28) translate(-267 -256)"><path fill="#1d1147" d="M130 122h92v268h-92zM238 256l78-134h88l-82 134z" /><path fill="#e2401c" d="M238 256h84l82 134h-88z" /><path fill="#ffb81f" d="M176 134l30 34-30 34-30-34zM176 222l30 34-30 34-30-34zM176 310l30 34-30 34-30-34z" /></g></svg>;
+
+// Le nom, avec le E fait de trois fils de couleur.
+export const Marque = () => <><Logo /><span className="cache">KodaExam</span><span className="nom" aria-hidden="true">Koda<b><svg viewBox="0 0 30 36"><path d="M0 0H30L26 9H0Z" /><path className="fil" d="M0 13.500H23L19 22.500H0Z" /><path d="M0 27H30L26 36H0Z" /></svg>xam</b></span></>;

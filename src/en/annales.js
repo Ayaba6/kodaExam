@@ -1,5 +1,5 @@
 // Sept examens d'anglais d'après le BEPC : 2014, 2016, 2017, 2022, 2024, 2025 et 2026.
-// Même plan, mêmes notions, mêmes points que les vrais sujets. Les textes, les personnages et les phrases sont de Kodaexam.
+// Même plan, mêmes notions, mêmes points que les vrais sujets. Les textes, les personnages et les phrases sont de KodaExam.
 // 2025 : la page 3 du vrai sujet n'a pas été retrouvée. Grammar et Writing sont donc choisis par nous.
 // À faire relire par un professeur d'anglais.
 import { choisir, lignes, paragraphe, relier, repondre, situation, texte, vraiFaux } from './gabarits.js';

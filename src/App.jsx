@@ -11,7 +11,7 @@ import { useDonnees } from './lib/Donnees.jsx';
 import { pageAffichee } from './lib/ouverture.js';
 import { comptesActifs } from './lib/supabase.js';
 import Icone from './composants/Icone.jsx';
-import Tissage, { Logo } from './composants/Tissage.jsx';
+import Tissage, { Marque } from './composants/Tissage.jsx';
 import Secours from './composants/Secours.jsx';
 import './espace.css';
 import './tissu.css';
@@ -37,7 +37,7 @@ export default function App() {
   return (
     <>
       <header className={vitrine || entree ? 'vitrine' : ''}>
-        <NavLink to="/" className="marque"><Logo />Kodaexam</NavLink>
+        <NavLink to="/" className="marque"><Marque /></NavLink>
         {vitrine ? <nav className="v-liens" aria-label="Menu">
           <a className="v-ancre" href="#cahiers">Matières</a>
           <a className="v-ancre" href="#methode">Méthode</a>

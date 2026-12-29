@@ -1,5 +1,5 @@
 // La « situation d'intégration » du BEPC 2026 : une histoire, une seule consigne, aucune question pour guider.
-// Énoncés écrits par Kodaexam. À faire relire par le professeur de maths.
+// Énoncés écrits par KodaExam. À faire relire par le professeur de maths.
 // Chaque situation : contexte, consigne, réponses (des nombres, puis la conclusion), correction et réponse rédigée.
 import { E, grand } from '../matieres/outils.js';
 import * as dessin from '../matieres/dessins.js';

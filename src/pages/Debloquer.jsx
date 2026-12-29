@@ -27,7 +27,7 @@ export default function Debloquer() {
   if (etatMatiere(id) === 'ouverte') return <>{retour}<h1>{m.nom} est débloquée</h1><p className="intro">Tous les chapitres et les examens blancs sont ouverts.</p><Link className="bouton principal" to={`/matiere/${id}`}>Voir les chapitres</Link></>;
   if (attente) {
     const p = eleve.paiements.find((x) => x.statut === 'en_attente' && x.matieres.includes(id));
-    const texte = `Bonjour, je suis ${eleve.prenom}. J'ai payé ${francs(p.montant)} pour Kodaexam, référence ${p.reference}.`;
+    const texte = `Bonjour, je suis ${eleve.prenom}. J'ai payé ${francs(p.montant)} pour KodaExam, référence ${p.reference}.`;
     return (
       <>{retour}
         <h1>Paiement en vérification</h1>

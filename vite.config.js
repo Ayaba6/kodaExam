@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig({
-  // Port réservé à Kodaexam : sur 5173, le service worker d'un autre projet peut bloquer l'appli.
+  // Port réservé à KodaExam : sur 5173, le service worker d'un autre projet peut bloquer l'appli.
   server: { port: 5180, strictPort: true },
   plugins: [
     react(),
@@ -12,8 +12,8 @@ export default defineConfig({
       includeAssets: ['icone.svg', 'icone-192.png'],
       workbox: { globPatterns: ['**/*.{js,css,html,svg,png,woff2}'], navigateFallback: '/index.html' },
       manifest: {
-        name: 'Kodaexam',
-        short_name: 'Kodaexam',
+        name: 'KodaExam',
+        short_name: 'KodaExam',
         description: 'Prépare le BEPC : cours, exercices et examens corrigés, même sans connexion.',
         lang: 'fr',
         start_url: '/matieres',

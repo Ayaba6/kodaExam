@@ -1,15 +1,15 @@
-// Les sujets Kodaexam d'histoire-géographie, deuxième format : cours d'histoire (3 points) et étude d'un document (7),
+// Les sujets KodaExam d'histoire-géographie, deuxième format : cours d'histoire (3 points) et étude d'un document (7),
 // exercice avec des nombres (3) et situation complexe en géographie (7).
-// Les documents et les situations sont écrits par Kodaexam. À faire relire par un professeur d'histoire-géographie.
+// Les documents et les situations sont écrits par KodaExam. À faire relire par un professeur d'histoire-géographie.
 import { choisir as q, expliquer as x } from "./gabarits.js";
 import { accroissement, balance, carte, densites, histo, vivrier } from "./calculs.js";
 
 // cours, [document, questions], exercice, [situation, consignes].
 const sujet = (cours, [doc, lecture], nombres, [contexte, consignes]) => () => [
   { titre: "A. Histoire, exercice 1 : questions de cours", questions: cours },
-  { titre: "A. Histoire, exercice 2 : étude d'un document", contexte: `${doc}<br>(Texte de Kodaexam)`, questions: lecture },
+  { titre: "A. Histoire, exercice 2 : étude d'un document", contexte: `${doc}<br>(Texte de KodaExam)`, questions: lecture },
   { titre: "B. Géographie, exercice 1", questions: [nombres] },
-  { titre: "B. Géographie, exercice 2 : situation complexe", contexte: `${contexte}<br>(Texte de Kodaexam)`, questions: consignes },
+  { titre: "B. Géographie, exercice 2 : situation complexe", contexte: `${contexte}<br>(Texte de KodaExam)`, questions: consignes },
 ];
 
 export const KODAEXAM_2 = [

@@ -51,7 +51,7 @@ function Aujourdhui({ plan, aPlan, debut }) {
       <section className="db-main"><div>
         <p>Pour bien commencer</p>
         <h2>Quand <span className="db-uni">passes-tu</span> le BEPC ?</h2>
-        <p>Donne la date. Kodaexam te dit quoi réviser chaque jour, jusqu'à l'examen.</p>
+        <p>Donne la date. KodaExam te dit quoi réviser chaque jour, jusqu'à l'examen.</p>
         <Link className="bouton s-jaune" to="/programme">Faire mon programme</Link></div><Scene pose="explique" qui="prof" />
       </section>
       <h2>Ou commence tout de suite</h2>

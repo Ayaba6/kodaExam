@@ -1,4 +1,4 @@
-// Les sujets Kodaexam de SVT, de 11 à 19. Même format que kodaexam1.js. À faire relire par un professeur de SVT.
+// Les sujets KodaExam de SVT, de 11 à 19. Même format que kodaexam1.js. À faire relire par un professeur de SVT.
 import { annoter, choisir, classer, conseils, consigne, relier, trous, vraiFaux } from './gabarits.js';
 import * as fig from './figures.js';
 

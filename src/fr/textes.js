@@ -1,5 +1,5 @@
 // Vocabulaire, lecture et rédaction 3e, d'après le programme officiel (docs/programme-francais-3e.md).
-// Les textes sont écrits par Kodaexam. À faire relire par un professeur de français.
+// Les textes sont écrits par KodaExam. À faire relire par un professeur de français.
 import { Q, T } from "../matieres/outils.js";
 
 const PUITS = "<i>Le puits du village était à sec depuis des semaines. Chaque matin, Mariam marchait deux heures pour trouver de l'eau. Elle arrivait en retard à l'école, les pieds couverts de poussière. Un jour, le maître ne la gronda pas. Il réunit les parents sous le grand arbre. « Creusons ensemble », dit-il. Les vieux hochèrent la tête. Un mois plus tard, l'eau jaillit, et Mariam arriva la première en classe.</i><br><br>";

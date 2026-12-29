@@ -101,7 +101,7 @@ test('anglais : un sujet mélangé vient d\'au moins cinq années, sans notion n
   assert.ok(new Set(lectures).size >= 10);
 });
 
-test('anglais : aucune phrase ne revient dans deux sujets Kodaexam', () => {
+test('anglais : aucune phrase ne revient dans deux sujets KodaExam', () => {
   const phrases = EXAMENS.filter((x) => x.type !== 'melange').flatMap(({ id }) => SUJETS[id].flatMap((p) => p.questions.filter((q) => !q.trace).flatMap((q) => (q.qcm ? [q.q] : q.a.split(/\{\d\}/)).map((t) => nu(t).replace(/^\s*[a-z]\)/, '').trim()).filter((t) => t.split(' ').length > 4))));
   assert.deepEqual(phrases.filter((t, i) => phrases.indexOf(t) !== i), []);
 });

@@ -1,4 +1,4 @@
-// Les 18 sujets créés par Kodaexam en physique-chimie, au format du BEPC 2026 : 6 + 4 points de chimie, 4 + 3 + 3 points de physique.
+// Les 18 sujets créés par KodaExam en physique-chimie, au format du BEPC 2026 : 6 + 4 points de chimie, 4 + 3 + 3 points de physique.
 // Leurs questions ne sont dans aucun autre examen. À faire relire par un professeur de physique-chimie.
 import { E } from '../matieres/outils.js';
 import * as d from '../matieres/dessins.js';

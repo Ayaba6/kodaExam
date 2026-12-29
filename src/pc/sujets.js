@@ -13,7 +13,7 @@ const suite = (n, type, t) => Array.from({ length: n }, (_, i) => ({ id: `pc-${t
 export const FAMILLES = [
   ['annales', 'Années passées', 'Les vrais nombres et les vraies réponses, de 2017 à 2026, pour vérifier avec ta feuille.'],
   ['melange', 'Sujets mélangés', 'Des exercices de plusieurs années dans un même sujet.'],
-  ['kodaexam', 'Sujets Kodaexam', 'Nos propres sujets, au format le plus récent.'],
+  ['kodaexam', 'Sujets KodaExam', 'Nos propres sujets, au format le plus récent.'],
 ];
 // Ce que l'élève doit savoir quand il compare avec sa feuille.
 const AVIS = {
@@ -23,7 +23,7 @@ const AVIS = {
 };
 export const EXAMENS = [
   ...['2026', '2025', '2024', '2023', '2022', '2021', '2020', '2019', '2019-2', '2018', '2018-2', '2017'].map((a) => ({ id: `pc-${a}`, type: 'annales', vrai: true, avis: AVIS[`pc-${a}`], t: `BEPC ${a.slice(0, 4)}${a.endsWith('-2') ? ', session spéciale' : ''}` })),
-  ...suite(10, 'melange', 'Sujet mélangé'), ...suite(18, 'kodaexam', 'Sujet Kodaexam'),
+  ...suite(10, 'melange', 'Sujet mélangé'), ...suite(18, 'kodaexam', 'Sujet KodaExam'),
 ].map((x, i) => ({ ...x, numero: i + 1 }));
 
 const somme = (l) => l.reduce((t, x) => t + x.points, 0), points = (l) => `${String(somme(l)).replace('.', ',')} points`;

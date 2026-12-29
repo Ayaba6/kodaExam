@@ -181,7 +181,7 @@ const KODAEXAM = [
 // La conclusion de chaque situation, avec la limite donnée par l'énoncé.
 const CONCLUSIONS = [240 * 10 / 40 <= 70, 1980 / 220 <= 10, 120000 / 400 <= 4 * 60, 2640 / 220 <= 10, 9000 >= 7500, 720000 / 300 <= 45 * 60, 3360000 / 1400 <= 30 * 60, 450 >= 600, 1200 / 2 <= 500, 100 / 12.5 === 8, 30 <= 28, 1800 <= 2000 && 9 <= 10, 220 / 22 <= 8, 80 > 75, 60000 <= 50000, 220 / 20 <= 12, 0.6 <= 0.5, 112500 <= 100000];
 
-test('sujets Kodaexam de PC : format 2026, questions nouvelles, réponses refaites', () => {
+test('sujets KodaExam de PC : format 2026, questions nouvelles, réponses refaites', () => {
   const l = tous.filter(([id]) => id.startsWith('pc-kodaexam')), texte = (p, x) => `${p.contexte ?? ''} ${x.q}`.replace(/\s+/g, ' '); assert.equal(l.length, 18);
   const enonces = (id) => SUJETS[id].flatMap((p) => p.questions.map((x) => texte(p, x) + (/^(?:Vrai ou faux|Dans chaque solution)/.test(x.q) ? x.a : ''))), vus = new Set(Object.keys(SUJETS).filter((id) => /^pc-\d/.test(id)).flatMap(enonces));
   l.forEach(([id, questions], n) => {

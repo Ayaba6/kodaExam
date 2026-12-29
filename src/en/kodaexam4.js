@@ -1,4 +1,4 @@
-// Sujets Kodaexam d'anglais, 19 à 23, au format des années 2014 à 2025 : 8, 2, 6 et 4 points. Textes, personnages et phrases écrits par nous.
+// Sujets KodaExam d'anglais, 19 à 23, au format des années 2014 à 2025 : 8, 2, 6 et 4 points. Textes, personnages et phrases écrits par nous.
 // À faire relire par un professeur d'anglais.
 import { ancien } from './gabarits.js';
 

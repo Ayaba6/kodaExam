@@ -66,7 +66,7 @@ export const dicter = (titre, texte, difficiles) => question('dictee', 20, {
   s: [E('Compare avec le texte', texte.replace(/\s*\|\s*/g, ' ')), E('Les mots difficiles', difficiles.map(([m, r]) => `<b>${m}</b> : ${r}`), 'Souligne tes fautes, puis compte-les.')],
 });
 
-// Raccourcis des sujets Kodaexam. total : les points, partagés entre les lignes. Une ligne : [début, réponse, pourquoi].
+// Raccourcis des sujets KodaExam. total : les points, partagés entre les lignes. Une ligne : [début, réponse, pourquoi].
 // Réponse à écrire : 'forme|autre forme'. Réponse à choisir : [bonne, fausses…].
 export const partage = (chapitre, total, q, l) => lignes(chapitre, q, l.map(([t, r, pourquoi]) => [total / l.length, t, typeof r === 'string' ? ecrit(...r.split('|')) : r, pourquoi]));
 export const titrer = ([bon, ...faux], [raison, ...fausses], pourquoi) => lignes('comprendre', 'Donne un autre titre au texte.', [[1, 'Le meilleur titre :', [bon, ...faux], 'Un bon titre dit l\'idée principale.'], [2, 'La raison :', [raison, ...fausses], pourquoi]]);

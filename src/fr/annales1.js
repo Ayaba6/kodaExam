@@ -1,5 +1,5 @@
 // D'après le BEPC : français, 1er tour, 2017, 2018, 2019, 2022 et 2023. Même plan, mêmes notions et mêmes points que le vrai sujet.
-// Les mots à transformer et les choix du vocabulaire sont ceux du vrai sujet. Les textes, les phrases, les dictées et les copies sont écrits par Kodaexam. À faire relire par un professeur de français.
+// Les mots à transformer et les choix du vocabulaire sont ceux du vrai sujet. Les textes, les phrases, les dictées et les copies sont écrits par KodaExam. À faire relire par un professeur de français.
 import { choisir, dicter, ecrit, lignes, nature, ouiNon, rediger, relier, vraiFaux } from "./gabarits.js";
 
 const p = (...l) => l.map((t) => `<p>${t}</p>`).join("");

@@ -1,5 +1,5 @@
 // D'après le BEPC : français, 2024, 2025 et 2026 au 1er tour ; 2017, 2018, 2019 et 2024 au 2nd tour. Même plan, mêmes notions et mêmes points que le vrai sujet.
-// Les textes, le poème, les phrases, les dictées et les copies sont écrits par Kodaexam. À faire relire par un professeur de français.
+// Les textes, le poème, les phrases, les dictées et les copies sont écrits par KodaExam. À faire relire par un professeur de français.
 import { avis, choisir, dicter, ecrit, lignes, nature, ouiNon, rediger, relier, vraiFaux } from "./gabarits.js";
 
 const p = (...l) => l.map((t) => `<p>${t}</p>`).join("");

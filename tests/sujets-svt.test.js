@@ -13,7 +13,7 @@ const tous = Object.keys(SUJETS).map((id) => [id, composerSujet(id).map((q) => (
 const somme = (l) => l.reduce((t, q) => t + q.points, 0), nu = (t) => t.replace(/<svg.*?<\/svg>/gs, '').replace(/<[^>]+>/g, ' ');
 const enonce = (p, x) => `${p.contexte ?? ''} ${x.q} ${x.a ?? ''}`;
 
-test('40 examens de SVT, tous prêts : 11 années passées, 10 mélangés, 19 Kodaexam', () => {
+test('40 examens de SVT, tous prêts : 11 années passées, 10 mélangés, 19 KodaExam', () => {
   assert.equal(new Set(EXAMENS.map((x) => x.id)).size, 40); assert.equal(m.sujets, 40);
   assert.deepEqual(Object.keys(SUJETS).sort(), EXAMENS.map((x) => x.id).sort());
   assert.deepEqual(FAMILLES.map(([t]) => EXAMENS.filter((x) => x.type === t).length), [11, 10, 19]);
@@ -73,7 +73,7 @@ test('sujets mélangés de SVT : exercices entiers, une seule fois, années diff
   }
 });
 
-test('sujets Kodaexam de SVT : format 2026, énoncés nouveaux, situation à rédiger', () => {
+test('sujets KodaExam de SVT : format 2026, énoncés nouveaux, situation à rédiger', () => {
   const vus = new Set(EXAMENS.filter((x) => x.type === 'annales').flatMap(({ id }) => SUJETS[id].flatMap((p) => p.questions.map((x) => enonce(p, x)))));
   for (const { id } of EXAMENS.filter((x) => x.type === 'kodaexam')) {
     assert.deepEqual(SUJETS[id].map((p) => somme(p.questions)), [3, 3.5, 3, 3, 2.5, 5], id);

@@ -1,4 +1,4 @@
-// Les questions de cours des 18 sujets Kodaexam de physique-chimie. Une ligne par sujet dans chaque liste.
+// Les questions de cours des 18 sujets KodaExam de physique-chimie. Une ligne par sujet dans chaque liste.
 // Chaque sujet : 6 points de chimie et 4 points de physique, comme au BEPC 2026. À faire relire par un professeur de physique-chimie.
 import { E } from '../matieres/outils.js';
 import * as d from '../matieres/dessins.js';

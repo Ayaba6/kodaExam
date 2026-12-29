@@ -411,7 +411,7 @@ export const TEXTES = {
 export const DIRE = {
   // La situation d'intégration du BEPC : une histoire, sans questions pour guider.
   'Trouve ce qu\'il faut calculer': 'Aucune question ne nous guide. Alors je relis la fin, et je me demande : qu\'est-ce que je dois trouver pour répondre ?',
-  // Les situations des sujets Kodaexam.
+  // Les situations des sujets KodaExam.
   'Simplifie la première racine': 'Je commence par la première racine. Je cherche le plus grand carré.', 'Simplifie la deuxième racine': 'Je fais pareil avec la deuxième racine.', 'Additionne les racines identiques': 'Les racines sont les mêmes. J\'additionne donc les nombres de devant.',
   'Ajoute la longueur des nœuds': 'Attention, il faut aussi de quoi faire les nœuds.', 'Calcule la longueur totale': 'Je multiplie par le nombre de câbles.', 'Calcule l\'eau utilisée': 'Maintenant, je calcule l\'eau que le village utilise en un jour.',
   'Écris le prix de x maillots': 'J\'écris le prix dans chaque atelier, pour x maillots.', 'Calcule le carré du rayon': 'Je calcule aussi le carré du rayon, pour pouvoir comparer.', 'Dis ce que tu cherches': 'Je donne un nom à ce que je cherche.', 'Résous l\'équation': 'Je résous l\'équation, étape par étape.',

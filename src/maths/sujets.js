@@ -19,11 +19,11 @@ const suite = (n, type, t) => Array.from({ length: n }, (_, i) => ({ id: `${type
 export const FAMILLES = [
   ['annales', 'Années passées', 'Les vrais nombres, les vrais points et les vraies réponses, pour vérifier avec ta feuille.'],
   ['melange', 'Sujets mélangés', 'Des exercices de plusieurs années dans un même sujet.'],
-  ['kodaexam', 'Sujets Kodaexam', 'Nos propres sujets, au format le plus récent.'],
+  ['kodaexam', 'Sujets KodaExam', 'Nos propres sujets, au format le plus récent.'],
 ];
 export const EXAMENS = [
   ...ANNEES.flatMap((a) => [1, 2].map((tour) => ({ id: `${a}-${tour}`, type: 'annales', vrai: true, avis: AVIS[`${a}-${tour}`], t: `BEPC ${a}, ${tour === 1 ? '1er' : '2nd'} tour` }))),
-  ...suite(10, 'melange', 'Sujet mélangé'), ...suite(10, 'kodaexam', 'Sujet Kodaexam'),
+  ...suite(10, 'melange', 'Sujet mélangé'), ...suite(10, 'kodaexam', 'Sujet KodaExam'),
 ].map((x, i) => ({ ...x, numero: i + 1 }));
 
 // Les 10 sujets mélangés, au format de 2026 : 6 questions à choix, 6 points de calcul, puis deux exercices (8 points).

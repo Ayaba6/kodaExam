@@ -1,4 +1,4 @@
-// Sujets Kodaexam d'anglais, 7 à 12, au format du BEPC 2026. Textes, personnages et phrases écrits par nous.
+// Sujets KodaExam d'anglais, 7 à 12, au format du BEPC 2026. Textes, personnages et phrases écrits par nous.
 // À faire relire par un professeur d'anglais.
 import { nouveau } from './gabarits.js';
 

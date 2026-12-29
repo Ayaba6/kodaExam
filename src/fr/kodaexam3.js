@@ -1,4 +1,4 @@
-// Sujets Kodaexam de français, 14 à 18 : format du 2nd tour. Textes, phrases et réponses écrits par Kodaexam.
+// Sujets KodaExam de français, 14 à 18 : format du 2nd tour. Textes, phrases et réponses écrits par KodaExam.
 // À faire relire par un professeur de français.
 import { avis, choisir, nature, ouiNon, partage, prouver, relier, second, texte, vraiFaux } from "./gabarits.js";
 

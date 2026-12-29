@@ -4,7 +4,7 @@ import { libre, MATIERES, unite } from '../matieres/liste.js';
 import { BENEFICIAIRE, francs, MOYENS, PRIX, WHATSAPP } from '../lib/paiement.js';
 import { calme, useApparitions, useNombre } from '../lib/mouvement.js';
 import Perso from '../composants/Perso.jsx';
-import Tissage, { Logo } from '../composants/Tissage.jsx';
+import Tissage, { Marque } from '../composants/Tissage.jsx';
 import './accueil.css';
 
 const Exercice = lazy(() => import('../composants/Exercice.jsx'));
@@ -29,7 +29,7 @@ export default function Accueil() {
         <Troupe />
       </section>
       <section className="v-cadre v-section v-preuve">
-        <div data-anime="monte"><h2>Tu te trompes ? Tu vois pourquoi.</h2><p>Kodaexam ne te dit pas seulement « faux ». Il montre l'erreur, puis la bonne méthode, une étape à la fois, comme un professeur à côté de toi.</p></div>
+        <div data-anime="monte"><h2>Tu te trompes ? Tu vois pourquoi.</h2><p>KodaExam ne te dit pas seulement « faux ». Il montre l'erreur, puis la bonne méthode, une étape à la fois, comme un professeur à côté de toi.</p></div>
         <Copie />
       </section>
       <Cahiers />
@@ -47,7 +47,7 @@ export default function Accueil() {
       </section>
       <footer className="v-pied">
         <div className="v-cadre">
-          <span><Logo />Kodaexam</span>
+          <span><Marque /></span>
           <Link to="/parent">Suivi des parents</Link>
           <Link to="/compte?mode=connexion&suite=/matieres">Se connecter</Link>
           {WHATSAPP && <a href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noreferrer">Nous écrire sur WhatsApp</a>}

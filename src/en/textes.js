@@ -1,4 +1,4 @@
-// Anglais 3e : lire un texte et écrire. Tous les textes sont de Kodaexam, aucun ne vient d'un sujet officiel.
+// Anglais 3e : lire un texte et écrire. Tous les textes sont de KodaExam, aucun ne vient d'un sujet officiel.
 // À faire relire par un professeur d'anglais.
 import { Q, T } from "../matieres/outils.js";
 

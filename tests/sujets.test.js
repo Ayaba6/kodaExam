@@ -412,7 +412,7 @@ test('années 2017 à 2026 : chaque réponse est retrouvée depuis l\'énoncé',
   assert.equal(n, 206);
 });
 
-// Sujets Kodaexam : les questions que la machine ne sait pas relire, refaites à la main. Sujet, puis numéro de question.
+// Sujets KodaExam : les questions que la machine ne sait pas relire, refaites à la main. Sujet, puis numéro de question.
 const KODA = {
   1: { 1: ['16 < xy < 44'], 3: ['BM'], 5: ['15/8'], 7: [11, 6], 10: [2, 6], 11: [0.8, 0.8, 'sont'], 12: [25], 16: ['rectangle en A'], 18: [2.5], 20: [18, 'Non'] },
   2: { 5: ['AOB = 132° et ANB = 66°'], 6: ['16 cm'], 7: [65, 19, 5], 8: [3, 5], 9: [-2], 10: [12, 10, 'n\'est pas'], 11: [100], 12: [5, 130], 13: ['les élèves de 3e interrogés'], 17: [13, 42, 'Non'] },
@@ -425,7 +425,7 @@ const KODA = {
   9: { 4: ['-6x + 8y - 5 = 0'], 5: ['AM = 16 cm et MB = 12 cm'], 6: ['25 cm'], 9: [2500], 10: [6], 11: [4, -1, 1, 4, 'sont'], 12: [9, 2], 16: [2, 1, 3], 17: [0.75], 18: [2], 19: [0.08, 4, 5, 'Oui'] },
   10: { 1: ['19 - 6√10'], 2: ['f(-5) < f(1)'], 3: ['BC(2 ; -3) et BD(-4 ; 6)'], 4: ['N(3 ; 5)'], 5: ['12 cm²'], 6: ['4x + 3 < 0'], 8: [6], 10: [2, 1], 11: [0.2916666666666667], 12: [2, 'sécante'], 13: ['histogramme'], 14: [4, 10, 16, 10], 15: [10, 15], 16: [65], 17: [11.5], 18: [6, 3, 12, 7, 'Non'] },
 };
-test('sujets Kodaexam : format de 2026, nombres nouveaux, tout le programme, et chaque réponse retrouvée', () => {
+test('sujets KodaExam : format de 2026, nombres nouveaux, tout le programme, et chaque réponse retrouvée', () => {
   const cles = (id) => SUJETS[id].flatMap((p) => p.questions.map((x) => `${p.contexte ?? ''} ${x.q} ${x.sel?.[0] ? [...x.sel[0]].sort() : ''}`)), avant = new Set(Object.keys(SUJETS).filter((id) => !id.startsWith('koda')).flatMap(cles)), vus = new Set(), chapitres = new Set();
   let auto = 0;
   for (let n = 1; n <= 10; n++) {

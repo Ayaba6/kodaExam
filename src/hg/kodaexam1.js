@@ -1,11 +1,11 @@
-// Les sujets Kodaexam d'histoire-géographie, premier format, celui du BEPC 2026 : situation complexe en histoire (7 points), cours d'histoire (3), géographie (10).
-// Les documents sont écrits par Kodaexam. À faire relire par un professeur d'histoire-géographie.
+// Les sujets KodaExam d'histoire-géographie, premier format, celui du BEPC 2026 : situation complexe en histoire (7 points), cours d'histoire (3), géographie (10).
+// Les documents sont écrits par KodaExam. À faire relire par un professeur d'histoire-géographie.
 import { choisir as q, expliquer as x } from "./gabarits.js";
 import { accroissement, balance, carte, densites, histo, vivrier } from "./calculs.js";
 
 // contexte, trois consignes, trois questions d'histoire, puis la géographie.
 const sujet = (contexte, consignes, cours, geo) => () => [
-  { titre: "A. Histoire, exercice 1 : situation complexe", contexte: `${contexte}<br>(Textes de Kodaexam)`, questions: consignes },
+  { titre: "A. Histoire, exercice 1 : situation complexe", contexte: `${contexte}<br>(Textes de KodaExam)`, questions: consignes },
   { titre: "A. Histoire, exercice 2 : questions de cours", questions: cours },
   { titre: "B. Géographie", questions: geo },
 ];

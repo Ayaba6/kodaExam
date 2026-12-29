@@ -1,4 +1,4 @@
-// Sujets Kodaexam de français, 1 à 6 : format du BEPC 2026. Textes, phrases et copies écrits par Kodaexam.
+// Sujets KodaExam de français, 1 à 6 : format du BEPC 2026. Textes, phrases et copies écrits par KodaExam.
 // À faire relire par un professeur de français.
 import { choisir, nature, nouveau, ouiNon, partage, prouver, relier, texte, titrer, vraiFaux } from "./gabarits.js";
 

@@ -1,4 +1,4 @@
-/* L'habillage de Kodaexam : indigo, ambre et pagne tissé. Le détail des cours et des examens est dans espace.css. */
+/* L'habillage de KodaExam : indigo, ambre et pagne tissé. Le détail des cours et des examens est dans espace.css. */
 body{margin:0;background:var(--fond);color:var(--ink);font:17px/1.55 var(--texte);-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3{font-family:var(--titre);font-weight:800;line-height:1.12;letter-spacing:-.015em;text-wrap:balance}
 h1{font-size:clamp(30px,4vw,46px);margin:0 0 10px}h2{font-size:clamp(21px,2vw,26px);margin:38px 0 14px}h3{font-weight:700}
@@ -138,3 +138,7 @@ main:has(>.s-large,>.b-page){max-width:1240px}
 .e .e-choix button,.s-apparence button{border:0;background:none}.s-apparence button[aria-pressed=true]{background:var(--btn);color:var(--btnt)}
 .vitrine .v-liens{display:flex;align-items:center}.v .v-actions .v-clair{background:none;border-color:#ffffff80;color:#fff}
 .s-sujet dl{margin:18px 0}.s-sujet dl div{display:grid;grid-template-columns:116px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1.5px solid var(--line)}.s-sujet dd{margin:0;font-weight:700}.s-sujet>button{width:100%;margin-top:10px}
+/* Le nom KodaExam */
+.marque,.v-pied span:has(.nom){position:relative}.logo{width:38px;height:38px}
+.nom{display:inline-block;white-space:nowrap;margin:0!important;font:800 1em/1 var(--titre)!important}.nom b{color:#ffb81f}.nom svg{height:.76em;width:auto;margin:0 .08em -.03em .13em;fill:currentColor}.nom .fil{fill:#ff6a3d}
+.marque{font-size:25px}

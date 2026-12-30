@@ -20,18 +20,19 @@ export function numeroLocal(saisie) {
 // L'élève tape son numéro ; Supabase reçoit une adresse technique où aucun message n'est envoyé.
 export const identifiant = (numero) => `226${numero}@${domaine}`;
 
-const ERREURS_PAIEMENT = {
-  reference_deja_utilisee: 'Cette référence a déjà été envoyée. Vérifie le SMS de ton paiement.',
-  reference_invalide: 'La référence n\'est pas valable. Recopie-la depuis le SMS.',
-  deja_demandee: 'Une de ces matières est déjà débloquée ou en vérification.',
-  trop_de_demandes: 'Trop de demandes aujourd\'hui. Réessaie demain.',
-  deja_traite: 'Ce paiement a déjà été traité.',
+const ERREURS_CODE = {
+  code_inconnu: 'Ce code n\'existe pas. Recopie-le depuis WhatsApp.',
+  code_deja_utilise: 'Ce code a déjà servi. Écris-nous sur WhatsApp.',
+  matiere_deja_ouverte: 'Tu as déjà une de ces matières. Garde ce code et écris-nous sur WhatsApp : on te le change.',
+  trop_d_essais: 'Trop d\'essais. Attends une heure, ou écris-nous sur WhatsApp.',
+  deja_traite: 'Ce code est déjà annulé.',
+  non_connecte: 'Reconnecte-toi, puis réessaie.',
   interdit: 'Tu n\'as pas le droit de faire cela.',
 };
 
 export function erreurLisible(e) {
   const code = e?.code || '';
-  if (ERREURS_PAIEMENT[e?.message]) return ERREURS_PAIEMENT[e.message];
+  if (ERREURS_CODE[e?.message]) return ERREURS_CODE[e.message];
   if (code === 'PGRST202' || code === 'PGRST205') return 'Ce service n\'est pas encore activé. Préviens le responsable de l\'appli.';
   if (code === 'invalid_credentials') return 'Numéro ou code incorrect.';
   if (code === 'user_already_exists' || code === 'email_exists') return 'Ce numéro a déjà un compte. Connecte-toi.';

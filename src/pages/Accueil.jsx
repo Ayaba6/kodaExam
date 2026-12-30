@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { libre, MATIERES, unite } from '../matieres/liste.js';
-import { BENEFICIAIRE, francs, MOYENS, PRIX, WHATSAPP } from '../lib/paiement.js';
+import { francs, PRIX, WHATSAPP } from '../lib/paiement.js';
 import { calme, useApparitions, useNombre } from '../lib/mouvement.js';
 import Perso from '../composants/Perso.jsx';
 import Tissage, { Marque } from '../composants/Tissage.jsx';
@@ -236,7 +236,7 @@ function Questions() {
     <section className="v-cadre v-section v-questions" id="questions">
       <h2>Questions fréquentes</h2>
       <div>
-        <details><summary>Comment payer ?</summary><p>{MOYENS.length ? `Par ${MOYENS.map((m) => m.nom).join(' ou ')}${BENEFICIAIRE ? `, au nom de ${BENEFICIAIRE}` : ''}. ` : 'Par Mobile Money. '}Tu envoies l'argent, tu recopies la référence du SMS dans l'appli, et la matière s'ouvre après vérification.</p></details>
+        <details><summary>Comment payer ?</summary><p>Tu nous écris sur WhatsApp depuis l'appli, et tu fais le dépôt sur le numéro que nous te donnons. Tu reçois un code, tu le tapes, et tes matières s'ouvrent.</p></details>
         <details><summary>Faut-il une connexion ?</summary><p>Il en faut une pour créer ton compte, payer et envoyer tes résultats. Le reste marche sans connexion, une fois l'appli ouverte une première fois sur ton téléphone.</p></details>
         <details><summary>Faut-il une adresse e-mail ?</summary><p>Non. Un numéro de téléphone et un code secret à 6 chiffres suffisent.</p></details>
         <details><summary>Et si je change de téléphone ?</summary><p>Connecte-toi avec le même numéro. Tes matières et tes résultats envoyés sont dans ton compte.</p></details>

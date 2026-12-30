@@ -1,94 +1,53 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { matiere, MATIERES } from '../matieres/liste.js';
-import { BENEFICIAIRE, francs, MOYENS, PRIX, WHATSAPP } from '../lib/paiement.js';
-import { comptesActifs, erreurLisible, numeroLocal } from '../lib/supabase.js';
+import { messageDemande, versWhatsApp } from '../lib/codes.js';
+import { francs, PRIX, WHATSAPP } from '../lib/paiement.js';
 import { useDonnees } from '../lib/Donnees.jsx';
+import ChoixMatieres from '../composants/ChoixMatieres.jsx';
+import SaisirCode, { Ouvertes } from '../composants/SaisirCode.jsx';
 
+// Débloquer : l'élève choisit, demande sur WhatsApp, fait le dépôt, reçoit un code et le tape ici.
 export default function Debloquer() {
-  const { id } = useParams();
-  const m = matiere(id);
-  const { pathname, search } = useLocation();
-  const suite = encodeURIComponent(pathname + search);
+  const { id } = useParams(), m = matiere(id), { eleve, etatMatiere, rafraichir } = useDonnees();
   // ?avec=maths,pc : matières déjà choisies sur la page d'accueil.
   const avec = (useSearchParams()[0].get('avec') ?? '').split(',').filter((x) => matiere(x));
-  const { eleve, etatMatiere, rafraichir } = useDonnees();
-  // L'accès s'ouvre tout seul pendant que l'élève attend sur cette page.
-  const attente = m && etatMatiere(id) === 'attente';
-  useEffect(() => {
-    rafraichir();
-    if (!attente) return undefined;
-    const t = setInterval(() => { if (document.visibilityState === 'visible') rafraichir(); }, 30000);
-    return () => clearInterval(t);
-  }, [attente, rafraichir]);
-
+  const fermees = MATIERES.filter((x) => etatMatiere(x.id) === 'fermee');
+  const [choix, setChoix] = useState(() => [...new Set([id, ...avec])]), [ids, setIds] = useState(null);
+  useEffect(() => { rafraichir(); }, [rafraichir]);
+  if (ids) return <Ouvertes ids={ids} />;
   if (!m) return <><h1>Matière introuvable</h1><Link className="bouton" to="/matieres">Voir les matières</Link></>;
   const retour = <p className="retour"><Link to={`/matiere/${id}`}>{m.nom}</Link></p>;
   if (etatMatiere(id) === 'ouverte') return <>{retour}<h1>{m.nom} est débloquée</h1><p className="intro">Tous les chapitres et les examens blancs sont ouverts.</p><Link className="bouton principal" to={`/matiere/${id}`}>Voir les chapitres</Link></>;
-  if (attente) {
-    const p = eleve.paiements.find((x) => x.statut === 'en_attente' && x.matieres.includes(id));
-    const texte = `Bonjour, je suis ${eleve.prenom}. J'ai payé ${francs(p.montant)} pour KodaExam, référence ${p.reference}.`;
-    return (
-      <>{retour}
-        <h1>Paiement en vérification</h1>
-        <p className="intro">Nous vérifions ton paiement de {francs(p.montant)}, référence {p.reference}. La matière s'ouvrira toute seule.</p>
-        <div className="rang"><button className="principal" onClick={() => rafraichir(true)}>Vérifier maintenant</button>
-          {WHATSAPP && <a className="bouton" href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texte)}`} target="_blank" rel="noreferrer">Demander par WhatsApp</a>}</div>
-      </>
-    );
-  }
-  const refus = eleve?.paiements?.find((x) => x.matieres.includes(id));
+  const pris = fermees.filter((x) => choix.includes(x.id)), total = francs(pris.length * PRIX);
   return (
-    <>{retour}
+    <div className="k-page">{retour}
       <h1>Débloquer {m.nom}</h1>
       <p className="intro">{francs(PRIX)} par matière, à payer une seule fois.</p>
-      {refus?.statut === 'refuse' && <p className="message non">Ton paiement {refus.reference} a été refusé. {refus.motif || 'Vérifie la référence et recommence.'}</p>}
-      {!eleve
-        ? <><p>Il faut un compte pour garder tes matières, même si tu changes de téléphone.</p>
-          <div className="rang"><Link className="bouton principal" to={`/compte?suite=${suite}`}>Créer mon compte</Link><Link className="bouton" to={`/compte?mode=connexion&suite=${suite}`}>J'ai déjà un compte</Link></div></>
-        : comptesActifs && MOYENS.length ? <Formulaire initiales={[...new Set([id, ...avec])]} /> : <p className="message">Le paiement n'est pas encore ouvert. Reviens bientôt.</p>}
-    </>
+      <ol className="k-etapes">
+        <li><h2>Choisis tes matières</h2>
+          <ChoixMatieres liste={fermees} choix={choix} changer={setChoix} />
+          <p className="k-total">Total <strong aria-live="polite">{total}</strong></p>
+        </li>
+        <li><h2>Écris-nous sur WhatsApp</h2>
+          <p>Le message est déjà écrit, tu n'as qu'à l'envoyer. Nous te donnons le numéro pour faire le dépôt.</p>
+          {!WHATSAPP ? <p className="message">Le numéro WhatsApp n'est pas encore en place. Reviens bientôt.</p>
+            : pris.length ? <a className="bouton k-whatsapp" href={versWhatsApp(WHATSAPP, messageDemande({ prenom: eleve?.prenom, noms: pris.map((x) => x.nom), total }))} target="_blank" rel="noreferrer">Demander sur WhatsApp</a>
+              : <p className="message">Choisis au moins une matière.</p>}
+          <p>Ne donne jamais ton code secret Mobile Money, même à nous.</p>
+        </li>
+        <li><h2>Tape le code reçu</h2>
+          <p>Après ton dépôt, nous t'envoyons un code. Il ouvre tes matières tout de suite.</p>
+          <SaisirCode ouvert={setIds} />
+        </li>
+      </ol>
+    </div>
   );
 }
 
-function Formulaire({ initiales }) {
-  const { etatMatiere, declarerPaiement } = useDonnees();
-  const [choix, setChoix] = useState(() => initiales.filter((x) => etatMatiere(x) === 'fermee'));
-  const [moyen, setMoyen] = useState(MOYENS[0].id);
-  const [tel, setTel] = useState('');
-  const [reference, setReference] = useState('');
-  const [message, setMessage] = useState('');
-  const [occupe, setOccupe] = useState(false);
-  const m = MOYENS.find((x) => x.id === moyen), total = francs(choix.length * PRIX);
-  async function envoyer(e) {
-    e.preventDefault();
-    const numero = numeroLocal(tel);
-    if (!choix.length) return setMessage('Choisis au moins une matière.');
-    if (!numero) return setMessage('Le numéro doit avoir 8 chiffres.');
-    if (reference.replace(/\s/g, '').length < 4) return setMessage('Recopie la référence reçue par SMS.');
-    setOccupe(true); setMessage('');
-    try { await declarerPaiement({ matieres: choix, operateur: moyen, numero, reference }); } catch (err) { setMessage(erreurLisible(err)); }
-    setOccupe(false);
-  }
-  return (
-    <form className="formulaire" onSubmit={envoyer}>
-      <fieldset className="choix"><legend>1. Choisis tes matières</legend>
-        {MATIERES.filter((x) => etatMatiere(x.id) === 'fermee').map((x) => (
-          <label key={x.id}><input type="checkbox" checked={choix.includes(x.id)} onChange={() => setChoix(choix.includes(x.id) ? choix.filter((y) => y !== x.id) : [...choix, x.id])} /><span>{x.nom}</span></label>
-        ))}
-      </fieldset>
-      <fieldset className="choix"><legend>2. Envoie {total}</legend>
-        {MOYENS.map((x) => <label key={x.id}><input type="radio" name="moyen" checked={moyen === x.id} onChange={() => setMoyen(x.id)} /><span>{x.nom}</span></label>)}
-        <p className="numero">{m.numero}</p>
-        {BENEFICIAIRE && <p>Au nom de {BENEFICIAIRE}. Vérifie ce nom avant de confirmer.</p>}
-      </fieldset>
-      <fieldset className="choix"><legend>3. Dis-nous que c'est fait</legend>
-        <label className="champ">Numéro qui a payé<input type="tel" value={tel} onChange={(e) => setTel(e.target.value)} /></label>
-        <label className="champ">Référence de la transaction, dans le SMS<input value={reference} maxLength="40" autoComplete="off" autoCapitalize="characters" onChange={(e) => setReference(e.target.value)} /></label>
-        <p>Ne donne jamais ton code secret Mobile Money.</p>
-      </fieldset>
-      <button className="principal" disabled={occupe}>{occupe ? 'Un instant…' : `J'ai payé ${total}`}</button>
-      <p className="message non" role="status">{message}</p>
-    </form>
-  );
+// La page du lien envoyé avec le code : /code#ABCD-EFGH.
+export function Code() {
+  const depart = useLocation().hash.slice(1), [ids, setIds] = useState(null);
+  if (ids) return <Ouvertes ids={ids} />;
+  return <div className="k-page"><h1>Ouvrir mes matières</h1><p className="intro">Tape le code reçu sur WhatsApp après ton dépôt.</p><SaisirCode key={depart} depart={depart} ouvert={setIds} /><p><Link to="/matieres">Je n'ai pas encore de code</Link></p></div>;
 }

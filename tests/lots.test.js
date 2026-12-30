@@ -17,7 +17,7 @@ const poids = (l) => [...l].reduce((t, f) => t + readFileSync(f).length, 0);
 
 test('aucun écran ne charge le contenu d\'une matière sans attendre son lot', () => {
   const contenu = /[\\/](cours|chapitres\d*|annales\d*|kodaexam\w*|textes|idees|paroles(Maths|Examens)?|sujets|trimestre\d|lot)\.js$/;
-  for (const page of ['main', 'pages/Chapitre', 'pages/Examen', 'pages/Erreurs', 'pages/Professeur', 'pages/Programme', 'pages/Entrainement']) {
+  for (const page of ['main', 'pages/Chapitre', 'pages/Examen', 'pages/Erreurs', 'pages/Professeur', 'pages/Programme', 'pages/Entrainement', 'pages/Tour', 'pages/Defi']) {
     const l = [...avec(join('src', `${page}.jsx`))].filter((f) => contenu.test(f) && !/maths[\\/]paroles\.js$|lib[\\/]lot\.js$/.test(f));
     assert.deepEqual(l, [], page);
   }

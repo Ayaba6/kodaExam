@@ -6,7 +6,7 @@ import Matiere from './pages/Matiere.jsx';
 import Bilan from './pages/Bilan.jsx';
 import Compte from './pages/Compte.jsx';
 import Parent from './pages/Parent.jsx';
-import Debloquer from './pages/Debloquer.jsx';
+import Debloquer, { Code } from './pages/Debloquer.jsx';
 import { useDonnees } from './lib/Donnees.jsx';
 import { pageAffichee } from './lib/ouverture.js';
 import { comptesActifs } from './lib/supabase.js';
@@ -15,11 +15,14 @@ import Tissage, { Marque } from './composants/Tissage.jsx';
 import Secours from './composants/Secours.jsx';
 import './espace.css';
 import './tissu.css';
+import './tour.css';
+import './codes.css';
 
 // Ces écrans chargent le contenu des cours, ou ne servent qu'à l'équipe.
 const Chapitre = lazy(() => import('./pages/Chapitre.jsx'));
 const Examen = lazy(() => import('./pages/Examen.jsx'));
 const Programme = lazy(() => import('./pages/Programme.jsx'));
+const Tour = lazy(() => import('./pages/Tour.jsx'));
 const Entrainement = lazy(() => import('./pages/Entrainement.jsx'));
 const Defi = lazy(() => import('./pages/Defi.jsx'));
 const Erreurs = lazy(() => import('./pages/Erreurs.jsx'));
@@ -34,7 +37,7 @@ export default function App() {
   const [retenu, setRetenu] = useState(false);
   const vitrine = pathname === '/' && !eleve;
   const entree = pathname === '/compte' && comptesActifs && (!eleve || retenu);
-  const dansMatieres = /^\/(matiere|chapitre|debloquer|entrainement|defi|saut)/.test(pathname), dansRevision = /^\/(programme|erreurs)/.test(pathname), dansExamens = /^\/matiere\/[^/]+\/examen/.test(pathname);
+  const dansMatieres = /^\/(matiere|chapitre|debloquer|entrainement|defi|saut|tour)/.test(pathname), dansRevision = /^\/(programme|erreurs)/.test(pathname), dansExamens = /^\/matiere\/[^/]+\/examen/.test(pathname);
   return (
     <>
       <header className={vitrine || entree ? 'vitrine' : ''}>
@@ -51,7 +54,7 @@ export default function App() {
           <NavLink to="/matieres" className={({ isActive }) => `n-accueil ${isActive || (dansMatieres && !dansExamens) ? 'active' : ''}`}><Icone nom="maison" />Accueil</NavLink>
           <NavLink to="/bilan"><Icone nom="bilan" />Bilan</NavLink>
           <NavLink to="/compte"><Icone nom="compte" />Compte</NavLink>
-          {eleve?.role === 'admin' && <NavLink to="/admin"><Icone nom="paiement" />Paiements</NavLink>}
+          {eleve?.role === 'admin' && <NavLink to="/admin"><Icone nom="paiement" />Codes</NavLink>}
         </nav>}
         {!vitrine && !entree && <span className="h-tissu"><Tissage echelle={0.7} /></span>}
       </header>
@@ -64,12 +67,14 @@ export default function App() {
             <Route path="/matiere/:id/examen" element={<Examen />} />
             <Route path="/matiere/:id/examen/:sujet" element={<Examen />} />
             <Route path="/chapitre/:id" element={<Chapitre />} />
+            <Route path="/tour" element={<Tour />} />
             <Route path="/programme" element={<Programme />} />
             <Route path="/entrainement/:id" element={<Entrainement />} />
             <Route path="/defi/:id/:n" element={<Defi key={pathname} />} />
             <Route path="/saut/:id/:n" element={<Defi key={pathname} saut />} />
             <Route path="/erreurs" element={<Erreurs />} />
             <Route path="/debloquer/:id" element={<Debloquer />} />
+            <Route path="/code" element={<Code />} />
             <Route path="/bilan" element={<Bilan />} />
             <Route path="/compte" element={<Compte retenu={retenu} retenir={setRetenu} />} />
             <Route path="/parent" element={<Parent />} />

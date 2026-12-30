@@ -184,25 +184,29 @@ export function Donnees({ children }) {
     changerEleve({ ...eleve, code_parent: data });
   }
 
-  // Relu au plus toutes les 5 minutes, sauf demande de l'élève ou paiement en vérification.
+  // Relu au plus toutes les 5 minutes, sauf demande.
   const rafraichir = useCallback(async (tout_de_suite = false) => {
     if (!comptesActifs || !courant.current) return;
-    const attente = lire(CLE, null)?.paiements?.some((p) => p.statut === 'en_attente');
-    if (tout_de_suite || attente || Date.now() - lu.current.profil > 5 * MINUTE) await charger(courant.current);
+    if (tout_de_suite || Date.now() - lu.current.profil > 5 * MINUTE) await charger(courant.current);
   }, [charger]);
-  async function declarerPaiement({ matieres, operateur, numero, reference }) {
-    const { error } = await (await client()).rpc('declarer_paiement', { p_matieres: matieres, p_operateur: operateur, p_numero: numero, p_reference: reference });
+  // Le code donné après le dépôt. Rend les matières qu'il ouvre.
+  async function utiliserCode(code) {
+    const { data, error } = await (await client()).rpc('utiliser_code', { p_code: code });
     if (error) throw error;
-    await rafraichir(true);
+    if (!data?.matieres) throw new Error(data?.erreur);
+    // Le code est déjà pris en compte : les matières s'ouvrent même si le réseau coupe juste après.
+    const e = lire(CLE, null);
+    if (e && e.id === courant.current) changerEleve({ ...e, paiements: [{ id: `code-${code}`, matieres: data.matieres, montant: 0, statut: 'valide', motif: '', reference: code, cree_le: new Date().toISOString() }, ...(e.paiements ?? [])] });
+    rafraichir(true).catch(() => {});
+    return data.matieres;
   }
-  // « ouverte », « attente » ou « fermee »
+  // « ouverte » ou « fermee »
   const etatMatiere = (m) => {
     if (ESSAI) return 'ouverte';
     if (['professeur', 'admin'].includes(eleve?.role)) return 'ouverte';
-    const l = (eleve?.paiements ?? []).filter((p) => p.matieres.includes(m));
-    return l.some((p) => p.statut === 'valide') ? 'ouverte' : l.some((p) => p.statut === 'en_attente') ? 'attente' : 'fermee';
+    return eleve?.paiements?.some((p) => p.statut === 'valide' && p.matieres.includes(m)) ? 'ouverte' : 'fermee';
   };
   const chapitreOuvert = (c) => gratuit(c) || etatMatiere(matiereDe(c)?.id) === 'ouverte';
 
-  return <Contexte.Provider value={{ eleve, journal, cahier, memo, marquer, etatMatiere, chapitreOuvert, declarerPaiement, rafraichir, ajouter, inscrire, connecter, deconnecter, supprimerCompte, renouvelerCode }}>{children}</Contexte.Provider>;
+  return <Contexte.Provider value={{ eleve, journal, cahier, memo, marquer, etatMatiere, chapitreOuvert, utiliserCode, rafraichir, ajouter, inscrire, connecter, deconnecter, supprimerCompte, renouvelerCode }}>{children}</Contexte.Provider>;
 }

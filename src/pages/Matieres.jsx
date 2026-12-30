@@ -9,15 +9,18 @@ import { Taches, useJour } from '../composants/Jour.jsx';
 import Tissage, { Scene } from '../composants/Tissage.jsx';
 import Icone from '../composants/Icone.jsx';
 import { ESSAI, useDonnees } from '../lib/Donnees.jsx';
+import { LIEUX, lieuDe, voyage } from '../lib/voyage.js';
+import CarteFaso from '../composants/CarteFaso.jsx';
 
 const s = (n) => (n > 1 ? 's' : '');
 const enDate = (jour, options) => new Date(jour).toLocaleDateString('fr-FR', options);
 
 // L'accueil de l'élève. Dans l'ordre : quoi faire maintenant, la suite du jour, les matières, puis où il en est.
 export default function Matieres() {
-  const { eleve, journal, cahier, etatMatiere, chapitreOuvert, rafraichir } = useDonnees();
+  const { eleve, journal, memo, cahier, etatMatiere, chapitreOuvert, rafraichir } = useDonnees();
   const retour = useLocation().state?.ouverture, { reglages, plan } = usePlan();
   const restants = joursAvant(reglages?.date), aPlan = restants !== null && restants >= 0;
+  const tour = useMemo(() => voyage(journal, memo), [journal, memo]);
   useEffect(() => { rafraichir(); }, [rafraichir]);
   return (
     <div className="s-large">
@@ -30,11 +33,12 @@ export default function Matieres() {
           <Aujourdhui key={eleve?.id} plan={plan} aPlan={aPlan} debut={!journal.length} />
           <h2>Tes matières</h2>
           {ESSAI ? <p className="db-note">Période d'essai : toutes les matières sont ouvertes.</p>
-            : !MATIERES.every((m) => etatMatiere(m.id) === 'ouverte') && <p className="db-note">Un chapitre de chaque matière est gratuit. Le reste s'ouvre à {francs(PRIX)} par matière.</p>}
-          <Etagere journal={journal} etatMatiere={etatMatiere} entree={!retour} />
+            : !MATIERES.every((m) => etatMatiere(m.id) === 'ouverte') && <p className="db-note">Un chapitre de chaque matière est gratuit. Le reste s'ouvre à {francs(PRIX)} par matière. <Link to="/code">J'ai un code</Link></p>}
+          <Etagere chemins={tour.chemins} etatMatiere={etatMatiere} entree={!retour} />
         </div>
         <div className="db-cote">
           {aPlan ? plan && <Avenir plan={plan} /> : journal.length > 0 && <Invitation />}
+          <Link className="db-tour" to="/tour"><CarteFaso cartes={tour.cartes} /><span><strong>Mon Tour du Faso</strong>{tour.gagnees ? `${tour.gagnees} carte${s(tour.gagnees)} postale${s(tour.gagnees)} sur ${tour.cartes.length}` : 'Gagne un défi, reçois une carte postale'}</span><Icone nom="avant" /></Link>
           <Semaine journal={journal} />
           <Cahier cahier={cahier} ouvert={chapitreOuvert} />
         </div>
@@ -135,20 +139,19 @@ function Cahier({ cahier, ouvert }) {
   );
 }
 
-function Etagere({ journal, etatMatiere, entree }) {
+function Etagere({ chemins, etatMatiere, entree }) {
   const ouvrir = useOuvrir();
-  const faits = useMemo(() => new Set(journal.map((r) => r.chapitre)), [journal]);
   return (
     <ul className={`s-etagere ${entree ? 's-entree' : ''}`}>
       {MATIERES.map((m, i) => {
-        const n = m.chapitres.filter((c) => faits.has(c.id)).length, etat = etatMatiere(m.id);
+        const p = chemins[m.id], n = p.finis, etat = etatMatiere(m.id);
         return (
           <li key={m.id} style={{ '--i': i }}>
             <Link className="s-cahier" data-cahier={m.id} style={{ '--c': m.couleur }} to={`/matiere/${m.id}`} onClick={ouvrir(`/matiere/${m.id}`, m.id)}>
               <Tissage theme={m.id} echelle={0.8} />
               <strong>{m.nom}</strong>
-              <span>{etat === 'attente' ? 'Paiement en vérification' : etat === 'fermee' ? '1 chapitre gratuit' : n ? `${n} sur ${m.chapitres.length} ${unite(m)}s` : `${m.chapitres.length} ${unite(m)}s`}<Icone nom="avant" /></span>
-              <i className="s-jauge"><b style={{ width: `${(100 * n) / m.chapitres.length}%` }} /></i>
+              <span>{etat === 'fermee' ? '1 chapitre gratuit' : n ? `${n} étape${s(n)} sur ${p.pas.length}, à ${LIEUX[p.ici ? lieuDe(m, p.ici.partie) : 'ouaga'][0]}` : `${m.chapitres.length} ${unite(m)}s`}<Icone nom="avant" /></span>
+              <i className="s-jauge"><b style={{ width: `${(100 * n) / p.pas.length}%` }} /></i>
             </Link>
           </li>
         );

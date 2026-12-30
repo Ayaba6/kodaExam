@@ -18,7 +18,7 @@ Ouvrir http://localhost:5180. Sans Supabase, l'appli marche en mode invité : pa
 ## Brancher Supabase
 
 1. Créer un projet sur supabase.com.
-2. SQL Editor : coller tout le fichier `supabase/migrations/0001_initial.sql`, puis Run. Faire pareil avec `0002_matieres_paiements.sql`. Chaque fichier ne se lance qu'une fois.
+2. SQL Editor : coller tout le fichier `supabase/migrations/0001_initial.sql`, puis Run. Faire pareil avec `0002_matieres_paiements.sql`, puis `0003_codes.sql`. Chaque fichier ne se lance qu'une fois.
 3. Authentication > Sign In / Providers > Email : **désactiver « Confirm email »**. Les élèves n'ont pas besoin d'adresse e-mail.
 4. Copier `.env.example` sous le nom `.env` et le remplir. Utiliser la clé publique (anon ou publishable), jamais la clé `service_role` ou secrète.
 5. Relancer `npm run dev`.
@@ -27,13 +27,16 @@ Ouvrir http://localhost:5180. Sans Supabase, l'appli marche en mode invité : pa
 
 ## Recevoir les paiements
 
-Dans `.env`, remplir `VITE_PAIEMENT_ORANGE` ou `VITE_PAIEMENT_MOOV` (ou les deux), `VITE_PAIEMENT_NOM` et `VITE_WHATSAPP`. Sans numéro, l'appli affiche que le paiement n'est pas encore ouvert.
+Dans `.env` et sur Vercel (Settings > Environment Variables), remplir `VITE_WHATSAPP`, puis mettre `VITE_ESSAI=non` pour fermer les matières. Tant que `VITE_ESSAI` est vide, tout reste ouvert.
 
-1. L'élève envoie l'argent, puis tape dans l'appli la référence reçue par SMS.
-2. Une personne avec le rôle `admin` ouvre le menu **Paiements**, retrouve la référence et le montant dans l'historique Mobile Money, puis valide ou refuse.
-3. La matière s'ouvre chez l'élève.
+1. L'élève choisit ses matières dans l'appli et envoie le message WhatsApp déjà écrit.
+2. Vous lui donnez le numéro, il fait le dépôt.
+3. Une personne avec le rôle `admin` ouvre le menu **Codes**, choisit les matières payées, crée le code et l'envoie par WhatsApp.
+4. L'élève touche le lien ou tape le code : ses matières s'ouvrent. Un code marche une seule fois.
 
-Pour changer le prix : `src/lib/paiement.js` (affichage) **et** la table `matieres` (montant enregistré) :
+Annuler un code déjà utilisé referme les matières chez l'élève.
+
+Pour changer le prix : `src/lib/paiement.js` (affichage) **et** la table `matieres` (montant proposé) :
 
 ```sql
 update public.matieres set prix = 2500;
@@ -50,7 +53,7 @@ update public.profils set role = 'professeur'
 where id = (select id from auth.users where email like '22670000000@%');
 ```
 
-Rôles : `eleve`, `professeur` (lit tout et écrit des remarques sur les corrigés), `admin` (voit tout et valide les paiements). Les remarques se lisent dans la table `remarques`.
+Rôles : `eleve`, `professeur` (lit tout et écrit des remarques sur les corrigés), `admin` (voit tout et crée les codes). Les remarques se lisent dans la table `remarques`.
 
 ## Code secret oublié
 

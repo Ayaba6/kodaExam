@@ -1,0 +1,52 @@
+/* Mon Tour du Faso : les lieux, les cartes postales et Awa sur son vélo. */
+.v-paysage{display:block;width:100%;height:100%}
+.v-velo{display:block;overflow:visible}.v-roue{fill:none;stroke:#1d1147;stroke-width:4}.v-awa{--r:light-dark(#1d1147,#cfc3f5)}:is(.v-awa,.v-une-tour) .v-roue{stroke:var(--r,#cfc3f5)}
+.v-awa{position:absolute;z-index:1;width:104px;height:129px;margin:-127px 0 0 -52px;transform-origin:50% 100%;pointer-events:none}
+/* Le lieu au-dessus d'une partie */
+.c-partie .c-lieu{position:relative;flex:none;width:216px;align-self:stretch;min-height:108px;margin:-12px 0}.c-lieu .v-paysage{position:absolute;inset:0}
+.c-lieu b{position:absolute;left:10px;bottom:10px;padding:3px 10px;border-radius:8px;background:#fff;color:#1b0f3b;font:700 15px/1.35 var(--titre)}
+.c-loin .v-paysage{filter:grayscale(1);opacity:.5}
+.c-bout .v-paysage{flex:none;width:150px;height:92px;border-radius:14px}
+/* La carte postale */
+.v-postale{padding:10px 10px 16px;border-radius:14px;background:#fffaf0;color:#1b0f3b}.v-postale>div{position:relative;aspect-ratio:2;border-radius:8px;overflow:hidden}
+.v-postale h3{margin:12px 6px 4px;font-size:23px;line-height:1.1}.v-postale h3 span{display:block;margin-top:3px;font:600 16px/1.3 var(--texte);letter-spacing:0;color:#8a3410}.v-postale p{margin:0 6px;font-size:16px;line-height:1.45}
+.v-tampon{position:absolute;right:calc(6px + var(--i)*42px);top:6px;width:62px;rotate:calc(-9deg + var(--i)*7deg)}.v-tampon path{fill:#fffaf0}.v-tampon .v-bord{fill:none;stroke:var(--c);stroke-width:2.5}.v-tampon text{font:800 10.500px var(--titre);fill:var(--c)}
+.v-vide>div .v-paysage,.v-album button:not(.v-gagne) .v-paysage{filter:grayscale(1);opacity:.42}.v-vide>div>.icone,.v-album span>.icone{position:absolute;inset:0;margin:auto;width:44px;height:44px;padding:9px;border-radius:13px;background:#1b0f3b;color:#fff;stroke-width:2.4}
+.v-vide ul{list-style:none;margin:10px 6px 0;padding:0;display:grid;gap:8px}.v-vide li a{display:grid;grid-template-columns:minmax(0,1fr) 22px;align-items:center;min-height:52px;padding:8px 14px;border-radius:12px;background:var(--c);color:#fff;text-decoration:none;line-height:1.3}.v-vide li small{font-size:15px;grid-row:2}.v-vide li .icone{grid-area:1/2/3/3;width:22px;height:22px}
+.c-fiche .v-postale{margin-bottom:14px}.c-fiche .v-postale p{font-size:16px;margin:0 6px}
+/* La page du Tour */
+main:has(>.v-tour){max-width:1240px}
+.v-une-tour{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 34%;border-radius:28px;overflow:hidden;background:var(--cover);color:#fff}.v-une-tour>div{padding:clamp(22px,4vw,44px)}.v-une-tour h1{margin:0 0 8px}.v-une-tour p{margin:0;max-width:34em}
+.v-une-tour .v-velo{position:absolute;right:calc(17% - 95px);bottom:10px;width:190px;height:calc(100% - 22px)}.v-une-tour::after{content:"";position:absolute;right:calc(17% - 105px);bottom:-60px;width:210px;aspect-ratio:1;border-radius:50%;background:#ffb81f}.v-une-tour .v-velo{z-index:1;--r:#1d1147}
+.v-une-tour .v-compte{margin-top:16px;font-size:18px;font-weight:600}.v-compte strong{font:800 46px/1 var(--titre);color:#ffb81f}
+.v-voir{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);gap:clamp(20px,4vw,52px);align-items:center;margin-top:26px}
+.v-carte{display:block;width:100%;overflow:visible}.v-pays{fill:light-dark(#efe5cf,#33265f);stroke:light-dark(#c9b07a,#5a4a92);stroke-width:2.5;stroke-linejoin:round}
+.v-route{fill:none;stroke:light-dark(#a8925c,#8b7cc4);stroke-width:2;stroke-dasharray:1 6;stroke-linecap:round}
+.v-lieu path{fill:light-dark(#fff,#1c1242);stroke:light-dark(#8d7640,#a89dcc);stroke-width:2.5;stroke-linejoin:round;transition:scale .2s}.v-lieu.v-gagne path{fill:#ffb81f;stroke:#1d1147}.v-lieu[role]{cursor:pointer;outline:none}.v-choisi path,.v-lieu:focus-visible path{scale:1.55;stroke:#e2401c;stroke-width:3}
+.v-album{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:14px}
+.v-album button{display:grid;justify-items:start;align-content:start;gap:2px;width:100%;min-height:0;padding:8px 8px 12px;text-align:left;border-radius:14px}.v-album span{position:relative;width:100%;aspect-ratio:2;border-radius:8px;overflow:hidden;margin-bottom:6px}.v-album strong{padding:0 4px;line-height:1.2}.v-album small{padding:0 4px;font:400 15px/1.3 var(--texte)}.v-album [aria-pressed=true]{border-color:#e2401c}
+/* L'accueil */
+.db-tour{display:grid;grid-template-columns:116px minmax(0,1fr) 22px;gap:14px;align-items:center;margin-top:0;padding:14px 16px;border-radius:20px;background:var(--jaune);color:var(--ink);text-decoration:none;line-height:1.35;align-self:start}.db-tour .icone{width:22px;height:22px}.db-tour strong{display:block;font:800 19px/1.2 var(--titre)}.db-tour .v-carte{--t:1}
+/* Le défi */
+.c-bilan{position:relative}.c-bilan .v-postale{align-self:center;margin:26px 0 26px 26px;rotate:-2deg}.c-bilan .v-postale p{margin:0 6px}.c-bilan.c-carte{grid-template-columns:minmax(0,46%) minmax(0,1fr)}
+.v-pluie{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}.c-bilan>.v-pluie{padding:0}.v-pluie i{position:absolute;top:-30px;width:var(--n);height:var(--n);border-radius:3px;opacity:0}
+.c-prix{display:flex;align-items:center;gap:16px;margin-bottom:18px}.c-prix .v-paysage{flex:none;width:150px;height:84px;border-radius:12px}.c-prix p{margin:0}
+@media(max-width:700px){
+  .c-partie:has(.c-lieu){flex-wrap:wrap;gap:4px 12px;padding:0 16px 14px}.c-partie .c-lieu{flex:0 0 calc(100% + 32px);margin:0 -16px 10px;height:132px;min-height:0}
+  .v-voir{grid-template-columns:minmax(0,1fr);gap:16px}.v-album{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .v-une-tour{grid-template-columns:minmax(0,1fr) 30%}.v-une-tour>div{padding:20px 0 20px 18px}.v-une-tour .v-velo{width:124px;right:-2px}.v-une-tour::after{width:150px;right:-16px}
+  .c-bilan.c-carte{grid-template-columns:minmax(0,1fr)}.c-bilan .v-postale{margin:20px 18px 0;rotate:-1.500deg}
+  .c-bout{padding:16px}.c-bout .v-paysage{width:104px;height:80px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .v-roule .v-roue{animation:v-tourne .55s linear infinite}.v-une-tour .v-roue{animation:v-tourne 1.600s linear 3}.v-roule .v-tete{animation:v-hoche .28s ease-in-out infinite alternate}
+  .v-neuve{animation:v-arrive .8s cubic-bezier(.2,1.2,.4,1) backwards}.v-neuve .v-tampon{animation:v-tamponne .35s .85s cubic-bezier(.3,0,.3,1.4) backwards}
+  .v-pluie i{animation:v-tombe var(--t) var(--d) cubic-bezier(.3,.1,.7,1) both}
+}
+@keyframes v-tourne{to{rotate:360deg}}@keyframes v-hoche{to{translate:0 2px}}
+@keyframes v-arrive{from{transform:perspective(900px) rotateY(-80deg) translateY(30px);opacity:0}}
+@keyframes v-tamponne{from{scale:2.6;opacity:0}}
+@keyframes v-tombe{0%{opacity:1;transform:translateY(0) rotate(45deg)}85%{opacity:1}100%{opacity:0;transform:translateY(640px) rotate(400deg)}}
+.c-fil ol{display:flow-root}
+.db-tour .v-route{display:none}.db-tour .v-lieu path{stroke-width:5}.db-tour .v-pays{stroke-width:5}
+@media(min-width:1181px){.db-tour{grid-template-columns:78px minmax(0,1fr) 20px;gap:10px;padding:14px 12px}}

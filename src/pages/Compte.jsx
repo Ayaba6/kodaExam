@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import { matiere } from '../matieres/liste.js';
 import { francs, STATUTS } from '../lib/paiement.js';
+import { ecrireCode } from '../lib/codes.js';
 import Entree from './Entree.jsx';
 import Apparence from '../composants/Apparence.jsx';
 import { comptesActifs, erreurLisible } from '../lib/supabase.js';
@@ -29,10 +30,11 @@ function Profil() {
         <button onClick={deconnecter}>Me déconnecter</button>
       </div>
       <Apparence />
-      <h2>Mes paiements</h2>
+      <h2>Mes matières débloquées</h2>
+      <p><Link to="/code">J'ai reçu un code</Link></p>
       {eleve.paiements?.length ? eleve.paiements.map((p) => (
-        <p key={p.id}><strong>{p.matieres.map((x) => matiere(x)?.nom ?? x).join(', ')}</strong><br />{francs(p.montant)}, référence {p.reference}. {STATUTS[p.statut]}{p.motif && ` : ${p.motif}`}</p>
-      )) : <p>Aucun paiement pour le moment. <Link to="/matieres">Voir les matières</Link></p>}
+        <p key={p.id}><strong>{p.matieres.map((x) => matiere(x)?.nom ?? x).join(', ')}</strong><br />{p.montant > 0 && `${francs(p.montant)}, `}code {ecrireCode(p.reference)}. {STATUTS[p.statut]}{p.motif && ` : ${p.motif}`}</p>
+      )) : <p>Aucune pour le moment. <Link to="/matieres">Voir les matières</Link></p>}
       <h2>Supprimer le compte</h2>
       <p>Ton compte, tes résultats et tes matières débloquées seront effacés pour toujours. Nous gardons seulement la trace des paiements.</p>
       <button onClick={async () => { if (!sur) return setSur(true); try { await supprimerCompte(); } catch (e) { setMessage(erreurLisible(e)); } }}>{sur ? 'Oui, tout effacer' : 'Supprimer mon compte'}</button>

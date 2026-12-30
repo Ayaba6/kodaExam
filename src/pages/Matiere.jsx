@@ -9,7 +9,9 @@ import { DEFI, JUSTES, parcours, versPas } from '../lib/parcours.js';
 import Chemin, { Fiche, rendreLaMain, useAmener } from '../composants/Chemin.jsx';
 import Etoiles, { etoiles } from '../composants/Etoiles.jsx';
 import Icone from '../composants/Icone.jsx';
-import Tissage, { Couverture } from '../composants/Tissage.jsx';
+import { Couverture } from '../composants/Tissage.jsx';
+import { CartePostale, Paysage } from '../composants/Lieu.jsx';
+import { ARRIVEE, LIEUX, lieuDe } from '../lib/voyage.js';
 import { useDonnees } from '../lib/Donnees.jsx';
 
 const s = (n) => (n > 1 ? 's' : '');
@@ -36,7 +38,7 @@ export default function Matiere() {
         <p>{p.finis ? `${p.finis} étape${s(p.finis)} finie${s(p.finis)} sur ${p.pas.length}` : `${m.chapitres.length} ${unite(m)}s et ${p.parties.length} défis`}</p>
         <i className="s-jauge"><b style={{ width: `${(100 * p.finis) / p.pas.length}%` }} /></i>
         {etat === 'ouverte' ? <Link className="bouton s-jaune" to={va.to} state={va.state}>{!suivant ? 'Passer aux examens' : `${p.finis ? 'Continuer' : 'Commencer'} : ${suivant.type === 'defi' ? `défi ${p.parties[suivant.partie].t}` : suivant.t}`}</Link>
-          : <Link className="bouton s-jaune" to={`/debloquer/${m.id}`}>{etat === 'attente' ? 'Suivre mon paiement' : `Tout débloquer pour ${francs(PRIX)}`}</Link>}
+          : <Link className="bouton s-jaune" to={`/debloquer/${m.id}`}>Tout débloquer pour {francs(PRIX)}</Link>}
       </Couverture>
       <div className="c-page">
         <div className="c-cote">
@@ -45,24 +47,25 @@ export default function Matiere() {
         </div>
         <div className="c-chemin">
           {p.parties.map((x) => <Partie key={x.premiere} m={m} x={x} ici={ici} gagne={state?.gagne} suivant={suivant} choisi={montre?.id} choisir={setChoisi} score={score} saut={etat === 'ouverte' && !x.ouverte} />)}
-          <Link className="c-bout" to={`/matiere/${m.id}/examen`}><Icone nom="coupe" /><span><strong>Au bout du chemin : le BEPC</strong>{p.finis === p.pas.length ? 'Tout est fini. Enchaîne les examens blancs.' : 'Quand tout est fini, enchaîne les examens blancs.'}</span></Link>
+          <Link className="c-bout" to={`/matiere/${m.id}/examen`}><Paysage id={ARRIVEE} /><span><strong>Arrivée à Ouagadougou : le BEPC</strong>{p.finis === p.pas.length ? 'Tout est fini. Enchaîne les examens blancs.' : 'Quand tout est fini, enchaîne les examens blancs.'}</span></Link>
         </div>
       </div>
     </div>
   );
 }
 
+// Une partie se passe dans un lieu du Burkina. Son défi donne la carte postale du lieu.
 function Partie({ m, x, ici, gagne, suivant, choisi, choisir, score, saut }) {
-  const pas = [...x.lecons, x.defi], faits = pas.filter((y) => y.fini).length;
+  const lieu = lieuDe(m, x.n), nom = LIEUX[lieu][0], pas = [...x.lecons, x.defi], faits = pas.filter((y) => y.fini).length;
   const dessine = pas.map((y) => {
     const defi = y.type === 'defi', cours = y.fini || y.cours;
     return { id: y.id, etat: y.etat, grand: defi, nom: defi ? `Défi : ${x.t}` : y.t, tour: [cours ? 1 : 0, y.fini ? 1 : (y.bons ?? 0) / JUSTES], icone: defi ? 'coupe' : y.etat === 'fini' ? 'coche' : y.etat === 'ferme' ? 'cadenas' : y.cours ? 'ensemble' : 'lecture',
-      dessous: y.etat === 'ici' ? <small>{defi ? 'C\'est le moment' : y.cours ? `Exercices, ${y.bons} sur ${JUSTES}` : 'Commence ici'}</small> : !defi && y.touchee && <Etoiles n={score(y.id)} /> };
+      dessous: y.etat === 'ici' ? <small>{defi ? 'Gagne la carte postale' : y.cours ? `Exercices, ${y.bons} sur ${JUSTES}` : 'Commence ici'}</small> : defi ? (y.fini ? 'Carte postale gagnée' : 'Une carte postale à gagner') : y.touchee && <Etoiles n={score(y.id)} /> };
   });
   return (
     <section className={x.ouverte ? '' : 'c-loin'}>
       <div className="c-partie">
-        <Tissage theme={m.id} echelle={0.7} />
+        <div className="c-lieu"><Paysage id={lieu} /><b>{nom}</b></div>
         <div><p>{x.periode ? `${x.periode}, chapitre ${x.n + 1}` : `Partie ${x.n + 1}`}</p><h2>{x.t}</h2></div>
         {saut ? <Link to={`/saut/${m.id}/${x.n + 1}`}>J'en suis déjà là</Link> : <span>{x.finie ? <Icone nom="coche" /> : `${faits} sur ${pas.length}`}<span className="cache"> étapes finies</span></span>}
       </div>
@@ -79,9 +82,9 @@ function Etape({ m, x, p, etat, payant, choisie, score, fermer }) {
     <Fiche choisie={choisie} fermer={fermer}>
       <p>{partie.t}</p>
       <h2>{x.type === 'defi' ? 'Défi' : x.t}</h2>
-      {payant ? <><p>{etat === 'attente' ? 'Ton paiement est en vérification.' : 'Cette étape fait partie de la matière complète.'}</p><Link className="bouton s-jaune" to={`/debloquer/${m.id}`}>{etat === 'attente' ? 'Suivre mon paiement' : 'Débloquer la matière'}</Link></>
+      {payant ? <><p>Cette étape fait partie de la matière complète.</p><Link className="bouton s-jaune" to={`/debloquer/${m.id}`}>Débloquer la matière</Link></>
         : ferme ? <><p>Finis d'abord : <b>{p.ici.type === 'defi' ? `le défi ${p.parties[p.ici.partie].t}` : p.ici.t}</b>.</p><Link className="bouton s-jaune" {...versPas(m, p.ici)}>Y aller</Link>{!partie.ouverte && <Link className="c-lien" to={`/saut/${m.id}/${partie.n + 1}`}>J'en suis déjà là : passer le test</Link>}</>
-          : x.type === 'defi' ? <><p>{DEFI.questions} questions sur toute la partie. {DEFI.justes} justes, et la suite s'ouvre.</p><Link className="bouton s-jaune" {...va}>{x.fini ? 'Refaire le défi' : 'Relever le défi'}</Link></>
+          : x.type === 'defi' ? <>{x.fini && <CartePostale id={lieuDe(m, x.partie)} matieres={[m]} />}<p>{x.fini ? '' : `La carte postale à gagner : ${LIEUX[lieuDe(m, x.partie)][0]}. `}{DEFI.questions} questions sur toute la partie. {DEFI.justes} justes, et la suite s'ouvre.</p><Link className="bouton s-jaune" {...va}>{x.fini ? 'Refaire le défi' : 'Relever le défi'}</Link></>
             : <>
               <ol>
                 <li className={x.cours || x.fini ? 'fait' : ''}><i aria-hidden="true">{x.cours || x.fini ? <Icone nom="coche" /> : 1}</i><span>Le cours</span>{(x.cours || x.fini) && <Link {...cours}>Revoir</Link>}</li>

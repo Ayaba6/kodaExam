@@ -18,7 +18,7 @@ Ouvrir http://localhost:5180. Sans Supabase, l'appli marche en mode invité : pa
 ## Brancher Supabase
 
 1. Créer un projet sur supabase.com.
-2. SQL Editor : coller tout le fichier `supabase/migrations/0001_initial.sql`, puis Run. Faire pareil avec `0002_matieres_paiements.sql`, puis `0003_codes.sql`. Chaque fichier ne se lance qu'une fois.
+2. SQL Editor : coller tout le fichier `supabase/migrations/0001_initial.sql`, puis Run. Faire pareil avec `0002_matieres_paiements.sql`, puis `0003_codes.sql` et `0004_invitations.sql`. Chaque fichier ne se lance qu'une fois.
 3. Authentication > Sign In / Providers > Email : **désactiver « Confirm email »**. Les élèves n'ont pas besoin d'adresse e-mail.
 4. Copier `.env.example` sous le nom `.env` et le remplir. Utiliser la clé publique (anon ou publishable), jamais la clé `service_role` ou secrète.
 5. Relancer `npm run dev`.
@@ -35,6 +35,8 @@ Dans `.env` et sur Vercel (Settings > Environment Variables), remplir `VITE_WHAT
 4. L'élève touche le lien ou tape le code : ses matières s'ouvrent. Un code marche une seule fois.
 
 Annuler un code déjà utilisé referme les matières chez l'élève.
+
+Invitations : 5 amis inscrits avec le code ou le lien d'un élève, et qui ont fait 10 exercices chacun, lui donnent une matière au choix. L'administrateur peut la retirer dans le menu **Codes**.
 
 Pour changer le prix : `src/lib/paiement.js` (affichage) **et** la table `matieres` (montant proposé) :
 

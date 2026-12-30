@@ -1,5 +1,7 @@
 import { useRef, useState } from 'react';
 import { WHATSAPP } from '../lib/paiement.js';
+import { codeComplet, ecrireCode, nettoyer } from '../lib/codes.js';
+import { lireInvitation } from '../lib/invitation.js';
 import { calme } from '../lib/mouvement.js';
 import { erreurLisible, numeroLocal } from '../lib/supabase.js';
 import { useDonnees } from '../lib/Donnees.jsx';
@@ -15,7 +17,7 @@ const grouper = (s) => { const c = s.replace(/\D/g, ''); return (/^(00)?226\d{8}
 export default function Entree({ connexion, retenir }) {
   const { inscrire, connecter } = useDonnees();
   const [nouveau, setNouveau] = useState(!connexion);
-  const [f, setF] = useState({ prenom: '', ecole: '', tel: '', code: '' });
+  const [f, setF] = useState(() => ({ prenom: '', ecole: '', tel: '', code: '', invitation: lireInvitation() }));
   const [erreur, setErreur] = useState({ champ: '', texte: '', n: 0 });
   const [phase, setPhase] = useState('saisie'); // saisie, envoi, ouvert
   const form = useRef(null);
@@ -31,10 +33,11 @@ export default function Entree({ connexion, retenir }) {
     if (!numero) return refuser('tel', 'Le numéro doit avoir 8 chiffres.');
     if (!/^\d{6}$/.test(f.code)) return refuser('code', 'Le code secret doit avoir 6 chiffres.');
     if (nouveau && (/^(\d)\1+$/.test(f.code) || '01234567890 9876543210'.includes(f.code))) return refuser('code', 'Ce code est trop facile à deviner.');
+    if (nouveau && nettoyer(f.invitation) && !codeComplet(f.invitation)) return refuser('invitation', 'Le code d\'invitation a 8 lettres et chiffres. Tu peux aussi le laisser vide.');
     setPhase('envoi'); setErreur({ ...erreur, champ: '', texte: '' });
     retenir(true);
     try {
-      await (nouveau ? inscrire({ prenom, ecole: f.ecole.trim(), numero, code: f.code }) : connecter({ numero, code: f.code }));
+      await (nouveau ? inscrire({ prenom, ecole: f.ecole.trim(), numero, code: f.code, invitation: f.invitation }) : connecter({ numero, code: f.code }));
       if (!calme()) { setPhase('ouvert'); await new Promise((r) => setTimeout(r, 1500)); }
     } catch (err) { setPhase('saisie'); refuser('', erreurLisible(err)); }
     retenir(false);
@@ -69,6 +72,7 @@ export default function Entree({ connexion, retenir }) {
             <div>
               <label>Prénom<input {...lien('prenom')} value={f.prenom} maxLength="40" autoComplete="given-name" onChange={(e) => poser('prenom', e.target.value)} /></label>
               <label>École (facultatif)<input {...lien('ecole')} value={f.ecole} maxLength="80" autoComplete="off" onChange={(e) => poser('ecole', e.target.value)} /></label>
+              <label>Code d'invitation (facultatif)<input {...lien('invitation')} value={f.invitation} maxLength="12" autoComplete="off" autoCapitalize="characters" onChange={(e) => { const v = e.target.value; poser('invitation', e.target.selectionStart === v.length ? ecrireCode(v) : v.toUpperCase()); }} /></label>
             </div>
           </div>
           <label>Numéro de téléphone

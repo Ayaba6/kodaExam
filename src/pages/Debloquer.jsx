@@ -4,6 +4,7 @@ import { matiere, MATIERES } from '../matieres/liste.js';
 import { messageDemande, versWhatsApp } from '../lib/codes.js';
 import { francs, PRIX, WHATSAPP } from '../lib/paiement.js';
 import { useDonnees } from '../lib/Donnees.jsx';
+import Icone from '../composants/Icone.jsx';
 import ChoixMatieres from '../composants/ChoixMatieres.jsx';
 import SaisirCode, { Ouvertes } from '../composants/SaisirCode.jsx';
 
@@ -41,6 +42,7 @@ export default function Debloquer() {
           <SaisirCode ouvert={setIds} />
         </li>
       </ol>
+      <Link className="i-lien" to="/inviter"><Icone nom="amis" /><span><strong>Sans payer : invite 5 amis</strong>Tu gagnes la matière de ton choix</span><Icone nom="avant" /></Link>
     </div>
   );
 }

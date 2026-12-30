@@ -26,6 +26,8 @@ const ERREURS_CODE = {
   matiere_deja_ouverte: 'Tu as déjà une de ces matières. Garde ce code et écris-nous sur WhatsApp : on te le change.',
   trop_d_essais: 'Trop d\'essais. Attends une heure, ou écris-nous sur WhatsApp.',
   deja_traite: 'Ce code est déjà annulé.',
+  pas_de_cadeau: 'Il manque encore des amis actifs pour gagner une matière.',
+  cadeau_deja_ouvert: 'Tu as déjà cette matière. Choisis-en une autre.',
   non_connecte: 'Reconnecte-toi, puis réessaie.',
   interdit: 'Tu n\'as pas le droit de faire cela.',
 };

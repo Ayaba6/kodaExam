@@ -3,6 +3,8 @@ import { client, comptesActifs, demander, identifiant } from './supabase.js';
 import { CAHIER_VIDE, noterErreurs } from './revision.js';
 import { ecrireMemo, joindreMemos, lireMemo } from './parcours.js';
 import { ecrireReglages, lireReglages } from './reglages.js';
+import { nettoyer } from './codes.js';
+import { garderInvitation } from './invitation.js';
 import { gratuit, matiereDe } from '../matieres/liste.js';
 import { ecrire, ecrireJournal, fusionner, lire, lireJournal, nouvelId, viderJournal } from './journal.js';
 
@@ -145,11 +147,12 @@ export function Donnees({ children }) {
     // Son programme de révision aussi, s'il n'en a pas déjà un.
     if (lireReglages(null)) { if (!lireReglages(id)) ecrireReglages(id, lireReglages(null)); ecrireReglages(null, null); }
   }
-  async function inscrire({ prenom, ecole, numero, code }) {
+  async function inscrire({ prenom, ecole, numero, code, invitation }) {
     const supabase = await brancher();
-    const { data, error } = await supabase.auth.signUp({ email: identifiant(numero), password: code, options: { data: { prenom, ecole } } });
+    const { data, error } = await supabase.auth.signUp({ email: identifiant(numero), password: code, options: { data: { prenom, ecole, invitation: nettoyer(invitation) } } });
     if (error) throw error;
     if (!data.session) throw Object.assign(new Error('confirmation'), { code: 'email_not_confirmed' });
+    garderInvitation(null);
     reprendreInvite(data.user.id);
     await charger(data.user.id);
   }
@@ -194,11 +197,20 @@ export function Donnees({ children }) {
     const { data, error } = await (await client()).rpc('utiliser_code', { p_code: code });
     if (error) throw error;
     if (!data?.matieres) throw new Error(data?.erreur);
-    // Le code est déjà pris en compte : les matières s'ouvrent même si le réseau coupe juste après.
+    return ouvrirIci(data.matieres, code);
+  }
+  // La matière gagnée en invitant 5 amis.
+  async function prendreCadeau(matiere) {
+    const { data, error } = await (await client()).rpc('prendre_cadeau', { p_matiere: matiere });
+    if (error) throw error;
+    return ouvrirIci(data.matieres, 'INVITATION');
+  }
+  // Le serveur a déjà dit oui : les matières s'ouvrent même si le réseau coupe juste après.
+  function ouvrirIci(matieres, reference) {
     const e = lire(CLE, null);
-    if (e && e.id === courant.current) changerEleve({ ...e, paiements: [{ id: `code-${code}`, matieres: data.matieres, montant: 0, statut: 'valide', motif: '', reference: code, cree_le: new Date().toISOString() }, ...(e.paiements ?? [])] });
+    if (e && e.id === courant.current) changerEleve({ ...e, paiements: [{ id: `ici-${reference}`, matieres, montant: 0, statut: 'valide', motif: '', reference, cree_le: new Date().toISOString() }, ...(e.paiements ?? [])] });
     rafraichir(true).catch(() => {});
-    return data.matieres;
+    return matieres;
   }
   // « ouverte » ou « fermee »
   const etatMatiere = (m) => {
@@ -208,5 +220,5 @@ export function Donnees({ children }) {
   };
   const chapitreOuvert = (c) => gratuit(c) || etatMatiere(matiereDe(c)?.id) === 'ouverte';
 
-  return <Contexte.Provider value={{ eleve, journal, cahier, memo, marquer, etatMatiere, chapitreOuvert, utiliserCode, rafraichir, ajouter, inscrire, connecter, deconnecter, supprimerCompte, renouvelerCode }}>{children}</Contexte.Provider>;
+  return <Contexte.Provider value={{ eleve, journal, cahier, memo, marquer, etatMatiere, chapitreOuvert, utiliserCode, prendreCadeau, rafraichir, ajouter, inscrire, connecter, deconnecter, supprimerCompte, renouvelerCode }}>{children}</Contexte.Provider>;
 }

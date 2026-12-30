@@ -22,7 +22,7 @@ export default function Admin() {
 function Codes() {
   const [liste, setListe] = useState(null), [message, setMessage] = useState(''), [neuf, setNeuf] = useState(null);
   const charger = useCallback(async () => {
-    const { data, error } = await demander((b) => b.from('codes').select('id,code,matieres,montant,pour,numero,cree_le,utilise_le,annule_le,profils(prenom,ecole)').order('cree_le', { ascending: false }).limit(1000));
+    const { data, error } = await demander((b) => b.from('codes').select('id,code,matieres,montant,pour,numero,cree_le,utilise_le,annule_le,profils!codes_utilise_par_fkey(prenom,ecole)').order('cree_le', { ascending: false }).limit(1000));
     if (error) setMessage(erreurLisible(error));
     setListe((avant) => data ?? avant ?? []);
   }, []);
@@ -48,9 +48,34 @@ function Codes() {
         <section><h2>Tous les codes</h2>
           <p className="message" role="status">{message}</p>
           {!liste ? <p>Chargement…</p> : <Liste liste={liste} annuler={annuler} />}
+          <Gagnees />
         </section>
       </div>
     </div>
+  );
+}
+
+// Les matières gagnées en invitant 5 amis. Un doute sur de faux comptes : on la retire.
+function Gagnees() {
+  const [liste, setListe] = useState([]), [sur, setSur] = useState(null), [message, setMessage] = useState('');
+  const charger = useCallback(async () => {
+    const { data } = await demander((b) => b.from('paiements').select('id,matieres,cree_le,profils!paiements_eleve_fkey(prenom,ecole)').eq('operateur', 'invitation').eq('statut', 'valide').order('cree_le', { ascending: false }).limit(200));
+    if (data) setListe(data);
+  }, []);
+  useEffect(() => { charger(); }, [charger]);
+  async function retirer(p) {
+    const { error } = await demander((b) => b.rpc('traiter_paiement', { p_id: p.id, p_accepter: false, p_motif: 'Invitations non valables' }));
+    setMessage(error ? erreurLisible(error) : 'Matière retirée.'); setSur(null); charger();
+  }
+  return (
+    <>
+      <h2 className="i-titre">Gagnées par invitation</h2>
+      <p className="message" role="status">{message}</p>
+      {liste.length ? <ul className="k-liste">{liste.map((p) => (
+        <li key={p.id}><p><strong>{p.profils?.prenom ?? 'Compte supprimé'}</strong><b>{noms(p.matieres).join(', ')}</b></p>
+          <p>{[p.profils?.ecole, `le ${date(p.cree_le)}`].filter(Boolean).join(', ')}</p>
+          <div className="rang">{sur === p.id ? <><button className="k-stop" onClick={() => retirer(p)}>Oui, retirer</button><button onClick={() => setSur(null)}>Non</button></> : <button onClick={() => setSur(p.id)}>Retirer la matière</button>}</div></li>))}</ul> : <p>Aucune pour le moment.</p>}
+    </>
   );
 }
 

@@ -39,6 +39,7 @@ export default function Matieres() {
         <div className="db-cote">
           {aPlan ? plan && <Avenir plan={plan} /> : journal.length > 0 && <Invitation />}
           <Link className="db-tour" to="/tour"><CarteFaso cartes={tour.cartes} /><span><strong>Mon Tour du Faso</strong>{tour.gagnees ? `${tour.gagnees} carte${s(tour.gagnees)} postale${s(tour.gagnees)} sur ${tour.cartes.length}` : 'Gagne un défi, reçois une carte postale'}</span><Icone nom="avant" /></Link>
+          <Link className="i-lien" to="/inviter"><Icone nom="amis" /><span><strong>Invite 5 amis</strong>Gagne une matière</span><Icone nom="avant" /></Link>
           <Semaine journal={journal} />
           <Cahier cahier={cahier} ouvert={chapitreOuvert} />
         </div>

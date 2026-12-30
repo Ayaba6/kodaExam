@@ -20,3 +20,13 @@ main:has(>.k-admin){max-width:1240px}
 @media(max-width:700px){.k-etapes>li{padding-left:52px}.k-choix{gap:8px}.k-choix button{padding:8px 10px;font-size:16px}.k-ouvertes{grid-template-columns:minmax(0,1fr)}.k-ouvertes>.t-scene{min-height:0;height:160px}.k-chiffres{gap:12px 28px;padding:18px 20px}.k-chiffres dd{font-size:28px}.k-nouveau{padding:18px 16px}.k-etapes .k-whatsapp{width:100%}}
 .k-nouveau .l-lien{background:none}
 @media(max-width:700px){.k-choix button{gap:7px;padding:8px;font-size:15px}.k-choix i{width:22px;height:22px;border-radius:7px}.k-chiffres{display:grid;grid-template-columns:auto auto auto;justify-content:space-between;gap:12px}.k-chiffres dt{font-size:15px}}
+/* Inviter ses amis */
+.i-page{max-width:680px}.i-route{position:relative;margin:112px 26px 30px}.i-fil{position:absolute;left:0;right:0;top:20px;height:8px;border-radius:4px;background:var(--line)}.i-fil b{display:block;height:100%;border-radius:4px;background:#ffb81f}
+.i-route ol{position:relative;list-style:none;display:flex;justify-content:space-between;margin:0;padding:0}.i-route li{position:relative;display:grid;place-items:center;width:0;height:48px}.i-route li::before{content:"";position:absolute;width:32px;height:32px;border-radius:8px;rotate:45deg;background:light-dark(#e9e4f5,#33265f);box-shadow:0 0 0 4px var(--fond)}.i-route li b{position:relative;font:800 18px var(--titre)}
+.i-route li:first-child::before{width:14px;height:14px;border-radius:4px;background:#ffb81f}.i-route .fait::before{background:#ffb81f}.i-route .fait b{color:#1b0f3b}.i-route li:last-child::before{width:44px;height:44px;border-radius:11px}.i-route .icone{width:28px;height:28px}
+.i-awa{--r:light-dark(#1d1147,#cfc3f5);position:absolute;z-index:1;left:calc(var(--n)*20%);bottom:46px;width:84px;margin-left:-42px;pointer-events:none}
+.i-reste{font:700 20px/1.35 var(--titre)}.i-partage,.i-cadeau{display:grid;gap:14px;margin-top:22px;padding:24px;border-radius:22px;background:var(--soft)}:is(.i-partage,.i-cadeau) :is(h2,p){margin:0}.i-partage .k-whatsapp{margin:0}.i-cadeau{background:var(--jaune)}
+.i-entrer{margin-top:20px}.i-clair{background:none;border-color:#ffffff80;color:#fff}
+.i-lien{display:grid;grid-template-columns:44px minmax(0,1fr) 20px;gap:12px;align-items:center;margin-top:14px;padding:12px 14px;border-radius:20px;background:var(--cover);color:#fff;text-decoration:none;line-height:1.35}.i-lien>.icone:first-child{width:44px;height:44px;padding:9px;border-radius:13px;background:#ffb81f;color:#1b0f3b}.i-lien>.icone:last-child{width:20px;height:20px}.i-lien strong{display:block;font:800 18px/1.2 var(--titre)}
+@media(prefers-reduced-motion:no-preference){.i-awa{transition:left 1s ease-out}}
+.k-deux .i-titre{margin-top:34px}

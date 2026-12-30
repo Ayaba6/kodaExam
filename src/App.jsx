@@ -23,6 +23,8 @@ const Chapitre = lazy(() => import('./pages/Chapitre.jsx'));
 const Examen = lazy(() => import('./pages/Examen.jsx'));
 const Programme = lazy(() => import('./pages/Programme.jsx'));
 const Tour = lazy(() => import('./pages/Tour.jsx'));
+const Inviter = lazy(() => import('./pages/Inviter.jsx'));
+const Invitation = lazy(() => import('./pages/Inviter.jsx').then((m) => ({ default: m.Invitation })));
 const Entrainement = lazy(() => import('./pages/Entrainement.jsx'));
 const Defi = lazy(() => import('./pages/Defi.jsx'));
 const Erreurs = lazy(() => import('./pages/Erreurs.jsx'));
@@ -75,6 +77,8 @@ export default function App() {
             <Route path="/erreurs" element={<Erreurs />} />
             <Route path="/debloquer/:id" element={<Debloquer />} />
             <Route path="/code" element={<Code />} />
+            <Route path="/inviter" element={<Inviter />} />
+            <Route path="/invitation" element={<Invitation />} />
             <Route path="/bilan" element={<Bilan />} />
             <Route path="/compte" element={<Compte retenu={retenu} retenir={setRetenu} />} />
             <Route path="/parent" element={<Parent />} />

@@ -32,8 +32,9 @@ function Profil() {
       <Apparence />
       <h2>Mes matières débloquées</h2>
       <p><Link to="/code">J'ai reçu un code</Link></p>
+      <p><Link to="/inviter">Inviter 5 amis et gagner une matière</Link></p>
       {eleve.paiements?.length ? eleve.paiements.map((p) => (
-        <p key={p.id}><strong>{p.matieres.map((x) => matiere(x)?.nom ?? x).join(', ')}</strong><br />{p.montant > 0 && `${francs(p.montant)}, `}code {ecrireCode(p.reference)}. {STATUTS[p.statut]}{p.motif && ` : ${p.motif}`}</p>
+        <p key={p.id}><strong>{p.matieres.map((x) => matiere(x)?.nom ?? x).join(', ')}</strong><br />{p.reference.startsWith('INVITATION') ? 'Gagnée en invitant des amis.' : `${p.montant > 0 ? `${francs(p.montant)}, ` : ''}code ${ecrireCode(p.reference)}.`} {STATUTS[p.statut]}{p.motif && ` : ${p.motif}`}</p>
       )) : <p>Aucune pour le moment. <Link to="/matieres">Voir les matières</Link></p>}
       <h2>Supprimer le compte</h2>
       <p>Ton compte, tes résultats et tes matières débloquées seront effacés pour toujours. Nous gardons seulement la trace des paiements.</p>

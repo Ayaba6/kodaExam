@@ -40,7 +40,8 @@ export default function App() {
   const vitrine = pathname === '/' && !eleve;
   const entree = pathname === '/compte' && comptesActifs && (!eleve || retenu);
   const dansMatieres = /^\/(matiere|chapitre|debloquer|entrainement|defi|saut|tour)/.test(pathname), dansRevision = /^\/(programme|erreurs)/.test(pathname), dansExamens = /^\/matiere\/[^/]+\/examen/.test(pathname);
-  const bureau = eleve?.role === 'admin' && /^\/admin(\/|$)/.test(pathname);
+  // L'administrateur gère, il n'étudie pas : il ne voit que son tableau de bord et son compte.
+  const bureau = eleve?.role === 'admin', ailleurs = bureau && !/^\/(admin|compte)(\/|$)/.test(pathname);
   return (
     <>
       <header className={vitrine || entree ? 'vitrine' : ''}>
@@ -55,20 +56,19 @@ export default function App() {
           <NavLink to="/admin" end><Icone nom="bilan" />Tableau</NavLink>
           <NavLink to="/admin/eleves"><Icone nom="amis" />Élèves</NavLink>
           <NavLink to="/admin/codes"><Icone nom="paiement" />Codes</NavLink>
-          <NavLink to="/matieres"><Icone nom="maison" />L'appli</NavLink>
+          <NavLink to="/compte"><Icone nom="compte" />Compte</NavLink>
         </nav> : pathname !== '/parent' && <nav aria-label="Menu">
           <NavLink to="/matiere/maths/examen" className={dansExamens ? 'active' : ''}><Icone nom="copie" />Examens</NavLink>
           <NavLink to="/programme" className={dansRevision ? 'active' : ''}><Icone nom="calendrier" />Révision</NavLink>
           <NavLink to="/matieres" className={({ isActive }) => `n-accueil ${isActive || (dansMatieres && !dansExamens) ? 'active' : ''}`}><Icone nom="maison" />Accueil</NavLink>
           <NavLink to="/bilan"><Icone nom="bilan" />Bilan</NavLink>
           <NavLink to="/compte"><Icone nom="compte" />Compte</NavLink>
-          {eleve?.role === 'admin' && <NavLink to="/admin"><Icone nom="reglage" />Admin</NavLink>}
         </nav>}
         {!vitrine && !entree && <span className="h-tissu"><Tissage echelle={0.7} /></span>}
       </header>
       <main className={vitrine || entree ? 'pleine' : ''}>
         <Secours lieu={pathname}><Suspense fallback={<p>Chargement…</p>}>
-          <Routes>
+          {ailleurs ? <Navigate to="/admin" replace /> : <Routes>
             <Route path="/" element={eleve ? <Navigate to="/matieres" replace /> : <Accueil />} />
             <Route path="/matieres" element={<Matieres />} />
             <Route path="/matiere/:id" element={<Matiere />} />
@@ -91,7 +91,7 @@ export default function App() {
             <Route path="/professeur" element={<Professeur />} />
             <Route path="/admin/*" element={<Admin />} />
             <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
+          </Routes>}
         </Suspense></Secours>
       </main>
     </>

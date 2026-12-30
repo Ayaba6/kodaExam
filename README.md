@@ -55,7 +55,7 @@ update public.profils set role = 'professeur'
 where id = (select id from auth.users where email like '22670000000@%');
 ```
 
-Rôles : `eleve`, `professeur` (lit tout et écrit des remarques sur les corrigés), `admin` (voit tout et crée les codes). Les remarques se lisent dans la table `remarques`.
+Rôles : `eleve`, `professeur` (lit tout et écrit des remarques sur les corrigés), `admin` (gère les élèves et les codes ; il ne voit pas les écrans d'élève). Les remarques se lisent dans la table `remarques`.
 
 ## Code secret oublié
 

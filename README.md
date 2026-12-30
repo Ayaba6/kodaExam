@@ -18,7 +18,7 @@ Ouvrir http://localhost:5180. Sans Supabase, l'appli marche en mode invité : pa
 ## Brancher Supabase
 
 1. Créer un projet sur supabase.com.
-2. SQL Editor : coller tout le fichier `supabase/migrations/0001_initial.sql`, puis Run. Faire pareil avec `0002_matieres_paiements.sql`, puis `0003_codes.sql` et `0004_invitations.sql`. Chaque fichier ne se lance qu'une fois.
+2. SQL Editor : coller tout le fichier `supabase/migrations/0001_initial.sql`, puis Run. Faire pareil avec `0002_matieres_paiements.sql`, puis `0003_codes.sql` , `0004_invitations.sql` et `0005_admin.sql`. Chaque fichier ne se lance qu'une fois.
 3. Authentication > Sign In / Providers > Email : **désactiver « Confirm email »**. Les élèves n'ont pas besoin d'adresse e-mail.
 4. Copier `.env.example` sous le nom `.env` et le remplir. Utiliser la clé publique (anon ou publishable), jamais la clé `service_role` ou secrète.
 5. Relancer `npm run dev`.
@@ -58,6 +58,8 @@ where id = (select id from auth.users where email like '22670000000@%');
 Rôles : `eleve`, `professeur` (lit tout et écrit des remarques sur les corrigés), `admin` (voit tout et crée les codes). Les remarques se lisent dans la table `remarques`.
 
 ## Code secret oublié
+
+Le plus simple : Admin, Élèves, la fiche de l'élève, « Créer un nouveau code ». Sinon, à la main :
 
 Il n'y a pas de SMS pour l'instant. Après avoir vérifié que la personne est bien l'élève, dans SQL Editor :
 

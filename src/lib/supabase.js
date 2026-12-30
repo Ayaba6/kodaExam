@@ -38,6 +38,7 @@ export function erreurLisible(e) {
   if (code === 'PGRST202' || code === 'PGRST205') return 'Ce service n\'est pas encore activé. Préviens le responsable de l\'appli.';
   if (code === 'invalid_credentials') return 'Numéro ou code incorrect.';
   if (code === 'user_already_exists' || code === 'email_exists') return 'Ce numéro a déjà un compte. Connecte-toi.';
+  if (code === 'user_banned') return 'Ce compte est suspendu. Écris-nous sur WhatsApp.';
   if (code === 'weak_password') return 'Ce code est trop simple. Choisis-en un autre.';
   if (code.startsWith('over_')) return 'Trop d\'essais. Attends quelques minutes.';
   if (code === 'email_not_confirmed') return 'Compte non activé. Préviens le responsable de l\'appli.';

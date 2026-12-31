@@ -26,8 +26,9 @@ export function paroleDe(id, titre) {
 }
 
 // Les phrases d'une étape : { avant, lignes, apres }. Sans parole écrite, on garde les mots de la correction.
-export function parolesEtape(id, titre, l, p, d) {
-  const [avant = `${titre}.`, lignes = [], apres] = paroleDe(id, titre) ?? [], c = { l, p, d, t: titre }, dire = (x) => (typeof x === 'function' ? x(c) : x);
+// « libre » : une correction écrite par un professeur, sans nos phrases toutes prêtes.
+export function parolesEtape(id, titre, l, p, d, libre) {
+  const [avant = `${titre}.`, lignes = [], apres] = (libre ? null : paroleDe(id, titre)) ?? [], c = { l, p, d, t: titre }, dire = (x) => (typeof x === 'function' ? x(c) : x);
   const phrase = (t) => (/[.!?]$/.test(t) ? t : `${t}.`);
   return { avant: dire(avant), lignes: l.map((x, k) => phrase(typeof lignes[k] === 'function' ? lignes[k](x) : (lignes[k] ?? '$').replace(/\.$/, '').replace('$', () => parler(x)))), apres: apres === undefined ? p : dire(apres) };
 }

@@ -15,15 +15,18 @@ export function ilYA(d) {
 }
 
 const ERREURS = {
-  interdit: 'Votre compte n\'est pas administrateur. Reconnectez-vous.',
+  interdit: 'Votre compte n\'a pas ce droit. Reconnectez-vous, ou demandez à l\'administrateur.',
   eleve_inconnu: 'Ce compte élève n\'existe plus.',
   matiere_deja_ouverte: 'L\'élève a déjà une de ces matières.',
   prenom_vide: 'Écrivez un prénom.',
   montant_invalide: 'Écrivez le montant en chiffres.',
   deja_traite: 'C\'est déjà fait.',
+  compte_inconnu: 'Aucun compte élève ou professeur avec ce numéro. La personne doit d\'abord s\'inscrire dans l\'appli.',
+  modifie_entretemps: 'Quelqu\'un a publié cette leçon pendant votre travail. Choisissez quelle version garder.',
+  contenu_trop_long: 'Cette leçon est trop longue. Raccourcissez-la.',
 };
 export const erreurAdmin = (e) => ERREURS[e?.message]
-  ?? (['PGRST202', 'PGRST205'].includes(e?.code) ? 'Il manque un fichier dans Supabase : lancez 0005_admin.sql dans SQL Editor.' : erreurLisible(e));
+  ?? (['PGRST202', 'PGRST205'].includes(e?.code) ? 'Il manque un fichier dans Supabase : lancez le dernier fichier de supabase/migrations dans SQL Editor.' : erreurLisible(e));
 
 // Lit une fonction de la base. Une réponse en retard n'écrase jamais une plus récente.
 export function useBase(fonction, valeurs) {

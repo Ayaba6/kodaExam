@@ -18,7 +18,7 @@ Ouvrir http://localhost:5180. Sans Supabase, l'appli marche en mode invité : pa
 ## Brancher Supabase
 
 1. Créer un projet sur supabase.com.
-2. SQL Editor : coller tout le fichier `supabase/migrations/0001_initial.sql`, puis Run. Faire pareil avec `0002_matieres_paiements.sql`, puis `0003_codes.sql` , `0004_invitations.sql` et `0005_admin.sql`. Chaque fichier ne se lance qu'une fois.
+2. SQL Editor : coller tout le fichier `supabase/migrations/0001_initial.sql`, puis Run. Faire pareil avec `0002_matieres_paiements.sql`, puis `0003_codes.sql`, `0004_invitations.sql`, `0005_admin.sql` et `0006_professeur.sql`. Chaque fichier ne se lance qu'une fois.
 3. Authentication > Sign In / Providers > Email : **désactiver « Confirm email »**. Les élèves n'ont pas besoin d'adresse e-mail.
 4. Copier `.env.example` sous le nom `.env` et le remplir. Utiliser la clé publique (anon ou publishable), jamais la clé `service_role` ou secrète.
 5. Relancer `npm run dev`.
@@ -46,16 +46,26 @@ update public.matieres set prix = 2500;
 
 Limite à connaître : pour marcher sans connexion, les cours sont dans l'appli elle-même. Le verrou suffit pour un usage normal, mais une personne qui sait lire le code du site peut retrouver le contenu sans payer.
 
+## Les professeurs
+
+1. La personne crée un compte normal dans l'appli.
+2. L'administrateur ouvre **Profs**, « Ajouter un professeur », écrit son numéro et choisit ses matières.
+3. Le professeur voit alors ses élèves abonnés (prénom, école, résultats dans sa matière, jamais le numéro) et corrige les cours : titres, cours à lire, phrases du cours animé, exercices.
+
+Ce qu'il publie arrive chez les élèves à leur prochaine ouverture de l'appli avec du réseau. Chaque version est gardée, et le cours d'origine reste dans nos fichiers. Les examens blancs, les dessins et le texte des exercices tirés au hasard (maths, calculs) ne se modifient pas ici.
+
 ## Donner un rôle
+
+Seul l'administrateur se nomme encore à la main.
 
 Après la création du compte de la personne, dans SQL Editor (exemple avec le 70 00 00 00) :
 
 ```sql
-update public.profils set role = 'professeur'
+update public.profils set role = 'admin'
 where id = (select id from auth.users where email like '22670000000@%');
 ```
 
-Rôles : `eleve`, `professeur` (lit tout et écrit des remarques sur les corrigés), `admin` (gère les élèves et les codes ; il ne voit pas les écrans d'élève). Les remarques se lisent dans la table `remarques`.
+Rôles : `eleve`, `professeur` (voit ses abonnés et corrige les cours de ses matières), `admin` (gère les élèves et les codes ; il ne voit pas les écrans d'élève). Les remarques des professeurs se lisent dans **Profs**.
 
 ## Code secret oublié
 
@@ -99,6 +109,7 @@ Envoyer le dossier sur GitHub, l'importer dans Vercel et y ajouter toutes les va
 - `src/maths/sujets.js` : la liste des 40 examens blancs et leurs textes d'accueil ; `annales.js` : les 20 sujets de 2017 à 2026, avec les nombres, l'ordre des questions, les choix et les réponses du vrai sujet (`POINTS_CHOISIS` : 2018, où les points sont de nous), phrases et corrections de KodaExam ; `gabarits.js`, `gabarits2.js` (calcul, fonctions), `gabarits3.js` (géométrie, statistiques), `gabarits4.js` et `gabarits5.js` : leurs questions à paramètres ; `kodaexam.js` : les 10 sujets KodaExam ; `situations.js` : leurs 10 situations concrètes ; `src/pages/Examens.jsx` : la liste ; `src/lib/notes.js` : les notes, gardées sur le téléphone. `tests/sujets.test.js` contrôle le barème et les réponses
 - `src/pc/sujets.js` : les 40 examens blancs de physique-chimie (2017 à 2026, 10 mélangés, 18 créés) ; `annales1.js` et `annales2.js` (les années passées, avec les vrais nombres), `kodaexam.js`, `kodaexamCours.js` et `situations.js` (les sujets créés), `gabarits.js` (modèles de questions), `figures.js` (dessins), `parolesExamens.js` (mots du prof)
 - `src/matieres/lots.js` : charge une matière seulement quand l'élève l'ouvre ; `src/<matière>/lot.js` : tout ce qu'une matière contient ; `src/lib/lot.js` : ce qu'un écran appelle pour l'attendre. Un écran ne doit jamais importer directement un cours ou un examen : `tests/lots.test.js` le refuse
+- `src/matieres/retouches.js` : ce que les professeurs changent, posé par-dessus nos cours ; `src/lib/retouches.js` : le lire en ligne et le garder sur le téléphone ; `src/anime/retoucher.js` : les phrases des cours animés ; `src/prof/` : l'espace du professeur. Changer l'ordre des exercices d'une leçon dans nos fichiers décalerait les corrections des professeurs : ajouter à la fin
 - `src/lib/plan.js` : le programme jour par jour jusqu'au BEPC, refait chaque matin avec le travail fait ; `src/lib/reglages.js` : la date, le temps et les jours choisis, gardés sur le téléphone ; `src/pages/Programme.jsx` et `src/pages/Entrainement.jsx` (3 questions d'examen par chapitre)
 - `src/matieres/bareme.js` : points de chaque chapitre au BEPC, écrit par `tests/bareme.test.js`. Après un changement dans les examens : `ECRIRE=1 node --test tests/bareme.test.js`
 - `src/matieres/examens.js` : les examens blancs par matière ; `fabrique.js` : ce qu'ils ont en commun

@@ -1,6 +1,6 @@
 import { Fragment, Suspense, useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
-import { cours, creer } from '../matieres/contenu.js';
+import { cours, exemple as exempleDe } from '../matieres/contenu.js';
 import { matiereDe, NOMS, unite } from '../matieres/liste.js';
 import { Etapes, Html } from '../composants/Maths.jsx';
 import Exercice from '../composants/Exercice.jsx';
@@ -11,7 +11,7 @@ import Anime from '../composants/Anime.jsx';
 import { ANIMES } from '../anime/index.js';
 import Regles from '../composants/Regles.jsx';
 import { SANS_QUESTION } from '../matieres/bareme.js';
-import { ASTUCES, charger } from '../matieres/lots.js';
+import { ASTUCES, charger, retoucheDe } from '../matieres/lots.js';
 import { useLot } from '../lib/lot.js';
 import { ecrire, lire } from '../lib/journal.js';
 import Verrou from '../composants/Verrou.jsx';
@@ -23,7 +23,7 @@ import { useDonnees } from '../lib/Donnees.jsx';
 export default function Chapitre() {
   const { id } = useParams();
   const m = matiereDe(id);
-  const { ajouter, chapitreOuvert, journal, memo, marquer } = useDonnees();
+  const { eleve, ajouter, chapitreOuvert, journal, memo, marquer } = useDonnees();
   const direct = !!useLocation().state?.exos, [onglet, setOnglet] = useState(direct ? 'exos' : 'plan');
   // Le cours animé n'attend pas le reste : la matière se charge pendant qu'il joue.
   useEffect(() => { if (m) charger(m.id).catch(() => {}); }, [m]);
@@ -32,7 +32,7 @@ export default function Chapitre() {
   const finirCours = () => { if (!memo.cours.includes(id)) marquer((x) => ({ ...x, cours: [...new Set([...x.cours, id])] })); setOnglet('exos'); scrollTo(0, 0); };
   return (
     <>
-      <p className="retour"><Link to={`/matiere/${m.id}`}>{m.nom}</Link></p>
+      <p className="retour">{!eleve || eleve.role === 'eleve' ? <Link to={`/matiere/${m.id}`}>{m.nom}</Link> : <Link to={`/professeur/cours/${id}`}>Revenir à l'espace professeur</Link>}</p>
       <Couverture m={m} mince>
         <p>{partie.t}, {unite(m)} {pas.rang + 1} sur {partie.lecons.length}</p>
         <h1>{NOMS[id]}</h1>
@@ -85,7 +85,7 @@ function Ensemble({ ex, id }) {
 
 // Deux façons d'apprendre : une histoire animée, ou le cours à lire. Le choix de l'élève est gardé.
 function Cours(props) {
-  const anime = !!ANIMES[props.id], [texte, setTexte] = useState(() => lire('kodaexam-facon', 'anime') === 'texte');
+  const anime = !!ANIMES[props.id] && !retoucheDe(props.id)?.anime?.cache, [texte, setTexte] = useState(() => lire('kodaexam-facon', 'anime') === 'texte');
   const choisir = (x) => { ecrire('kodaexam-facon', x ? 'texte' : 'anime'); setTexte(x); };
   if (!anime) return <Plan {...props} />;
   return (
@@ -106,7 +106,7 @@ function Plan({ matiere, ...props }) {
   const [page, setPage] = useState(() => lire('kodaexam-cours', 'cartes') === 'page');
   const choisir = (x) => { ecrire('kodaexam-cours', x ? 'page' : 'cartes'); setPage(x); scrollTo(0, 0); };
   // Toujours le même exemple pour un chapitre. Les chapitres sans étapes détaillées gardent leur exemple écrit.
-  const guide = useMemo(() => { const x = creer(props.id, 1); return typeof x.s[0] === 'string' ? null : x; }, [props.id]);
+  const guide = useMemo(() => { const x = exempleDe(props.id); return typeof x.s[0] === 'string' ? null : x; }, [props.id]);
   const exemple = guide ? <Ensemble ex={guide} id={props.id} /> : <section className="s-exemple"><h2>Un exemple</h2><div>{p.exemple.map((x, i) => <Html de="p" key={i} texte={x} />)}</div></section>;
   return page ? <Fiche {...props} p={p} exemple={exemple} cartes={() => choisir(false)} /> : <Lecon id={props.id} p={p} astuce={ASTUCES[props.id]} ensemble={exemple} continuer={props.continuer} toutVoir={() => choisir(true)} />;
 }

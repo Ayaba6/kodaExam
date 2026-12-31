@@ -86,3 +86,17 @@ export function place(m, id) {
   return n < 0 ? null : { n: n + 1, ...chapitres[n], rang: chapitres[n].lecons.findIndex((l) => l.id === id) + 1 };
 }
 export const NOMS = Object.fromEntries(MATIERES.flatMap((m) => m.chapitres.map((c) => [c.id, c.t])));
+
+// Les titres changés par un professeur. Une leçon garde son identifiant ; un chapitre se reconnaît à sa première leçon.
+// La liste [{ cle, t, poser }] de tous les titres d'une matière, avec nos titres d'origine.
+const TITRES = Object.fromEntries(MATIERES.map((m) => {
+  let i = 0;
+  const lecons = [...m.chapitres, ...(m.programme ?? []).flatMap((x) => x.chapitres.flatMap((c) => c.lecons))].map((c) => ({ genre: 'lecons', cle: c.id, t: c.t, poser: (t) => { c.t = t; NOMS[c.id] = t; } }));
+  const chapitres = m.programme ? m.programme.flatMap((x) => x.chapitres).filter((c) => c.lecons.length).map((c) => ({ genre: 'chapitres', cle: c.lecons[0].id, t: c.t, poser: (t) => { c.t = t; } }))
+    : m.parties.map((p) => { const cle = m.chapitres[i].id; i += p[1]; return { genre: 'chapitres', cle, t: p[0], poser: (t) => { p[0] = t; } }; });
+  return [m.id, [...lecons, ...chapitres]];
+}));
+export const titreOrigine = (m, genre, cle) => TITRES[m].find((x) => x.genre === genre && x.cle === cle).t;
+export function titrer(retouches) {
+  for (const [m, l] of Object.entries(TITRES)) for (const x of l) { const t = retouches[`titres-${m}`]?.[x.genre]?.[x.cle]; x.poser(typeof t === 'string' && t.trim() ? t.trim() : x.t); }
+}

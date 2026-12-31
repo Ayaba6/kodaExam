@@ -2,6 +2,8 @@ const url = import.meta.env.VITE_SUPABASE_URL;
 const cle = import.meta.env.VITE_SUPABASE_ANON_KEY;
 const domaine = import.meta.env.VITE_DOMAINE_COMPTES;
 
+export const adresse = { url, cle };
+
 // Sans configuration, l'appli marche en mode invité : tout reste sur le téléphone.
 export const comptesActifs = Boolean(url && cle && domaine);
 

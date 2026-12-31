@@ -10,8 +10,10 @@ import './style.css';
 import App from './App.jsx';
 import { Donnees } from './lib/Donnees.jsx';
 import { poserTheme } from './lib/theme.js';
+import { suivreRetouches } from './lib/retouches.js';
 
 poserTheme();
+suivreRetouches();
 
 // Après une mise à jour, un ancien écran peut demander un fichier qui n'existe plus : on recharge, une fois par minute au plus.
 addEventListener('vite:preloadError', () => {

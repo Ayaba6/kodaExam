@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { ANIMES, places } from '../anime/index.js';
 import { DECORS } from '../anime/outils.js';
 import { matiereDe } from '../matieres/liste.js';
+import { retoucheDe } from '../matieres/lots.js';
+import { retoucherFilm } from '../anime/retoucher.js';
 import { lectureDe, parler, voixDe } from '../lib/parler.js';
 import Icone from './Icone.jsx';
 import Perso, { GENS, Visage } from './Perso.jsx';
@@ -14,7 +16,7 @@ export const duree = ({ scenes }) => Math.max(1, Math.round(scenes.reduce((s, x)
 // Le cours animé d'un chapitre : une petite histoire, avec des personnages, une voix, et des questions.
 export default function Anime({ id, continuer, lire }) {
   const [film, setFilm] = useState(null), [panne, setPanne] = useState(false), [ouvert, setOuvert] = useState(false);
-  useEffect(() => { let la = true; Promise.all([ANIMES[id](), voixDe(matiereDe(id).id)]).then(([m, dire]) => la && setFilm({ ...m.default, dire: m.default.aDire && dire }), () => la && setPanne(true)); return () => { la = false; }; }, [id]);
+  useEffect(() => { let la = true; Promise.all([ANIMES[id](), voixDe(matiereDe(id).id)]).then(([m, dire]) => la && setFilm({ ...retoucherFilm(m.default, retoucheDe(id)?.anime), dire: m.default.aDire && dire }), () => la && setPanne(true)); return () => { la = false; }; }, [id]);
   if (panne) return <p className="message non"><span>Le cours animé n'est pas chargé. Vérifie ta connexion, ou lis le cours.</span></p>;
   if (!film) return <p>Chargement…</p>;
   return ouvert ? <Histoire film={film} continuer={continuer} lire={lire} /> : (

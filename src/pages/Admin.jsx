@@ -4,6 +4,7 @@ import { useDonnees } from '../lib/Donnees.jsx';
 import Codes from '../admin/Codes.jsx';
 import Eleves from '../admin/Eleves.jsx';
 import Fiche from '../admin/Fiche.jsx';
+import Professeurs from '../admin/Professeurs.jsx';
 import Tableau from '../admin/Tableau.jsx';
 import '../admin.css';
 
@@ -18,6 +19,7 @@ export default function Admin() {
         <Route path="eleves" element={<Eleves />} />
         <Route path="eleves/:id" element={<Fiche />} />
         <Route path="codes" element={<Codes />} />
+        <Route path="professeurs" element={<Professeurs />} />
         <Route path="*" element={<Navigate to="/admin" replace />} />
       </Routes>
     </div>

@@ -1,70 +1,41 @@
-import { Fragment, Suspense, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { cours, creer, nouvelleGraine } from '../matieres/contenu.js';
-import { matiere, MATIERES } from '../matieres/liste.js';
-import { Champs, Etapes, Html } from '../composants/Maths.jsx';
-import { ecrite } from '../maths/verifier.js';
-import { comptesActifs, demander, erreurLisible } from '../lib/supabase.js';
+import { useState } from 'react';
+import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { matiere, matiereDe } from '../matieres/liste.js';
+import { comptesActifs } from '../lib/supabase.js';
 import { useDonnees } from '../lib/Donnees.jsx';
-import { useLot } from '../lib/lot.js';
+import { ecrire, lire } from '../lib/journal.js';
+import { Souci, useBase } from '../admin/commun.jsx';
+import Tableau from '../prof/Tableau.jsx';
+import Eleves from '../prof/Eleves.jsx';
+import Fiche from '../prof/Fiche.jsx';
+import Cours from '../prof/Cours.jsx';
+import Editeur from '../prof/Editeur.jsx';
+import '../admin.css';
+import '../prof.css';
 
-const tirer = (m) => matiere(m).chapitres.map((c) => nouvelleGraine(c.id));
-
+// L'espace du professeur : ses élèves abonnés, et les cours de sa matière à corriger. La base vérifie les droits à chaque demande.
 export default function Professeur() {
   const { eleve } = useDonnees();
-  const [m, setM] = useState('maths');
-  const [serie, setSerie] = useState(0);
-  // Cette page montre le contenu payant : elle est réservée à l'équipe.
-  if (comptesActifs && !['professeur', 'admin'].includes(eleve?.role)) return <><h1>Page réservée</h1><p className="intro">Seuls les professeurs peuvent contrôler les corrigés.</p><Link className="bouton" to="/matieres">Voir les matières</Link></>;
-  return (
-    <>
-      <h1>Contrôle des corrigés</h1>
-      <p className="intro">Un exemple par chapitre, avec la correction que verra l'élève. Tirez plusieurs séries et relisez aussi les cours.</p>
-      <div className="rang">
-        <select className="liste" aria-label="Matière" value={m} onChange={(e) => setM(e.target.value)}>{MATIERES.map((x) => <option key={x.id} value={x.id}>{x.nom}</option>)}</select>
-        <button className="principal" onClick={() => setSerie(serie + 1)}>Tirer d'autres exemples</button>
-      </div>
-      <Suspense fallback={<p>Chargement…</p>}><Exemples key={`${m}-${serie}`} m={m} /></Suspense>
-    </>
-  );
+  if (!comptesActifs || !['professeur', 'admin'].includes(eleve?.role)) return <><h1>Page réservée</h1><p className="intro">Cette page est pour les professeurs. Connectez-vous avec votre compte.</p><Link className="bouton" to="/compte?mode=connexion&suite=%2Fprofesseur">Se connecter</Link></>;
+  return <div className="k-admin e-prof"><Espace admin={eleve.role === 'admin'} /></div>;
 }
 
-function Exemples({ m }) {
-  useLot(m);
-  const [graines] = useState(() => tirer(m));
+function Espace({ admin }) {
+  const { data: ids, erreur, attente, relire } = useBase('prof_matieres'), { pathname } = useLocation(), [choix, setChoix] = useState(() => lire('kodaexam-prof-matiere', null));
+  if (!ids) return erreur ? <Souci erreur={erreur} relire={relire} /> : attente && <p role="status">Chargement…</p>;
+  if (!ids.length) return <><h1>Bienvenue</h1><p className="intro">Aucune matière ne vous est encore confiée. Demandez à l'administrateur de KodaExam.</p><button onClick={relire}>Vérifier de nouveau</button></>;
+  // Une leçon ouverte par son adresse dit elle-même sa matière.
+  const lecon = pathname.match(/\/professeur\/cours\/([^/]+)/)?.[1], id = [lecon && matiereDe(lecon)?.id, choix, ids[0]].find((x) => ids.includes(x)), m = matiere(id);
+  const changer = (x) => { ecrire('kodaexam-prof-matiere', x); setChoix(x); };
+  const Choix = ids.length > 1 && <select className="liste p-matiere" aria-label="Matière" value={id} onChange={(e) => changer(e.target.value)}>{ids.map((x) => <option key={x} value={x}>{matiere(x)?.nom ?? x}</option>)}</select>;
   return (
-    <>
-      {matiere(m).chapitres.map((c, i) => {
-        const ex = creer(c.id, graines[i]), p = cours(c.id);
-        return (
-          <section className="controle" key={c.id}>
-            <h2>{c.t}</h2>
-            <details><summary>Relire le cours</summary><Html de="p" texte={p.idee} />{['regles', 'exemple', 'pieges'].map((k) => <ul key={k}>{p[k].map((t, j) => <Html de="li" key={j} texte={t} />)}</ul>)}{p.methodes.map((m) => <Fragment key={m.quand}><strong>{m.quand}</strong><ol>{m.etapes.map((t) => <li key={t}>{t}</li>)}</ol></Fragment>)}</details>
-            <Html de="div" className="enonce" texte={ex.q} />
-            <Champs ex={ex} valeurs={ex.v.map(ecrite)} bloque changer={() => {}} />
-            <Etapes etapes={ex.s} />
-            {comptesActifs && <Remarque key={graines[i]} chapitre={c.id} graine={graines[i]} />}
-          </section>
-        );
-      })}
-    </>
-  );
-}
-
-function Remarque({ chapitre, graine }) {
-  const [texte, setTexte] = useState('');
-  const [message, setMessage] = useState('');
-  async function envoyer(e) {
-    e.preventDefault();
-    if (!texte.trim()) return;
-    const { error } = await demander((s) => s.from('remarques').insert({ chapitre, graine, texte: texte.trim() }));
-    setMessage(error ? erreurLisible(error) : 'Remarque enregistrée.');
-    if (!error) setTexte('');
-  }
-  return (
-    <form className="formulaire" onSubmit={envoyer}>
-      <label>Votre remarque<textarea rows="2" maxLength="1000" value={texte} onChange={(e) => setTexte(e.target.value)} /></label>
-      <button>Enregistrer</button><p className="message" role="status">{message}</p>
-    </form>
+    <Routes>
+      <Route index element={admin ? <Navigate to="/professeur/cours" replace /> : <Tableau key={id} m={m} choix={Choix} />} />
+      <Route path="eleves" element={<Eleves key={id} m={m} choix={Choix} />} />
+      <Route path="eleves/:id" element={<Fiche key={id} m={m} />} />
+      <Route path="cours" element={<Cours key={id} m={m} choix={Choix} />} />
+      <Route path="cours/:id" element={lecon && matiereDe(lecon)?.id === id ? <Editeur key={lecon} id={lecon} m={m} /> : <Navigate to="/professeur/cours" replace />} />
+      <Route path="*" element={<Navigate to="/professeur" replace />} />
+    </Routes>
   );
 }

@@ -21,14 +21,13 @@ function Profil() {
   const { eleve, deconnecter, supprimerCompte } = useDonnees();
   const [sur, setSur] = useState(false);
   const [message, setMessage] = useState('');
-  // Le compte de l'administrateur : pas de matières, et pas de suppression en deux touches.
-  if (eleve.role === 'admin') return <><h1>{eleve.prenom}</h1><p className="intro">Compte administrateur</p><button onClick={deconnecter}>Me déconnecter</button><Apparence /></>;
+  // L'équipe : pas de matières à débloquer, et pas de suppression en deux touches.
+  if (eleve.role !== 'eleve') return <><h1>{eleve.prenom}</h1><p className="intro">Compte {eleve.role === 'admin' ? 'administrateur' : 'professeur'}</p><button onClick={deconnecter}>Me déconnecter</button><Apparence /></>;
   return (
     <>
       <h1>{eleve.prenom}</h1>
       {eleve.ecole && <p className="intro">{eleve.ecole}</p>}
       <div className="rang">
-        {eleve.role !== 'eleve' && <Link className="bouton principal" to="/professeur">Contrôler les corrigés</Link>}
         <button onClick={deconnecter}>Me déconnecter</button>
       </div>
       <Apparence />

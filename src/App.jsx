@@ -40,8 +40,10 @@ export default function App() {
   const vitrine = pathname === '/' && !eleve;
   const entree = pathname === '/compte' && comptesActifs && (!eleve || retenu);
   const dansMatieres = /^\/(matiere|chapitre|debloquer|entrainement|defi|saut|tour)/.test(pathname), dansRevision = /^\/(programme|erreurs)/.test(pathname), dansExamens = /^\/matiere\/[^/]+\/examen/.test(pathname);
-  // L'administrateur gère, il n'étudie pas : il ne voit que son tableau de bord et son compte.
-  const bureau = eleve?.role === 'admin', ailleurs = bureau && !/^\/(admin|compte)(\/|$)/.test(pathname);
+  // L'administrateur gère, il n'étudie pas : il ne voit que son tableau de bord, son compte et les cours à relire.
+  // Le professeur part de son espace ; il peut ouvrir une leçon pour la voir comme un élève.
+  const bureau = eleve?.role === 'admin', prof = eleve?.role === 'professeur';
+  const ailleurs = bureau ? !/^\/(admin|compte|professeur|chapitre)(\/|$)/.test(pathname) && '/admin' : prof && /^\/(matieres)?$/.test(pathname) && '/professeur';
   return (
     <>
       <header className={vitrine || entree ? 'vitrine' : ''}>
@@ -56,6 +58,12 @@ export default function App() {
           <NavLink to="/admin" end><Icone nom="bilan" />Tableau</NavLink>
           <NavLink to="/admin/eleves"><Icone nom="amis" />Élèves</NavLink>
           <NavLink to="/admin/codes"><Icone nom="paiement" />Codes</NavLink>
+          <NavLink to="/admin/professeurs" className={/^\/(professeur|chapitre)/.test(pathname) ? 'active' : undefined}><Icone nom="cahier" />Profs</NavLink>
+          <NavLink to="/compte"><Icone nom="compte" />Compte</NavLink>
+        </nav> : prof ? <nav aria-label="Menu du professeur">
+          <NavLink to="/professeur" end><Icone nom="bilan" />Tableau</NavLink>
+          <NavLink to="/professeur/eleves"><Icone nom="amis" />Élèves</NavLink>
+          <NavLink to="/professeur/cours" className={dansMatieres ? 'active' : undefined}><Icone nom="cahier" />Cours</NavLink>
           <NavLink to="/compte"><Icone nom="compte" />Compte</NavLink>
         </nav> : pathname !== '/parent' && <nav aria-label="Menu">
           <NavLink to="/matiere/maths/examen" className={dansExamens ? 'active' : ''}><Icone nom="copie" />Examens</NavLink>
@@ -68,7 +76,7 @@ export default function App() {
       </header>
       <main className={vitrine || entree ? 'pleine' : ''}>
         <Secours lieu={pathname}><Suspense fallback={<p>Chargement…</p>}>
-          {ailleurs ? <Navigate to="/admin" replace /> : <Routes>
+          {ailleurs ? <Navigate to={ailleurs} replace /> : <Routes>
             <Route path="/" element={eleve ? <Navigate to="/matieres" replace /> : <Accueil />} />
             <Route path="/matieres" element={<Matieres />} />
             <Route path="/matiere/:id" element={<Matiere />} />
@@ -88,7 +96,7 @@ export default function App() {
             <Route path="/bilan" element={<Bilan />} />
             <Route path="/compte" element={<Compte retenu={retenu} retenir={setRetenu} />} />
             <Route path="/parent" element={<Parent />} />
-            <Route path="/professeur" element={<Professeur />} />
+            <Route path="/professeur/*" element={<Professeur />} />
             <Route path="/admin/*" element={<Admin />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>}

@@ -87,7 +87,7 @@ function leconEtapes(id, ex, lire) {
     const tient = (h) => y + h <= BAS - 8;
     // Une étape reste entière sur une page quand c'est possible. Une leçon écrite peut avoir son dessin sur la page suivante.
     if (y > 0 && !tient(e === etape ? haut : nb * PAS)) tourner();
-    const mots = parolesEtape(id, simple(e.faire), e.calcul.map(simple), simple(e.pourquoi || ''), !!fig);
+    const mots = parolesEtape(id, simple(e.faire), e.calcul.map(simple), simple(e.pourquoi || ''), !!fig, ex.libre);
     const titre = `Étape ${i + 1} sur ${n} : ${e.faire}`;
     parle(titre, mots.avant, ecrire(`${i + 1})`, 5, y + PREMIERE + (lignes[0].lignes[0].n - 1) * 15, 'red', 0.8));
     e.calcul.forEach((c, k) => {

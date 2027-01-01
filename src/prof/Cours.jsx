@@ -6,12 +6,8 @@ import { demander } from '../lib/supabase.js';
 import { poserIci } from '../lib/retouches.js';
 import { erreurAdmin } from '../admin/commun.jsx';
 import Icone from '../composants/Icone.jsx';
+import { chapitresDe } from './rangement.js';
 
-const chapitresDe = (m) => {
-  if (m.programme) return m.programme.flatMap((x) => x.chapitres.filter((c) => c.lecons.length).map((c) => ({ t: c.t, periode: x.t, lecons: c.lecons })));
-  let i = 0;
-  return m.parties.map(([t, n]) => { i += n; return { t, lecons: m.chapitres.slice(i - n, i) }; });
-};
 const sans = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 // Tous les chapitres de la matière, avec leurs leçons.
@@ -28,8 +24,9 @@ export default function Cours({ m, choix }) {
         <section className="a-carte" key={c.n}>
           <Titre m={m} genre="chapitres" cle={l[c.n].lecons[0].id} t={c.t} sur={`Chapitre ${c.n + 1}${c.periode ? `, ${c.periode}` : ''}`} fait={() => refaire((x) => x + 1)} />
           <ul>{c.lecons.map((x) => <li key={x.id}><Link to={`/professeur/cours/${x.id}`}><span>{x.t}</span>{retoucheDe(x.id) && <em>Modifiée</em>}<Icone nom="avant" /></Link></li>)}</ul>
+          <Link className="p-photo" to={`/professeur/photos?lieu=chapitre:${l[c.n].lecons[0].id}`}><Icone nom="photo" />Envoyer des photos</Link>
         </section>))}</div>
-      <p className="p-info">Les examens blancs ne se modifient pas ici. Pour une erreur dans un examen, écrivez à l'administrateur.</p>
+      <p className="p-info">Les examens blancs ne se modifient pas ici. Pour ajouter ou corriger un sujet, <Link to="/professeur/photos">envoyez-en les photos</Link>.</p>
     </>
   );
 }

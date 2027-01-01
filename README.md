@@ -18,7 +18,7 @@ Ouvrir http://localhost:5180. Sans Supabase, l'appli marche en mode invité : pa
 ## Brancher Supabase
 
 1. Créer un projet sur supabase.com.
-2. SQL Editor : coller tout le fichier `supabase/migrations/0001_initial.sql`, puis Run. Faire pareil avec `0002_matieres_paiements.sql`, puis `0003_codes.sql`, `0004_invitations.sql`, `0005_admin.sql` et `0006_professeur.sql`. Chaque fichier ne se lance qu'une fois.
+2. SQL Editor : coller tout le fichier `supabase/migrations/0001_initial.sql`, puis Run. Faire pareil avec `0002_matieres_paiements.sql`, puis `0003_codes.sql`, `0004_invitations.sql`, `0005_admin.sql`, `0006_professeur.sql` et `0007_photos.sql`. Chaque fichier ne se lance qu'une fois.
 3. Authentication > Sign In / Providers > Email : **désactiver « Confirm email »**. Les élèves n'ont pas besoin d'adresse e-mail.
 4. Copier `.env.example` sous le nom `.env` et le remplir. Utiliser la clé publique (anon ou publishable), jamais la clé `service_role` ou secrète.
 5. Relancer `npm run dev`.
@@ -53,6 +53,8 @@ Limite à connaître : pour marcher sans connexion, les cours sont dans l'appli 
 3. Le professeur voit alors ses élèves abonnés (prénom, école, résultats dans sa matière, jamais le numéro) et corrige les cours : titres, cours à lire, phrases du cours animé, exercices.
 
 Ce qu'il publie arrive chez les élèves à leur prochaine ouverture de l'appli avec du réseau. Chaque version est gardée, et le cours d'origine reste dans nos fichiers. Les examens blancs, les dessins et le texte des exercices tirés au hasard (maths, calculs) ne se modifient pas ici.
+
+Le professeur qui manque de temps envoie des **Photos** de ses feuilles (cours, exercices, sujets d'examen), pour une leçon, un chapitre ou toute la matière. L'administrateur les reçoit dans **Profs**, « Photos des professeurs » : il les voit, les télécharge, les met au propre et répond. Elles sont dans le rangement privé `photos-profs` de Supabase. Effacer les envois terminés libère de la place.
 
 ## Donner un rôle
 

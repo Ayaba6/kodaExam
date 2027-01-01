@@ -58,12 +58,13 @@ export default function App() {
           <NavLink to="/admin" end><Icone nom="bilan" />Tableau</NavLink>
           <NavLink to="/admin/eleves"><Icone nom="amis" />Élèves</NavLink>
           <NavLink to="/admin/codes"><Icone nom="paiement" />Codes</NavLink>
-          <NavLink to="/admin/professeurs" className={/^\/(professeur|chapitre)/.test(pathname) ? 'active' : undefined}><Icone nom="cahier" />Profs</NavLink>
+          <NavLink to="/admin/professeurs" className={/^\/(professeur|chapitre|admin\/photos)/.test(pathname) ? 'active' : undefined}><Icone nom="cahier" />Profs</NavLink>
           <NavLink to="/compte"><Icone nom="compte" />Compte</NavLink>
         </nav> : prof ? <nav aria-label="Menu du professeur">
           <NavLink to="/professeur" end><Icone nom="bilan" />Tableau</NavLink>
           <NavLink to="/professeur/eleves"><Icone nom="amis" />Élèves</NavLink>
           <NavLink to="/professeur/cours" className={dansMatieres ? 'active' : undefined}><Icone nom="cahier" />Cours</NavLink>
+          <NavLink to="/professeur/photos"><Icone nom="photo" />Photos</NavLink>
           <NavLink to="/compte"><Icone nom="compte" />Compte</NavLink>
         </nav> : pathname !== '/parent' && <nav aria-label="Menu">
           <NavLink to="/matiere/maths/examen" className={dansExamens ? 'active' : ''}><Icone nom="copie" />Examens</NavLink>

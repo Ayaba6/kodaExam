@@ -23,10 +23,13 @@ const ERREURS = {
   deja_traite: 'C\'est déjà fait.',
   compte_inconnu: 'Aucun compte élève ou professeur avec ce numéro. La personne doit d\'abord s\'inscrire dans l\'appli.',
   modifie_entretemps: 'Quelqu\'un a publié cette leçon pendant votre travail. Choisissez quelle version garder.',
+  photos_manquantes: 'Une photo n\'est pas arrivée. Envoyez de nouveau.',
+  deja_commence: 'L\'administrateur a déjà commencé : cet envoi ne se retire plus.',
+  depot_inconnu: 'Cet envoi n\'existe plus.',
   contenu_trop_long: 'Cette leçon est trop longue. Raccourcissez-la.',
 };
 export const erreurAdmin = (e) => ERREURS[e?.message]
-  ?? (['PGRST202', 'PGRST205'].includes(e?.code) ? 'Il manque un fichier dans Supabase : lancez le dernier fichier de supabase/migrations dans SQL Editor.' : erreurLisible(e));
+  ?? (['PGRST202', 'PGRST205'].includes(e?.code) || /bucket not found/i.test(e?.message ?? '') ? 'Il manque un fichier dans Supabase : lancez le dernier fichier de supabase/migrations dans SQL Editor.' : erreurLisible(e).replace('Réessaie quand tu as', 'Réessayez quand vous avez').replace(/Réessaie\.$/, 'Réessayez.'));
 
 // Lit une fonction de la base. Une réponse en retard n'écrase jamais une plus récente.
 export function useBase(fonction, valeurs) {

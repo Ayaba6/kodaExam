@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { matiereDe, MATIERES, NOMS, matiere } from '../matieres/liste.js';
 import { demander, numeroLocal } from '../lib/supabase.js';
+import Icone from '../composants/Icone.jsx';
 import ChoixMatieres from '../composants/ChoixMatieres.jsx';
 import { date, enPaires, erreurAdmin, ilYA, Initiale, Matieres, s, Souci, useBase } from './commun.jsx';
 
@@ -9,7 +10,7 @@ const quoi = (cle) => (cle.startsWith('titres-') ? `Titres : ${matiere(cle.slice
 
 // Qui enseigne quoi, ce que les professeurs ont publié, et leurs remarques.
 export default function Professeurs() {
-  const { data, erreur, relire } = useBase('admin_profs'), [message, setMessage] = useState(null), [occupe, setOccupe] = useState(false), [ouvert, setOuvert] = useState(null);
+  const { data, erreur, relire } = useBase('admin_profs'), [message, setMessage] = useState(null), photos = useBase('admin_depots').data?.nombres, [occupe, setOccupe] = useState(false), [ouvert, setOuvert] = useState(null);
   async function agir(fonction, valeurs, dit) {
     setOccupe(true); setMessage(null);
     const { data: x, error } = await demander((b) => b.rpc(fonction, valeurs));
@@ -26,6 +27,7 @@ export default function Professeurs() {
       {ouvert === 'neuf' && <Nommer occupe={occupe} nommer={nommer} dire={setMessage} />}
       {erreur && <Souci erreur={erreur} relire={relire} />}
       {!data ? !erreur && <p>Chargement…</p> : <>
+        <ul className="a-faire"><li><Link to="/admin/photos"><Icone nom="photo" /><span><strong>Photos des professeurs</strong>{photos ? (photos.recu + photos.en_cours ? `${photos.recu} à faire, ${photos.en_cours} en cours` : 'Rien à mettre au propre') : 'Cours, exercices et sujets à mettre au propre'}</span><Icone nom="avant" /></Link></li></ul>
         <section className="a-carte"><h2>L'équipe</h2>
           {data.profs.length ? <ul className="a-ouvertes">{data.profs.map((p) => (
             <li key={p.id}><Initiale prenom={p.prenom} /><span><strong>{p.prenom}</strong>{[enPaires(p.numero), p.ecole].filter(Boolean).join(', ')}<br />{p.changements ? `${p.changements} changement${s(p.changements)}, le dernier : ${ilYA(p.dernier).toLowerCase()}` : 'Aucun changement publié'}</span><Matieres ids={p.enseigne} /><button onClick={() => setOuvert(ouvert === p.id ? null : p.id)}>{ouvert === p.id ? 'Fermer' : 'Changer'}</button>

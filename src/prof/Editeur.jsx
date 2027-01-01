@@ -10,6 +10,7 @@ import { ecrire, lire } from '../lib/journal.js';
 import { demander } from '../lib/supabase.js';
 import { poserIci } from '../lib/retouches.js';
 import { date, erreurAdmin, Souci, useBase } from '../admin/commun.jsx';
+import Icone from '../composants/Icone.jsx';
 import { Champ, Liste } from './Champ.jsx';
 import { Titre } from './Cours.jsx';
 import Exercices, { compter, fautes } from './Exercices.jsx';
@@ -54,7 +55,7 @@ function Lecon({ id, m, data, relire }) {
     <>
       <Link className="a-retour" to="/professeur/cours">Tous les cours</Link>
       <Titre grand m={m} genre="lecons" cle={id} t={NOMS[id]} sur={m.nom} fait={() => refaire((x) => x + 1)} />
-      <p className="p-liens"><Link to={`/chapitre/${id}`}>Voir la leçon comme un élève</Link></p>
+      <p className="p-liens"><Link to={`/chapitre/${id}`}>Voir la leçon comme un élève</Link> <Link className="p-photo" to={`/professeur/photos?lieu=lecon:${id}`}><Icone nom="photo" />Envoyer des photos</Link></p>
       {retard && <p className="p-info">Cette leçon a changé pendant votre travail. <button type="button" onClick={() => { setD(data.donnees); setBase(data.version); }}>Prendre la dernière version</button> <button type="button" onClick={() => setBase(data.version)}>Garder la mienne</button></p>}
       <div className="k-filtres" role="group" aria-label="Partie de la leçon">{ONGLETS.filter(([k]) => k !== 'anime' || ANIMES[id]).map(([k, t]) => <button key={k} aria-pressed={onglet === k} onClick={() => setOnglet(k)}>{t}</button>)}</div>
       {onglet === 'cours' && <div className="p-forme">

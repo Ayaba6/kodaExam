@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { WHATSAPP } from '../lib/paiement.js';
-import { codeComplet, ecrireCode, nettoyer } from '../lib/codes.js';
+import { codeComplet, ecrireCode, nettoyer, secretFacile } from '../lib/codes.js';
 import { lireInvitation } from '../lib/invitation.js';
 import { calme } from '../lib/mouvement.js';
 import { erreurLisible, numeroLocal } from '../lib/supabase.js';
@@ -32,7 +32,7 @@ export default function Entree({ connexion, retenir }) {
     if (nouveau && !prenom) return refuser('prenom', 'Écris ton prénom.');
     if (!numero) return refuser('tel', 'Le numéro doit avoir 8 chiffres.');
     if (!/^\d{6}$/.test(f.code)) return refuser('code', 'Le code secret doit avoir 6 chiffres.');
-    if (nouveau && (/^(\d)\1+$/.test(f.code) || '01234567890 9876543210'.includes(f.code))) return refuser('code', 'Ce code est trop facile à deviner.');
+    if (nouveau && secretFacile(f.code)) return refuser('code', 'Ce code est trop facile à deviner.');
     if (nouveau && nettoyer(f.invitation) && !codeComplet(f.invitation)) return refuser('invitation', 'Le code d\'invitation a 8 lettres et chiffres. Tu peux aussi le laisser vide.');
     setPhase('envoi'); setErreur({ ...erreur, champ: '', texte: '' });
     retenir(true);

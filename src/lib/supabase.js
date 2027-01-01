@@ -13,6 +13,16 @@ export const client = () => (promesse ??= import('@supabase/supabase-js').then((
 // Renvoie toujours { data, error }, même sans réseau.
 export async function demander(f) { try { return await f(await client()); } catch (error) { return { data: null, error }; } }
 
+// Crée le compte d'une autre personne. Un client à part, sans mémoire : la session de l'administrateur ne bouge pas.
+export async function creerCompte({ prenom, ecole, numero, code }) {
+  try {
+    const { createClient } = await import('@supabase/supabase-js');
+    const aPart = createClient(url, cle, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'kodaexam-autre-compte' } });
+    const { data, error } = await aPart.auth.signUp({ email: identifiant(numero), password: code, options: { data: { prenom, ecole } } });
+    return { error: error ?? (data.session ? null : { code: 'email_not_confirmed' }) };
+  } catch (error) { return { error }; }
+}
+
 // 8 chiffres, avec ou sans +226. Renvoie null si le numéro n'est pas valable.
 export function numeroLocal(saisie) {
   const c = String(saisie).replace(/\D/g, '').replace(/^(00)?226(?=\d{8}$)/, '');

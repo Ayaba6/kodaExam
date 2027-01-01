@@ -33,6 +33,11 @@ const TRACES = {
   lune: 'M20 14A8.500 8.500 0 1 1 10 4a7 7 0 0 0 10 10z',
   fermer: 'M6 6l12 12M18 6L6 18',
   photo: 'M4 7h4l1.500-3h5L16 7h4v13H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
+  // La gestion d'un compte.
+  oeil: 'M2 12c2.500-4.500 6-7 10-7s7.500 2.500 10 7c-2.500 4.500-6 7-10 7s-7.500-2.500-10-7zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  crayon: 'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3',
+  ouvert: 'M5 11h14v10H5zM8 11V7a4 4 0 0 1 7.700-1.500M12 15v2',
+  corbeille: 'M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6',
   monter: 'M12 19V6M6 12l6-6 6 6',
   fin: 'M5 21V4h13l-3 4 3 4H5',
 };

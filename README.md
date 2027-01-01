@@ -18,7 +18,7 @@ Ouvrir http://localhost:5180. Sans Supabase, l'appli marche en mode invité : pa
 ## Brancher Supabase
 
 1. Créer un projet sur supabase.com.
-2. SQL Editor : coller tout le fichier `supabase/migrations/0001_initial.sql`, puis Run. Faire pareil avec `0002_matieres_paiements.sql`, puis `0003_codes.sql`, `0004_invitations.sql`, `0005_admin.sql`, `0006_professeur.sql` et `0007_photos.sql`. Chaque fichier ne se lance qu'une fois.
+2. SQL Editor : coller tout le fichier `supabase/migrations/0001_initial.sql`, puis Run. Faire pareil avec `0002_matieres_paiements.sql`, puis `0003_codes.sql`, `0004_invitations.sql`, `0005_admin.sql`, `0006_professeur.sql`, `0007_photos.sql` et `0008_gerer_profs.sql`. Chaque fichier ne se lance qu'une fois.
 3. Authentication > Sign In / Providers > Email : **désactiver « Confirm email »**. Les élèves n'ont pas besoin d'adresse e-mail.
 4. Copier `.env.example` sous le nom `.env` et le remplir. Utiliser la clé publique (anon ou publishable), jamais la clé `service_role` ou secrète.
 5. Relancer `npm run dev`.
@@ -48,9 +48,11 @@ Limite à connaître : pour marcher sans connexion, les cours sont dans l'appli 
 
 ## Les professeurs
 
-1. La personne crée un compte normal dans l'appli.
-2. L'administrateur ouvre **Profs**, « Ajouter un professeur », écrit son numéro et choisit ses matières.
+1. L'administrateur ouvre **Profs**, « Ajouter un professeur », écrit le prénom et le numéro, et choisit ses matières. Le compte est créé tout de suite. Si la personne en a déjà un, « Il a déjà un compte » lui donne seulement l'accès.
+2. Il lui envoie son numéro et son code secret par WhatsApp. Ce code ne s'affiche qu'une fois.
 3. Le professeur voit alors ses élèves abonnés (prénom, école, résultats dans sa matière, jamais le numéro) et corrige les cours : titres, cours à lire, phrases du cours animé, exercices.
+
+Sur la ligne de chaque professeur : **Voir** ses fichiers, **Modifier** (prénom, école, matières, nouveau code secret), **Bloquer** (il perd ses droits tout de suite, rien n'est effacé) et **Supprimer** (ses changements et ses photos restent, sans son nom).
 
 Ce qu'il publie arrive chez les élèves à leur prochaine ouverture de l'appli avec du réseau. Chaque version est gardée, et le cours d'origine reste dans nos fichiers. Les examens blancs, les dessins et le texte des exercices tirés au hasard (maths, calculs) ne se modifient pas ici.
 

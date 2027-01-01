@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { AMIS, EXERCICES, lienInvitation, progres } from '../src/lib/invitation.js';
-import { codeComplet, ecrireCode, messageCode, messageDemande, nettoyer, versWhatsApp } from '../src/lib/codes.js';
+import { codeComplet, ecrireCode, messageCode, messageDemande, messageProf, nettoyer, secretFacile, tirerSecret, versWhatsApp } from '../src/lib/codes.js';
 
 test('un code se lit bien, quelle que soit la façon de le taper', () => {
   for (const x of ['ABCDEFGH', 'abcd-efgh', ' abcd efgh ', 'ABCD–EFGH']) assert.equal(ecrireCode(x), 'ABCD-EFGH');
@@ -35,4 +35,12 @@ test('inviter : 5 amis actifs donnent une matière, et l\'appli compte comme la 
   assert.equal(new URL(lienInvitation('https://exemple.bf', 'ABCDEFGH')).hash, '#ABCD-EFGH');
   const sql = readFileSync('supabase/migrations/0004_invitations.sql', 'utf8');
   assert.ok(sql.includes(`limit ${EXERCICES}) x) = ${EXERCICES}`) && sql.includes(`c.actifs / ${AMIS} <= c.prises`));
+});
+
+test('le compte d\'un professeur : un code secret solide, et un message complet', () => {
+  for (const x of ['111111', '123456', '987654', '012345']) assert.ok(secretFacile(x), x);
+  for (let i = 0; i < 500; i++) { const c = tirerSecret(); assert.match(c, /^\d{6}$/); assert.ok(!secretFacile(c), c); }
+  const m = messageProf({ prenom: 'Zongo', numero: '70 00 00 09', secret: '482913', noms: ['SVT', 'Anglais'], site: 'https://exemple.bf' });
+  for (const x of ['Zongo', '70 00 00 09', '482913', 'SVT et Anglais', 'https://exemple.bf/compte?mode=connexion&suite=/professeur']) assert.ok(m.includes(x), x);
+  assert.ok(new URL(versWhatsApp('22670000009', m)).searchParams.get('text') === m);
 });

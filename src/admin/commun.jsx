@@ -17,6 +17,7 @@ export function ilYA(d) {
 const ERREURS = {
   interdit: 'Votre compte n\'a pas ce droit. Reconnectez-vous, ou demandez à l\'administrateur.',
   eleve_inconnu: 'Ce compte élève n\'existe plus.',
+  prof_inconnu: 'Ce compte professeur n\'existe plus.',
   matiere_deja_ouverte: 'L\'élève a déjà une de ces matières.',
   prenom_vide: 'Écrivez un prénom.',
   montant_invalide: 'Écrivez le montant en chiffres.',
@@ -29,7 +30,7 @@ const ERREURS = {
   contenu_trop_long: 'Cette leçon est trop longue. Raccourcissez-la.',
 };
 export const erreurAdmin = (e) => ERREURS[e?.message]
-  ?? (['PGRST202', 'PGRST205'].includes(e?.code) || /bucket not found/i.test(e?.message ?? '') ? 'Il manque un fichier dans Supabase : lancez le dernier fichier de supabase/migrations dans SQL Editor.' : erreurLisible(e).replace('Réessaie quand tu as', 'Réessayez quand vous avez').replace(/Réessaie\.$/, 'Réessayez.'));
+  ?? (['PGRST202', 'PGRST205'].includes(e?.code) || /bucket not found/i.test(e?.message ?? '') ? 'Il manque un fichier dans Supabase : lancez le dernier fichier de supabase/migrations dans SQL Editor.' : erreurLisible(e).replace('Réessaie quand tu as', 'Réessayez quand vous avez').replace(/Réessaie\.$/, 'Réessayez.').replace('Choisis-en', 'Choisissez-en').replace('Attends ', 'Attendez ').replace('Préviens', 'Prévenez'));
 
 // Lit une fonction de la base. Une réponse en retard n'écrase jamais une plus récente.
 export function useBase(fonction, valeurs) {

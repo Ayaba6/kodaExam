@@ -131,7 +131,7 @@ main:has(>.s-large,>.b-page){max-width:1240px}
 }
 @keyframes t-saute{from{transform:translateY(45%)}}
 /* Les boutons posés dans une barre de choix n'ont ni cadre ni fond : la barre glisse derrière. */
-.e .e-choix button,.s-apparence button{border:0;background:none}.s-apparence button[aria-pressed=true]{background:var(--btn);color:var(--btnt)}
+.e .e-choix button{border:0;background:none}
 .vitrine .v-liens{display:flex;align-items:center}.v .v-actions .v-clair{background:none;border-color:#ffffff80;color:#fff}
 .s-sujet dl{margin:18px 0}.s-sujet dl div{display:grid;grid-template-columns:116px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1.5px solid var(--line)}.s-sujet dd{margin:0;font-weight:700}.s-sujet>button{width:100%;margin-top:10px}
 /* Le nom KodaExam */

@@ -3,12 +3,14 @@ import { Link, useParams } from 'react-router-dom';
 import { composerExamen, composerSujetBepc, CONTENU, creer } from '../matieres/contenu.js';
 import { BLANCS } from '../matieres/examens.js';
 import { dureeBepc, matiere } from '../matieres/liste.js';
+import { lieuExamen, origine } from '../matieres/lieux.js';
 import { pointsDe } from '../matieres/points.js';
 import { verifier } from '../maths/verifier.js';
 import { Champs, Etapes, Html, Redaction } from '../composants/Maths.jsx';
 import { AppelerProf } from '../composants/Prof.jsx';
 import Dictee, { NoterDictee } from '../composants/Dictee.jsx';
 import Corrige from '../composants/Corrige.jsx';
+import Signaler from '../composants/Signaler.jsx';
 import Grille from '../composants/Grille.jsx';
 import Examens from './Examens.jsx';
 import Verrou from '../composants/Verrou.jsx';
@@ -159,7 +161,7 @@ function Examen({ m, cle, blanc }) {
           <Html de="div" className="enonce" texte={q.ex.question ?? q.ex.q} />
           {q.ex.dictee && !x.fini && <Dictee morceaux={q.ex.dictee} />}
           {q.ex.trace ? !x.fini && <p className="s-papier">À faire sur ta feuille.</p> : <Champs ex={q.ex} valeurs={x.reponses[i]} bloque={x.fini} changer={(v) => { setAvis(''); maj({ ...x, reponses: x.reponses.map((r, k) => (k === i ? v : r)) }); }} />}
-          {x.fini && <>{!q.ex.trace && <p className={`message ${justes[i] ? 'oui' : 'non'}`}><span>{justes[i] ? `Juste, ${pointsEcrits(notes[i])}` : !notes[i] ? 'Faux, 0 point' : q.ex.redaction && !q.ex.bareme ? `${notes[i]} points sur ${q.ex.points}. Ton calcul est juste, mais pas ta conclusion.` : `${pointsEcrits(notes[i])} sur ${ecrireNote(maximum(i))}. Une partie est juste.`}</span></p>}<AppelerProf id={q.id} ex={q.ex} /><Etapes etapes={q.ex.s} complet /><Redaction ex={q.ex} />{q.ex.source && <p className="s-source">Source : <Link to={`/matiere/${m.id}/examen/${q.ex.source}`}>{EXAMENS.find((e) => e.id === q.ex.source).t}</Link></p>}{q.ex.sujets ? <Grille ex={q.ex} etat={x.grilles?.[i]} choisir={(g, p) => seNoter(i, g, p)} /> : q.ex.dictee ? <NoterDictee fautes={x.grilles?.[i]} donnee={x.traces?.[i]} choisir={(g, p) => seNoter(i, g, p)} /> : q.ex.trace && <SeNoter max={maximum(i)} choisi={x.traces?.[i]} choisir={(p) => maj({ ...x, traces: { ...x.traces, [i]: p } })} />}</>}
+          {x.fini && <>{!q.ex.trace && <p className={`message ${justes[i] ? 'oui' : 'non'}`}><span>{justes[i] ? `Juste, ${pointsEcrits(notes[i])}` : !notes[i] ? 'Faux, 0 point' : q.ex.redaction && !q.ex.bareme ? `${notes[i]} points sur ${q.ex.points}. Ton calcul est juste, mais pas ta conclusion.` : `${pointsEcrits(notes[i])} sur ${ecrireNote(maximum(i))}. Une partie est juste.`}</span></p>}<AppelerProf id={q.id} ex={q.ex} /><Etapes etapes={q.ex.s} complet /><Redaction ex={q.ex} />{q.ex.source && <p className="s-source">Source : <Link to={`/matiere/${m.id}/examen/${q.ex.source}`}>{EXAMENS.find((e) => e.id === q.ex.source).t}</Link></p>}{q.ex.sujets ? <Grille ex={q.ex} etat={x.grilles?.[i]} choisir={(g, p) => seNoter(i, g, p)} /> : q.ex.dictee ? <NoterDictee fautes={x.grilles?.[i]} donnee={x.traces?.[i]} choisir={(g, p) => seNoter(i, g, p)} /> : q.ex.trace && <SeNoter max={maximum(i)} choisi={x.traces?.[i]} choisir={(p) => maj({ ...x, traces: { ...x.traces, [i]: p } })} />}<Signaler {...(blanc ? { lieu: lieuExamen(m.id, blanc.id) } : origine(q.id, q.graine))} titre={`Question ${i + 1}`} enonce={q.ex.question ?? q.ex.q} /></>}
         </section>
         </Fragment>
       ))}

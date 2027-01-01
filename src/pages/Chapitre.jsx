@@ -6,6 +6,7 @@ import { Etapes, Html } from '../composants/Maths.jsx';
 import Exercice from '../composants/Exercice.jsx';
 import { AppelerProf } from '../composants/Prof.jsx';
 import Icone from '../composants/Icone.jsx';
+import Signaler from '../composants/Signaler.jsx';
 import Lecon from '../composants/Lecon.jsx';
 import Anime from '../composants/Anime.jsx';
 import { ANIMES } from '../anime/index.js';
@@ -27,7 +28,7 @@ export default function Chapitre() {
   const direct = !!useLocation().state?.exos, [onglet, setOnglet] = useState(direct ? 'exos' : 'plan');
   // Le cours animé n'attend pas le reste : la matière se charge pendant qu'il joue.
   useEffect(() => { if (m) charger(m.id).catch(() => {}); }, [m]);
-  if (!m) return <><h1>Chapitre introuvable</h1><Link className="bouton" to="/matieres">Voir les matières</Link></>;
+  if (!m?.chapitres.some((c) => c.id === id)) return <><h1>Chapitre introuvable</h1><Link className="bouton" to="/matieres">Voir les matières</Link></>;
   const p = parcours(m, journal, memo), pas = p.pas.find((x) => x.id === id), partie = p.parties[pas.partie], exos = direct || pas.cours || onglet === 'exos';
   const finirCours = () => { if (!memo.cours.includes(id)) marquer((x) => ({ ...x, cours: [...new Set([...x.cours, id])] })); setOnglet('exos'); scrollTo(0, 0); };
   return (
@@ -44,7 +45,7 @@ export default function Chapitre() {
         </div>
         {!exos && <p className="c-aide">Finis le cours : les exercices s'ouvrent.</p>}
         <Suspense fallback={<p>Chargement…</p>}>{onglet === 'plan'
-          ? <Cours key={id} id={id} matiere={m.id} continuer={finirCours} />
+          ? <><Cours key={id} id={id} matiere={m.id} continuer={finirCours} /><Signaler key={`g${id}`} lieu={id} titre="Cours" /></>
           : <div className="s-monte">{!pas.fini && <Justes n={pas.bons} />}<Exercice key={id} id={id} noter={(reussi, aides, graine) => ajouter([{ chapitre: id, reussi, aides, graine }])} />{pas.fini && <Gagne m={m} p={p} pas={pas} />}{pas.fini && !SANS_QUESTION.has(id) && <p className="s-suivante"><Link to={`/entrainement/${id}`}>Comme au BEPC : 3 questions d'examen</Link></p>}</div>}</Suspense>
       </>}
     </>
@@ -121,7 +122,7 @@ function Fiche({ id, p, continuer, exemple, cartes }) {
       <section className="l-carte s-methode" data-type="methode" data-anime="monte"><h2><Icone nom="methode" />La méthode</h2><p>Fais toujours ces étapes, dans cet ordre.</p>{p.methodes.map((m) => <Fragment key={m.quand}><h3>{m.quand}</h3><ol>{m.etapes.map((x) => <Html de="li" key={x} texte={x} />)}</ol></Fragment>)}</section>
       {ASTUCES[id] && <section className="l-carte" data-type="astuce" data-anime="monte"><h2><Icone nom="astuce" />L'astuce</h2><Html de="p" texte={ASTUCES[id]} /></section>}
       {exemple}
-      <section className="l-carte" data-type="piege" data-anime="monte"><h2><Icone nom="piege" />Les pièges</h2><ul className="l-pieges">{p.pieges.map((x, i) => <Html de="li" key={i} texte={x} />)}</ul></section>
+      {p.pieges.length > 0 && <section className="l-carte" data-type="piege" data-anime="monte"><h2><Icone nom="piege" />Les pièges</h2><ul className="l-pieges">{p.pieges.map((x, i) => <Html de="li" key={i} texte={x} />)}</ul></section>}
       <button className="principal" onClick={continuer}>À toi : passer aux exercices</button>
     </div>
   );

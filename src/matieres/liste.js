@@ -1,4 +1,6 @@
 // Les matières et leurs chapitres, sans le contenu : léger, chargé partout.
+import { SANS_QUESTION } from './bareme.js';
+
 // Un chapitre par matière est gratuit : « libre », ou le premier. Les identifiants ne doivent plus changer (résultats, paiements).
 const ch = (...l) => l.map(([id, t]) => ({ id, t }));
 // Le programme de maths de 3e, trimestre par trimestre (docs/programme-maths-3e.md). Un chapitre sans leçon n'est pas encore écrit.
@@ -75,7 +77,7 @@ export const MATIERES = [
 // « 2 heures », « 1 h 30 ».
 export const dureeBepc = (m) => m.durees ?? (m.bepc % 60 ? `${Math.floor(m.bepc / 60)} h ${m.bepc % 60}` : `${m.bepc / 60} heures`);
 export const matiere = (id) => MATIERES.find((m) => m.id === id);
-export const matiereDe = (chapitre) => MATIERES.find((m) => m.chapitres.some((c) => c.id === chapitre));
+export const matiereDe = (chapitre) => MATIERES.find((m) => m.chapitres.some((c) => c.id === chapitre)) ?? matiere(NOUVELLES[chapitre]?.matiere);
 export const libre = (m) => m.chapitres.find((c) => c.id === m.libre) ?? m.chapitres[0];
 export const gratuit = (chapitre) => MATIERES.some((m) => libre(m).id === chapitre);
 // « 21 leçons » en maths, « 20 chapitres » ailleurs.
@@ -86,6 +88,44 @@ export function place(m, id) {
   return n < 0 ? null : { n: n + 1, ...chapitres[n], rang: chapitres[n].lecons.findIndex((l) => l.id === id) + 1 };
 }
 export const NOMS = Object.fromEntries(MATIERES.flatMap((m) => m.chapitres.map((c) => [c.id, c.t])));
+
+// Les leçons ajoutées par les professeurs : { matiere, chapitre, prete, retire }. Une leçon pas prête n'est vue que du professeur.
+// Dans la base, « titres-svt » garde aussi ajouts : [{ id, t, dans }] pour une leçon, [{ id, t, chapitre, apres }] pour la première leçon d'un nouveau chapitre.
+// « dans » et « apres » nomment un chapitre par sa première leçon.
+export const NOUVELLES = {};
+export const DEBUTS = { maths: 'ma', pc: 'pc', svt: 'svt', hg: 'hg', francais: 'fr', anglais: 'en' };
+export const MINIMUM = 3; // il faut 3 exercices justes pour finir une leçon
+const ecrit = (t) => typeof t === 'string' && !!t.trim();
+export const prete = (r) => !!r && ecrit(r.idee) && Array.isArray(r.regles) && r.regles.some(ecrit) && Array.isArray(r.ajouts) && r.ajouts.filter((x) => ecrit(x?.q) && x.s?.length && (x.choix?.length > 1 || x.reponses?.length)).length >= MINIMUM;
+
+// Nos chapitres d'origine, puis m.groupes : les mêmes avec les ajouts, dans l'ordre. C'est la liste du professeur.
+const BASE = Object.fromEntries(MATIERES.map((m) => {
+  let i = 0;
+  return [m.id, m.programme ? m.programme.flatMap((x, n) => x.chapitres.filter((c) => c.lecons.length).map((c) => ({ c, n, lecons: c.lecons, cle: c.lecons[0].id })))
+    : m.parties.map((p) => { const lecons = m.chapitres.slice(i, i += p[1]); return { p, lecons, cle: lecons[0].id }; })];
+}));
+function agrandir(m, ajouts, retouches) {
+  const base = BASE[m.id], connues = new Set(base.flatMap((g) => g.lecons.map((l) => l.id))), forme = new RegExp(`^${DEBUTS[m.id]}-n[a-z0-9]{4,20}$`);
+  for (const id of Object.keys(NOUVELLES)) if (NOUVELLES[id].matiere === m.id) delete NOUVELLES[id];
+  const groupes = base.map((g, rang) => ({ ...g, rang, lecons: [...g.lecons] }));
+  for (const a of Array.isArray(ajouts) ? ajouts : []) {
+    if (!a || !forme.test(a.id) || connues.has(a.id) || !ecrit(a.t)) continue;
+    connues.add(a.id); NOMS[a.id] = a.t.trim(); SANS_QUESTION.add(a.id);
+    const lecon = { id: a.id, t: a.t.trim(), neuf: true }, ou = (cle) => { const i = groupes.findIndex((g) => g.cle === cle); return i < 0 ? groupes.length - 1 : i; };
+    NOUVELLES[a.id] = { matiere: m.id, retire: !!a.retire, prete: !a.retire && prete(retouches[a.id]), chapitre: a.chapitre ? a.id : groupes[ou(a.dans)].cle };
+    if (a.retire) continue;
+    if (!ecrit(a.chapitre)) { groupes[ou(a.dans)].lecons.push(lecon); continue; }
+    // Un nouveau chapitre garde le lieu du chapitre d'avant : les cartes postales déjà gagnées ne changent pas.
+    const i = ou(a.apres), g = groupes[i], t = a.chapitre.trim();
+    groupes.splice(i + 1, 0, { ...(g.c ? { c: { t }, n: g.n } : { p: [t, 0] }), neuf: true, rang: g.rang, lecons: [lecon], cle: a.id });
+  }
+  m.groupes = groupes;
+  const vus = groupes.map((g) => ({ ...g, lecons: g.lecons.filter((l) => !l.neuf || NOUVELLES[l.id].prete) })).filter((g) => g.lecons.length);
+  m.rangs = vus.map((g) => g.rang); m.chapitres = vus.flatMap((g) => g.lecons);
+  if (m.programme) { for (const g of vus) g.c.lecons = g.lecons; m.programme.forEach((x, n) => { x.chapitres = vus.filter((g) => g.n === n).map((g) => g.c); }); }
+  else { for (const g of vus) g.p[1] = g.lecons.length; m.parties = vus.map((g) => g.p); }
+}
+for (const m of MATIERES) agrandir(m);
 
 // Les titres changés par un professeur. Une leçon garde son identifiant ; un chapitre se reconnaît à sa première leçon.
 // La liste [{ cle, t, poser }] de tous les titres d'une matière, avec nos titres d'origine.
@@ -98,5 +138,6 @@ const TITRES = Object.fromEntries(MATIERES.map((m) => {
 }));
 export const titreOrigine = (m, genre, cle) => TITRES[m].find((x) => x.genre === genre && x.cle === cle).t;
 export function titrer(retouches) {
+  for (const m of MATIERES) agrandir(m, retouches[`titres-${m.id}`]?.ajouts, retouches);
   for (const [m, l] of Object.entries(TITRES)) for (const x of l) { const t = retouches[`titres-${m}`]?.[x.genre]?.[x.cle]; x.poser(typeof t === 'string' && t.trim() ? t.trim() : x.t); }
 }

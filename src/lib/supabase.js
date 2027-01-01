@@ -41,6 +41,7 @@ const ERREURS_CODE = {
   pas_de_cadeau: 'Il manque encore des amis actifs pour gagner une matière.',
   cadeau_deja_ouvert: 'Tu as déjà cette matière. Choisis-en une autre.',
   non_connecte: 'Reconnecte-toi, puis réessaie.',
+  trop_de_signalements: 'Tu as déjà signalé beaucoup d\'erreurs aujourd\'hui. Merci ! Reviens demain.',
   interdit: 'Tu n\'as pas le droit de faire cela.',
 };
 

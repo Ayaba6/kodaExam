@@ -4,9 +4,11 @@ import { verifier } from '../maths/verifier.js';
 import { Champs, Etapes, Html, Redaction } from './Maths.jsx';
 import { AppelerProf, avecProf } from './Prof.jsx';
 import Marques from './Marques.jsx';
+import Signaler from './Signaler.jsx';
 import Icone from './Icone.jsx';
 import { ASTUCES } from '../matieres/lots.js';
 import { matiereDe } from '../matieres/liste.js';
+import { origine } from '../matieres/lieux.js';
 import { useLot } from '../lib/lot.js';
 
 // Un exercice avec ses étapes. noter(reussi, aides, graine) est appelé une fois, à la fin.
@@ -52,7 +54,9 @@ export default function Exercice({ id, noter = () => {}, graine, suite }) {
     finir(false, ex.s.length);
     setE({ ...e, vues: ex.s.length, fini: true, prof: true, message: suite ? 'Regarde bien. Cette question reviendra demain.' : 'Regarde bien. Ensuite, refais-en un semblable.', ton: '' });
   }
+  const ou = origine(id, e.graine);
   return (
+    <>
     <form className="feuille" onSubmit={valider}>
       {!suite && serie.length > 0 && <p className="s-serie">Cette séance <Marques resultats={serie} texte={`${serie.filter(Boolean).length} sur ${serie.length}`} /></p>}
       <div className="s-page" key={e.graine}>
@@ -72,5 +76,7 @@ export default function Exercice({ id, noter = () => {}, graine, suite }) {
       <Etapes key={`e${e.graine}`} etapes={ex.s.slice(0, e.vues)} complet={e.vues === ex.s.length} />
       {e.fini && <Redaction ex={ex} />}
     </form>
+    <Signaler key={`g${e.graine}`} lieu={ou.lieu} graine={ou.graine} titre={ou.question ? `Question ${ou.question}` : 'Exercice'} enonce={ex.q} />
+    </>
   );
 }

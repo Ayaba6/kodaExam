@@ -19,7 +19,7 @@ export default function Photos({ m, choix }) {
   const liste = useBase('prof_depots', { p_matiere: m.id }), [envoi, setEnvoi] = useState(null), [message, setMessage] = useState(null), [occupe, setOccupe] = useState(false), camera = useRef(null), galerie = useRef(null), chapitres = chapitresDe(m);
   useEffect(() => {
     let ici = true;
-    const lieux = chapitres.flatMap((c) => [`chapitre:${c.lecons[0].id}`, ...c.lecons.map((x) => `lecon:${x.id}`)]), lieu = lieux.includes(voulu) ? voulu : '';
+    const lieux = chapitres.flatMap((c) => [`chapitre:${c.cle}`, ...c.lecons.map((x) => `lecon:${x.id}`)]), lieu = lieux.includes(voulu) ? voulu : '';
     lireEnvoi(cle).then((x) => { if (ici) setEnvoi(x?.photos?.length ? x : neuf(lieu)); });
     return () => { ici = false; };
   }, [cle, voulu]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -77,7 +77,7 @@ export default function Photos({ m, choix }) {
         <fieldset><legend>Que photographiez-vous ?</legend><div className="rang f-genres">{Object.entries(GENRES).map(([k, t]) => <button type="button" key={k} aria-pressed={envoi.genre === k} onClick={() => mettre({ genre: k })}>{t}</button>)}</div></fieldset>
         <label>Pour quel chapitre ou quelle leçon ?<select className="liste" value={envoi.lieu} onChange={(e) => mettre({ lieu: e.target.value })}>
           <option value="">Toute la matière : {m.nom}</option>
-          {chapitres.map((c, i) => <optgroup key={i} label={`Chapitre ${i + 1} : ${c.t}`}><option value={`chapitre:${c.lecons[0].id}`}>Tout le chapitre {i + 1}</option>{c.lecons.map((x) => <option key={x.id} value={`lecon:${x.id}`}>{x.t}</option>)}</optgroup>)}
+          {chapitres.map((c, i) => <optgroup key={i} label={`Chapitre ${i + 1} : ${c.t}`}><option value={`chapitre:${c.cle}`}>Tout le chapitre {i + 1}</option>{c.lecons.map((x) => <option key={x.id} value={`lecon:${x.id}`}>{x.t}</option>)}</optgroup>)}
         </select></label>
         <div className="f-prendre"><button type="button" className="principal" disabled={occupe || plein} onClick={() => camera.current.click()}><Icone nom="photo" />Prendre une photo</button><button type="button" disabled={occupe || plein} onClick={() => galerie.current.click()}>Choisir dans la galerie</button>
           <input ref={camera} type="file" accept="image/*" capture="environment" hidden onChange={prendre} /><input ref={galerie} type="file" accept="image/*" multiple hidden onChange={prendre} /></div>

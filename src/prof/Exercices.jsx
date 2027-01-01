@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { creer } from '../matieres/contenu.js';
 import { apercu, pareil, rendre } from '../matieres/retouches.js';
+import { MINIMUM as MIN } from '../matieres/liste.js';
 import { tirage } from '../maths/nombres.js';
 import { ecrite } from '../maths/verifier.js';
 import { Champs, Etapes, Html } from '../composants/Maths.jsx';
@@ -8,7 +10,6 @@ import { demander } from '../lib/supabase.js';
 import { erreurAdmin } from '../admin/commun.jsx';
 import { Champ, Liste } from './Champ.jsx';
 
-const MIN = 3; // il faut 3 exercices justes pour finir une leçon
 const nouveau = () => ({ id: `x${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, q: '', mots: '', s: ['', ''], choix: ['', '', '', ''] });
 export const compter = (d, o) => { const a = d.ajouts?.length ?? 0; return o.exercices ? o.exercices.filter((_, i) => d.exercices?.[i] !== null).length + a : d.auto === false ? a : a ? `au hasard + ${a}` : 'au hasard'; };
 
@@ -34,7 +35,7 @@ export default function Exercices({ id, d, o, tables, mettre }) {
   const ajouter = () => { const x = nouveau(); mettre('ajouts', [...ajouts, x]); setOuvert(x.id); };
   return (
     <>
-      {o.exercices ? <section className="a-carte"><h2>Les exercices de la leçon</h2><p>La question est tirée au hasard dans cette liste.</p>
+      {o.exercices?.length === 0 ? null : o.exercices ? <section className="a-carte"><h2>Les exercices de la leçon</h2><p>La question est tirée au hasard dans cette liste.</p>
         <ul className="p-exos">{o.exercices.map((avant, i) => {
           const x = d.exercices?.[i], cache = x === null;
           return <Ligne key={i} {...commun} n={i + 1} x={x ?? avant} avant={i} etat={cache ? 'Caché' : x ? 'Modifié' : ''} ouvert={ouvert === i} ouvrir={() => setOuvert(ouvert === i ? null : i)} changer={(v) => poser(i, v)}
@@ -44,7 +45,7 @@ export default function Exercices({ id, d, o, tables, mettre }) {
           <p>Ici, l'appli invente les nombres : l'élève a un nouvel exercice à chaque fois, avec sa correction. Leur texte ne se modifie pas un par un. Vous pouvez ajouter les vôtres, qui sortiront avec eux.</p>
           <Hasard id={id} />
           {ajouts.length > 0 && <label className="p-case"><input type="checkbox" checked={d.auto === false} onChange={(e) => mettre('auto', e.target.checked ? false : undefined)} />N'utiliser que mes exercices (il en faut au moins {MIN})</label>}</section>}
-      <section className="a-carte"><h2>Exercices ajoutés</h2>{!ajouts.length && <p>Aucun pour le moment.</p>}
+      <section className="a-carte"><h2>{o.exercices?.length === 0 ? 'Les exercices de la leçon' : 'Exercices ajoutés'}</h2>{!ajouts.length && <p>Aucun pour le moment.{o.exercices?.length === 0 && ` Il en faut au moins ${MIN}.`}</p>}
         <ul className="p-exos">{ajouts.map((x, i) => <Ligne key={x.id} {...commun} n={i + 1} x={x} etat="Ajouté" ouvert={ouvert === x.id} ouvrir={() => setOuvert(ouvert === x.id ? null : x.id)} changer={(v) => mettre('ajouts', ajouts.map((y) => (y.id === x.id ? { ...v, id: x.id } : y)))}
           boutons={<button type="button" onClick={() => { const l = ajouts.filter((y) => y.id !== x.id); mettre('ajouts', l); if (!l.length) mettre('auto'); }}>Enlever</button>} />)}</ul>
         <button type="button" className="principal" onClick={ajouter}>Ajouter un exercice</button></section>
@@ -84,15 +85,15 @@ function Formulaire({ id, tables, x, avant, changer }) {
 // L'exercice d'origine garde son dessin et sa place dans la méthode.
 const premier = (id, i, { CONTENU }) => CONTENU[id].g.origine?.[i] ?? CONTENU[id].g.liste?.[i];
 
-const Correction = ({ ex }) => <><Html de="div" className="enonce" texte={ex.q} /><Champs ex={ex} valeurs={ex.v.map(ecrite)} bloque changer={() => {}} /><Etapes etapes={ex.s} /></>;
+export const Correction = ({ ex }) => <><Html de="div" className="enonce" texte={ex.question ?? ex.q} />{!ex.trace && <Champs ex={ex} valeurs={ex.v.map(ecrite)} bloque changer={() => {}} />}<Etapes etapes={ex.s} /></>;
 
 // Un exemple tiré au hasard, avec sa correction, et une remarque pour l'administrateur.
 function Hasard({ id }) {
-  const [graine, setGraine] = useState(1), [texte, setTexte] = useState(''), [message, setMessage] = useState(''), ex = useMemo(() => creer(id, graine), [id, graine]);
+  const signale = +useSearchParams()[0].get('exemple'), [graine, setGraine] = useState(Number.isSafeInteger(signale) && signale > 0 ? signale : 1), [texte, setTexte] = useState(''), [message, setMessage] = useState(''), ex = useMemo(() => creer(id, graine), [id, graine]);
   async function envoyer(e) {
     e.preventDefault();
     if (!texte.trim()) return;
-    const { error } = await demander((b) => b.from('remarques').insert({ chapitre: id, graine, texte: texte.trim() }));
+    const { error } = await demander((b) => b.rpc('signaler', { p_lieu: id, p_graine: graine, p_detail: 'Exemple au hasard', p_texte: texte }));
     setMessage(error ? erreurAdmin(error) : 'Remarque envoyée à l\'administrateur.');
     if (!error) setTexte('');
   }

@@ -5,7 +5,7 @@ import { adresses } from '../lib/photos.js';
 import { erreurAdmin, s } from './commun.jsx';
 
 export const GENRES = { cours: 'Cours', exercice: 'Exercices', examen: 'Sujet d\'examen' };
-export const ouEst = (d) => (d.portee === 'lecon' ? NOMS[d.cle] ?? d.cle : d.portee === 'chapitre' ? `Chapitre : ${chapitresDe(matiere(d.matiere)).find((c) => c.lecons[0].id === d.cle)?.t ?? d.cle}` : 'Toute la matière');
+export const ouEst = (d) => (d.portee === 'lecon' ? NOMS[d.cle] ?? d.cle : d.portee === 'chapitre' ? `Chapitre : ${chapitresDe(matiere(d.matiere)).find((c) => c.cle === d.cle)?.t ?? d.cle}` : 'Toute la matière');
 
 // Les photos ne se chargent qu'à la demande : elles coûtent des mégas. Une photo s'ouvre en grand dans un autre onglet.
 export default function Galerie({ d, telecharger }) {

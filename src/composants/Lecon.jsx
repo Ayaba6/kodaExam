@@ -14,7 +14,7 @@ export default function Lecon({ id, p, astuce, ensemble, continuer, toutVoir }) 
     ...p.methodes.map((m) => ({ type: 'methode', titre: m.quand, corps: <><p>Toujours ces étapes, dans cet ordre.</p><ol className="l-etapes">{m.etapes.map((x, i) => <li key={x}><b aria-hidden="true">{i + 1}</b><Html texte={x} /></li>)}</ol></> })),
     ...(astuce ? [{ type: 'astuce', titre: 'L\'astuce', corps: <Html de="p" className="l-grand" texte={astuce} /> }] : []),
     { type: 'ensemble', nu: true, corps: ensemble },
-    { type: 'piege', titre: p.pieges.length > 1 ? 'Les pièges' : 'Le piège', corps: <ul className="l-pieges">{p.pieges.map((x) => <Html de="li" key={x} texte={x} />)}</ul> },
+    ...(p.pieges.length ? [{ type: 'piege', titre: p.pieges.length > 1 ? 'Les pièges' : 'Le piège', corps: <ul className="l-pieges">{p.pieges.map((x) => <Html de="li" key={x} texte={x} />)}</ul> }] : []),
     { type: 'fin', titre: 'À toi de jouer', corps: <p className="l-grand">Tu as vu l'essentiel. Réussis 3 exercices et la suite s'ouvre. Avec 5 de suite, tu gagnes 3 étoiles.</p> },
   ];
   const c = cartes[n], dernier = n === cartes.length - 1;

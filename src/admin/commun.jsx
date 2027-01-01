@@ -21,6 +21,8 @@ const ERREURS = {
   matiere_deja_ouverte: 'L\'élève a déjà une de ces matières.',
   prenom_vide: 'Écrivez un prénom.',
   montant_invalide: 'Écrivez le montant en chiffres.',
+  lieu_inconnu: 'Cette leçon n\'existe plus.',
+  trop_de_signalements: 'Vous avez déjà signalé beaucoup d\'erreurs aujourd\'hui. Reprenez demain.',
   deja_traite: 'C\'est déjà fait.',
   compte_inconnu: 'Aucun compte élève ou professeur avec ce numéro. La personne doit d\'abord s\'inscrire dans l\'appli.',
   modifie_entretemps: 'Quelqu\'un a publié cette leçon pendant votre travail. Choisissez quelle version garder.',

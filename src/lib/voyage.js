@@ -35,7 +35,7 @@ export const TRAJETS = {
   hg: ['banfora', 'bobo', 'loropeni', 'gaoua', 'nazinga', 'tiebele', 'bagre'],
   anglais: ['oursi', 'gorom', 'bani', 'kaya', 'ouahigouya', 'dedougou'],
 };
-export const lieuDe = (m, partie) => TRAJETS[m.id][partie] ?? ARRIVEE;
+export const lieuDe = (m, partie) => TRAJETS[m.id][m.rangs[partie] ?? partie] ?? ARRIVEE;
 
 /* L'album : pour chaque lieu, qui l'a donné et qui peut encore le donner.
    { cartes: [{ id, gagnes: [{ m, partie }], reste: [{ m, partie }] }], gagnees, chemins: { matière: parcours } } */

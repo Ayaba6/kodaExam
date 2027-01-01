@@ -1,14 +1,21 @@
 import { Link } from 'react-router-dom';
 import { NOMS } from '../matieres/liste.js';
+import { EXAMENS_PAR_MATIERE } from '../matieres/lieux.js';
+import Icone from '../composants/Icone.jsx';
+import { bons } from './Suivi.jsx';
 import { useDonnees } from '../lib/Donnees.jsx';
 import { ilYA, Initiale, Jours, nombre, s, Souci, useBase } from '../admin/commun.jsx';
 
 // La matière du professeur en un coup d'œil : ses abonnés, leur travail, et ce qui leur résiste.
 export default function Tableau({ m, choix }) {
-  const { eleve } = useDonnees(), { data: r, erreur, relire } = useBase('prof_resume', { p_matiere: m.id }), l = useBase('prof_eleves', { p_matiere: m.id });
+  const { eleve } = useDonnees(), { data: r, erreur, relire } = useBase('prof_resume', { p_matiere: m.id }), l = useBase('prof_eleves', { p_matiere: m.id }), suivi = useBase('prof_suivi', { p_matiere: m.id }).data, n = suivi?.nombre, relus = bons(suivi).size, total = m.chapitres.length + EXAMENS_PAR_MATIERE;
   return (
     <>
       <div className="a-haut"><div><h1>Bonjour {eleve.prenom}</h1><p>Professeur : {m.nom}</p></div><div className="rang p-actions">{choix}<Link className="bouton principal" to="/professeur/cours">Modifier les cours</Link></div></div>
+      {suivi && <ul className="a-faire">
+        {n > 0 && <li><Link to="/professeur/erreurs"><Icone nom="signal" /><span><strong>{n} erreur{s(n)} signalée{s(n)}</strong>À vérifier</span><Icone nom="avant" /></Link></li>}
+        <li><Link to="/professeur/cours"><Icone nom="coche" /><span><strong>{relus} sur {total} relus</strong>{relus < total ? 'Leçons et examens à relire' : 'Merci, tout est relu'}</span><Icone nom="avant" /></Link></li>
+      </ul>}
       {erreur && <Souci erreur={erreur} relire={relire} />}
       {!r ? !erreur && <p role="status">Chargement…</p> : <>
         <dl className="a-chiffres">

@@ -5,6 +5,7 @@
 //     anime: { cache, scenes: { n: { dit, choix: [], oui, non } }, retiens: { n: phrase } } }
 //   exercice : { q, mots, s: [], choix: [la bonne d'abord, …] ou reponses: [] }
 // Un professeur n'écrit jamais de HTML. Les signes s'écrivent [gras: mot], [racine: 3], [vecteur: AB]… et tout le reste est affiché tel quel.
+import { NOUVELLES } from './liste.js';
 import { preparer } from './outils.js';
 
 export const SIGNES = {
@@ -30,6 +31,12 @@ export function enHtml(texte, dessins = []) {
 
 // La base range les mots d'un objet dans un autre ordre : on compare sans en tenir compte.
 export const pareil = (a, b) => a === b || (!!a && !!b && typeof a === 'object' && typeof b === 'object' && Array.isArray(a) === Array.isArray(b) && Object.keys(a).length === Object.keys(b).length && Object.keys(a).every((k) => k in b && pareil(a[k], b[k])));
+
+// Une leçon ajoutée par un professeur part d'une page vide. Ses exercices sont tous des « ajouts ».
+const vierge = (id, { CONTENU, METHODES }) => {
+  CONTENU[id] = { cours: { idee: '', regles: [], pieges: [] }, g: Object.assign((R) => preparer(id, Object.values(CONTENU[id].ajouts ?? {})[0], R), { liste: [] }) };
+  METHODES[id] = [{ quand: 'Répondre à une question', etapes: ['Trouve les mots importants', 'Rappelle-toi la leçon', 'Donne la réponse'] }];
+};
 
 const ORIGINE = {}; // leçon : ce que nos fichiers disent, gardé avant la première retouche
 const lireOrigine = (id, { CONTENU, METHODES, ASTUCES }) => (ORIGINE[id] ??= { cours: CONTENU[id].cours, g: CONTENU[id].g, methodes: METHODES[id], astuce: ASTUCES[id] });
@@ -66,7 +73,7 @@ export function composer(id, r, tables) {
   const cours = { ...o.cours, idee: r.idee?.trim() ? h(r.idee) : o.cours.idee, regles: liste(r.regles, o.cours.regles), pieges: liste(r.pieges, o.cours.pieges) };
   const astuce = r.astuce?.trim() ? h(r.astuce) : o.astuce;
   // Le nombre d'étapes ne change pas : les corrections les suivent une par une.
-  const methodes = !r.methodes ? o.methodes : o.methodes.map((m, i) => ({ ...m, quand: r.methodes[i]?.quand?.trim() || m.quand, etapes: m.etapes.map((e, j) => (r.methodes[i]?.etapes?.[j]?.trim() ? h(r.methodes[i].etapes[j]) : e)) }));
+  const methodes = !r.methodes ? o.methodes : NOUVELLES[id] ? r.methodes.map((m) => ({ quand: m.quand.trim(), etapes: m.etapes.map(h) })) : o.methodes.map((m, i) => ({ ...m, quand: r.methodes[i]?.quand?.trim() || m.quand, etapes: m.etapes.map((e, j) => (r.methodes[i]?.etapes?.[j]?.trim() ? h(r.methodes[i].etapes[j]) : e)) }));
   const ajouts = Object.fromEntries((r.ajouts ?? []).filter(complet).map((x) => [x.id, exercice(id, x, tables)]));
   let g = o.g, visibles = o.g.liste?.length ?? 0;
   if (o.g.liste && r.exercices) {
@@ -83,6 +90,7 @@ export function composer(id, r, tables) {
 export function appliquer(ids, retouches, tables) {
   const { CONTENU, METHODES, ASTUCES } = tables;
   for (const id of ids) {
+    if (!CONTENU[id]) vierge(id, tables);
     const r = retouches[id];
     if (!r && !ORIGINE[id]) continue;
     const o = lireOrigine(id, tables);

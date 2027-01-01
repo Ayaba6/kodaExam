@@ -47,4 +47,4 @@ export function composerExamen(m) {
 }
 
 // Le sujet de 2 heures : 16 questions d'un point, puis une situation d'intégration de 4 points.
-export const composerSujetBepc = (m) => HASARD[m.id].composer(m.chapitres.map((c) => c.id), tirage(hasard())[0], hasard);
+export const composerSujetBepc = (m) => HASARD[m.id].composer(m.chapitres.filter((c) => !c.neuf).map((c) => c.id), tirage(hasard())[0], hasard);

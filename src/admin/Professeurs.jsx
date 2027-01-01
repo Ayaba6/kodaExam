@@ -5,13 +5,14 @@ import { creerCompte, demander, numeroLocal } from '../lib/supabase.js';
 import { messageProf, secretFacile, tirerSecret, versWhatsApp } from '../lib/codes.js';
 import Icone from '../composants/Icone.jsx';
 import ChoixMatieres from '../composants/ChoixMatieres.jsx';
+import { avancer } from './Relecture.jsx';
 import { date, enPaires, erreurAdmin, ilYA, Initiale, Matieres, noms, s, Souci, useBase } from './commun.jsx';
 
-const quoi = (cle) => (cle.startsWith('titres-') ? `Titres : ${matiere(cle.slice(7))?.nom ?? cle}` : NOMS[cle] ?? cle);
+const quoi = (cle) => (cle.startsWith('titres-') ? `Chapitres et titres : ${matiere(cle.slice(7))?.nom ?? cle}` : NOMS[cle] ?? cle);
 
-// Qui enseigne quoi, ce que les professeurs ont publié, et leurs remarques.
+// Qui enseigne quoi, et ce que les professeurs ont publié.
 export default function Professeurs() {
-  const { data, erreur, relire } = useBase('admin_profs'), [message, setMessage] = useState(null), photos = useBase('admin_depots').data?.nombres, [occupe, setOccupe] = useState(false), [ouvert, setOuvert] = useState(null), [pret, setPret] = useState(null);
+  const { data, erreur, relire } = useBase('admin_profs'), [message, setMessage] = useState(null), photos = useBase('admin_depots').data?.nombres, suivi = useBase('admin_suivi').data, avance = suivi && avancer(suivi), [occupe, setOccupe] = useState(false), [ouvert, setOuvert] = useState(null), [pret, setPret] = useState(null);
   async function agir(fonction, valeurs, dit) {
     setOccupe(true); setMessage(null);
     const { data: x, error } = await demander((b) => b.rpc(fonction, valeurs));
@@ -29,7 +30,8 @@ export default function Professeurs() {
       {pret && <Pret key={pret.secret} p={pret} fermer={() => { setPret(null); setMessage(null); }} />}
       {erreur && <Souci erreur={erreur} relire={relire} />}
       {!data ? !erreur && <p>Chargement…</p> : <>
-        <ul className="a-faire"><li><Link to="/admin/photos"><Icone nom="photo" /><span><strong>Photos des professeurs</strong>{photos ? (photos.recu + photos.en_cours ? `${photos.recu} à faire, ${photos.en_cours} en cours` : 'Rien à mettre au propre') : 'Cours, exercices et sujets à mettre au propre'}</span><Icone nom="avant" /></Link></li></ul>
+        <ul className="a-faire"><li><Link to="/admin/photos"><Icone nom="photo" /><span><strong>Photos des professeurs</strong>{photos ? (photos.recu + photos.en_cours ? `${photos.recu} à faire, ${photos.en_cours} en cours` : 'Rien à mettre au propre') : 'Cours, exercices et sujets à mettre au propre'}</span><Icone nom="avant" /></Link></li>
+          <li><Link to="/admin/relecture"><Icone nom="coche" /><span><strong>Relecture</strong>{suivi ? `${avance.faits} sur ${avance.total} relus, ${suivi.nombre} erreur${s(suivi.nombre)} signalée${s(suivi.nombre)}` : 'Leçons relues et erreurs signalées'}</span><Icone nom="avant" /></Link></li></ul>
         <section className="a-carte"><h2>L'équipe</h2>
           {data.profs.length ? <table className="a-table a-profs">
             <thead><tr><th>Professeur</th><th>Matières</th><th>Changements</th><th>Fichiers</th><th>Actions</th></tr></thead>
@@ -51,12 +53,8 @@ export default function Professeurs() {
                   </td></tr>}
                 </Fragment>);
             })}</tbody></table> : <p>Aucun professeur pour le moment.</p>}</section>
-        <div className="a-deux">
           <section className="a-carte"><div className="a-ligne"><h2>Derniers changements</h2><Link to="/professeur/cours">Tous les cours</Link></div>
             {data.changements.length ? <ul className="a-chapitres">{data.changements.map((c) => <li key={`${c.cle}-${c.version}`}><span><strong>{matiereDe(c.cle) ? <Link to={`/professeur/cours/${c.cle}`}>{quoi(c.cle)}</Link> : quoi(c.cle)}</strong>{c.auteur ?? 'Compte supprimé'}, {date(c.cree_le)}{c.vide && ', retour au cours d\'origine'}</span></li>)}</ul> : <p>Aucun changement publié.</p>}</section>
-          <section className="a-carte"><h2>Remarques</h2>
-            {data.remarques.length ? <ul className="a-ouvertes">{data.remarques.map((r) => <li key={r.id}><span><strong>{quoi(r.chapitre)}</strong>{r.texte}<br />{r.auteur}, {date(r.cree_le)}, exemple {r.graine}</span><button disabled={occupe} onClick={() => agir('admin_remarque_traitee', { p_id: r.id }, () => 'Remarque classée.')}>C'est réglé</button></li>)}</ul> : <p>Aucune remarque à lire.</p>}</section>
-        </div>
       </>}
     </>
   );

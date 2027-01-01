@@ -13,6 +13,7 @@ function poser(lignes, le = garde.le) {
   for (const { cle, donnees } of lignes) if (objet(donnees) && Object.keys(donnees).length) l[cle] = donnees; else delete l[cle];
   garde = { le, l };
   ecrire(CLE, garde); titrer(l); retoucher(l);
+  dispatchEvent(new Event('kodaexam-cours'));
 }
 // Une lecture simple, sans télécharger le module Supabase : un visiteur en profite aussi.
 async function relire() {

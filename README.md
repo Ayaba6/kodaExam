@@ -18,7 +18,7 @@ Ouvrir http://localhost:5180. Sans Supabase, l'appli marche en mode invité : pa
 ## Brancher Supabase
 
 1. Créer un projet sur supabase.com.
-2. SQL Editor : coller tout le fichier `supabase/migrations/0001_initial.sql`, puis Run. Faire pareil avec `0002_matieres_paiements.sql`, puis `0003_codes.sql`, `0004_invitations.sql`, `0005_admin.sql`, `0006_professeur.sql`, `0007_photos.sql` et `0008_gerer_profs.sql`. Chaque fichier ne se lance qu'une fois.
+2. SQL Editor : coller tout le fichier `supabase/migrations/0001_initial.sql`, puis Run. Faire pareil avec `0002_matieres_paiements.sql`, puis `0003_codes.sql`, `0004_invitations.sql`, `0005_admin.sql`, `0006_professeur.sql`, `0007_photos.sql`, `0008_gerer_profs.sql` et `0009_relecture.sql`. Chaque fichier ne se lance qu'une fois.
 3. Authentication > Sign In / Providers > Email : **désactiver « Confirm email »**. Les élèves n'ont pas besoin d'adresse e-mail.
 4. Copier `.env.example` sous le nom `.env` et le remplir. Utiliser la clé publique (anon ou publishable), jamais la clé `service_role` ou secrète.
 5. Relancer `npm run dev`.
@@ -69,7 +69,7 @@ update public.profils set role = 'admin'
 where id = (select id from auth.users where email like '22670000000@%');
 ```
 
-Rôles : `eleve`, `professeur` (voit ses abonnés et corrige les cours de ses matières), `admin` (gère les élèves et les codes ; il ne voit pas les écrans d'élève). Les remarques des professeurs se lisent dans **Profs**.
+Rôles : `eleve`, `professeur` (voit ses abonnés, corrige les cours de ses matières, ajoute des chapitres et des leçons), `admin` (gère les élèves et les codes ; il ne voit pas les écrans d'élève). Les erreurs signalées par les élèves et les professeurs, et l'avancée de la relecture, se lisent dans **Profs > Relecture**.
 
 ## Code secret oublié
 
